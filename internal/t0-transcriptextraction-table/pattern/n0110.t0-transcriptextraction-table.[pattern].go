@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strings"
 )
+
 // UrlPattern matches one URL. A URL ends at whitespace or at a character that
 // closes a sentence.
 var UrlPattern = regexp.MustCompile(`https?://[^\s<>"'` + "`" + `]+`)
@@ -91,10 +92,9 @@ func CutRuneText(text string, maxRuneCount int) string {
 	return string(runeList[:maxRuneCount])
 }
 
-// BoolText writes 1 for true and 0 for false, the shape the tables use.
-
-func BoolText(value bool) string {
-	if value {
+// BoolText returns "1" for true and "0" for false, the shape the tables use.
+func BoolText(flagValue bool) string {
+	if flagValue {
 		return "1"
 	}
 	return "0"

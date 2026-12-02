@@ -12,6 +12,7 @@ import (
 	translatetable "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-translate/table"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-relevance/window"
 )
+
 // PromptCharBudget caps one relevance prompt.
 const PromptCharBudget = 24000
 
@@ -65,7 +66,7 @@ The last ` + "`###`" + ` line of this prompt is the last message of this prompt.
 
 // RenderPrompt returns the prompt text of one relevance window.
 func RenderPrompt(window window.RelevanceWindow, englishTextByMessage map[string]string) string {
-	lineList := []string{RelevancePromptText}
+	promptLineList := []string{RelevancePromptText}
 	usedCharCount := len(RelevancePromptText)
 	totalCount := len(window.MessageRowList)
 	for positionIndex, messageRow := range window.MessageRowList {
@@ -83,10 +84,10 @@ func RenderPrompt(window window.RelevanceWindow, englishTextByMessage map[string
 		if usedCharCount+len(block) > PromptCharBudget {
 			break
 		}
-		lineList = append(lineList, block)
+		promptLineList = append(promptLineList, block)
 		usedCharCount += len(block)
 	}
-	return strings.Join(lineList, "\n")
+	return strings.Join(promptLineList, "\n")
 }
 
 // Run writes data/relevance_windows.csv and one prompt file per window.
@@ -104,13 +105,13 @@ func Run(projectFolderPath string, forceRewrite bool) error {
 	if translationError != nil {
 		return translationError
 	}
-	positionOfMessageKey := make(map[string]int, len(messageTable.DataRows))
-	for messageIndex, messageRow := range messageTable.DataRows {
+	positionOfMessageKey := make(map[string]int, len(messageTable.RowList))
+	for messageIndex, messageRow := range messageTable.RowList {
 		positionOfMessageKey[messageRow["message_key"]] = messageIndex
 	}
 
 	windowTable := table.NewTable(window.RelevanceWindowTableColumnNames)
-	for _, window := range window.BuildWindowList(messageTable.DataRows) {
+	for _, window := range window.BuildWindowList(messageTable.RowList) {
 		promptText := RenderPrompt(window, englishTextByMessage)
 		promptPath := filepath.Join(promptFolderPath, window.RelWindowId+".txt")
 		if forceRewrite {

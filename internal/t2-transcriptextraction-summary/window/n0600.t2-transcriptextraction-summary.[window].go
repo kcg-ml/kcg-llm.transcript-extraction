@@ -6,6 +6,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
 )
+
 // WindowTableColumnNames are the columns of data/windows.csv.
 var WindowTableColumnNames = []string{"window_id", "window_kind", "window_index",
 	"month", "first_message_key", "last_message_key", "message_count",

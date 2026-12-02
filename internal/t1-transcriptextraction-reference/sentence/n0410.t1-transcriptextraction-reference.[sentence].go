@@ -5,6 +5,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
 )
+
 // SentenceSpan is one sentence of a message, with its byte span.
 type SentenceSpan struct {
 	StartIndex int
@@ -28,10 +29,10 @@ func SentenceSpanListOf(text string) []SentenceSpan {
 			position++
 		}
 		endIndex := position + 1
-		piece := strings.TrimSpace(text[startIndex:endIndex])
-		if piece != "" {
+		sentenceText := strings.TrimSpace(text[startIndex:endIndex])
+		if sentenceText != "" {
 			sentenceSpanList = append(sentenceSpanList, SentenceSpan{
-				StartIndex: startIndex, EndIndex: endIndex, Text: piece})
+				StartIndex: startIndex, EndIndex: endIndex, Text: sentenceText})
 		}
 		startIndex = endIndex
 	}

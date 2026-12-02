@@ -7,6 +7,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
 )
+
 // RelevantReferenceKindSet names the reference kinds that make a message
 // relevant on their own. `claim`, `reason`, and `causal` are left out: the rule
 // extractor finds them in any argument, including a long message about
@@ -69,14 +70,14 @@ func buildTopicAlternation() string {
 	return "(" + strings.Join(quotedList, "|") + ")"
 }
 
-// VoteResult is one vote on one message: the letter and its reason.
-type VoteResult struct {
+// VoteOutcome is one vote on one message: the letter and its reason.
+type VoteOutcome struct {
 	VoteLetter string
 	ReasonText string
 }
 
 // VoteOnReference decides a long message by the references it carries.
-func VoteOnReference(referenceRowList []map[string]string) VoteResult {
+func VoteOnReference(referenceRowList []map[string]string) VoteOutcome {
 	kindSet := make(map[string]bool, len(referenceRowList))
 	for _, referenceRow := range referenceRowList {
 		if RelevantReferenceKindSet[referenceRow["ref_kind"]] {
@@ -92,16 +93,16 @@ func VoteOnReference(referenceRowList []map[string]string) VoteResult {
 		if len(kindList) > 4 {
 			kindList = kindList[:4]
 		}
-		return VoteResult{"Y", "references: " + strings.Join(kindList, ", ")}
+		return VoteOutcome{"Y", "references: " + strings.Join(kindList, ", ")}
 	}
 	if len(referenceRowList) > 0 {
-		return VoteResult{"N", "only link references, no subject reference"}
+		return VoteOutcome{"N", "only link references, no subject reference"}
 	}
-	return VoteResult{"N", "no reference found"}
+	return VoteOutcome{"N", "no reference found"}
 }
 
 // VoteOnLink decides a long message by the links it carries.
-func VoteOnLink(linkRowList []map[string]string) VoteResult {
+func VoteOnLink(linkRowList []map[string]string) VoteOutcome {
 	hostSet := make(map[string]bool, len(linkRowList))
 	for _, linkRow := range linkRowList {
 		hostName := strings.ToLower(linkRow["host"])
@@ -123,13 +124,13 @@ func VoteOnLink(linkRowList []map[string]string) VoteResult {
 		if len(relevantHostList) > 3 {
 			relevantHostList = relevantHostList[:3]
 		}
-		return VoteResult{"Y", "links to " + strings.Join(relevantHostList, ", ")}
+		return VoteOutcome{"Y", "links to " + strings.Join(relevantHostList, ", ")}
 	}
 	// A repository or a paper page whose own path names a subject term is a
 	// subject reference even when its host is not in the list above.
 	for _, linkRow := range linkRowList {
 		if TopicTermPattern.MatchString(linkRow["url"]) {
-			return VoteResult{"Y", "link names a subject term: " + pattern.CutRuneText(linkRow["url"], 80)}
+			return VoteOutcome{"Y", "link names a subject term: " + pattern.CutRuneText(linkRow["url"], 80)}
 		}
 	}
 	if len(hostSet) > 0 {
@@ -141,13 +142,13 @@ func VoteOnLink(linkRowList []map[string]string) VoteResult {
 		if len(hostList) > 3 {
 			hostList = hostList[:3]
 		}
-		return VoteResult{"N", "links only to " + strings.Join(hostList, ", ")}
+		return VoteOutcome{"N", "links only to " + strings.Join(hostList, ", ")}
 	}
-	return VoteResult{"N", "no link"}
+	return VoteOutcome{"N", "no link"}
 }
 
 // VoteOnTopic decides a long message by the subject terms it carries.
-func VoteOnTopic(text string) VoteResult {
+func VoteOnTopic(text string) VoteOutcome {
 	foundTermList := make([]string, 0, 8)
 	seenTermSet := make(map[string]bool, 8)
 	for _, match := range TopicTermPattern.FindAllStringSubmatch(text, -1) {
@@ -163,10 +164,10 @@ func VoteOnTopic(text string) VoteResult {
 		if len(shownTermList) > 4 {
 			shownTermList = shownTermList[:4]
 		}
-		return VoteResult{"Y", "terms: " + strings.Join(shownTermList, ", ")}
+		return VoteOutcome{"Y", "terms: " + strings.Join(shownTermList, ", ")}
 	}
 	if len(foundTermList) == 1 {
-		return VoteResult{"N", "1 term only: " + foundTermList[0]}
+		return VoteOutcome{"N", "1 term only: " + foundTermList[0]}
 	}
-	return VoteResult{"N", "no subject term"}
+	return VoteOutcome{"N", "no subject term"}
 }

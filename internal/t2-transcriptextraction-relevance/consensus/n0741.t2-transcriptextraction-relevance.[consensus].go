@@ -12,6 +12,7 @@ import (
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
 )
+
 // voteOfMessage is one vote of one message, with the window it came from.
 type voteOfMessage struct {
 	VoteIndex  int
@@ -73,10 +74,10 @@ func PromptKeyMapOf(promptText string, windowRow map[string]string) map[string]s
 //
 // A model that repeats a label gives the same answer twice; the first line
 // wins, because the repeat is the model echoing its own output.
-func ParseVoteMap(answerText string, keyMap map[string]string) map[string]VoteRecord {
-	voteMap := make(map[string]VoteRecord, len(keyMap))
-	for _, line := range strings.Split(answerText, "\n") {
-		match := VoteLinePattern.FindStringSubmatch(line)
+func ParseVoteMap(answerText string, keyMap map[string]string) map[string]VoteRow {
+	voteMap := make(map[string]VoteRow, len(keyMap))
+	for _, answerLineText := range strings.Split(answerText, "\n") {
+		match := VoteLinePattern.FindStringSubmatch(answerLineText)
 		if match == nil {
 			continue
 		}
@@ -87,7 +88,7 @@ func ParseVoteMap(answerText string, keyMap map[string]string) map[string]VoteRe
 		if _, isAlreadyVoted := voteMap[messageKey]; isAlreadyVoted {
 			continue
 		}
-		voteMap[messageKey] = VoteRecord{
+		voteMap[messageKey] = VoteRow{
 			VoteLetter: strings.ToUpper(match[2]),
 			ReasonText: strings.TrimSpace(match[3]),
 		}
@@ -142,9 +143,9 @@ func VerdictOf(voteLetterList []string) (string, string) {
 	return "UNSURE", "unsure-majority"
 }
 
-// answerFilePathOf returns the answer file of one relevance window, from the
+// findAnswerFilePath returns the answer file of one relevance window, from the
 // durable job folder first and the flat answer folder second.
-func answerFilePathOf(projectFolderPath string, relWindowId string) string {
+func findAnswerFilePath(projectFolderPath string, relWindowId string) string {
 	candidatePathList := []string{
 		filepath.Join(projectFolderPath, "model-answer", "job",
 			"relevance-window-vote", "done", relWindowId+".txt"),
@@ -170,17 +171,17 @@ func Run(projectFolderPath string) error {
 	if messageError != nil {
 		return messageError
 	}
-	messageRowOfKey := make(map[string]map[string]string, len(messageTable.DataRows))
-	for _, messageRow := range messageTable.DataRows {
+	messageRowOfKey := make(map[string]map[string]string, len(messageTable.RowList))
+	for _, messageRow := range messageTable.RowList {
 		messageRowOfKey[messageRow["message_key"]] = messageRow
 	}
 
 	voteTable := table.NewTable(VoteTableColumnNames)
-	voteListOfMessage := make(map[string][]voteOfMessage, len(messageTable.DataRows))
+	voteListOfMessage := make(map[string][]voteOfMessage, len(messageTable.RowList))
 	missingWindowCount := 0
 
-	for _, windowRow := range windowTable.DataRows {
-		answerFilePath := answerFilePathOf(projectFolderPath, windowRow["rel_window_id"])
+	for _, windowRow := range windowTable.RowList {
+		answerFilePath := findAnswerFilePath(projectFolderPath, windowRow["rel_window_id"])
 		if answerFilePath == "" {
 			missingWindowCount++
 			continue
@@ -231,7 +232,7 @@ func Run(projectFolderPath string) error {
 	consensusTable := table.NewTable(ConsensusTableColumnNames)
 	verdictCountOfName := make(map[string]int, 3)
 	agreementCountOfName := make(map[string]int, 8)
-	for _, messageRow := range messageTable.DataRows {
+	for _, messageRow := range messageTable.RowList {
 		messageKey := messageRow["message_key"]
 		messageVoteList := voteListOfMessage[messageKey]
 		sort.SliceStable(messageVoteList, func(leftIndex int, rightIndex int) bool {

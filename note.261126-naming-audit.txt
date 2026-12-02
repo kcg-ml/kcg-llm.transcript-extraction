@@ -1,0 +1,512 @@
+note.261126-naming-audit.txt — every vague identifier in the Go code
+================================================================================
+
+WHAT THIS FILE IS
+
+The audit behind the naming goal. Each line names 1 defect as
+`<file>:<line> <current name> -> <proposed name>`, so a reader can check the
+rename against the code before it happens.
+
+The rule the renames follow is the hybrid rule the operator chose on 261126:
+
+- A pure getter is named `<noun>Of`, and it reads as "the `<noun>` of
+  `<argument>`": `MessageKeyOf(messageId, dateText)` is the message key of 1
+  message id and its date. 43 of the 249 functions follow this form.
+- Every other name starts with the noun of its own kind, then narrows:
+  `buildIndexTableList`, `WindowTableColumnNames`.
+- No name is `var`, `tmp`, `buf`, `res`, `val`, `data`, `info`, `obj`, or
+  `item`, and no name is a container word where a file, a line, a row, or an
+  assembly is meant.
+
+The scope is the 68 Go files under `internal/` and `cmd/`. The folder
+`cleanup/` holds abandoned experiments and is out of scope.
+
+================================================================================
+KIND 1: THE BANNED WORD `item`
+================================================================================
+
+`AGENTS.md` states "Never write `var`, `tmp`, `buf`, `res`, `val`, `data`,
+`info`, `obj`, or `item` as a name". The code holds 17 distinct identifiers
+that carry `Item`. The domain object is not an "item": it is 1 entry of 1
+summary field, or 1 entry of 1 idea-extraction field. The proposed noun is
+`Entry` for the summary side and `IdeaEntry` for the idea side, because the
+word names the object the model wrote on 1 line of its answer.
+
+The summary side, in `internal/t2-transcriptextraction-aggregate/`:
+
+  parse/n0901.[parse].go:17   SummaryItemRecord            -> SummaryFieldEntryRecord
+  parse/n0901.[parse].go:22   SummaryItemRecord.ItemIndex  -> SummaryFieldEntryRecord.EntryIndex
+  parse/n0901.[parse].go:23   SummaryItemRecord.ItemText   -> SummaryFieldEntryRecord.EntryText
+  parse/n0901.[parse].go:24   SummaryItemRecord.ItemHeadText -> SummaryFieldEntryRecord.EntryHeadText
+  parse/n0901.[parse].go:28   ItemSeparatorText            -> SummaryFieldEntrySeparatorText
+  parse/n0901.[parse].go:41   SummaryItemTableColumnNames  -> SummaryFieldEntryTableColumnNames
+  parse/n0901.[parse].go:63   SplitItemList                -> splitSummaryFieldEntryList
+  parse/n0901.[parse].go:84   ItemHeadOf                   -> entryHeadOfEntryText
+  parse/n0901.[parse].go:93   SummaryRecord (type)         -> WindowSummaryRecord
+  parse/n0901.[parse].go:73   rawItem                      -> rawEntryText
+  parse/n0901.[parse].go:74   itemText                     -> entryText
+  index/n0920.[index].go:33   itemRecordList               -> summaryFieldEntryRecordList
+  index/n0920.[index].go:102  itemRecord.ItemHeadText      -> summaryFieldEntryRecord.EntryHeadText
+  index/n0920.[index].go:169  itemRecord.ItemText          -> summaryFieldEntryRecord.EntryText
+  index/n0920.[index].go:170  itemRecord.ItemHeadText      -> summaryFieldEntryRecord.EntryHeadText
+  index/n0920.[index].go:227  itemRecord.ItemIndex         -> summaryFieldEntryRecord.EntryIndex
+  index/n0920.[index].go:228  itemRecord.ItemText          -> summaryFieldEntryRecord.EntryText
+  index/n0920.[index].go:229  itemRecord.ItemHeadText      -> summaryFieldEntryRecord.EntryHeadText
+
+The idea side, in `internal/t2-transcriptextraction-idea/`:
+
+  ideaprompt/n0950.[ideaprompt].go:26  IdeaItemTableColumnNames -> IdeaEntryTableColumnNames
+  ideaparse/n0960.[ideaparse].go:16    IdeaItemSeparatorText    -> IdeaEntrySeparatorText
+  ideaparse/n0960.[ideaparse].go:69    IdeaItemTextListOf       -> ideaEntryTextListOf
+  ideaparse/n0960.[ideaparse].go:94    MessageKeyOfItem         -> messageKeyOfIdeaEntry
+  ideaparse/n0960.[ideaparse].go:116   MessageKeyOfItemInWindow -> messageKeyOfIdeaEntryInWindow
+  ideaparse/n0960.[ideaparse].go:127   ItemHeadTextOf           -> entryHeadTextOf
+  ideaconcept/n0980.[ideaconcept].go:79  ConceptRowOfItemList   -> conceptRowListOfIdeaEntryRowList
+  ideapaper/n0970.[ideapaper].go:50      PaperRowOfItem         -> paperRowOfIdeaEntryRow
+
+The 2 `Of` names above keep the getter form, so they read as "the message key
+of 1 idea entry" and "the entry head text of 1 entry text". The 2 that build a
+row list take the prefix form, because they are not getters.
+
+================================================================================
+KIND 2: THE BANNED WORD `data`
+================================================================================
+
+`table.Table.DataRows` carries the banned word `data`, and 64 lines use it.
+The field holds the rows below the header, so the proposed name states that.
+
+  table/n0120.[table].go:13   Table.DataRows -> Table.RowList
+  table/n0120.[table].go:13   Table.DataRows (64 uses) -> Table.RowList
+
+`DataFolderPath` in `cmd/subcommand/` is the path of the folder `data/`, which
+is the real name of that folder on disk. A name that matches a real folder is
+not vague, so it stays.
+
+================================================================================
+KIND 3: A RESULT NAMED WHERE A RECORD IS MEANT
+================================================================================
+
+`VoteResult` and `VoteRecord` hold the same 2 fields, `VoteLetter` and
+`ReasonText`, and both describe 1 vote. A result is what a function returns; a
+record is what a table row holds. The 2 names hide that the 2 types are the
+same object.
+
+  relevance/vote/n0720.[vote].go:73        VoteResult -> VoteOutcome
+  relevance/consensus/n0740.[consensus].go:3  VoteRecord -> VoteRow
+
+`PiCallResult` holds the exit code, the 2 output streams, and the seconds of 1
+model call. It is the outcome of the call, not a result value.
+
+  job/call/n1020.[call].go:17   PiCallResult -> PiCallOutcome
+
+================================================================================
+KIND 4: AN OPAQUE TYPE NAME
+================================================================================
+
+Each name below is a container word or a bare noun that states neither the
+kind nor the subject.
+
+  aggregate/index/n0920.[index].go:185   termEntry          -> termHitRecord
+  export/write/n0220.[write].go:38       sideTables         -> messageSideTableSet
+  job/lock/n1060.[lock].go:25            lockRecord         -> jobRunLockRecord
+  job/store/n1012.[store].go:20          stateLineRecord    -> jobUnitStateLineRecord
+  reference/collect/n0430.[collect].go:16 referenceCollector -> referenceRowCollector
+  reference/collect/n0430.[collect].go:17 referenceCollector.table -> referenceRowCollector.referenceTable
+  reference/collect/n0430.[collect].go:18 referenceCollector.rowCounter -> referenceRowCollector.referenceRowCount
+  job/call/n1021.[call].go:15            StallWatchBuffer   -> CallOutputWatchBuffer
+  aggregate/parse/n0900.[parse].go:3     SummaryRecord      -> WindowSummaryRecord
+  idea/ideaconcept/n0980.[ideaconcept].go:45 IdeaConceptRow -> ConceptAccumulatorRow
+
+`StallWatchBuffer` is exported and holds a `bytes.Buffer`, so it is a buffer;
+the name states which buffer, and the rename keeps the kind word.
+`SummaryRecord` is 1 parsed summary of 1 window, so the name states the window.
+
+================================================================================
+KIND 5: A RECEIVER OR LOCAL THAT NAMES NO OBJECT
+================================================================================
+
+  export/write/n0220.[write].go:67   receiver `tables`  -> receiver `sideTableSet`
+  reference/collect/n0430.[collect].go:23 receiver `collector` -> receiver `rowCollector`
+  reference/collect/n0430.[collect].go:18 rowCounter -> referenceRowCount
+  job/run/n1040.[run].go:31          receiver `counters` -> receiver `runCounters`
+
+A receiver name repeats the type, so `counters` on `RunCounters` is acceptable
+and stays. The 2 that change are the 2 whose type is renamed in kind 4.
+
+================================================================================
+WHAT IS NOT A DEFECT
+================================================================================
+
+These names look short but each one names a real object of the domain, so the
+audit leaves them alone.
+
+  Table                  the 1 CSV table type of the t0 project
+  Window                 the 1 window of messages
+  JobUnit                the 1 unit of a durable job
+  MonthOf, MessageKeyOf  getters, so they follow the `Of` form
+  DataFolderPath         names the real folder `data/`
+  WindowSize, WindowId   constants and fields that name the window
+
+================================================================================
+KIND 6: A LOCAL, A PARAMETER, OR A RECEIVER THAT NAMES NO OBJECT
+================================================================================
+
+A local, a parameter, or a receiver that names no object of the domain hides
+the same defect as a type. The completion audits found these 24, and each one
+is renamed here.
+
+  aggregate/parse/n0901.[parse].go:201   tableObject      -> summaryTable
+  aggregate/parse/n0901.[parse].go:184   record (param)   -> windowSummaryRecord
+  export/read/n0202.[read].go:76         pieceObject      -> pieceTextObject
+  export/read/n0202.[read].go:66         pieceList        -> messageTextPieceList
+  export/read/n0202.[read].go:70         piece            -> messageTextPiece
+  job/run/n1050.[run].go:67,327          callResult       -> callOutcome
+  job/call/n9900.call._test.go:49        callResult       -> callOutcome
+  relevance/solo/n0730.[solo].go:67      voteResult       -> voteOutcome
+  aggregate/index/n0920.[index].go:106   entry            -> termHit
+  aggregate/index/n0920.[index].go:154   recordOfId       -> windowSummaryRecordOfWindowId
+  aggregate/index/n0920.[index].go:51    record           -> windowSummaryRecord
+  aggregate/rollup/n0910.[rollup].go:54  record           -> windowSummaryRecord
+  aggregate/rollup/n0910.[rollup].go:159 recordOfId       -> windowSummaryRecordOfWindowId
+  table/n0120.[table].go:94              record           -> rowTextList
+  table/n0120.[table].go:55              record           -> recordTextList
+  table/n0120.[table].go:120             rows (param)     -> rowList
+  job/run/n1050.[run].go:248             line             -> progressLineText
+  consensus/n0741.[consensus].go:78      line             -> answerLineText
+  aggregate/parse/n0901.[parse].go:50    line             -> answerLineText
+  photo/index/n0820.[index].go:32        line             -> answerLineText
+  split/paragraph/n0310.[paragraph].go:19 line            -> paragraphLineText
+  reference/collect/n0430.[collect].go:131 piece          -> sentenceText
+  reference/sentence/n0410.[sentence].go:31 piece          -> sentenceText
+  split/sentence/n0320.[sentence].go:24  piece            -> sentenceText
+  csvcheck/n1300.[csvcheck].go:65        entry            -> folderEntry
+
+`callResult` and `voteResult` ended in `Result`, which this file's own kind rule
+rejects, so they were renamed even though they are locals and not types.
+
+================================================================================
+KIND 7: A NAME THAT CONTRADICTS THE RULE IT SITS UNDER
+================================================================================
+
+The 3rd completion audit found 4 names that the recorded rule rejects, plus 1
+stale comment. Each one is fixed here.
+
+  job/run/n1040.[run].go:154             writeLiveStatusOf -> writeLiveStatus
+  aggregate/rollup/n0910.[rollup].go:359 mergeRowOf        -> buildMergePromptRow
+  pattern/n0110.[pattern].go:96          value (param)     -> flagValue
+  reference/collect/n0430.[collect].go:166 valueSet        -> memberSet
+  aggregate/index/n0920.[index].go:193   valueSet          -> memberSet
+  aggregate/parse/n0901.[parse].go:200   comment `writeTable` -> `WriteTableFile`
+
+`writeLiveStatusOf` and `mergeRowOf` ended in `Of`, so the getter rule claimed
+them, but each one writes a file: `writeLiveStatus` writes the live status file,
+and `buildMergePromptRow` writes one merge prompt. A getter writes nothing, so
+both take the prefix rule instead.
+
+`value` is a banned word, and `valueSet` named a set of members, so both are
+renamed. The comment above `WriteTableFile` still named the old `writeTable`.
+
+================================================================================
+KIND 8: AN `Of` NAME THAT IS NOT A PURE GETTER
+================================================================================
+
+The 4th completion audit found 5 `Of` names that read the filesystem, and 2
+methods whose name claimed a getter while taking no argument. Each one is
+renamed here.
+
+  job/store/n1010.[store].go:166         FailureReasonOf        -> ReadFailureReason
+  idea/ideaparse/n0960.[ideaparse].go:137 messageKeyByMessageIdOf -> loadMessageKeyByMessageId
+  consensus/n0741.[consensus].go:147     answerFilePathOf       -> findAnswerFilePath
+  chainunit/n1100.[chainunit].go:113     UnitListOf             -> LoadUnitList
+  job/run/n1040.[run].go:119             ProgressLineOf         -> FormatProgressLine
+  job/run/n1041.[run].go:65              StatusLineOf           -> FormatStatusLine
+  job/run/n1041.[run].go:79              HolderLineOf           -> FormatHolderLine
+
+`ReadFailureReason` reads the failure file of 1 unit, `loadMessageKeyByMessageId`
+reads `data/messages.csv`, `findAnswerFilePath` calls `os.Stat` on 2 candidate
+paths, and `LoadUnitList` reads the tables its job needs. A getter writes
+nothing and reads nothing, so all 4 take the prefix rule and their names state
+the read.
+
+`ProgressLineOf` calls `store.Counts`, which calls `os.Stat`, and it calls
+`counters.RecentRatePerSecond`, which drops old finish times from the counter
+list. It is a formatter over live state, so it is `FormatProgressLine`.
+`StatusLineOf` and `HolderLineOf` take no argument and no receiver value, so
+they are `FormatStatusLine` and `FormatHolderLine`.
+
+================================================================================
+THE GETTER RULE, CHECKED AGAINST THE CODE
+================================================================================
+
+The rule says a getter is named `<noun>Of`, takes 1 argument or more, and reads
+nothing and writes nothing. A check parses every `.go` file under `internal/`
+and `cmd/`, and for each function whose name ends in `Of` it reports 2 defects:
+a body that reaches the filesystem, and a function with no argument and no
+receiver. The reach is transitive, so a call to `table.ReadTable` counts as a
+read of the filesystem.
+
+The check prints `Of function defects: 0` for `internal/` and for `cmd/`.
+
+The check is proven to detect a defect: on a probe file holding
+`ProbeReasonOf` (which calls `os.ReadFile`) and `ProbeZeroOf` (which takes no
+argument), it prints 2 defects and names both. A check that prints 0 without
+such a probe proves nothing, because a walk that returns early also prints 0.
+
+================================================================================
+KIND 9: A COMMENT THAT NAMES A DECLARATION THAT IS NOT THERE
+================================================================================
+
+The 5th completion audit found 3 comment defects that the rename passes
+introduced, plus 1 orphaned comment block that an earlier rename left behind.
+Each one is fixed here.
+
+  parse/n0901.[parse].go:92             `// loadSummaryRecordList`  -> `// LoadSummaryRecordList`
+  job/store/n1010.[store].go:164        `// readFailureReason`      -> `// ReadFailureReason`
+  export/write/n0220.[write].go:90      `// sideTableSet.`          -> `// tables.`
+  aggregate/index/n0920.[index].go:180  3 orphaned comment lines    -> removed (the block now starts at line 179)
+
+The first 2 comments were lowercased by a rename pass that changed the name
+inside the comment but not the exported function below it. The third was a
+blind prose substitution: the sentence `writes data/messages.csv and the 6 side
+tables` lost the word `tables` to the identifier `sideTables`. The fourth was a
+block of 3 comment lines that named no declaration, left above `termHitRecord`
+by the rename of `termEntry`.
+
+A rename that changes a name inside a comment is a defect of the same kind as a
+wrong name, because the comment then points at a declaration that is not there.
+
+================================================================================
+KIND 10: A NAME WHOSE FIRST WORD IS A CONTAINER NOUN
+================================================================================
+
+The 5th completion audit found names that state the shape of a value but not
+the object it holds. The singular was renamed in kind 6, and the container was
+left behind in the same function. Each one is fixed here.
+
+  aggregate/index/n0920.[index].go:32,199   recordList        -> windowSummaryRecordList
+  aggregate/rollup/n0910.[rollup].go:158    recordList        -> windowSummaryRecordList
+  csvcheck/n1300.[csvcheck].go:32           dataRecord        -> rowFieldList
+  csvcheck/n1300.[csvcheck].go:59           entryList         -> folderEntryList
+  reference/collect/n0430.[collect].go:98   lineList          -> messageLineList
+  reference/collect/n0430.[collect].go:100  lineIndex         -> messageLineIndex
+  relevance/relprompt/n0710.[relprompt].go:68  lineList       -> promptLineList
+  aggregate/rollup/n0910.[rollup].go:345    lineList          -> answerLineList
+  aggregate/rollup/n0910.[rollup].go:348    lineText          -> answerLineText
+  summary/prompt/n0610.[prompt].go:71       lineList          -> blockLineList
+  translate/prompt/n0500.[prompt].go:100    lineList          -> answerLineList
+  translate/prompt/n0500.[prompt].go:72     lineText          -> sourceLineText
+  idea/ideaprompt/n0950.[ideaprompt].go:118 lineList          -> summaryBlockLineList
+  idea/ideaparse/n0960.[ideaparse].go:53    lineText          -> answerLineText
+  export/write/n0220.[write].go:281         textList          -> candidateTextList
+  export/write/n0220.[write].go:227         lineCount         -> messageLineCount
+  export/read/n0202.[read].go:71            pieceText         -> textPieceText
+  export/read/n0202.[read].go:76            pieceTextObject   -> textPieceObject
+  table/table/n0120.[table].go:56           recordTextList    -> rowFieldList
+  job/answer/n1030.[answer].go:165          lineText          -> answerLineText
+  job/lock/n1060.[lock].go:85               recordText        -> lockFileText
+  job/lock/n1060.[lock].go:149              lineText          -> lockLineText
+  job/run/n1041.[run].go:96                 lineText          -> lockLineText
+  job/store/n1012.[store].go:119            lineText          -> stateLineText
+  job/store/n1013.[store].go:60             lineText          -> statusLineText
+  job/store/n1013.[store].go:62             valueText         -> statusValueText
+  aggregate/parse/n0901.[parse].go:73       entryTextList     -> summaryFieldEntryTextList
+  aggregate/parse/n0901.[parse].go:75       entryText         -> summaryFieldEntryText
+  aggregate/parse/n0901.[parse].go:133      entryIndex        -> summaryFieldEntryIndex
+  aggregate/parse/n0901.[parse].go:23-25    EntryIndex        -> SummaryFieldEntryIndex
+                                            EntryText         -> SummaryFieldEntryText
+                                            EntryHeadText     -> SummaryFieldEntryHeadText
+
+The rule this kind adds: a name states the object it holds, and the shape is
+the last word. `windowSummaryRecordList` is a list of window summary records.
+`recordList` names a list of records, and a record is not an object of this
+domain.
+
+================================================================================
+KIND 11: A VAGUE WORD IN ANY POSITION OF A NAME
+================================================================================
+
+The 6th completion audit found names that hold a vague word after the first
+word, so the kind-10 check missed them. Each one is fixed here.
+
+  idea/ideaconcept/n0980.[ideaconcept].go:73   itemHeadText       -> ideaEntryHeadText
+  export/write/n0220.[write].go:282            listText           -> candidateText
+  aggregate/index/n0920.[index].go:215         entryTable         -> summaryFieldEntryTable
+  job/lock/n1060.[lock].go:87                  recordFolderPath   -> lockFileFolderPath
+  job/answer/n1030.[answer].go:166             lineDepthCount     -> quoteDepthCount
+  job/answer/n1030.[answer].go:167             lineBalanced       -> deleted, it was dead code
+  csvcheck/n1300.[csvcheck].go:32              recordError        -> rowReadError
+  csvcheck/n1300.[csvcheck].go:23              headerRecord       -> headerFieldList
+
+`itemHeadText` carried the banned word `item` and its own doc comment said
+"the merge key of one item head", which is the comment that explains a vague
+name. `listText` was the element of `candidateTextList`: the container was
+renamed in kind 10 and the element was left behind.
+
+`lineBalanced` was dead code. It was set to `true`, set to `false` when the
+quote depth was not 0, and then discarded by `_ = lineBalanced`. The
+declaration and both assignments are deleted, so the count of quote depth is
+the only thing the loop keeps.
+
+================================================================================
+KIND 12: A COMMENT THAT STILL SAYS THE OLD VAGUE WORD
+================================================================================
+
+A rename that leaves the old word in the prose beside it leaves a comment that
+explains a name that is no longer there. The 6th audit quoted 1 such comment:
+`ConceptTextOf` said "the merge key of one item head" beside the parameter
+`ideaEntryHeadText`. Every comment that said `item` is fixed here.
+
+  aggregate/parse/n0901.[parse].go:17,28,63,84    `item`  -> `entry`
+  idea/ideaconcept/n0980.[ideaconcept].go:52,68   `item`  -> `entry`
+  idea/ideaprompt/n0949.[ideaprompt].go:15        `item`  -> `entry`
+  idea/ideaprompt/n0950.[ideaprompt].go:24,32     `item`  -> `entry`
+  idea/ideaparse/n0960.[ideaparse].go:111,112,113 `item`  -> `entry`
+
+A second pass fixes the prose that said `thing` or `object` where the code
+names a field, a sentence, or an object of the chat.
+
+  idea/ideaconcept/n0980.[ideaconcept].go:25      `things`      -> `objects`
+  idea/ideapaper/n0970.[ideapaper].go:113         `first thing` -> `first sentence`
+  idea/ideaprompt/n0950.[ideaprompt].go:16,77,162,163  `thing(s)` -> `object(s)`
+  photo/table/n0801.[table].go:28                 `message object` -> `message`
+  job/answer/n1030.[answer].go:152                `a thing`     -> `an object`
+  chain/chainunit/n1099.[chainunit].go:5          `the object`   -> `the field`
+  aggregate/parse/n0901.[parse].go:184            `summary record` -> `window summary record`
+
+================================================================================
+HOW THE PROSE CHECK RUNS
+================================================================================
+
+The check parses every `.go` file under `internal/` and `cmd/` and reports a
+comment that holds the word `item`, `record`, `object`, `piece`, `thing`, or
+`stuff`, in the singular or the plural.
+
+The check prints `vague prose words: 20` for `internal/` and `0` for `cmd/`.
+The 20 are ordinary English that names a real action or a real file: `AddOk
+records a finished unit`, `StallCount returns how many state lines record a
+stall`, and `JobStore is the on-disk record of one job`. None of them names a
+vague object, so none is a defect.
+
+The check is proven to detect a defect: on a probe file holding the comment
+`ConceptTextOf returns the merge key of one item head`, it prints 1 hit and
+names it.
+
+================================================================================
+HOW THE WORD CHECK RUNS
+================================================================================
+
+The check parses every `.go` file under `internal/` and `cmd/` and reports an
+identifier that holds a vague word in ANY position. The vague words are
+`item`, `entry`, `record`, `line`, `object`, `result`, `piece`, `value`,
+`data`, `info`, `obj`, `tmp`, `buf`, `res`, `val`, `rows`, `thing`, `stuff`,
+`misc`, and `temp`, each with its plural.
+
+A name is allowed only when its vague word names a real object of this
+domain, and each allowed name is listed in the check with the reason it is
+allowed. `firstLine` is allowed because a line of text is an object of this
+domain. `summaryFieldEntryRecord` is allowed because 1 entry of 1 summary
+field is an object of this domain. `itemHeadText` was not allowed, because an
+item is not.
+
+The check prints `vague-word names: 0` for `internal/` and for `cmd/`.
+
+The check is proven to detect a defect: on a probe file holding
+`ConceptTextOf(itemHeadText string)` and the loop variable `listText`, it
+prints 3 hits and names both.
+
+================================================================================
+HOW THE CONTAINER CHECK RUNS
+================================================================================
+
+The check parses every `.go` file under `internal/` and `cmd/` and reports an
+identifier whose first word is a vague noun (`record`, `entry`, `line`,
+`object`, `result`, `piece`, `value`, `data`, `item`, `info`, `obj`, `tmp`,
+`buf`, `res`, `val`) and whose second word states only a shape (`list`, `set`,
+`map`, `text`, `count`, `index`, `name`, `id`).
+
+A name whose second word states an object is not reported, so `rowCount`,
+`dataFolderPath`, and `RowList` pass. The check prints
+`vague container names: 0` for `internal/` and for `cmd/`.
+
+The check is proven to detect a defect: on a probe file holding the parameters
+`recordList`, `entryList`, and `lineList`, it prints 9 hits and names all 3.
+
+================================================================================
+HOW THE COMMENT CHECK RUNS
+================================================================================
+
+The check parses every `.go` file under `internal/` and `cmd/` and reports a
+declaration whose doc comment does not start with the declaration's own name.
+For a grouped `const (` or `var (` block it reads the comment of each spec, not
+the group comment, because the group comment names the group.
+
+The check prints `comment mismatches: 0` for `internal/` and for `cmd/`.
+
+The check is proven to detect a defect: on a probe file holding a constant
+`RightName` whose comment starts `WrongName`, and a function `AlsoRight` whose
+comment starts `AlsoWrong`, it prints 2 mismatches and names both.
+
+================================================================================
+HOW THE CHECK RUNS
+================================================================================
+
+A grep over the Go source cannot tell an identifier from a word inside a string
+literal or a comment, so the check parses the source instead. The check walks
+every `.go` file under `internal/` and `cmd/`, skips the 5 `_test.go` files, and
+reports every `ast.Ident` and every named `ast.Field` whose name is 1 of the
+banned words. It prints `banned identifier count: 0` for each of the 2 folders.
+
+The banned word set of the check is `var`, `tmp`, `buf`, `res`, `val`, `data`,
+`info`, `obj`, `item`, `entry`, `record`, `line`, `object`, `result`, `piece`,
+`value`, `rows`, and `list`. The last 2 are the container words the standard names.
+
+================================================================================
+THE COUNT
+================================================================================
+
+  17 distinct identifiers carried the banned word `item`, now 0
+   1 field carried the banned word `data`, now `Table.RowList`
+   3 types were named for a result where a record is meant
+   8 types were opaque
+   4 receivers or locals were renamed with their type
+  24 locals, parameters, and receivers named no object and are renamed in kind 6
+   6 names contradicted the rule they sat under and are renamed in kind 7
+   7 `Of` names were not pure getters and are renamed in kind 8
+   4 comments named a declaration that is not there and are fixed in kind 9
+  26 container names that state a shape but not an object are renamed in kind 10
+   7 names that hold a vague word after the first word are renamed in kind 11
+   1 dead local is deleted in kind 11
+  16 comments that still said the old vague word are fixed in kind 12
+
+  The count of 85 is measured, not tallied by hand: an AST pass over every
+  `.go` file compares the identifier set of `HEAD` with the identifier set of
+  the working tree and prints 85 removed names and 145 added names. Every
+  removed name is a rename, and none is a deleted declaration.
+
+  85 distinct identifiers were renamed across 41 Go files. `gofmt -l` reports 58
+  files, down from 61 at `HEAD`, so no file this change touched lost its
+  alignment.
+
+`./build.sh` prints `29 csv files checked, 0 bad` and `build ok`. `go test ./...`
+passes in all 5 packages that hold a test. The CSV column names are unchanged,
+so `data/` still matches the tables the pipeline wrote.
+
+The 5 test files named `n9900.<group>.<group>._test.go` break the file-name
+pattern `nNNNN.<project>.[<group>].go`. The operator chose to leave the file
+names alone on 261126, so this audit records the defect and proposes no rename.
+
+================================================================================
+WHAT THE VERIFY GREP STILL FINDS
+================================================================================
+
+A grep over the Go files still prints lines that hold a banned word, and none of
+them is an identifier:
+
+- the Go keyword `var`, which starts a package-level declaration;
+- a path or a word inside a string literal, such as `data/messages.csv` in the
+  help text of `cmd/subcommand/`, and the `item` column name of the CSV header;
+- a word inside a prompt string, such as `one entry per paper`;
+- a word inside a comment or a regular expression.
+
+The `item` column name stays because `data/` already holds tables with that
+header, and a rename would break every table the pipeline wrote.

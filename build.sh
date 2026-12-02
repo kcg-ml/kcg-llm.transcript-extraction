@@ -17,8 +17,9 @@ BUILD_FOLDER="$ROOT/.build"
 PIPELINE_BINARY="$BUILD_FOLDER/transcriptextraction"
 CSVCHECK_BINARY="$BUILD_FOLDER/csvcheck"
 GENERATED=(data model-answer prompts logs)
-SUBCOMMAND_LIST=(extract split references windows relevance-windows
-  relevance-solo relevance-consensus photos photo-index aggregate job pipeline)
+SUBCOMMAND_LIST=(extract split references translate windows relevance-windows
+  relevance-solo relevance-consensus photos photo-index idea-windows idea-index
+  idea-paper idea-concept aggregate ml-list job pipeline)
 
 clean() {
   for folder in "${GENERATED[@]}"; do

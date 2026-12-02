@@ -11,11 +11,12 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-export/label"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-export/read"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-export/label"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-export/read"
 )
+
 // keywordHitsOf returns the keywords of a list that a text holds.
 func keywordHitsOf(text string, keywordList []string) []string {
 	lowerText := strings.ToLower(text)
@@ -34,8 +35,8 @@ func textHashOf(text string) string {
 	return hex.EncodeToString(sum[:])[:16]
 }
 
-// sideTables holds the 6 tables that sit beside data/messages.csv.
-type sideTables struct {
+// messageSideTableSet holds the 6 tables that sit beside data/messages.csv.
+type messageSideTableSet struct {
 	linkTable    *table.Table
 	entityTable  *table.Table
 	mentionTable *table.Table
@@ -44,9 +45,9 @@ type sideTables struct {
 	mediaTable   *table.Table
 }
 
-// newSideTables returns the 6 side tables with their columns.
-func newSideTables() *sideTables {
-	return &sideTables{
+// newMessageSideTableSet returns the 6 side tables with their columns.
+func newMessageSideTableSet() *messageSideTableSet {
+	return &messageSideTableSet{
 		linkTable: table.NewTable([]string{"message_key", "message_id", "date",
 			"from", "url", "host", "url_kind", "label", "sentence"}),
 		entityTable: table.NewTable([]string{"message_key", "entity_type",
@@ -64,17 +65,17 @@ func newSideTables() *sideTables {
 }
 
 // writeAll writes the 6 side tables into the data folder.
-func (tables *sideTables) writeAll(dataFolderPath string, projectFolderPath string) error {
+func (sideTableSet *messageSideTableSet) writeAll(dataFolderPath string, projectFolderPath string) error {
 	namedTables := []struct {
 		fileName string
 		table    *table.Table
 	}{
-		{"links.csv", tables.linkTable},
-		{"entities.csv", tables.entityTable},
-		{"mentions.csv", tables.mentionTable},
-		{"replies.csv", tables.replyTable},
-		{"forwarded.csv", tables.forwardTable},
-		{"media.csv", tables.mediaTable},
+		{"links.csv", sideTableSet.linkTable},
+		{"entities.csv", sideTableSet.entityTable},
+		{"mentions.csv", sideTableSet.mentionTable},
+		{"replies.csv", sideTableSet.replyTable},
+		{"forwarded.csv", sideTableSet.forwardTable},
+		{"media.csv", sideTableSet.mediaTable},
 	}
 	for _, namedTable := range namedTables {
 		filePath := filepath.Join(dataFolderPath, namedTable.fileName)
@@ -106,7 +107,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 	}
 
 	messageTable := table.NewTable(read.MessageTableColumnNames)
-	tables := newSideTables()
+	sideTableSet := newMessageSideTableSet()
 	firstKeyOfTextHash := make(map[string]string, len(export.Messages))
 
 	for _, message := range export.Messages {
@@ -140,7 +141,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 				continue
 			}
 			urlList = append(urlList, urlText)
-			tables.linkTable.AppendRow(map[string]string{
+			sideTableSet.linkTable.AppendRow(map[string]string{
 				"message_key": messageKey,
 				"message_id":  fmt.Sprintf("%d", message.Id),
 				"date":        message.Date,
@@ -169,14 +170,14 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 
 		for _, entity := range message.TextEntities {
 			entityText := pattern.CutRuneText(entity.Text, 500)
-			tables.entityTable.AppendRow(map[string]string{
+			sideTableSet.entityTable.AppendRow(map[string]string{
 				"message_key": messageKey,
 				"entity_type": entity.Type,
 				"entity_text": entityText,
 				"entity_href": entity.Href,
 			})
 			if entity.Type == "mention" {
-				tables.mentionTable.AppendRow(map[string]string{
+				sideTableSet.mentionTable.AppendRow(map[string]string{
 					"message_key": messageKey,
 					"message_id":  fmt.Sprintf("%d", message.Id),
 					"date":        message.Date,
@@ -187,7 +188,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 		}
 
 		if message.ReplyToMessageId != 0 {
-			tables.replyTable.AppendRow(map[string]string{
+			sideTableSet.replyTable.AppendRow(map[string]string{
 				"message_key":         messageKey,
 				"message_id":          fmt.Sprintf("%d", message.Id),
 				"date":                message.Date,
@@ -197,7 +198,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 		}
 
 		if message.ForwardedFrom != "" {
-			tables.forwardTable.AppendRow(map[string]string{
+			sideTableSet.forwardTable.AppendRow(map[string]string{
 				"message_key":       messageKey,
 				"message_id":        fmt.Sprintf("%d", message.Id),
 				"date":              message.Date,
@@ -208,7 +209,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 		}
 
 		if message.MediaType != "" || message.File != "" || message.Photo != "" {
-			tables.mediaTable.AppendRow(map[string]string{
+			sideTableSet.mediaTable.AppendRow(map[string]string{
 				"message_key":      messageKey,
 				"message_id":       fmt.Sprintf("%d", message.Id),
 				"date":             message.Date,
@@ -224,9 +225,9 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 			})
 		}
 
-		lineCount := 0
+		messageLineCount := 0
 		if text != "" {
-			lineCount = strings.Count(text, "\n") + 1
+			messageLineCount = strings.Count(text, "\n") + 1
 		}
 		replyToMessageIdText := ""
 		if message.ReplyToMessageId != 0 {
@@ -243,7 +244,7 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 			"text":                text,
 			"char_len":            fmt.Sprintf("%d", utf8.RuneCountInString(text)),
 			"word_len":            fmt.Sprintf("%d", pattern.WordCount(text)),
-			"line_count":          fmt.Sprintf("%d", lineCount),
+			"line_count":          fmt.Sprintf("%d", messageLineCount),
 			"is_empty":            pattern.BoolText(strings.TrimSpace(text) == ""),
 			"is_edited":           pattern.BoolText(message.Edited != ""),
 			"is_forwarded":        pattern.BoolText(message.ForwardedFrom != ""),
@@ -275,12 +276,13 @@ func Run(projectFolderPath string, exportFolderPath string) error {
 	}
 	fmt.Printf("wrote %6d rows  %s\n", messageTable.RowCount(),
 		table.RelativePath(projectFolderPath, messageTablePath))
-	return tables.writeAll(dataFolderPath, projectFolderPath)
+	return sideTableSet.writeAll(dataFolderPath, projectFolderPath)
 }
+
 // containsText reports whether a list holds a text.
-func containsText(textList []string, text string) bool {
-	for _, listText := range textList {
-		if listText == text {
+func containsText(candidateTextList []string, text string) bool {
+	for _, candidateText := range candidateTextList {
+		if candidateText == text {
 			return true
 		}
 	}

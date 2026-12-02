@@ -1,0 +1,324 @@
+note.261202-naming-audit.txt - every naming and ordering defect in the Go code
+================================================================================
+
+WHAT THIS FILE IS
+
+The audit behind task 4 of the goal. Each defect is 1 line of the form
+`<file>:<line> <current> -> <proposed>`, and the heading above the line names
+the rule the defect breaks. A reader checks the rename against the code before
+the rename happens.
+
+The rules are the ones the operator's standard states, and this repository
+restates them in `AGENTS.md`:
+
+- R1, the banned word. `AGENTS.md` states "Never write `var`, `tmp`, `buf`,
+  `res`, `val`, `data`, `info`, `obj`, or `item` as a name". A name that ends
+  in `Result`, `Data`, or `Info` states no kind, so it is wrong too.
+- R2, the getter. A function that returns a value derived from its arguments
+  and reads no file and writes no file is named `<noun>Of`. A function that
+  reads a file, a table, or a log line is not a getter, so its name states the
+  read.
+- R3, one type per file. A file holds 1 type and the functions that follow it.
+- R4, the doc comment. An exported name carries a doc comment that starts with
+  that name.
+- R5, the import order. A file imports only a file of a lower number, so a
+  reader who sorts the file names sees the import order.
+- R6, the number block. One project takes 100 numbers of `nNNNN`, and one group
+  takes 10 inside that. The block of a project follows the project order of
+  `design.transcriptextraction-lexicographic-decomposition.txt` section 3.
+- R7, the format. `gofmt` decides the layout, and its output is the rule.
+
+The rule `R8` of the same standard is not a defect of this file: the folder
+name of a project already starts with its tier, so the audit records no defect
+of that rule.
+
+The scope is the 69 `.go` files under `internal/` and `cmd/`. The folder
+`cleanup/` holds abandoned experiments and is out of scope.
+
+================================================================================
+KIND A: A FUNCTION NAMED AS A GETTER THAT READS A FILE (R2, 5 defects)
+================================================================================
+
+The 5 functions below read `data/windows.csv`, `data/messages.csv`, and
+`data/translations.csv`, so they read a file. The name states the read: `ReadUnitListOf...` reads the unit list
+of 1 window kind.
+
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go:22  unitListOfWindowKind -> ReadUnitListOfWindowKind
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go:41  unitListOfRelevance  -> ReadUnitListOfRelevance
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go:59  unitListOfPhoto      -> ReadUnitListOfPhoto
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go:78  unitListOfIdea       -> ReadUnitListOfIdea
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go:97  unitListOfTranslation -> ReadUnitListOfTranslation
+
+================================================================================
+KIND B: A FILE THAT HOLDS 2 TYPES (R3, 1 defect)
+================================================================================
+
+`JobRunLock` and `jobRunLockRecord` are 2 types, so the file holds 2. The
+record moves to its own file, and the number of that file follows the lock
+group after the renumber of kind E.
+
+  internal/t3-transcriptextraction-job/lock/n1060.t3-transcriptextraction-job.[lock].go:25  jobRunLockRecord -> jobRunLockRecord in n1131.t3-transcriptextraction-job.[lock].go
+
+================================================================================
+KIND C: AN EXPORTED NAME WITH NO DOC COMMENT (R4, 1 defect)
+================================================================================
+
+  internal/t0-transcriptextraction-table/pattern/n0110.t0-transcriptextraction-table.[pattern].go:94  BoolText (a blank line between the comment and the declaration, so `go doc` prints no doc) -> `// BoolText returns "1" for true and "0" for false, the shape the tables use.` on the line above `func BoolText`
+
+================================================================================
+KIND D: A FILE THAT IMPORTS A HIGHER NUMBER (R5, 3 defects, 3 fixed)
+================================================================================
+
+Each line is `<file> imports <file>`. The fix is the number of the group, not
+the code, so the first 2 defects below move 2 group blocks. The third defect
+moves 1 group to another project, because the group writes a table that
+project owns.
+
+  internal/t1-transcriptextraction-split/source/n0300 imports
+  internal/t1-transcriptextraction-split/paragraph/n0310
+    FIXED: paragraph takes 0300 and source takes 0310, because `source` reads
+    the paragraph split and `paragraph` reads nothing.
+
+  internal/t2-transcriptextraction-photo/table/n0900 imports
+  internal/t2-transcriptextraction-photo/photoprompt/n0910
+    FIXED: photoprompt takes 0900 and table takes 0910, because `table` builds
+    the photo prompt.
+
+  internal/t2-transcriptextraction-photo/index/n0920 imports
+  internal/t2-transcriptextraction-aggregate/index/n0820
+    FIXED: the group moved to
+    internal/t2-transcriptextraction-aggregate/photoindex/n0840, because it
+    writes the photo rows of `data/index.csv` and the aggregate project owns
+    that table. The move removes the same-tier import, and it fixes a second
+    defect that the audit found in the same file: the `photo-index` stage of
+    chainrun called `index.Run`, the aggregate stage, so the photo rows never
+    reached `data/index.csv`. After the move the stage calls
+    `photoindex.Run` and `data/index.csv` holds 38245 rows, 797 of them photo
+    rows.
+
+================================================================================
+KIND E: A NUMBER OUTSIDE ITS BLOCK (R6, 5 defects)
+================================================================================
+
+  internal/t2-transcriptextraction-summary/window/n0599.t2-transcriptextraction-summary.[window].go
+    n0599 -> n0601. The window group takes 0600 to 0609, so n0599 sits outside
+    the block of its own group.
+
+  internal/t2-transcriptextraction-idea/ (4 files)
+    The idea project takes the numbers 0949 to 0980, and those numbers are
+    inside the block 0900 to 0999 that the aggregate project owns. The idea
+    project takes the block 1000 to 1099, and the 3 projects above it move up
+    by 100 each.
+
+  internal/t3-transcriptextraction-job/ (12 files)
+    n1000 to n1060 -> n1100 to n1142. The job project takes the block 1100 to
+    1199.
+
+  internal/t4-transcriptextraction-chain/ (5 files)
+    n1098 to n1120 -> n1200 to n1220. The chain project takes the block 1200 to
+    1299.
+
+  cmd/ (4 files)
+    n1200 to n1300 -> n1300 to n1400. The command project takes the blocks 1300
+    to 1399 for `subcommand` and `command`, and 1400 to 1499 for `csvcheck`.
+
+The full map of the 69 files follows in the last section, so a reader checks
+each new number against the group it belongs to.
+
+================================================================================
+KIND F: A FILE THAT `gofmt` WOULD REWRITE (R7, 58 defects)
+================================================================================
+
+`gofmt -l internal cmd` prints 58 file names. The 2 changes `gofmt` makes are
+the sort of the import block and the blank line between the import block and
+the first declaration. Each line below is `<file> -> gofmt output`.
+
+  cmd/command/n1210.te-transcriptextraction-main.[command].go -> gofmt
+  cmd/csvcheck/n1300.te-transcriptextraction-main.[csvcheck].go -> gofmt
+  cmd/subcommand/n1200.te-transcriptextraction-main.[subcommand].go -> gofmt
+  internal/t0-transcriptextraction-table/path/n0100.t0-transcriptextraction-table.[path].go -> gofmt
+  internal/t0-transcriptextraction-table/pattern/n0110.t0-transcriptextraction-table.[pattern].go -> gofmt
+  internal/t1-transcriptextraction-export/label/n0210.t1-transcriptextraction-export.[label].go -> gofmt
+  internal/t1-transcriptextraction-export/read/n0200.t1-transcriptextraction-export.[read].go -> gofmt
+  internal/t1-transcriptextraction-export/read/n0201.t1-transcriptextraction-export.[read].go -> gofmt
+  internal/t1-transcriptextraction-export/read/n0202.t1-transcriptextraction-export.[read].go -> gofmt
+  internal/t1-transcriptextraction-export/write/n0220.t1-transcriptextraction-export.[write].go -> gofmt
+  internal/t1-transcriptextraction-reference/kind/n0400.t1-transcriptextraction-reference.[kind].go -> gofmt
+  internal/t1-transcriptextraction-reference/refpattern/n0420.t1-transcriptextraction-reference.[refpattern].go -> gofmt
+  internal/t1-transcriptextraction-reference/sentence/n0410.t1-transcriptextraction-reference.[sentence].go -> gofmt
+  internal/t1-transcriptextraction-split/paragraph/n0310.t1-transcriptextraction-split.[paragraph].go -> gofmt
+  internal/t1-transcriptextraction-split/part/n0330.t1-transcriptextraction-split.[part].go -> gofmt
+  internal/t1-transcriptextraction-split/sentence/n0320.t1-transcriptextraction-split.[sentence].go -> gofmt
+  internal/t1-transcriptextraction-split/source/n0300.t1-transcriptextraction-split.[source].go -> gofmt
+  internal/t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go -> gofmt
+  internal/t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go -> gofmt
+  internal/t2-transcriptextraction-aggregate/index/n0920.t2-transcriptextraction-aggregate.[index].go -> gofmt
+  internal/t2-transcriptextraction-aggregate/parse/n0900.t2-transcriptextraction-aggregate.[parse].go -> gofmt
+  internal/t2-transcriptextraction-aggregate/rollup/n0910.t2-transcriptextraction-aggregate.[rollup].go -> gofmt
+  internal/t2-transcriptextraction-idea/ideaconcept/n0980.t2-transcriptextraction-idea.[ideaconcept].go -> gofmt
+  internal/t2-transcriptextraction-idea/ideapaper/n0970.t2-transcriptextraction-idea.[ideapaper].go -> gofmt
+  internal/t2-transcriptextraction-idea/ideaparse/n0960.t2-transcriptextraction-idea.[ideaparse].go -> gofmt
+  internal/t2-transcriptextraction-idea/ideaprompt/n0949.t2-transcriptextraction-idea.[ideaprompt].go -> gofmt
+  internal/t2-transcriptextraction-photo/index/n0820.t2-transcriptextraction-photo.[index].go -> gofmt
+  internal/t2-transcriptextraction-photo/photoprompt/n0810.t2-transcriptextraction-photo.[photoprompt].go -> gofmt
+  internal/t2-transcriptextraction-photo/table/n0800.t2-transcriptextraction-photo.[table].go -> gofmt
+  internal/t2-transcriptextraction-photo/table/n0801.t2-transcriptextraction-photo.[table].go -> gofmt
+  internal/t2-transcriptextraction-relevance/consensus/n0740.t2-transcriptextraction-relevance.[consensus].go -> gofmt
+  internal/t2-transcriptextraction-relevance/consensus/n0741.t2-transcriptextraction-relevance.[consensus].go -> gofmt
+  internal/t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go -> gofmt
+  internal/t2-transcriptextraction-relevance/solo/n0730.t2-transcriptextraction-relevance.[solo].go -> gofmt
+  internal/t2-transcriptextraction-relevance/vote/n0720.t2-transcriptextraction-relevance.[vote].go -> gofmt
+  internal/t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go -> gofmt
+  internal/t2-transcriptextraction-summary/prompt/n0610.t2-transcriptextraction-summary.[prompt].go -> gofmt
+  internal/t2-transcriptextraction-summary/window/n0599.t2-transcriptextraction-summary.[window].go -> gofmt
+  internal/t2-transcriptextraction-summary/window/n0600.t2-transcriptextraction-summary.[window].go -> gofmt
+  internal/t3-transcriptextraction-job/answer/n1030.t3-transcriptextraction-job.[answer].go -> gofmt
+  internal/t3-transcriptextraction-job/call/n1020.t3-transcriptextraction-job.[call].go -> gofmt
+  internal/t3-transcriptextraction-job/call/n1021.t3-transcriptextraction-job.[call].go -> gofmt
+  internal/t3-transcriptextraction-job/call/n1022.t3-transcriptextraction-job.[call].go -> gofmt
+  internal/t3-transcriptextraction-job/lock/n1060.t3-transcriptextraction-job.[lock].go -> gofmt
+  internal/t3-transcriptextraction-job/run/n1040.t3-transcriptextraction-job.[run].go -> gofmt
+  internal/t3-transcriptextraction-job/run/n1041.t3-transcriptextraction-job.[run].go -> gofmt
+  internal/t3-transcriptextraction-job/run/n1050.t3-transcriptextraction-job.[run].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1000.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1001.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1002.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1010.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1012.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t3-transcriptextraction-job/store/n1013.t3-transcriptextraction-job.[store].go -> gofmt
+  internal/t4-transcriptextraction-chain/chainrun/n1120.t4-transcriptextraction-chain.[chainrun].go -> gofmt
+  internal/t4-transcriptextraction-chain/chainunit/n1098.t4-transcriptextraction-chain.[chainunit].go -> gofmt
+  internal/t4-transcriptextraction-chain/chainunit/n1099.t4-transcriptextraction-chain.[chainunit].go -> gofmt
+  internal/t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go -> gofmt
+  internal/t4-transcriptextraction-chain/stage/n1110.t4-transcriptextraction-chain.[stage].go -> gofmt
+
+The 11 remaining files of the 69 are already `gofmt` clean: the 5 test files
+`n9900.*._test.go`, and the 6 files `n0120.t0-...-table.[table].go`,
+`n0430.t1-...-reference.[collect].go`, `n0901.t2-...-aggregate.[parse].go`,
+`n0930.t2-...-aggregate.[mllist].go`, `n0950.t2-...-idea.[ideaprompt].go`,
+and `n1201.te-...-main.[subcommand].go`.
+
+================================================================================
+KIND G: A DESIGN DOCUMENT THAT DISAGREES WITH THE CODE (R6, 7 defects)
+================================================================================
+
+`design.transcriptextraction-lexicographic-decomposition.txt` lists the
+projects and the groups, and the code holds 7 things that list does not.
+
+  the group `t2-transcriptextraction-idea.ideaprompt` is missing from the group
+    list, and it takes 1000 to 1009.
+  the group `t2-transcriptextraction-idea.ideaparse` is missing, and it takes
+    1010 to 1019.
+  the group `t2-transcriptextraction-idea.ideapaper` is missing, and it takes
+    1020 to 1029.
+  the group `t2-transcriptextraction-idea.ideaconcept` is missing, and it takes
+    1030 to 1039.
+  the group `t2-transcriptextraction-aggregate.mllist` is missing, and it takes
+    0830 to 0839.
+  the subcommands `idea-windows`, `idea-index`, `idea-paper`, `idea-concept`,
+    and `ml-list` are missing from the subcommand list, which holds 18 names.
+  the 4 group names `prompt`, `prompt`, `unit`, and `run` name folders
+    `relprompt`, `photoprompt`, `chainunit`, and `chainrun`. The folder name is
+    the name a reader sees, and it names the project too, so the design
+    document takes the folder name.
+
+================================================================================
+THE FULL MAP OF THE 69 FILES
+================================================================================
+
+The left number is the number the file holds now, and the right number is the
+number it takes. A group that keeps its block states only the file numbers that
+change.
+
+  t0-transcriptextraction-table (0100 to 0199, no change)
+    path 0100, pattern 0110, table 0120
+
+  t1-transcriptextraction-export (0200 to 0299, no change)
+    read 0200 to 0202, label 0210, write 0220
+
+  t1-transcriptextraction-split (0300 to 0399)
+    paragraph n0310 -> n0300
+    source    n0300 -> n0310
+    sentence  n0320 -> n0320
+    part      n0330 -> n0330
+
+  t1-transcriptextraction-reference (0400 to 0499, no change)
+    kind 0400, sentence 0410, refpattern 0420, collect 0430
+
+  t1-transcriptextraction-translate (0500 to 0599, no change)
+    prompt 0500, table 0510
+
+  t2-transcriptextraction-summary (0600 to 0699)
+    window n0599 -> n0601
+    window n0600 -> n0600
+    prompt n0610 -> n0610
+
+  t2-transcriptextraction-relevance (0700 to 0799, no change)
+    window 0700, relprompt 0710, vote 0720, solo 0730, consensus 0740 to 0741
+
+  t2-transcriptextraction-aggregate (0800 to 0899)
+    parse   n0900 -> n0800
+    parse   n0901 -> n0801
+    rollup  n0910 -> n0810
+    index   n0920 -> n0820
+    mllist  n0930 -> n0830
+
+  t2-transcriptextraction-photo (0900 to 0999)
+    photoprompt n0810 -> n0900
+    table       n0800 -> n0910
+    table       n0801 -> n0911
+    index       n0820 -> n0920
+
+  t2-transcriptextraction-idea (1000 to 1099)
+    ideaprompt  n0949 -> n1000
+    ideaprompt  n0950 -> n1001
+    ideaparse   n0960 -> n1010
+    ideapaper   n0970 -> n1020
+    ideaconcept n0980 -> n1030
+
+  t3-transcriptextraction-job (1100 to 1199)
+    store  n1000 -> n1100
+    store  n1001 -> n1101
+    store  n1002 -> n1102
+    store  n1010 -> n1103
+    store  n1012 -> n1104
+    store  n1013 -> n1105
+    call   n1020 -> n1110
+    call   n1021 -> n1111
+    call   n1022 -> n1112
+    answer n1030 -> n1120
+    lock   n1060 -> n1130, and the type jobRunLockRecord moves to n1131
+    run    n1040 -> n1140
+    run    n1041 -> n1141
+    run    n1050 -> n1142
+
+  t4-transcriptextraction-chain (1200 to 1299)
+    chainunit n1098 -> n1200
+    chainunit n1099 -> n1201
+    chainunit n1100 -> n1202
+    stage     n1110 -> n1210
+    chainrun  n1120 -> n1220
+
+  te-transcriptextraction-main (1300 to 1499)
+    subcommand n1200 -> n1300
+    subcommand n1201 -> n1301
+    command    n1210 -> n1310
+    csvcheck   n1300 -> n1400
+
+The 3 test files keep the number 9900, because a test file takes the number
+9900 of its group: `n9900.call.call._test.go`, `n9900.run.run._test.go`, and
+`n9900.chainunit.chainunit._test.go`.
+
+================================================================================
+KIND A2: THE BANNED WORD `item` (R1, 4 defects)
+================================================================================
+
+`internal/t2-transcriptextraction-aggregate/mllist/n0930...` names a row of
+`data/idea_items.csv` an "idea item". The audit of 261126 replaced that word
+with `Entry`, and this file broke the rule. The column `item` keeps its name,
+because the header of `data/idea_items.csv` is a data contract.
+
+  internal/t2-transcriptextraction-aggregate/mllist/n0930.t2-transcriptextraction-aggregate.[mllist].go:43  ideaItemTable      -> ideaEntryTable
+  internal/t2-transcriptextraction-aggregate/mllist/n0930.t2-transcriptextraction-aggregate.[mllist].go:97  ideaItemRowList    -> ideaEntryRowList
+  internal/t2-transcriptextraction-aggregate/mllist/n0930.t2-transcriptextraction-aggregate.[mllist].go:99  ideaItemRow        -> ideaEntryRow
+  internal/t2-transcriptextraction-aggregate/mllist/n0930.t2-transcriptextraction-aggregate.[mllist].go:230 itemText (param)   -> entryColumnText

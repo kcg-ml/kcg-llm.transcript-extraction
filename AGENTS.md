@@ -225,15 +225,64 @@ the index table is `buildIndexTableList`. A reader who sees
 `WindowTableColumnNames` knows the kind (column names), the subject (window),
 and the table it belongs to (the window table) without opening the file.
 
-3 worked examples from this repository:
+The getter rule: a function that returns a value derived from its arguments
+and reads no file and writes no file is named `<noun>Of`, and it reads as "the
+`<noun>` of the arguments". The noun comes first and `Of` marks the derivation.
+A getter takes 1 argument or more, because the noun it returns is often derived
+from 2 of them: `MessageKeyOf(messageId, dateText)` is the message key of 1
+message id and its date, and `TimeoutSecondsOf(jobName)` is the timeout seconds
+of 1 job.
+
+A function that reads a file, a table, or a log line is not a getter, so its
+name states the read: `ReadFailureReason` reads the failure file of 1 unit, and
+`LoadUnitList` reads the tables its job needs. A function that writes a file, a
+table, or a log line is not a getter either, so its name states the write:
+`writeLiveStatus` writes the live status, and `buildMergePromptRow` builds a
+merge prompt and returns its row. A function that formats live state is named
+for the format: `FormatProgressLine` formats the progress line.
+`buildIndexTableList` builds a list, and
+`conceptRowListOfIdeaEntryRowList` returns a list of rows.
+
+5 worked examples from this repository:
 
 | name | reads as |
 | --- | --- |
-| `refpattern.TermPatternOf` | a function in the reference-pattern group that returns the pattern of one term |
+| `refpattern.TermPatternOf` | a getter in the reference-pattern group that returns the pattern of one term |
 | `prompt.PromptCharBudget` | a constant in the summary-prompt group: the character budget of one prompt |
-| `answer.AnswerWrongnessOf` | a function in the job-answer group that returns why one model answer is wrong |
+| `answer.AnswerWrongnessOf` | a getter in the job-answer group that returns why one model answer is wrong |
+| `buildMergePromptRow` | a function in the rollup group that writes one merge prompt and returns its row |
+| `ReadFailureReason` | a method of the job store that reads the failure file of one unit |
 
 A name that needs a comment to explain it is wrong, so rename it. Never write
 `var`, `tmp`, `buf`, `res`, `val`, `data`, `info`, `obj`, or `item` as a name:
 each one names no object of this domain. Write `messageRow`, `promptText`,
-`stdoutBuffer`, `windowList`, `referenceTable`, or `itemText` instead.
+`windowSummaryRecordList`, `referenceTable`, or `summaryFieldEntryText`
+instead.
+
+A name states the kind of object it holds, so a reader knows what it is
+without opening the file. `VoteOutcome` is what a vote function returns,
+`VoteRow` is a row of the vote table, and `WindowSummaryRecord` is 1 parsed
+summary of 1 window. A name that ends in `Result`, `Data`, or `Info` states no
+kind, so it is wrong. A name that ends in `Entry` is wrong only when `Entry`
+is the whole name: `folderEntry` is 1 entry of a folder, so it names its
+object, while a bare `entry` names none.
+
+The rule covers a local variable, a function parameter, and a method receiver
+too, not only a type. A local that holds 1 parsed summary of 1 window is
+`windowSummaryRecord`, and a local that holds 1 line of a model answer is
+`answerLineText`. A name that is exactly `record`, `entry`, `line`, `object`,
+`result`, `piece`, `value`, or `rows` names no object of this domain, so it is
+wrong. The check is that the name states what the value is, not only that it is
+1 of a kind.
+
+The word `item` names no object of this domain, because the chat carries
+messages, and a model answer carries entries of a field. Write
+`SummaryFieldEntryText` for the text of 1 entry of 1 summary field, and
+`ideaEntryText` for 1 entry of 1 idea-extraction field. The CSV column `item`
+keeps its name, because the table header is a data contract that `data/`
+already holds.
+
+A name whose first word is a container noun names the shape of a value but not
+the object it holds, so it is wrong too. Write `windowSummaryRecordList` for a
+list of window summary records, and `answerLineText` for 1 line of a model
+answer. The shape is the last word, never the first.

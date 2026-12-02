@@ -3,6 +3,7 @@ package read
 import (
 	"encoding/json"
 )
+
 // ExportMessage is one message of the export. A field the export leaves out
 // keeps its zero value, so an absent `reply_to_message_id` is 0.
 type ExportMessage struct {

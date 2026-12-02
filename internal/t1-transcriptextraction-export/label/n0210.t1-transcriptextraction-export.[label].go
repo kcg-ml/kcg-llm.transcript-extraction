@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strings"
 )
+
 // LabelBefore returns the reference label that sits just before a position,
 // for example `paper:` or `код:`.
 //

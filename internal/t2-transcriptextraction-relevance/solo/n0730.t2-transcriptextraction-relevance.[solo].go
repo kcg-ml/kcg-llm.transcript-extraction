@@ -10,6 +10,7 @@ import (
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-relevance/vote"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-relevance/window"
 )
+
 // VoteCount is the number of votes a solo window writes.
 const VoteCount = 3
 
@@ -30,13 +31,13 @@ func Run(projectFolderPath string, forceRewrite bool) error {
 		return linkError
 	}
 
-	referenceRowListOfMessage := make(map[string][]map[string]string, len(referenceTable.DataRows))
-	for _, referenceRow := range referenceTable.DataRows {
+	referenceRowListOfMessage := make(map[string][]map[string]string, len(referenceTable.RowList))
+	for _, referenceRow := range referenceTable.RowList {
 		messageKey := referenceRow["message_key"]
 		referenceRowListOfMessage[messageKey] = append(referenceRowListOfMessage[messageKey], referenceRow)
 	}
-	linkRowListOfMessage := make(map[string][]map[string]string, len(linkTable.DataRows))
-	for _, linkRow := range linkTable.DataRows {
+	linkRowListOfMessage := make(map[string][]map[string]string, len(linkTable.RowList))
+	for _, linkRow := range linkTable.RowList {
 		messageKey := linkRow["message_key"]
 		linkRowListOfMessage[messageKey] = append(linkRowListOfMessage[messageKey], linkRow)
 	}
@@ -52,19 +53,19 @@ func Run(projectFolderPath string, forceRewrite bool) error {
 	keptCount := 0
 	yesCount := 0
 	noCount := 0
-	for _, messageRow := range messageTable.DataRows {
+	for _, messageRow := range messageTable.RowList {
 		wordCount, _ := strconv.Atoi(messageRow["word_len"])
 		if wordCount <= window.MaxWordCount {
 			continue
 		}
 		longMessageCount++
 		messageKey := messageRow["message_key"]
-		voteResultList := []vote.VoteResult{
+		voteOutcomeList := []vote.VoteOutcome{
 			vote.VoteOnReference(referenceRowListOfMessage[messageKey]),
 			vote.VoteOnLink(linkRowListOfMessage[messageKey]),
 			vote.VoteOnTopic(messageRow["text"]),
 		}
-		for voteIndex, voteResult := range voteResultList {
+		for voteIndex, voteOutcome := range voteOutcomeList {
 			answerFilePath := filepath.Join(doneFolderPath,
 				fmt.Sprintf("relevance-window-vote-of-one-long-message-%s-v%d.txt", messageKey, voteIndex))
 			if _, statError := os.Stat(answerFilePath); statError == nil && !forceRewrite {
@@ -74,13 +75,13 @@ func Run(projectFolderPath string, forceRewrite bool) error {
 			// A solo window holds 1 message, so its label is `M1 of 1`. The
 			// answer uses the same label form as a model answer, so the
 			// consensus stage reads both the same way.
-			answerText := fmt.Sprintf("M1 of 1 %s %s\n", voteResult.VoteLetter,
-				voteResult.ReasonText)
+			answerText := fmt.Sprintf("M1 of 1 %s %s\n", voteOutcome.VoteLetter,
+				voteOutcome.ReasonText)
 			if writeError := os.WriteFile(answerFilePath, []byte(answerText), 0o644); writeError != nil {
 				return fmt.Errorf("cannot write %s: %w", answerFilePath, writeError)
 			}
 			writtenCount++
-			if voteResult.VoteLetter == "Y" {
+			if voteOutcome.VoteLetter == "Y" {
 				yesCount++
 			} else {
 				noCount++

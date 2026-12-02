@@ -5,6 +5,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-summary/window"
 )
+
 // WindowSize is the message count of one relevance window.
 const WindowSize = 10
 

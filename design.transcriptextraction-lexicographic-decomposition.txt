@@ -614,18 +614,13 @@ lower tier.
     t4-transcriptextraction-chain      t3, t2, t1, t0       pass
     te-transcriptextraction-main       t4, t3, t2, t1, t0   pass
 
-1 import edge runs from a project to a project of its own tier, and no edge
-runs to a higher tier:
+No import edge runs from a project to a project of its own tier or a higher
+tier, so every project imports only a lower tier.
 
-    file                                       imports
-    -----------------------------------------  ------------------------------
-    t1-...-window/prompt/n0610                 t1-...-translate/table
-
-The summary prompt reads `data/translations.csv`, because a window prompt
-carries the English text of a Cyrillic message. The fix is to pass the
-translation table into `RenderPrompt` from the caller, which sits in
-t4-transcriptextraction-chain and may read both projects. This design does not
-do that change, because it alters 3 call sites and 1 signature.
+The summary prompt takes the English text of each message as an argument, so
+`t1-transcriptextraction-window/prompt` reads no translate group. The caller
+`runWindowPromptStage` in `t4-transcriptextraction-chain/chainrun` reads
+`data/translations.csv` and passes the text in.
 
 The summary window and the summary prompt sat in a t2 project before this
 change, so 4 t2 projects read a project of their own tier; both groups now sit

@@ -104,7 +104,11 @@ func RunTranslate(projectFolderPath string, argumentList []string) error {
 func RunWindows(projectFolderPath string, argumentList []string) error {
 	flagSet := flag.NewFlagSet("windows", flag.ExitOnError)
 	flagSet.Parse(argumentList)
-	return prompt.Run(projectFolderPath)
+	englishTextByMessage, translationError := translatetable.EnglishTextByMessage(projectFolderPath)
+	if translationError != nil {
+		return translationError
+	}
+	return prompt.Run(projectFolderPath, englishTextByMessage)
 }
 
 // RunRelevanceWindows runs the relevance window stage.

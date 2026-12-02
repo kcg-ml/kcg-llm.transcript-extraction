@@ -6,6 +6,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
 )
+
 // ExportEntity is one text entity of a message, for example a link or a code
 // block.
 type ExportEntity struct {
@@ -62,22 +63,22 @@ func MessageTextOf(message ExportMessage) string {
 	if json.Unmarshal(message.Text, &plainText) == nil {
 		return plainText
 	}
-	pieceList := make([]json.RawMessage, 0, 4)
-	if json.Unmarshal(message.Text, &pieceList) != nil {
+	messageTextPieceList := make([]json.RawMessage, 0, 4)
+	if json.Unmarshal(message.Text, &messageTextPieceList) != nil {
 		return ""
 	}
 	textBuilder := strings.Builder{}
-	for _, piece := range pieceList {
-		pieceText := ""
-		if json.Unmarshal(piece, &pieceText) == nil {
-			textBuilder.WriteString(pieceText)
+	for _, messageTextPiece := range messageTextPieceList {
+		textPieceText := ""
+		if json.Unmarshal(messageTextPiece, &textPieceText) == nil {
+			textBuilder.WriteString(textPieceText)
 			continue
 		}
-		pieceObject := struct {
+		textPieceObject := struct {
 			Text string `json:"text"`
 		}{}
-		if json.Unmarshal(piece, &pieceObject) == nil {
-			textBuilder.WriteString(pieceObject.Text)
+		if json.Unmarshal(messageTextPiece, &textPieceObject) == nil {
+			textBuilder.WriteString(textPieceObject.Text)
 		}
 	}
 	return textBuilder.String()

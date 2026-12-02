@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 )
+
 // ProjectFolderPath returns the folder that holds data/, prompts/,
 // model-answer/, and
 // logs/. The stages run from the repository root, so the working folder is the

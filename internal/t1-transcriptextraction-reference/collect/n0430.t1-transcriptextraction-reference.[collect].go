@@ -6,25 +6,26 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-reference/kind"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-reference/kind"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-reference/refpattern"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-reference/sentence"
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
 )
-// referenceCollector accumulates the reference rows of one run.
-type referenceCollector struct {
-	table      *table.Table
-	rowCounter int
+
+// referenceRowCollector accumulates the reference rows of one run.
+type referenceRowCollector struct {
+	referenceTable    *table.Table
+	referenceRowCount int
 }
 
 // add appends one reference row, cutting the long columns to the length the
 // table states.
-func (collector *referenceCollector) add(messageRow map[string]string, referenceKind string,
+func (rowCollector *referenceRowCollector) add(messageRow map[string]string, referenceKind string,
 	referenceValue string, referenceLabel string, sentenceText string, contextText string) {
-	collector.rowCounter++
-	collector.table.AppendRow(map[string]string{
-		"ref_id":       fmt.Sprintf("R%06d", collector.rowCounter),
+	rowCollector.referenceRowCount++
+	rowCollector.referenceTable.AppendRow(map[string]string{
+		"ref_id":       fmt.Sprintf("R%06d", rowCollector.referenceRowCount),
 		"message_key":  messageRow["message_key"],
 		"message_id":   messageRow["message_id"],
 		"date":         messageRow["date"],
@@ -53,14 +54,14 @@ func Run(projectFolderPath string) error {
 	if paragraphError != nil {
 		return paragraphError
 	}
-	sourceTypeOfMessage := make(map[string]string, len(paragraphTable.DataRows))
-	for _, partRow := range paragraphTable.DataRows {
+	sourceTypeOfMessage := make(map[string]string, len(paragraphTable.RowList))
+	for _, partRow := range paragraphTable.RowList {
 		sourceTypeOfMessage[partRow["message_key"]] = partRow["source_type"]
 	}
 
-	collector := &referenceCollector{table: table.NewTable(kind.ReferenceTableColumnNames)}
+	rowCollector := &referenceRowCollector{referenceTable: table.NewTable(kind.ReferenceTableColumnNames)}
 
-	for _, messageRow := range messageTable.DataRows {
+	for _, messageRow := range messageTable.RowList {
 		text := messageRow["text"]
 		if strings.TrimSpace(text) == "" {
 			continue
@@ -76,7 +77,7 @@ func Run(projectFolderPath string) error {
 				continue
 			}
 			seenUrlSet[urlText] = true
-			collector.add(messageRow, sentence.UrlKindOf(urlText), urlText, "",
+			rowCollector.add(messageRow, sentence.UrlKindOf(urlText), urlText, "",
 				sentence.SentenceAround(text, match[0]), contextText)
 		}
 
@@ -88,84 +89,85 @@ func Run(projectFolderPath string) error {
 			arxivIdSet[match[1]] = true
 		}
 		for _, arxivId := range sortedKeys(arxivIdSet) {
-			collector.add(messageRow, "paper", "arxiv:"+arxivId, "arxiv", "", contextText)
+			rowCollector.add(messageRow, "paper", "arxiv:"+arxivId, "arxiv", "", contextText)
 		}
 
 		for _, match := range pattern.DoiBarePattern.FindAllStringSubmatch(text, -1) {
-			collector.add(messageRow, "paper", "doi:"+match[1], "doi", "", contextText)
+			rowCollector.add(messageRow, "paper", "doi:"+match[1], "doi", "", contextText)
 		}
 
-		lineList := strings.Split(text, "\n")
-		for lineIndex := 0; lineIndex+1 < len(lineList); lineIndex++ {
-			titleLine := strings.TrimSpace(lineList[lineIndex])
-			authorLine := strings.TrimSpace(lineList[lineIndex+1])
+		messageLineList := strings.Split(text, "\n")
+		for messageLineIndex := 0; messageLineIndex+1 < len(messageLineList); messageLineIndex++ {
+			titleLine := strings.TrimSpace(messageLineList[messageLineIndex])
+			authorLine := strings.TrimSpace(messageLineList[messageLineIndex+1])
 			titleWordCount := pattern.WordCount(titleLine)
 			if titleWordCount >= 3 && titleWordCount <= 25 &&
 				kind.TitleLinePattern.MatchString(titleLine) && kind.AuthorLinePattern.MatchString(authorLine) {
-				collector.add(messageRow, "paper", titleLine, "title", authorLine, contextText)
+				rowCollector.add(messageRow, "paper", titleLine, "title", authorLine, contextText)
 			}
 		}
 
 		lowerText := strings.ToLower(text)
 		for _, term := range kind.MethodTermList {
 			if refpattern.TermPatternOf(strings.ToLower(term)).MatchString(lowerText) {
-				collector.add(messageRow, "method", term, "", "", contextText)
+				rowCollector.add(messageRow, "method", term, "", "", contextText)
 			}
 		}
 		for _, term := range kind.ModelTermList {
 			if refpattern.TermPatternOf(strings.ToLower(term)).MatchString(lowerText) {
-				collector.add(messageRow, "model", term, "", "", contextText)
+				rowCollector.add(messageRow, "model", term, "", "", contextText)
 			}
 		}
 		for _, term := range kind.DatasetTermList {
 			if refpattern.TermPatternOf(strings.ToLower(term)).MatchString(lowerText) {
-				collector.add(messageRow, "dataset", term, "", "", contextText)
+				rowCollector.add(messageRow, "dataset", term, "", "", contextText)
 			}
 		}
 		for _, talkSpan := range refpattern.TalkSpanListOf(lowerText) {
-			collector.add(messageRow, "talk", text[talkSpan[0]:talkSpan[1]], "",
+			rowCollector.add(messageRow, "talk", text[talkSpan[0]:talkSpan[1]], "",
 				sentence.SentenceAround(text, talkSpan[0]), contextText)
 		}
 
 		for _, sentenceSpan := range sentenceSpanList {
-			piece := sentenceSpan.Text
-			wordCount := pattern.WordCount(piece)
+			sentenceText := sentenceSpan.Text
+			wordCount := pattern.WordCount(sentenceText)
 			if wordCount < 4 {
 				continue
 			}
-			if refpattern.ExperimentPattern.MatchString(piece) {
-				collector.add(messageRow, "experiment", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if refpattern.ExperimentPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "experiment", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
-			if refpattern.ReasonPattern.MatchString(piece) {
-				collector.add(messageRow, "reason", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if refpattern.ReasonPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "reason", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
-			if refpattern.ClaimPattern.MatchString(piece) {
-				collector.add(messageRow, "claim", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if refpattern.ClaimPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "claim", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
-			if refpattern.ResultPattern.MatchString(piece) {
-				collector.add(messageRow, "result", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if refpattern.ResultPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "result", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
-			if refpattern.SuggestionPattern.MatchString(piece) {
-				collector.add(messageRow, "suggestion", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if refpattern.SuggestionPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "suggestion", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
-			if wordCount >= 6 && refpattern.CausalPattern.MatchString(piece) {
-				collector.add(messageRow, "causal", pattern.CutRuneText(piece, 200), "", piece, contextText)
+			if wordCount >= 6 && refpattern.CausalPattern.MatchString(sentenceText) {
+				rowCollector.add(messageRow, "causal", pattern.CutRuneText(sentenceText, 200), "", sentenceText, contextText)
 			}
 		}
 	}
 
 	referenceTablePath := filepath.Join(dataFolderPath, "references.csv")
-	if writeError := collector.table.WriteTable(referenceTablePath); writeError != nil {
+	if writeError := rowCollector.referenceTable.WriteTable(referenceTablePath); writeError != nil {
 		return writeError
 	}
-	fmt.Printf("wrote %6d references  %s\n", collector.table.RowCount(),
+	fmt.Printf("wrote %6d references  %s\n", rowCollector.referenceTable.RowCount(),
 		table.RelativePath(projectFolderPath, referenceTablePath))
 	return nil
 }
+
 // sortedKeys returns the keys of a set in sorted order.
-func sortedKeys(valueSet map[string]bool) []string {
-	keyList := make([]string, 0, len(valueSet))
-	for key := range valueSet {
+func sortedKeys(memberSet map[string]bool) []string {
+	keyList := make([]string, 0, len(memberSet))
+	for key := range memberSet {
 		keyList = append(keyList, key)
 	}
 	sort.Strings(keyList)

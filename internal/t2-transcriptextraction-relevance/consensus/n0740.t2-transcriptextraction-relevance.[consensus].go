@@ -1,6 +1,7 @@
 package consensus
-// VoteRecord is one vote on one message.
-type VoteRecord struct {
+
+// VoteRow is one vote on one message.
+type VoteRow struct {
 	VoteLetter string
 	ReasonText string
 }

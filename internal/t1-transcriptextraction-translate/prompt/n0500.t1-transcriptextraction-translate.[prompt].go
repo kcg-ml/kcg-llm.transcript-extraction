@@ -69,8 +69,8 @@ func EnglishOnlyTextOf(sourceText string) string {
 	paragraphList := strings.Split(sourceText, "\n")
 	englishLineList := make([]string, 0, len(paragraphList))
 	russianLineCount := 0
-	for _, lineText := range paragraphList {
-		trimmedLine := strings.TrimSpace(lineText)
+	for _, sourceLineText := range paragraphList {
+		trimmedLine := strings.TrimSpace(sourceLineText)
 		if trimmedLine == "" {
 			continue
 		}
@@ -78,7 +78,7 @@ func EnglishOnlyTextOf(sourceText string) string {
 			russianLineCount++
 			continue
 		}
-		englishLineList = append(englishLineList, lineText)
+		englishLineList = append(englishLineList, sourceLineText)
 	}
 	// Both halves must be present, or the message is not a pair.
 	if russianLineCount == 0 || len(englishLineList) == 0 {
@@ -97,34 +97,34 @@ var CyrillicLetterPattern = regexp.MustCompile(`\p{Cyrillic}`)
 // that answers with an error line returns an empty text, and the caller
 // retries the unit.
 func AnswerTextOf(answerText string) string {
-	lineList := strings.Split(strings.ReplaceAll(answerText, "\r\n", "\n"), "\n")
+	answerLineList := strings.Split(strings.ReplaceAll(answerText, "\r\n", "\n"), "\n")
 	// Drop a leading code fence and a leading field label.
-	for len(lineList) > 0 {
-		firstLine := strings.TrimSpace(lineList[0])
+	for len(answerLineList) > 0 {
+		firstLine := strings.TrimSpace(answerLineList[0])
 		if firstLine == "" || strings.HasPrefix(firstLine, "```") {
-			lineList = lineList[1:]
+			answerLineList = answerLineList[1:]
 			continue
 		}
 		lowerFirstLine := strings.ToLower(firstLine)
 		if strings.HasPrefix(lowerFirstLine, "translation:") ||
 			strings.HasPrefix(lowerFirstLine, "english:") ||
 			strings.HasPrefix(lowerFirstLine, "text_en:") {
-			lineList[0] = strings.TrimSpace(firstLine[strings.Index(firstLine, ":")+1:])
-			if lineList[0] == "" {
-				lineList = lineList[1:]
+			answerLineList[0] = strings.TrimSpace(firstLine[strings.Index(firstLine, ":")+1:])
+			if answerLineList[0] == "" {
+				answerLineList = answerLineList[1:]
 			}
 			continue
 		}
 		break
 	}
 	// Drop a trailing code fence.
-	for len(lineList) > 0 {
-		lastLine := strings.TrimSpace(lineList[len(lineList)-1])
+	for len(answerLineList) > 0 {
+		lastLine := strings.TrimSpace(answerLineList[len(answerLineList)-1])
 		if lastLine == "" || strings.HasPrefix(lastLine, "```") {
-			lineList = lineList[:len(lineList)-1]
+			answerLineList = answerLineList[:len(answerLineList)-1]
 			continue
 		}
 		break
 	}
-	return strings.TrimSpace(strings.Join(lineList, "\n"))
+	return strings.TrimSpace(strings.Join(answerLineList, "\n"))
 }

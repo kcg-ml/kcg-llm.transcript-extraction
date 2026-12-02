@@ -7,10 +7,11 @@ import (
 	"path/filepath"
 	"strings"
 )
+
 // Table is one CSV file held in memory: a header line and the rows below it.
 type Table struct {
 	HeaderColumnNames []string
-	DataRows          []map[string]string
+	RowList           []map[string]string
 }
 
 // NewTable returns an empty table with the given column names.
@@ -24,12 +25,12 @@ func (table *Table) AppendRow(row map[string]string) {
 	for _, columnName := range table.HeaderColumnNames {
 		filled[columnName] = row[columnName]
 	}
-	table.DataRows = append(table.DataRows, filled)
+	table.RowList = append(table.RowList, filled)
 }
 
 // RowCount returns the number of data rows, not counting the header line.
 func (table *Table) RowCount() int {
-	return len(table.DataRows)
+	return len(table.RowList)
 }
 
 // ReadTable reads one CSV file into a Table. A missing file is an error, so a
@@ -52,17 +53,17 @@ func ReadTable(filePath string) (*Table, error) {
 		return nil, fmt.Errorf("table %s holds no header line", filePath)
 	}
 	table := &Table{HeaderColumnNames: allRecords[0]}
-	for _, record := range allRecords[1:] {
-		if len(record) == 0 {
+	for _, rowFieldList := range allRecords[1:] {
+		if len(rowFieldList) == 0 {
 			continue
 		}
 		row := make(map[string]string, len(table.HeaderColumnNames))
 		for columnIndex, columnName := range table.HeaderColumnNames {
-			if columnIndex < len(record) {
-				row[columnName] = record[columnIndex]
+			if columnIndex < len(rowFieldList) {
+				row[columnName] = rowFieldList[columnIndex]
 			}
 		}
-		table.DataRows = append(table.DataRows, row)
+		table.RowList = append(table.RowList, row)
 	}
 	return table, nil
 }
@@ -90,12 +91,12 @@ func (table *Table) WriteTable(filePath string) error {
 	csvWriter := csv.NewWriter(fileHandle)
 	writeError := csvWriter.Write(table.HeaderColumnNames)
 	if writeError == nil {
-		for _, row := range table.DataRows {
-			record := make([]string, len(table.HeaderColumnNames))
+		for _, row := range table.RowList {
+			rowTextList := make([]string, len(table.HeaderColumnNames))
 			for columnIndex, columnName := range table.HeaderColumnNames {
-				record[columnIndex] = row[columnName]
+				rowTextList[columnIndex] = row[columnName]
 			}
-			writeError = csvWriter.Write(record)
+			writeError = csvWriter.Write(rowTextList)
 			if writeError != nil {
 				break
 			}
@@ -117,17 +118,17 @@ func (table *Table) WriteTable(filePath string) error {
 
 // AppendRowsToTable adds rows to an existing table and rewrites it, keeping
 // the header line of the file on disk.
-func AppendRowsToTable(filePath string, rows []map[string]string) (int, error) {
+func AppendRowsToTable(filePath string, rowList []map[string]string) (int, error) {
 	existingTable, readError := ReadTable(filePath)
 	if readError != nil {
 		return 0, readError
 	}
-	knownValues := make(map[string]bool, len(existingTable.DataRows))
-	for _, row := range existingTable.DataRows {
+	knownValues := make(map[string]bool, len(existingTable.RowList))
+	for _, row := range existingTable.RowList {
 		knownValues[row["window_id"]] = true
 	}
 	addedCount := 0
-	for _, row := range rows {
+	for _, row := range rowList {
 		if knownValues[row["window_id"]] {
 			continue
 		}

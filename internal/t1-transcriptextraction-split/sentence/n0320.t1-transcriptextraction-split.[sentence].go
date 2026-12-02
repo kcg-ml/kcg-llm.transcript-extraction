@@ -6,6 +6,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/paragraph"
 )
+
 // SentenceEndPattern matches the end of a sentence, with the closing quote or
 // bracket that follows it.
 var SentenceEndPattern = regexp.MustCompile(`([.!?])["'”’)\]]*\s+`)
@@ -21,9 +22,9 @@ func SentenceListOf(text string) []string {
 		flatParagraph := strings.Join(strings.Fields(paragraph), " ")
 		startIndex := 0
 		for _, match := range SentenceEndPattern.FindAllStringIndex(flatParagraph, -1) {
-			piece := strings.TrimSpace(flatParagraph[startIndex:match[1]])
-			if piece != "" {
-				sentenceList = append(sentenceList, piece)
+			sentenceText := strings.TrimSpace(flatParagraph[startIndex:match[1]])
+			if sentenceText != "" {
+				sentenceList = append(sentenceList, sentenceText)
 			}
 			startIndex = match[1]
 		}

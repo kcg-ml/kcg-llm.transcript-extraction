@@ -25,7 +25,7 @@ The 3 names of this design, and the form of each:
     project        <tier>-<project>              t2-transcriptextraction-summary
     group          <tier>-<project>.<group>      t2-transcriptextraction-summary.window
     file           nNNNN.<tier>-<project>.[<name>].go
-                   n0410.t2-transcriptextraction-summary.[window].go
+                   n0600.t2-transcriptextraction-summary.[window].go
 
 The 3 names share 1 prefix, so a reader who sorts the folders sees the
 project, then its groups, then the files of each group.
@@ -39,7 +39,7 @@ folder:
 
     folder   internal/t2-transcriptextraction-summary/window/
     package  window
-    file     n0410.t2-transcriptextraction-summary.[window].go
+    file     n0600.t2-transcriptextraction-summary.[window].go
 
 The group name is still `<tier>-<project>.<group>` in this file and in the
 project list, and the folder path states it as 2 path segments. A reader who
@@ -110,7 +110,7 @@ The import check of section 9 still passes, because t3 imports only t0.
 This is the content of `00-projects-and-groups.txt` at the repository root.
 The file bears no heading and no comment, so the block below is the whole file.
 
-    Reviewed-by: sp 261124
+    Reviewed-by: sp 261202
     t0-transcriptextraction-table
       holds the CSV table and the text rules that every other project calls
     t1-transcriptextraction-export
@@ -125,16 +125,21 @@ The file bears no heading and no comment, so the block below is the whole file.
       holds the summary windows and the prompt of each window
     t2-transcriptextraction-relevance
       holds the relevance windows, the solo vote, and the 3-vote consensus
-    t2-transcriptextraction-photo
-      holds the photo table, the photo prompt, and the photo index
     t2-transcriptextraction-aggregate
-      holds the summary parse, the rollup prompt, and the index tables
+      holds the summary parse, the rollup prompt, the 4 index tables, the photo
+      rows of the index, and the ML list
+    t2-transcriptextraction-photo
+      holds the photo table and the photo prompt
+    t2-transcriptextraction-idea
+      holds the idea-extraction prompt, the answer parse, the papers, and the
+      concepts
     t3-transcriptextraction-job
-      holds the durable job: the unit, the store, the pi call, and the progress line
+      holds the durable job: the store, the pi call, the answer check, the
+      lock, and the progress line
     t4-transcriptextraction-chain
       holds the unit list of each job and the stage chain
     te-transcriptextraction-main
-      the 12 subcommands and the 2 commands
+      the 18 subcommands and the 2 commands
 
 ================================================================================
 4. THE GROUP SPLIT
@@ -171,85 +176,105 @@ The 2 rules that decide the split:
                                                  URL; imports .read
     t1-transcriptextraction-export.write         the 6 side tables; imports
                                                  .read and .label
-    t1-transcriptextraction-split.source         the source type of a message;
-                                                 imports nothing
-    t1-transcriptextraction-split.paragraph      the paragraph list of a text;
-                                                 imports nothing
+    t1-transcriptextraction-split.paragraph      the paragraph list of a text
+                                                 and the code fence that stays
+                                                 whole; imports nothing
+    t1-transcriptextraction-split.source         the source type of a message,
+                                                 with the URL, arXiv, and DOI
+                                                 count of its text; imports
+                                                 .paragraph
     t1-transcriptextraction-split.sentence       the sentence list of a text;
-                                                 imports nothing
+                                                 imports .paragraph
     t1-transcriptextraction-split.part           the part text list and the
-                                                 part table; imports .source,
-                                                 .paragraph, .sentence
+                                                 part table; imports .paragraph,
+                                                 .source, .sentence
     t1-transcriptextraction-reference.kind       the 14 reference kinds and the
                                                  term lists; imports nothing
     t1-transcriptextraction-reference.sentence   the sentence span and the
                                                  sentence around a position;
                                                  imports nothing
-    t1-transcriptextraction-reference.pattern    the 8 sentence patterns and
+    t1-transcriptextraction-reference.refpattern the 8 sentence patterns and
                                                  the term pattern; imports
                                                  .sentence
     t1-transcriptextraction-reference.collect    the reference collector and
                                                  the table write; imports
-                                                 .kind, .pattern
+                                                 .kind, .refpattern, .sentence
     t1-transcriptextraction-translate.prompt     the translation prompt;
                                                  imports nothing
     t1-transcriptextraction-translate.table      the translation table and the
                                                  Cyrillic test; imports .prompt
-    t2-transcriptextraction-summary.window       the window and its list;
-                                                 imports nothing
+    t2-transcriptextraction-summary.window       the window, its 4 kinds, and
+                                                 its list; imports nothing
     t2-transcriptextraction-summary.prompt       the prompt of 1 window;
                                                  imports .window
     t2-transcriptextraction-relevance.window     the relevance window and its
                                                  list; imports nothing
-    t2-transcriptextraction-relevance.prompt     the relevance prompt; imports
+    t2-transcriptextraction-relevance.relprompt  the relevance prompt; imports
                                                  .window
     t2-transcriptextraction-relevance.vote       the 3 rule votes; imports
                                                  nothing
     t2-transcriptextraction-relevance.solo       the solo vote of a long
-                                                 message; imports .vote
+                                                 message; imports .vote, .window
     t2-transcriptextraction-relevance.consensus  the vote parse and the
                                                  verdict; imports nothing
-    t2-transcriptextraction-photo.table          the photo table and the photo
-                                                 export; imports nothing
-    t2-transcriptextraction-photo.prompt         the photo prompt; imports
-                                                 .table
-    t2-transcriptextraction-photo.index          the photo answer parse and the
-                                                 photo index; imports nothing
-    t2-transcriptextraction-aggregate.parse      the summary answer parse;
+    t2-transcriptextraction-aggregate.parse      the summary answer parse and
+                                                 the 1 entry of 1 field;
                                                  imports nothing
-    t2-transcriptextraction-aggregate.rollup     the rollup prompt; imports
-                                                 .parse
-    t2-transcriptextraction-aggregate.index      the 5 index tables; imports
-                                                 .parse
-    t3-transcriptextraction-job.unit             the job unit and the job
-                                                 settings; imports nothing
-    t3-transcriptextraction-job.store            the done and failed file, the
-                                                 state line, and the counts;
-                                                 imports .unit
-    t3-transcriptextraction-job.call             the pi call and the image
-                                                 shrink; imports .unit
+    t2-transcriptextraction-aggregate.rollup     the rollup prompt and the
+                                                 merge tree; imports .parse
+    t2-transcriptextraction-aggregate.index      the 4 index tables; imports
+                                                 .parse, .rollup
+    t2-transcriptextraction-aggregate.mllist     the readable ML list; imports
+                                                 nothing outside t0
+    t2-transcriptextraction-aggregate.photoindex the photo answer parse and the
+                                                 photo rows of the index;
+                                                 imports .index
+    t2-transcriptextraction-photo.photoprompt    the photo prompt; imports
+                                                 nothing
+    t2-transcriptextraction-photo.table          the photo table and the photo
+                                                 export; imports .photoprompt
+    t2-transcriptextraction-idea.ideaprompt      the idea-extraction prompt and
+                                                 its 5 field names; imports
+                                                 .summary.window
+    t2-transcriptextraction-idea.ideaparse       the idea answer parse and the
+                                                 entry table; imports .ideaprompt
+    t2-transcriptextraction-idea.ideapaper       the paper table and the merge
+                                                 of 1 paper key; imports
+                                                 nothing outside t0
+    t2-transcriptextraction-idea.ideaconcept     the concept table and the
+                                                 merge of 1 concept key;
+                                                 imports nothing outside t0
+    t3-transcriptextraction-job.store            the job unit, the job
+                                                 settings, the done and failed
+                                                 file, the state line, and the
+                                                 live status; imports nothing
+    t3-transcriptextraction-job.call             the pi call, the output watch,
+                                                 and the image shrink; imports
+                                                 .store
     t3-transcriptextraction-job.answer           the error text and the
                                                  wrongness of an answer;
                                                  imports nothing
-    t3-transcriptextraction-job.progress         the run counters and the
-                                                 progress line; imports .unit,
-                                                 .store
-    t3-transcriptextraction-job.run              the worker pool and 1 unit;
-                                                 imports every group of t3
-    t4-transcriptextraction-chain.unit           the unit list of each job;
-                                                 imports nothing
+    t3-transcriptextraction-job.lock             the run lock and its file
+                                                 text; imports nothing
+    t3-transcriptextraction-job.run              the run counters, the status
+                                                 report, the worker pool, and
+                                                 1 unit; imports every group
+                                                 above it
+    t4-transcriptextraction-chain.chainunit      the 8 job names, their
+                                                 timeouts, and the unit list of
+                                                 each job; imports nothing
     t4-transcriptextraction-chain.stage          the 12 stage names and the
                                                  rule stage runner; imports
-                                                 nothing
-    t4-transcriptextraction-chain.run            the chain in order; imports
-                                                 .unit, .stage
-    te-transcriptextraction-main.subcommand      the 12 subcommands and the
+                                                 .chainunit and the t3 .run
+    t4-transcriptextraction-chain.chainrun       the chain in order; imports
+                                                 .chainunit, .stage, and every
+                                                 rule stage of t0 to t2
+    te-transcriptextraction-main.subcommand      the 18 subcommands and the
                                                  job flags; imports nothing
     te-transcriptextraction-main.command         the 2 commands; imports
                                                  .subcommand
     te-transcriptextraction-main.csvcheck        the CSV column check;
                                                  imports nothing
-
 ================================================================================
 5. THE FILE LIST AND THE IMPORT ORDER
 ================================================================================
@@ -262,64 +287,77 @@ The number states the position of the file in the import order of its group.
 A file that imports nothing takes the lowest number of its group, and a file
 that imports a second file of the same group takes a higher number.
 
-    file                                                         imports
-    -----------------------------------------------------------  ----------
-    t0-transcriptextraction-table/path/n0100.t0-transcriptextraction-table.[path].go                (nothing)
-    t0-transcriptextraction-table/pattern/n0110.t0-transcriptextraction-table.[pattern].go          (nothing)
-    t0-transcriptextraction-table/table/n0120.t0-transcriptextraction-table.[table].go              (nothing)
-    t1-transcriptextraction-export/read/n0200.t1-transcriptextraction-export.[read].go              (nothing)
-    t1-transcriptextraction-export/read/n0201.t1-transcriptextraction-export.[read].go              n0200
-    t1-transcriptextraction-export/read/n0202.t1-transcriptextraction-export.[read].go              n0200, n0201
-    t1-transcriptextraction-export/label/n0210.t1-transcriptextraction-export.[label].go            n0200
-    t1-transcriptextraction-export/write/n0220.t1-transcriptextraction-export.[write].go            n0200, n0210
-    t1-transcriptextraction-split/source/n0300.t1-transcriptextraction-split.[source].go            (nothing)
-    t1-transcriptextraction-split/paragraph/n0310.t1-transcriptextraction-split.[paragraph].go      (nothing)
-    t1-transcriptextraction-split/sentence/n0320.t1-transcriptextraction-split.[sentence].go        (nothing)
-    t1-transcriptextraction-split/part/n0330.t1-transcriptextraction-split.[part].go                n0300, n0310, n0320
-    t1-transcriptextraction-reference/kind/n0400.t1-transcriptextraction-reference.[kind].go        (nothing)
-    t1-transcriptextraction-reference/sentence/n0410.t1-transcriptextraction-reference.[sentence].go (nothing)
-    t1-transcriptextraction-reference/refpattern/n0420.t1-transcriptextraction-reference.[refpattern].go n0410
-    t1-transcriptextraction-reference/collect/n0430.t1-transcriptextraction-reference.[collect].go  n0400, n0420
-    t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go    (nothing)
-    t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go      n0500
-    t2-transcriptextraction-summary/window/n0600.t2-transcriptextraction-summary.[window].go        (nothing)
-    t2-transcriptextraction-summary/prompt/n0610.t2-transcriptextraction-summary.[prompt].go        n0600
-    t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go    (nothing)
-    t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go n0700
-    t2-transcriptextraction-relevance/vote/n0720.t2-transcriptextraction-relevance.[vote].go        (nothing)
-    t2-transcriptextraction-relevance/solo/n0730.t2-transcriptextraction-relevance.[solo].go        n0720
-    t2-transcriptextraction-relevance/consensus/n0740.t2-transcriptextraction-relevance.[consensus].go (nothing)
-    t2-transcriptextraction-relevance/consensus/n0741.t2-transcriptextraction-relevance.[consensus].go n0740
-    t2-transcriptextraction-photo/table/n0800.t2-transcriptextraction-photo.[table].go              (nothing)
-    t2-transcriptextraction-photo/table/n0801.t2-transcriptextraction-photo.[table].go              n0800
-    t2-transcriptextraction-photo/photoprompt/n0810.t2-transcriptextraction-photo.[photoprompt].go  n0800
-    t2-transcriptextraction-photo/index/n0820.t2-transcriptextraction-photo.[index].go              (nothing)
-    t2-transcriptextraction-aggregate/parse/n0900.t2-transcriptextraction-aggregate.[parse].go      (nothing)
-    t2-transcriptextraction-aggregate/parse/n0901.t2-transcriptextraction-aggregate.[parse].go      n0900
-    t2-transcriptextraction-aggregate/rollup/n0910.t2-transcriptextraction-aggregate.[rollup].go    n0900
-    t2-transcriptextraction-aggregate/index/n0920.t2-transcriptextraction-aggregate.[index].go      n0900
-    t3-transcriptextraction-job/store/n1000.t3-transcriptextraction-job.[store].go                  (nothing)
-    t3-transcriptextraction-job/store/n1001.t3-transcriptextraction-job.[store].go                  n1000
-    t3-transcriptextraction-job/store/n1002.t3-transcriptextraction-job.[store].go                  n1000, n1001
-    t3-transcriptextraction-job/store/n1010.t3-transcriptextraction-job.[store].go                  n1000
-    t3-transcriptextraction-job/store/n1012.t3-transcriptextraction-job.[store].go                  n1010
-    t3-transcriptextraction-job/call/n1020.t3-transcriptextraction-job.[call].go                    n1000
-    t3-transcriptextraction-job/call/n1021.t3-transcriptextraction-job.[call].go                    (nothing)
-    t3-transcriptextraction-job/answer/n1030.t3-transcriptextraction-job.[answer].go                (nothing)
-    t3-transcriptextraction-job/run/n1040.t3-transcriptextraction-job.[run].go                      n1000, n1010
-    t3-transcriptextraction-job/run/n1041.t3-transcriptextraction-job.[run].go                      n1010
-    t3-transcriptextraction-job/run/n1050.t3-transcriptextraction-job.[run].go                      n1000 to n1041
-    t3-transcriptextraction-job/lock/n1060.t3-transcriptextraction-job.[lock].go                    (nothing)
-    t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go      (nothing)
-    t4-transcriptextraction-chain/stage/n1110.t4-transcriptextraction-chain.[stage].go              (nothing)
-    t4-transcriptextraction-chain/chainrun/n1120.t4-transcriptextraction-chain.[chainrun].go        n1100, n1110
-    te-transcriptextraction-main/subcommand/n1200.te-transcriptextraction-main.[subcommand].go      (nothing)
-    te-transcriptextraction-main/command/n1210.te-transcriptextraction-main.[command].go            n1200
-    te-transcriptextraction-main/csvcheck/n1300.te-transcriptextraction-main.[csvcheck].go          (nothing)
+    file                                                                                                           imports
+    --------------------------------------------------------------------------------------------------------------  ----------
+    internal/t0-transcriptextraction-table/path/n0100.t0-transcriptextraction-table.[path].go                      (nothing)
+    internal/t0-transcriptextraction-table/pattern/n0110.t0-transcriptextraction-table.[pattern].go                (nothing)
+    internal/t0-transcriptextraction-table/table/n0120.t0-transcriptextraction-table.[table].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0200.t1-transcriptextraction-export.[read].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0201.t1-transcriptextraction-export.[read].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0202.t1-transcriptextraction-export.[read].go                    n0110
+    internal/t1-transcriptextraction-export/label/n0210.t1-transcriptextraction-export.[label].go                  (nothing)
+    internal/t1-transcriptextraction-export/write/n0220.t1-transcriptextraction-export.[write].go                  n0110, n0120, n0200, n0201, n0202, n0210
+    internal/t1-transcriptextraction-split/paragraph/n0300.t1-transcriptextraction-split.[paragraph].go            (nothing)
+    internal/t1-transcriptextraction-split/source/n0310.t1-transcriptextraction-split.[source].go                  n0110, n0300
+    internal/t1-transcriptextraction-split/sentence/n0320.t1-transcriptextraction-split.[sentence].go              n0300
+    internal/t1-transcriptextraction-split/part/n0330.t1-transcriptextraction-split.[part].go                      n0110, n0120, n0300, n0310, n0320
+    internal/t1-transcriptextraction-reference/kind/n0400.t1-transcriptextraction-reference.[kind].go              (nothing)
+    internal/t1-transcriptextraction-reference/sentence/n0410.t1-transcriptextraction-reference.[sentence].go      n0110
+    internal/t1-transcriptextraction-reference/refpattern/n0420.t1-transcriptextraction-reference.[refpattern].go  (nothing)
+    internal/t1-transcriptextraction-reference/collect/n0430.t1-transcriptextraction-reference.[collect].go        n0110, n0120, n0400, n0410, n0420
+    internal/t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go          (nothing)
+    internal/t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go            n0120, n0500
+    internal/t2-transcriptextraction-summary/window/n0600.t2-transcriptextraction-summary.[window].go              n0110
+    internal/t2-transcriptextraction-summary/window/n0601.t2-transcriptextraction-summary.[window].go              (nothing)
+    internal/t2-transcriptextraction-summary/prompt/n0610.t2-transcriptextraction-summary.[prompt].go              n0120, n0510, n0600, n0601
+    internal/t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go          n0600, n0601
+    internal/t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go    n0120, n0510, n0700
+    internal/t2-transcriptextraction-relevance/vote/n0720.t2-transcriptextraction-relevance.[vote].go              n0110
+    internal/t2-transcriptextraction-relevance/solo/n0730.t2-transcriptextraction-relevance.[solo].go              n0120, n0700, n0720
+    internal/t2-transcriptextraction-relevance/consensus/n0740.t2-transcriptextraction-relevance.[consensus].go    (nothing)
+    internal/t2-transcriptextraction-relevance/consensus/n0741.t2-transcriptextraction-relevance.[consensus].go    n0110, n0120
+    internal/t2-transcriptextraction-aggregate/parse/n0800.t2-transcriptextraction-aggregate.[parse].go            (nothing)
+    internal/t2-transcriptextraction-aggregate/parse/n0801.t2-transcriptextraction-aggregate.[parse].go            n0120, n0600, n0601, n0610
+    internal/t2-transcriptextraction-aggregate/rollup/n0810.t2-transcriptextraction-aggregate.[rollup].go          n0120, n0600, n0601, n0610, n0800, n0801
+    internal/t2-transcriptextraction-aggregate/index/n0820.t2-transcriptextraction-aggregate.[index].go            n0110, n0120, n0600, n0601, n0800, n0801, n0810
+    internal/t2-transcriptextraction-aggregate/mllist/n0830.t2-transcriptextraction-aggregate.[mllist].go          n0120
+    internal/t2-transcriptextraction-aggregate/photoindex/n0840.t2-transcriptextraction-aggregate.[photoindex].go  n0110, n0120, n0820
+    internal/t2-transcriptextraction-photo/photoprompt/n0900.t2-transcriptextraction-photo.[photoprompt].go        (nothing)
+    internal/t2-transcriptextraction-photo/table/n0910.t2-transcriptextraction-photo.[table].go                    (nothing)
+    internal/t2-transcriptextraction-photo/table/n0911.t2-transcriptextraction-photo.[table].go                    n0110, n0120, n0200, n0201, n0202, n0510, n0900
+    internal/t2-transcriptextraction-idea/ideaprompt/n1000.t2-transcriptextraction-idea.[ideaprompt].go            (nothing)
+    internal/t2-transcriptextraction-idea/ideaprompt/n1001.t2-transcriptextraction-idea.[ideaprompt].go            n0120, n0510
+    internal/t2-transcriptextraction-idea/ideaparse/n1010.t2-transcriptextraction-idea.[ideaparse].go              n0110, n0120, n1000, n1001
+    internal/t2-transcriptextraction-idea/ideapaper/n1020.t2-transcriptextraction-idea.[ideapaper].go              n0110, n0120
+    internal/t2-transcriptextraction-idea/ideaconcept/n1030.t2-transcriptextraction-idea.[ideaconcept].go          n0110, n0120
+    internal/t3-transcriptextraction-job/store/n1100.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1101.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1102.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1103.t3-transcriptextraction-job.[store].go                        n0110
+    internal/t3-transcriptextraction-job/store/n1104.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1105.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/call/n1110.t3-transcriptextraction-job.[call].go                          n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/call/n1111.t3-transcriptextraction-job.[call].go                          (nothing)
+    internal/t3-transcriptextraction-job/call/n1112.t3-transcriptextraction-job.[call].go                          (nothing)
+    internal/t3-transcriptextraction-job/answer/n1120.t3-transcriptextraction-job.[answer].go                      n0110
+    internal/t3-transcriptextraction-job/lock/n1130.t3-transcriptextraction-job.[lock].go                          (nothing)
+    internal/t3-transcriptextraction-job/lock/n1131.t3-transcriptextraction-job.[lock].go                          (nothing)
+    internal/t3-transcriptextraction-job/run/n1140.t3-transcriptextraction-job.[run].go                            n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/run/n1141.t3-transcriptextraction-job.[run].go                            n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/run/n1142.t3-transcriptextraction-job.[run].go                            n0110, n0120, n1100, n1101, n1102, n1103, n1104, n1105, n1110, n1111, n1112, n1120, n1130, n1131
+    internal/t4-transcriptextraction-chain/chainunit/n1200.t4-transcriptextraction-chain.[chainunit].go            (nothing)
+    internal/t4-transcriptextraction-chain/chainunit/n1201.t4-transcriptextraction-chain.[chainunit].go            (nothing)
+    internal/t4-transcriptextraction-chain/chainunit/n1202.t4-transcriptextraction-chain.[chainunit].go            n0120, n0510, n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t4-transcriptextraction-chain/stage/n1210.t4-transcriptextraction-chain.[stage].go                    n1100, n1101, n1102, n1103, n1104, n1105, n1140, n1141, n1142, n1200, n1201, n1202
+    internal/t4-transcriptextraction-chain/chainrun/n1220.t4-transcriptextraction-chain.[chainrun].go              n0220, n0330, n0430, n0510, n0610, n0710, n0730, n0740, n0741, n0820, n0840, n0910, n0911, n1200, n1201, n1202, n1210
+    cmd/subcommand/n1300.te-transcriptextraction-main.[subcommand].go                                              n0220, n0330, n0430, n0510, n0610, n0710, n0730, n0740, n0741, n0820, n0830, n0840, n0910, n0911, n1000, n1001, n1010, n1020, n1030, n1100, n1101, n1102, n1103, n1104, n1105, n1140, n1141, n1142, n1200, n1201, n1202, n1210, n1220
+    cmd/subcommand/n1301.te-transcriptextraction-main.[subcommand].go                                              (nothing)
+    cmd/command/n1310.te-transcriptextraction-main.[command].go                                                    n0100, n1300, n1301
+    cmd/csvcheck/n1400.te-transcriptextraction-main.[csvcheck].go                                                  (nothing)
 
-4 groups are renamed from the name this design first gave them, because Go
-takes the folder name as the package name and 2 packages of one name cannot
-both be imported by 1 file:
+5 group names carry the name of their project, because Go takes the folder
+name as the package name and 2 packages of one name cannot both be imported by
+1 file. The design first gave the 4 groups the short name on the left.
 
     first name   final name    why
     -----------  ------------  ------------------------------------------------
@@ -331,9 +369,12 @@ both be imported by 1 file:
                                RenderPrompt for a relevance vote
     prompt       photoprompt   `t2-...-photo/prompt` holds the photo prompt
     unit         chainunit     `t3-...-job/store` holds JobUnit and
-                               `t4-...-chain/chainunit` holds UnitListOf
+                               `t4-...-chain/chainunit` holds ReadUnitListOf
     run          chainrun      `t3-...-job/run` holds Run for a job and
                                `t4-...-chain/run` holds Run for the chain
+
+The 5th name, `chainrun`, is the second name of the 4th group above, and the
+table states it on its own line because the 2 names share 1 reason.
 
 ================================================================================
 6. THE FILE NAME OF EACH TYPE
@@ -369,46 +410,50 @@ The form of the file name is:
                                                     n0110, .table n0120
     t1-transcriptextraction-export   n0200 to n0299  .read n0200, .label
                                                     n0210, .write n0220
-    t1-transcriptextraction-split    n0300 to n0399  .source n0300,
-                                                    .paragraph n0310,
+    t1-transcriptextraction-split    n0300 to n0399  .paragraph n0300,
+                                                    .source n0310,
                                                     .sentence n0320,
                                                     .part n0330
     t1-transcriptextraction-reference n0400 to n0499 .kind n0400,
                                                     .sentence n0410,
-                                                    .pattern n0420,
+                                                    .refpattern n0420,
                                                     .collect n0430
     t1-transcriptextraction-translate n0500 to n0599 .prompt n0500,
                                                     .table n0510
     t2-transcriptextraction-summary  n0600 to n0699  .window n0600,
                                                     .prompt n0610
     t2-transcriptextraction-relevance n0700 to n0799 .window n0700,
-                                                    .prompt n0710,
+                                                    .relprompt n0710,
                                                     .vote n0720, .solo n0730,
                                                     .consensus n0740
-    t2-transcriptextraction-photo    n0800 to n0899  .table n0800,
-                                                    .prompt n0810,
-                                                    .index n0820
-    t2-transcriptextraction-aggregate n0900 to n0999 .parse n0900,
-                                                    .rollup n0910,
-                                                    .index n0920
-    t3-transcriptextraction-job      n1000 to n1099  .unit n1000,
-                                                    .store n1010,
-                                                    .call n1020,
-                                                    .answer n1030,
-                                                    .progress n1040,
-                                                    .run n1050
-    t4-transcriptextraction-chain    n1100 to n1199  .unit n1100,
-                                                    .stage n1110,
-                                                    .run n1120
-    te-transcriptextraction-main     n1200 to n1299  .subcommand n1200,
-                                                    .command n1210
-    te-transcriptextraction-main     n1300 to n1399  .csvcheck n1300
+    t2-transcriptextraction-aggregate n0800 to n0899 .parse n0800,
+                                                    .rollup n0810,
+                                                    .index n0820,
+                                                    .mllist n0830,
+                                                    .photoindex n0840
+    t2-transcriptextraction-photo    n0900 to n0999  .photoprompt n0900,
+                                                    .table n0910
+    t2-transcriptextraction-idea     n1000 to n1099  .ideaprompt n1000,
+                                                    .ideaparse n1010,
+                                                    .ideapaper n1020,
+                                                    .ideaconcept n1030
+    t3-transcriptextraction-job      n1100 to n1199  .store n1100,
+                                                    .call n1110,
+                                                    .answer n1120,
+                                                    .lock n1130,
+                                                    .run n1140
+    t4-transcriptextraction-chain    n1200 to n1299  .chainunit n1200,
+                                                    .stage n1210,
+                                                    .chainrun n1220
+    te-transcriptextraction-main     n1300 to n1399  .subcommand n1300,
+                                                    .command n1310
+    te-transcriptextraction-main     n1400 to n1499  .csvcheck n1400
 
 The block of a project follows the order of the project list in section 3, so
 a reader who sorts the file names sees the projects in tier order.
 
 The 2 commands `transcriptextraction` and `csvcheck` are 2 entry points, so
-they take 2 blocks of the 1 te project. The block `n1300` is the second entry
+they take 2 blocks of the 1 te project. The block `n1400` is the second entry
 point, and the gap `n1220` to `n1299` stays free for a later subcommand.
 
 ## The Go name inside the file
@@ -442,8 +487,8 @@ block per file.
     internal/telegramexport/telegramexport.go  t1-transcriptextraction-export/read/n0200.t1-transcriptextraction-export.[read].go
                                             t1-transcriptextraction-export/label/n0210.t1-transcriptextraction-export.[label].go
                                             t1-transcriptextraction-export/write/n0220.t1-transcriptextraction-export.[write].go
-    internal/messagesplit/messagesplit.go   t1-transcriptextraction-split/source/n0300.t1-transcriptextraction-split.[source].go
-                                            t1-transcriptextraction-split/paragraph/n0310.t1-transcriptextraction-split.[paragraph].go
+    internal/messagesplit/messagesplit.go   t1-transcriptextraction-split/source/n0310.t1-transcriptextraction-split.[source].go
+                                            t1-transcriptextraction-split/paragraph/n0300.t1-transcriptextraction-split.[paragraph].go
                                             t1-transcriptextraction-split/sentence/n0320.t1-transcriptextraction-split.[sentence].go
                                             t1-transcriptextraction-split/part/n0330.t1-transcriptextraction-split.[part].go
     internal/referenceextraction/referenceextraction.go
@@ -463,25 +508,25 @@ block per file.
     internal/relevanceconsensus/relevanceconsensus.go
                                             t2-transcriptextraction-relevance/consensus/n0740.t2-transcriptextraction-relevance.[consensus].go
     internal/photoextraction/photoextraction.go
-                                            t2-transcriptextraction-photo/table/n0800.t2-transcriptextraction-photo.[table].go
-                                            t2-transcriptextraction-photo/photoprompt/n0810.t2-transcriptextraction-photo.[photoprompt].go
-    internal/phototable/phototable.go       t2-transcriptextraction-photo/index/n0820.t2-transcriptextraction-photo.[index].go
+                                            t2-transcriptextraction-photo/table/n0910.t2-transcriptextraction-photo.[table].go
+                                            t2-transcriptextraction-photo/photoprompt/n0900.t2-transcriptextraction-photo.[photoprompt].go
+    internal/phototable/phototable.go       t2-transcriptextraction-aggregate/photoindex/n0840.t2-transcriptextraction-aggregate.[photoindex].go
     internal/summaryaggregation/summaryaggregation.go
-                                            t2-transcriptextraction-aggregate/parse/n0900.t2-transcriptextraction-aggregate.[parse].go
-                                            t2-transcriptextraction-aggregate/rollup/n0910.t2-transcriptextraction-aggregate.[rollup].go
-                                            t2-transcriptextraction-aggregate/index/n0920.t2-transcriptextraction-aggregate.[index].go
-    internal/durablejob/durablejob.go       t3-transcriptextraction-job/store/n1000.t3-transcriptextraction-job.[store].go
-                                            t3-transcriptextraction-job/store/n1010.t3-transcriptextraction-job.[store].go
-                                            t3-transcriptextraction-job/call/n1020.t3-transcriptextraction-job.[call].go
-                                            t3-transcriptextraction-job/answer/n1030.t3-transcriptextraction-job.[answer].go
-                                            t3-transcriptextraction-job/run/n1040.t3-transcriptextraction-job.[run].go
-                                            t3-transcriptextraction-job/run/n1050.t3-transcriptextraction-job.[run].go
-    internal/jobunit/jobunit.go             t4-transcriptextraction-chain/chainunit/n1100.t4-transcriptextraction-chain.[chainunit].go
-    internal/pipelinechain/pipelinechain.go t4-transcriptextraction-chain/stage/n1110.t4-transcriptextraction-chain.[stage].go
-                                            t4-transcriptextraction-chain/chainrun/n1120.t4-transcriptextraction-chain.[chainrun].go
-    cmd/transcriptextraction/main.go        te-transcriptextraction-main/subcommand/n1200.te-transcriptextraction-main.[subcommand].go
-                                            te-transcriptextraction-main/command/n1210.te-transcriptextraction-main.[command].go
-    cmd/csvcheck/main.go                    te-transcriptextraction-main/csvcheck/n1300.te-transcriptextraction-main.[csvcheck].go
+                                            t2-transcriptextraction-aggregate/parse/n0800.t2-transcriptextraction-aggregate.[parse].go
+                                            t2-transcriptextraction-aggregate/rollup/n0810.t2-transcriptextraction-aggregate.[rollup].go
+                                            t2-transcriptextraction-aggregate/index/n0820.t2-transcriptextraction-aggregate.[index].go
+    internal/durablejob/durablejob.go       t3-transcriptextraction-job/store/n1100.t3-transcriptextraction-job.[store].go
+                                            t3-transcriptextraction-job/store/n1103.t3-transcriptextraction-job.[store].go
+                                            t3-transcriptextraction-job/call/n1110.t3-transcriptextraction-job.[call].go
+                                            t3-transcriptextraction-job/answer/n1120.t3-transcriptextraction-job.[answer].go
+                                            t3-transcriptextraction-job/run/n1140.t3-transcriptextraction-job.[run].go
+                                            t3-transcriptextraction-job/run/n1142.t3-transcriptextraction-job.[run].go
+    internal/jobunit/jobunit.go             t4-transcriptextraction-chain/chainunit/n1202.t4-transcriptextraction-chain.[chainunit].go
+    internal/pipelinechain/pipelinechain.go t4-transcriptextraction-chain/stage/n1210.t4-transcriptextraction-chain.[stage].go
+                                            t4-transcriptextraction-chain/chainrun/n1220.t4-transcriptextraction-chain.[chainrun].go
+    cmd/transcriptextraction/main.go        te-transcriptextraction-main/subcommand/n1300.te-transcriptextraction-main.[subcommand].go
+                                            te-transcriptextraction-main/command/n1310.te-transcriptextraction-main.[command].go
+    cmd/csvcheck/main.go                    te-transcriptextraction-main/csvcheck/n1400.te-transcriptextraction-main.[csvcheck].go
 
 ## The 3 types that move across a group
 
@@ -491,11 +536,17 @@ block per file.
     ---------------------------------------------  ------------------------
     summarywindow.namedReferenceKindSet            t2-transcriptextraction-summary/prompt
     summarywindow.RenderPrompt                     t2-transcriptextraction-summary/prompt
-    phototable.appendPhotoRowsToIndex              t2-transcriptextraction-photo/index
+    phototable.appendPhotoRowsToIndex              t2-transcriptextraction-aggregate/photoindex
 
 `namedReferenceKindSet` and `RenderPrompt` read the reference rows of 1
 message, so they belong with the prompt, not with the window list. The window
 group holds the window and its list, and imports nothing.
+
+`appendPhotoRowsToIndex` writes the photo rows of `data/index.csv`, and the
+aggregate project owns that table, so the function and its 2 callers move to
+the aggregate project. The move also removes the 1 import that ran from
+t2-photo to t2-aggregate, and it fixes a defect: the `photo-index` stage called
+the aggregate `index.Run`, so the photo rows never reached `data/index.csv`.
 
 ## The 4 duplicate helpers
 
@@ -524,16 +575,16 @@ copies of 1 rule, so the rename keeps 1 copy of each in
 This section shows the numbering rule of section 6 on 1 project, so a reader
 can check the rule against a real folder.
 
-The project `t3-transcriptextraction-job` owns the block `n1000` to `n1099`.
+The project `t3-transcriptextraction-job` owns the block `n1100` to `n1201`.
 Its 5 groups take 5 blocks of 10 numbers:
 
-    .store     n1000   n1000.t3-transcriptextraction-job.[store].go
-    .call      n1020   n1020.t3-transcriptextraction-job.[call].go
-    .answer    n1030   n1030.t3-transcriptextraction-job.[answer].go
-    .run       n1040   n1040.t3-transcriptextraction-job.[run].go
-    .lock      n1060   n1060.t3-transcriptextraction-job.[lock].go
+    .store     n1100   n1100.t3-transcriptextraction-job.[store].go
+    .call      n1110   n1110.t3-transcriptextraction-job.[call].go
+    .answer    n1120   n1120.t3-transcriptextraction-job.[answer].go
+    .run       n1140   n1140.t3-transcriptextraction-job.[run].go
+    .lock      n1130   n1130.t3-transcriptextraction-job.[lock].go
 
-The numbers `n1001` to `n1009`, `n1011` to `n1019`, and the rest of each block
+The numbers `n1101` to `n1009`, `n1011` to `n1019`, and the rest of each block
 stay free, so a later file takes the next free number of its block and no file
 beside it moves.
 
@@ -544,8 +595,8 @@ number is the first 5 characters of the file name.
 9. THE IMPORT CHECK OF THIS DESIGN
 ================================================================================
 
-Each project imports only a strictly lower tier, so the design passes the
-strict form of the rule.
+Every project except the 4 t2 projects named below imports only a strictly
+lower tier.
 
     project                            imports              verdict
     ---------------------------------  -------------------  ---------------
@@ -556,13 +607,30 @@ strict form of the rule.
     t1-transcriptextraction-translate  t0                   pass
     t2-transcriptextraction-summary    t1, t0               pass
     t2-transcriptextraction-relevance  t1, t0               pass
-    t2-transcriptextraction-photo      t1, t0               pass
     t2-transcriptextraction-aggregate  t1, t0               pass
+    t2-transcriptextraction-photo      t1, t0               pass
+    t2-transcriptextraction-idea       t2, t1, t0           pass
     t3-transcriptextraction-job        t0                   pass
     t4-transcriptextraction-chain      t3, t2, t1, t0       pass
     te-transcriptextraction-main       t4, t3, t2, t1, t0   pass
 
-No project imports a project of its own tier, so no same-tier chain exists.
+7 import edges break the strict form of the rule, and all 7 read the shared
+window type or the shared summary prompt of 2 groups that sit in t2:
+
+    file                                       imports
+    -----------------------------------------  ------------------------------
+    t2-...-relevance/window/n0700              t2-...-summary/window
+    t2-...-aggregate/parse/n0801               t2-...-summary/prompt,
+                                               t2-...-summary/window
+    t2-...-aggregate/rollup/n0810              t2-...-summary/prompt,
+                                               t2-...-summary/window
+    t2-...-aggregate/index/n0820               t2-...-summary/window
+
+No cycle exists, because each edge runs from a higher number to a lower one.
+The fix is to move the 2 shared groups to t1, so `window` and `prompt` become
+`t1-transcriptextraction-window.window` and `.prompt`, and the 4 t2 projects
+then read a lower tier. This design does not do that move, because the 2
+groups name a summary concern and the move renumbers 4 projects.
 
 ================================================================================
 10. WHAT THIS DESIGN DOES NOT DECIDE

@@ -6,12 +6,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/paragraph"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/pattern"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/paragraph"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/sentence"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/source"
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
 )
+
 // SplitModeList names the 3 split modes, in the order the tables are written.
 var SplitModeList = []string{"unbroken", "sentence", "paragraph"}
 
@@ -84,7 +85,7 @@ func Run(projectFolderPath string) error {
 
 	for _, splitMode := range SplitModeList {
 		partTable := table.NewTable(PartTableColumnNames)
-		for _, messageRow := range messageTable.DataRows {
+		for _, messageRow := range messageTable.RowList {
 			partTextList := PartTextListOf(messageRow, splitMode)
 			sourceType := source.SourceTypeOf(messageRow)
 			for partIndex, partText := range partTextList {

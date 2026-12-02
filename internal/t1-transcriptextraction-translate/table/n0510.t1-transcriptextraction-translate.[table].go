@@ -47,7 +47,7 @@ func CyrillicMessageRowList(projectFolderPath string) ([]map[string]string, erro
 		return nil, readError
 	}
 	rowList := make([]map[string]string, 0, 256)
-	for _, messageRow := range messageTable.DataRows {
+	for _, messageRow := range messageTable.RowList {
 		if HasCyrillicText(messageRow["text"]) {
 			rowList = append(rowList, messageRow)
 		}
@@ -107,13 +107,13 @@ func BuildTranslationTableList(projectFolderPath string) ([]map[string]string, i
 			englishText = englishOnlyText
 		}
 		translationRowList = append(translationRowList, map[string]string{
-			"message_key":       messageRow["message_key"],
-			"message_id":        messageRow["message_id"],
-			"date":              messageRow["date"],
-			"from":              messageRow["from"],
-			"text_en":           englishText,
-			"source_char_len":   messageRow["char_len"],
-			"english_char_len":  fmt.Sprintf("%d", utf8.RuneCountInString(englishText)),
+			"message_key":      messageRow["message_key"],
+			"message_id":       messageRow["message_id"],
+			"date":             messageRow["date"],
+			"from":             messageRow["from"],
+			"text_en":          englishText,
+			"source_char_len":  messageRow["char_len"],
+			"english_char_len": fmt.Sprintf("%d", utf8.RuneCountInString(englishText)),
 		})
 	}
 	return translationRowList, missingCount, nil
@@ -154,7 +154,7 @@ func EnglishTextByMessage(projectFolderPath string) (map[string]string, error) {
 		return nil, readError
 	}
 	englishTextByMessage := make(map[string]string, translationTable.RowCount())
-	for _, translationRow := range translationTable.DataRows {
+	for _, translationRow := range translationTable.RowList {
 		englishText := translationRow["text_en"]
 		if strings.TrimSpace(englishText) == "" {
 			continue

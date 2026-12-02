@@ -1,0 +1,95 @@
+================================================================================
+DURABLE EXECUTION OF A MODEL STAGE
+================================================================================
+
+INTENT: One command runs a model stage to convergence, and a run that is
+killed resumes at the unit it stopped on. A stage that needs several passes
+must not need an operator to watch it between passes.
+
+1. THE PER-UNIT STATE STORE
+--------------------------------------------------------------------------------
+
+Every unit of a job has 1 answer file and 1 failure file, and the answer file
+is the state:
+
+    model-answer/job/<job>/done/<unit_id>.txt      the answer text
+    model-answer/job/<job>/failed/<unit_id>.txt    why the last try failed
+    model-answer/job/<job>/state.jsonl             one line per finished try
+    model-answer/job/<job>/lock                    the run lock, with the pid
+
+A unit is answered when its done file exists. Nothing else records progress:
+`state.jsonl` is the log a reader reads, and the done file is the fact the
+runner reads. A killed run therefore loses no state, because every fact it
+needs is a file that the previous run wrote before it moved on.
+
+2. THE EXACT-RESUME RULE
+--------------------------------------------------------------------------------
+
+`pendingUnitListOf` lists a unit when its done file does not exist, and
+`run.Run` skips a unit whose done file exists. A run that is killed and
+started again therefore makes no call for an answered unit, and it makes a
+call for every unit that has no answer.
+
+The rule covers the pass, not only the unit. The pass list is derived from
+`data/`, which the rule stages rebuild from the answers on disk, so a killed
+run re-derives the same pass and the same unit ids. A unit id never depends on
+the order in which a pass ran.
+
+3. THE IDEMPOTENCY RULE
+--------------------------------------------------------------------------------
+
+- A prompt file is a function of the answers it reads, so a rebuilt prompt
+  holds the same bytes. Rebuilding a pass overwrites a prompt with the text it
+  already held.
+- `data/windows.csv` takes a row once per `window_id`, so rebuilding a pass
+  adds no duplicate row.
+- An answer is written once, when the call passes the 2 checks of
+  `answer.AnswerErrorOf` and `answer.AnswerWrongnessOf`. A truncated answer is
+  never saved, so a resumed run retries the unit instead of reading a bad
+  answer as done.
+- A state line is appended once per finished try, so `state.jsonl` may hold 2
+  lines for 1 unit and the done file is the answer.
+
+4. THE ONE-COMMAND CONVERGENCE RULE
+--------------------------------------------------------------------------------
+
+`stage.RunJobStage` runs passes until a pass lists no pending unit:
+
+    pass 1: build the prompts of this pass, list the units, run the pending
+            units
+    pass 2: build the prompts of this pass from the new answers, list the
+            units, run the pending units
+    pass n: no unit is pending, so the job is converged and the command returns
+
+The 3 rollup jobs pass `index.Run` as the pass builder, because the rollup
+prompts are built from the summary answers on disk. The 6 jobs whose prompts
+another stage builds pass no builder.
+
+2 guards keep a broken stage from looping forever:
+
+- `JobPassCap` is 8 passes, and the deepest split tree of this app takes 3.
+- A pass whose pending count did not fall returns an error, so a unit that
+  fails every retry stops the command with its id in `failed/` rather than
+  spinning.
+
+5. THE FILES THAT CHANGE
+--------------------------------------------------------------------------------
+
+    file                                            change
+    ----------------------------------------------  ------------------------
+    t4-...-chain/stage/n1210                        `RunJobStage` runs passes
+                                                    to convergence;
+                                                    `pendingUnitListOf` reads
+                                                    the done file;
+                                                    `JobPassCap` is 8
+    t4-...-chain/chainrun/n1220                     the 3 rollup jobs pass
+                                                    `index.Run` as the pass
+                                                    builder; the photo-index
+                                                    stage calls
+                                                    `photoindex.Run`
+    t4-...-chain/stage/n9900                        the fake-model test: 3
+                                                    units over 2 passes, then
+                                                    0 calls on a second run
+
+No file of `t3-transcriptextraction-job` changes: the runner already skips an
+answered unit and already writes the done file before it returns.

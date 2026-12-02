@@ -3,6 +3,7 @@ package refpattern
 import (
 	"regexp"
 )
+
 // WordBoundaryLeft and WordBoundaryRight mark the 2 ends of a whole word.
 //
 // A pattern written as `\b(потому|поэтому|значит)\b` matches inside another

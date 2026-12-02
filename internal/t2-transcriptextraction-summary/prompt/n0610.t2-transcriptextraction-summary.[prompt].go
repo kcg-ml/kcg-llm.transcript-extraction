@@ -12,6 +12,7 @@ import (
 	translatetable "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-translate/table"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-summary/window"
 )
+
 // PromptCharBudget caps one prompt, so a call fits a 32k-token context with
 // room for the answer. One token is about 3 characters of mixed English and
 // Russian.
@@ -50,8 +51,8 @@ content; skip it.
 // referenceListOfMessage returns the references of one message, grouped by
 // message key.
 func referenceListOfMessage(referenceTable *table.Table) map[string][]map[string]string {
-	referenceListByMessage := make(map[string][]map[string]string, len(referenceTable.DataRows))
-	for _, referenceRow := range referenceTable.DataRows {
+	referenceListByMessage := make(map[string][]map[string]string, len(referenceTable.RowList))
+	for _, referenceRow := range referenceTable.RowList {
 		messageKey := referenceRow["message_key"]
 		referenceListByMessage[messageKey] = append(referenceListByMessage[messageKey], referenceRow)
 	}
@@ -68,13 +69,13 @@ var namedReferenceKindSet = map[string]bool{
 // renderMessageBlock returns the prompt block of one message.
 func renderMessageBlock(messageRow map[string]string, referenceRowList []map[string]string,
 	englishTextByMessage map[string]string) string {
-	lineList := []string{fmt.Sprintf("### %s | %s | %s", messageRow["message_key"],
+	blockLineList := []string{fmt.Sprintf("### %s | %s | %s", messageRow["message_key"],
 		messageRow["date"], messageRow["from"])}
 	if messageRow["reply_to_message_id"] != "" {
-		lineList = append(lineList, fmt.Sprintf("(reply to %s)", messageRow["reply_to_message_id"]))
+		blockLineList = append(blockLineList, fmt.Sprintf("(reply to %s)", messageRow["reply_to_message_id"]))
 	}
 	if messageRow["forwarded_from"] != "" {
-		lineList = append(lineList, fmt.Sprintf("(forwarded from %s)", messageRow["forwarded_from"]))
+		blockLineList = append(blockLineList, fmt.Sprintf("(forwarded from %s)", messageRow["forwarded_from"]))
 	}
 	// A Cyrillic message is read through its English text, so the model reads
 	// one language. A message with no translation keeps its own text.
@@ -82,7 +83,7 @@ func renderMessageBlock(messageRow map[string]string, referenceRowList []map[str
 	if englishText, hasEnglish := englishTextByMessage[messageRow["message_key"]]; hasEnglish {
 		messageText = englishText
 	}
-	lineList = append(lineList, messageText)
+	blockLineList = append(blockLineList, messageText)
 	foundList := make([]string, 0, 8)
 	for _, referenceRow := range referenceRowList {
 		if namedReferenceKindSet[referenceRow["ref_kind"]] {
@@ -94,9 +95,9 @@ func renderMessageBlock(messageRow map[string]string, referenceRowList []map[str
 		if len(foundList) > 20 {
 			foundList = foundList[:20]
 		}
-		lineList = append(lineList, fmt.Sprintf("(links found: %s)", strings.Join(foundList, "; ")))
+		blockLineList = append(blockLineList, fmt.Sprintf("(links found: %s)", strings.Join(foundList, "; ")))
 	}
-	return strings.Join(lineList, "\n")
+	return strings.Join(blockLineList, "\n")
 }
 
 // RenderPrompt returns the prompt text of one window.
@@ -168,11 +169,11 @@ func Run(projectFolderPath string) error {
 	}
 
 	windowList := make([]window.Window, 0, 1200)
-	windowList = append(windowList, window.WindowListOfSize(messageTable.DataRows, 10,
+	windowList = append(windowList, window.WindowListOfSize(messageTable.RowList, 10,
 		window.WindowKindOf10Messages)...)
-	windowList = append(windowList, window.WindowListOfSize(messageTable.DataRows, 100,
+	windowList = append(windowList, window.WindowListOfSize(messageTable.RowList, 100,
 		window.WindowKindOf100Messages)...)
-	windowList = append(windowList, window.MonthWindowList(messageTable.DataRows)...)
+	windowList = append(windowList, window.MonthWindowList(messageTable.RowList)...)
 
 	windowTable := table.NewTable(window.WindowTableColumnNames)
 	for _, window := range windowList {

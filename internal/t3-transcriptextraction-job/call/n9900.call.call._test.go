@@ -46,14 +46,14 @@ func TestLateWholeAnswerSurvives(t *testing.T) {
 	settings := jobSettingsForTest()
 	settings.TimeoutSeconds = 200
 	settings.StallSeconds = 90
-	callResult := CallPi(t.TempDir(), "prompt", settings, "")
-	if callResult.IsStall() {
-		t.Fatalf("a late whole answer was killed as a stall: %s", callResult.StderrText)
+	callOutcome := CallPi(t.TempDir(), "prompt", settings, "")
+	if callOutcome.IsStall() {
+		t.Fatalf("a late whole answer was killed as a stall: %s", callOutcome.StderrText)
 	}
-	if callResult.ExitCode != 0 {
-		t.Fatalf("expected exit 0, got %d: %s", callResult.ExitCode, callResult.StderrText)
+	if callOutcome.ExitCode != 0 {
+		t.Fatalf("expected exit 0, got %d: %s", callOutcome.ExitCode, callOutcome.StderrText)
 	}
-	t.Logf("survived: %.1fs, %d chars", callResult.SecondCount, callResult.CharCount)
+	t.Logf("survived: %.1fs, %d chars", callOutcome.SecondCount, callOutcome.CharCount)
 }
 
 // TestTrickleIsKilledAsStall proves a call that writes under the floor rate
@@ -67,20 +67,20 @@ func TestTrickleIsKilledAsStall(t *testing.T) {
 	settings.TimeoutSeconds = 120
 	settings.StallSeconds = 90
 	startedAt := time.Now()
-	callResult := CallPi(t.TempDir(), "prompt", settings, "")
+	callOutcome := CallPi(t.TempDir(), "prompt", settings, "")
 	elapsedSeconds := time.Since(startedAt).Seconds()
-	if !callResult.IsStall() {
+	if !callOutcome.IsStall() {
 		t.Fatalf("expected a stall, got exit=%d stderr=%q",
-			callResult.ExitCode, callResult.StderrText)
+			callOutcome.ExitCode, callOutcome.StderrText)
 	}
-	if callResult.ExitCode != 125 {
-		t.Fatalf("expected exit 125, got %d", callResult.ExitCode)
+	if callOutcome.ExitCode != 125 {
+		t.Fatalf("expected exit 125, got %d", callOutcome.ExitCode)
 	}
 	if elapsedSeconds > 45 {
 		t.Fatalf("expected the kill at the %.0fs grace, took %.0fs",
 			TrickleGraceSeconds, elapsedSeconds)
 	}
-	t.Logf("killed at %.1fs: %s", elapsedSeconds, callResult.StderrText)
+	t.Logf("killed at %.1fs: %s", elapsedSeconds, callOutcome.StderrText)
 }
 
 // TestNoGrowthIsKilledAsStall proves a call whose output stops after it has
@@ -92,12 +92,12 @@ func TestNoGrowthIsKilledAsStall(t *testing.T) {
 	settings := jobSettingsForTest()
 	settings.TimeoutSeconds = 120
 	settings.StallSeconds = 3
-	callResult := CallPi(t.TempDir(), "prompt", settings, "")
-	if !callResult.IsStall() || callResult.ExitCode != 125 {
+	callOutcome := CallPi(t.TempDir(), "prompt", settings, "")
+	if !callOutcome.IsStall() || callOutcome.ExitCode != 125 {
 		t.Fatalf("expected a stall with exit 125, got exit=%d stall=%v",
-			callResult.ExitCode, callResult.IsStall())
+			callOutcome.ExitCode, callOutcome.IsStall())
 	}
-	t.Logf("killed: %s", callResult.StderrText)
+	t.Logf("killed: %s", callOutcome.StderrText)
 }
 
 // TestSilentCallIsKilledAsStall proves a call that never writes is killed at
@@ -111,17 +111,17 @@ func TestSilentCallIsKilledAsStall(t *testing.T) {
 	settings.TimeoutSeconds = 600
 	settings.StallSeconds = 3
 	startedAt := time.Now()
-	callResult := CallPi(t.TempDir(), "prompt", settings, "")
+	callOutcome := CallPi(t.TempDir(), "prompt", settings, "")
 	elapsedSeconds := time.Since(startedAt).Seconds()
-	if !callResult.IsStall() {
+	if !callOutcome.IsStall() {
 		t.Fatalf("a silent call was not killed as a stall: exit=%d %s",
-			callResult.ExitCode, callResult.StderrText)
+			callOutcome.ExitCode, callOutcome.StderrText)
 	}
-	if callResult.ExitCode != 125 {
-		t.Fatalf("expected the stall exit 125, got %d", callResult.ExitCode)
+	if callOutcome.ExitCode != 125 {
+		t.Fatalf("expected the stall exit 125, got %d", callOutcome.ExitCode)
 	}
 	if elapsedSeconds > 6 {
 		t.Fatalf("expected the kill at the 3s stall bound, took %.1fs", elapsedSeconds)
 	}
-	t.Logf("killed at %.1fs: %s", elapsedSeconds, callResult.StderrText)
+	t.Logf("killed at %.1fs: %s", elapsedSeconds, callOutcome.StderrText)
 }

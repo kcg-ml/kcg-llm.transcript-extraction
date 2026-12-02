@@ -3,6 +3,7 @@ package kind
 import (
 	"regexp"
 )
+
 // ReferenceKindList names the 14 kinds of reference the extractor writes.
 var ReferenceKindList = []string{
 	"paper", "talk", "video", "code", "dataset", "model", "method",

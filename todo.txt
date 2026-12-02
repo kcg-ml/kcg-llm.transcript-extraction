@@ -12,6 +12,7 @@
 - DONE 261202 06 M  durable-execution design written   evidence: `design.transcriptextraction-durable-execution.txt` states the 4 rules and the 3 files that change
 - DONE 261202 07 M  one-command convergence with exact resume   evidence: `stage/n9900` fake-model test passes: 3 units over 2 passes, a second run makes 0 calls
 - DONE 261202 08 S  commit, pull request, merge   evidence: `git log --oneline -1` on main prints `ead23c7 Merge pull request #11`
+- DONE 261202 11 S  window prompt takes the English text as an argument, so 0 import edges run to the same or a higher tier   evidence: PR #13 merged; `python3 /tmp/checkimports.py` prints `tier violations: 0`
 - BLOCKED 261202 09 M  photo-content job never run: 797 photo answers absent, so the photo rows of the index hold no content   evidence: `model-answer/job/photo-content/done/` holds 0 files; needs `--vision-model` and `--vision-provider` naming a vision model
 - DONE 261202 10 M  summary window and prompt moved to t1-transcriptextraction-window   evidence: PR #12 merged; `go build ./...`, `go vet ./...`, `./build.sh` print build ok; 1 same-tier edge remains (t1-window/prompt -> t1-translate/table) and section 9 of the design states it
 

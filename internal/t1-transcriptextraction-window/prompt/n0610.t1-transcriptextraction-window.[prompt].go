@@ -9,7 +9,6 @@ import (
 	"unicode/utf8"
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
-	translatetable "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-translate/table"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-window/window"
 )
 
@@ -148,7 +147,7 @@ func RenderPrompt(window window.Window, referenceListByMessage map[string][]map[
 }
 
 // Run writes data/windows.csv and one prompt file per window.
-func Run(projectFolderPath string) error {
+func Run(projectFolderPath string, englishTextByMessage map[string]string) error {
 	dataFolderPath := filepath.Join(projectFolderPath, "data")
 	promptFolderPath := filepath.Join(projectFolderPath, "prompts")
 	if createError := os.MkdirAll(promptFolderPath, 0o755); createError != nil {
@@ -163,10 +162,6 @@ func Run(projectFolderPath string) error {
 		return referenceError
 	}
 	referenceListByMessage := referenceListOfMessage(referenceTable)
-	englishTextByMessage, translationError := translatetable.EnglishTextByMessage(projectFolderPath)
-	if translationError != nil {
-		return translationError
-	}
 
 	windowList := make([]window.Window, 0, 1200)
 	windowList = append(windowList, window.WindowListOfSize(messageTable.RowList, 10,

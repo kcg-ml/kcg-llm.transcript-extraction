@@ -18,6 +18,19 @@ import (
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t4-transcriptextraction-chain/stage"
 )
 
+// runWindowPromptStage writes the window prompts.
+//
+// The prompt package reads the reference table and the window list, and the
+// English text arrives as an argument, so the prompt package imports no
+// translate group and the 2 projects stay 1 tier apart.
+func runWindowPromptStage(projectFolderPath string) error {
+	englishTextByMessage, translationError := translatetable.EnglishTextByMessage(projectFolderPath)
+	if translationError != nil {
+		return translationError
+	}
+	return prompt.Run(projectFolderPath, englishTextByMessage)
+}
+
 // RunRules runs the 4 rule stages that make no model call.
 func RunRules(projectFolderPath string) error {
 	ruleStageList := []struct {
@@ -30,7 +43,7 @@ func RunRules(projectFolderPath string) error {
 		{"split", func() error { return part.Run(projectFolderPath) }},
 		{"references", func() error { return collect.Run(projectFolderPath) }},
 		{"translate", func() error { return translatetable.Run(projectFolderPath) }},
-		{"windows", func() error { return prompt.Run(projectFolderPath) }},
+		{"windows", func() error { return runWindowPromptStage(projectFolderPath) }},
 		{"relevance-windows", func() error { return relprompt.Run(projectFolderPath, false) }},
 	}
 	for _, ruleStage := range ruleStageList {
@@ -71,7 +84,7 @@ func Run(settings stage.ChainSettings) error {
 		})
 	}
 	if stageName == "windows" {
-		return stage.RunRuleStage("windows", func() error { return prompt.Run(projectFolderPath) })
+		return stage.RunRuleStage("windows", func() error { return runWindowPromptStage(projectFolderPath) })
 	}
 	if stageName == "relevance-windows" {
 		return stage.RunRuleStage("relevance-windows", func() error {
@@ -118,7 +131,7 @@ func Run(settings stage.ChainSettings) error {
 	// The window prompts carry the English text, so the windows are rendered
 	// again once the translations exist.
 	if runError := stage.RunRuleStage("windows", func() error {
-		return prompt.Run(projectFolderPath)
+		return runWindowPromptStage(projectFolderPath)
 	}); runError != nil {
 		return runError
 	}

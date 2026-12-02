@@ -22,10 +22,10 @@ design. This file states the work, not the rules.
 
 The 3 names of this design, and the form of each:
 
-    project        <tier>-<project>              t2-transcriptextraction-summary
-    group          <tier>-<project>.<group>      t2-transcriptextraction-summary.window
+    project        <tier>-<project>              t1-transcriptextraction-window
+    group          <tier>-<project>.<group>      t1-transcriptextraction-window.window
     file           nNNNN.<tier>-<project>.[<name>].go
-                   n0600.t2-transcriptextraction-summary.[window].go
+                   n0600.t1-transcriptextraction-window.[window].go
 
 The 3 names share 1 prefix, so a reader who sorts the folders sees the
 project, then its groups, then the files of each group.
@@ -37,9 +37,9 @@ nanoGPT design names a group `<tier>-<project>.<group>` and puts its files in
 that folder. This app cannot, so the group becomes a sub-folder of the project
 folder:
 
-    folder   internal/t2-transcriptextraction-summary/window/
+    folder   internal/t1-transcriptextraction-window/window/
     package  window
-    file     n0600.t2-transcriptextraction-summary.[window].go
+    file     n0600.t1-transcriptextraction-window.[window].go
 
 The group name is still `<tier>-<project>.<group>` in this file and in the
 project list, and the folder path states it as 2 path segments. A reader who
@@ -68,9 +68,9 @@ that holds every project it imports, plus 1.
                                            rule extraction over every message
     t1     t1-transcriptextraction-translate the English text of a Cyrillic
                                            message
-    t2     t2-transcriptextraction-summary  the summary windows and their
-                                           prompt
-    t2     t2-transcriptextraction-relevance the relevance windows, the solo
+    t1     t1-transcriptextraction-window  the summary window and the
+                                           prompt of 1 window
+    t2     t2     t2-transcriptextraction-relevance the relevance windows, the solo
                                            vote, and the consensus
     t2     t2-transcriptextraction-photo    the photo table, the photo prompt,
                                            and the photo index
@@ -121,8 +121,8 @@ The file bears no heading and no comment, so the block below is the whole file.
       holds the 14 reference kinds and the rule extraction over every message
     t1-transcriptextraction-translate
       holds the English text of a Cyrillic message, and the table that keeps it
-    t2-transcriptextraction-summary
-      holds the summary windows and the prompt of each window
+    t1-transcriptextraction-window
+      holds the summary window, its 4 kinds, and the prompt of 1 window
     t2-transcriptextraction-relevance
       holds the relevance windows, the solo vote, and the 3-vote consensus
     t2-transcriptextraction-aggregate
@@ -203,9 +203,9 @@ The 2 rules that decide the split:
                                                  imports nothing
     t1-transcriptextraction-translate.table      the translation table and the
                                                  Cyrillic test; imports .prompt
-    t2-transcriptextraction-summary.window       the window, its 4 kinds, and
+    t1-transcriptextraction-window.window       the window, its 4 kinds, and
                                                  its list; imports nothing
-    t2-transcriptextraction-summary.prompt       the prompt of 1 window;
+    t1-transcriptextraction-window.prompt       the prompt of 1 window;
                                                  imports .window
     t2-transcriptextraction-relevance.window     the relevance window and its
                                                  list; imports nothing
@@ -307,9 +307,9 @@ that imports a second file of the same group takes a higher number.
     internal/t1-transcriptextraction-reference/collect/n0430.t1-transcriptextraction-reference.[collect].go        n0110, n0120, n0400, n0410, n0420
     internal/t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go          (nothing)
     internal/t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go            n0120, n0500
-    internal/t2-transcriptextraction-summary/window/n0600.t2-transcriptextraction-summary.[window].go              n0110
-    internal/t2-transcriptextraction-summary/window/n0601.t2-transcriptextraction-summary.[window].go              (nothing)
-    internal/t2-transcriptextraction-summary/prompt/n0610.t2-transcriptextraction-summary.[prompt].go              n0120, n0510, n0600, n0601
+    internal/t1-transcriptextraction-window/window/n0600.t1-transcriptextraction-window.[window].go                n0110
+    internal/t1-transcriptextraction-window/window/n0601.t1-transcriptextraction-window.[window].go                (nothing)
+    internal/t1-transcriptextraction-window/prompt/n0610.t1-transcriptextraction-window.[prompt].go                n0120, n0510, n0600, n0601
     internal/t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go          n0600, n0601
     internal/t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go    n0120, n0510, n0700
     internal/t2-transcriptextraction-relevance/vote/n0720.t2-transcriptextraction-relevance.[vote].go              n0110
@@ -420,7 +420,7 @@ The form of the file name is:
                                                     .collect n0430
     t1-transcriptextraction-translate n0500 to n0599 .prompt n0500,
                                                     .table n0510
-    t2-transcriptextraction-summary  n0600 to n0699  .window n0600,
+    t1-transcriptextraction-window  n0600 to n0699  .window n0600,
                                                     .prompt n0610
     t2-transcriptextraction-relevance n0700 to n0799 .window n0700,
                                                     .relprompt n0710,
@@ -461,14 +461,14 @@ point, and the gap `n1220` to `n1299` stays free for a later subcommand.
 Go requires a package name, and the package name is the group name in
 lowerCamelCase, because a Go package name holds no hyphen:
 
-    folder   internal/t2-transcriptextraction-summary/window/
+    folder   internal/t1-transcriptextraction-window/window/
     package  window
     type     Window
-    file     n0600.t2-transcriptextraction-summary.[window].go
+    file     n0600.t1-transcriptextraction-window.[window].go
 
 The type name is PascalCase, as Go requires. The `<name>` part of the file
 name is the kebab-case form of the group name, so `Window` sits in
-`n0600.t2-transcriptextraction-summary.[window].go`.
+`n0600.t1-transcriptextraction-window.[window].go`.
 
 ================================================================================
 7. THE RENAME: WHAT EACH FILE BECOMES
@@ -498,8 +498,8 @@ block per file.
                                             t1-transcriptextraction-reference/collect/n0430.t1-transcriptextraction-reference.[collect].go
     (new)                                   t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go
                                             t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go
-    internal/summarywindow/summarywindow.go t2-transcriptextraction-summary/window/n0600.t2-transcriptextraction-summary.[window].go
-                                            t2-transcriptextraction-summary/prompt/n0610.t2-transcriptextraction-summary.[prompt].go
+    internal/summarywindow/summarywindow.go t1-transcriptextraction-window/window/n0600.t1-transcriptextraction-window.[window].go
+                                            t1-transcriptextraction-window/prompt/n0610.t1-transcriptextraction-window.[prompt].go
     internal/relevancewindow/relevancewindow.go
                                             t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go
                                             t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go
@@ -534,8 +534,8 @@ block per file.
 
     declaration today                              group it belongs to
     ---------------------------------------------  ------------------------
-    summarywindow.namedReferenceKindSet            t2-transcriptextraction-summary/prompt
-    summarywindow.RenderPrompt                     t2-transcriptextraction-summary/prompt
+    summarywindow.namedReferenceKindSet            t1-transcriptextraction-window/prompt
+    summarywindow.RenderPrompt                     t1-transcriptextraction-window/prompt
     phototable.appendPhotoRowsToIndex              t2-transcriptextraction-aggregate/photoindex
 
 `namedReferenceKindSet` and `RenderPrompt` read the reference rows of 1
@@ -605,7 +605,7 @@ lower tier.
     t1-transcriptextraction-split      t0                   pass
     t1-transcriptextraction-reference  t0                   pass
     t1-transcriptextraction-translate  t0                   pass
-    t2-transcriptextraction-summary    t1, t0               pass
+    t1-transcriptextraction-window    t1, t0               pass
     t2-transcriptextraction-relevance  t1, t0               pass
     t2-transcriptextraction-aggregate  t1, t0               pass
     t2-transcriptextraction-photo      t1, t0               pass
@@ -614,23 +614,41 @@ lower tier.
     t4-transcriptextraction-chain      t3, t2, t1, t0       pass
     te-transcriptextraction-main       t4, t3, t2, t1, t0   pass
 
-7 import edges break the strict form of the rule, and all 7 read the shared
-window type or the shared summary prompt of 2 groups that sit in t2:
+1 import edge runs from a project to a project of its own tier, and no edge
+runs to a higher tier:
 
     file                                       imports
     -----------------------------------------  ------------------------------
-    t2-...-relevance/window/n0700              t2-...-summary/window
-    t2-...-aggregate/parse/n0801               t2-...-summary/prompt,
-                                               t2-...-summary/window
-    t2-...-aggregate/rollup/n0810              t2-...-summary/prompt,
-                                               t2-...-summary/window
-    t2-...-aggregate/index/n0820               t2-...-summary/window
+    t1-...-window/prompt/n0610                 t1-...-translate/table
 
-No cycle exists, because each edge runs from a higher number to a lower one.
-The fix is to move the 2 shared groups to t1, so `window` and `prompt` become
-`t1-transcriptextraction-window.window` and `.prompt`, and the 4 t2 projects
-then read a lower tier. This design does not do that move, because the 2
-groups name a summary concern and the move renumbers 4 projects.
+The summary prompt reads `data/translations.csv`, because a window prompt
+carries the English text of a Cyrillic message. The fix is to pass the
+translation table into `RenderPrompt` from the caller, which sits in
+t4-transcriptextraction-chain and may read both projects. This design does not
+do that change, because it alters 3 call sites and 1 signature.
+
+The summary window and the summary prompt sat in a t2 project before this
+change, so 4 t2 projects read a project of their own tier; both groups now sit
+in `t1-transcriptextraction-window`, and the 4 t2 readers import a lower tier.
+
+The project list of section 3 keeps the block order, so the block of a project
+still rises with its position in that list:
+
+    project                            block   imports
+    ---------------------------------  ------  ---------------
+    t0-transcriptextraction-table      0100    (nothing)
+    t1-transcriptextraction-export     0200    t0
+    t1-transcriptextraction-split      0300    t0
+    t1-transcriptextraction-reference  0400    t0
+    t1-transcriptextraction-translate  0500    t0
+    t1-transcriptextraction-window     0600    t1, t0
+    t2-transcriptextraction-relevance  0700    t1, t0
+    t2-transcriptextraction-aggregate  0800    t1, t0
+    t2-transcriptextraction-photo      0900    t1, t0
+    t2-transcriptextraction-idea       1000    t1, t0
+    t3-transcriptextraction-job        1100    t0
+    t4-transcriptextraction-chain      1200    t3, t2, t1, t0
+    te-transcriptextraction-main       1300    t4, t3, t2, t1, t0
 
 ================================================================================
 10. WHAT THIS DESIGN DOES NOT DECIDE

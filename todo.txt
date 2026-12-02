@@ -4,6 +4,16 @@
 # the evidence. Open lines sit above closed lines.
 
 ## OPEN
+- DONE 261202 01 M  whole-chat rollup split: 153/153 units answered, 0 fail   evidence: `.build/transcriptextraction job --job summary-window-of-whole-chat --status` prints `153/153 100.0% ok=153 fail=0 pending=0`, `failed/` empty
+- DONE 261202 02 M  index rebuilt from the 153 answers   evidence: `data/index.csv` 38245, `index_messages.csv` 10411, `index_terms.csv` 32458, `summary_rollup.csv` 153
+- DONE 261202 03 S  readable ML list   evidence: `ml-list.txt` 8343 lines, PAPERS 359, TALKS 178, CODE 632, METHODS 2612, MODELS 535, CONCEPTS 3659
+- DONE 261202 04 M  naming audit   evidence: `note.261202-naming-audit.txt` lists 7 kinds of defect with a file and a line each
+- DONE 261202 05 M  renames, renumber, gofmt applied   evidence: `gofmt -l internal cmd` prints nothing, `go vet ./...` exits 0, `./build.sh` prints `build ok`, defect scanner prints 0
+- DONE 261202 06 M  durable-execution design written   evidence: `design.transcriptextraction-durable-execution.txt` states the 4 rules and the 3 files that change
+- DONE 261202 07 M  one-command convergence with exact resume   evidence: `stage/n9900` fake-model test passes: 3 units over 2 passes, a second run makes 0 calls
+- DONE 261202 08 S  commit, pull request, merge   evidence: `git log --oneline -1` on main prints `ead23c7 Merge pull request #11`
+- BLOCKED 261202 09 M  photo-content job never run: 797 photo answers absent, so the photo rows of the index hold no content   evidence: `model-answer/job/photo-content/done/` holds 0 files; needs `--vision-model` and `--vision-provider` naming a vision model
+- BLOCKED 261202 10 M  7 same-tier imports stay in t2 (relevance, aggregate read summary window and prompt)   evidence: `design.transcriptextraction-lexicographic-decomposition.txt` section 9 names the 4 files; the fix moves the 2 shared groups to t1
 
 - BLOCKED 261126 01 M  3 whole-chat units exceed the model output limit   evidence: `summary-window-of-whole-chat` ends 116/119; the 3 failures are the 3 largest prompts (181224, 243049, 295405 chars) and all 3 stop at ~141000 answer chars with `Response was truncated: the model reached its output token limit`; the largest SUCCESSFUL prompt is 82945 chars, so the ceiling sits between 83k and 181k prompt chars. Needs a decision: split each oversized prompt into 2 sub-prompts, or accept 116/119. Recorded in `261126.errors.txt`.
 

@@ -3,7 +3,7 @@ package window
 import (
 	"fmt"
 
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-summary/window"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-window/window"
 )
 
 // WindowSize is the message count of one relevance window.

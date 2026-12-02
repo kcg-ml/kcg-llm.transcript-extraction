@@ -10,7 +10,7 @@ import (
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
 	translatetable "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-translate/table"
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-summary/window"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-window/window"
 )
 
 // PromptCharBudget caps one prompt, so a call fits a 32k-token context with

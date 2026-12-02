@@ -3,7 +3,7 @@ package ideaprompt
 import (
 	"testing"
 
-	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-summary/window"
+	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-window/window"
 )
 
 // TestWindowKindOf10MessagesMatchesSummary fails when the repeated window kind

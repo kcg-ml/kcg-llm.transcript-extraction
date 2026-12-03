@@ -1,0 +1,129 @@
+RESEARCH DIRECTIONS -- the itemized work list
+
+INTENT: 1 line per step, so a reader checks the list against the repository
+and sees which step is open. The goal has 8 tasks; this file splits them into
+the steps that touch a file or run a command.
+
+
+1. REVISE THE PLAN AND THE WORKFLOW DESIGN
+
+ 1.1  Rewrite design.research-directions-workflow.txt to the 5 reports and the
+      join from 1 entry to its window to the message text.
+      Done when: the file names the 5 report files, the 3 tables it reads, the
+      5 steps, the variant phrase list, and the count rule.
+ 1.2  Add the group row to the group table of
+      design.transcriptextraction-lexicographic-decomposition.txt, and the file
+      row to its file table.
+      Done when: `grep -n "aggregate/directions" design.transcriptextraction-lexicographic-decomposition.txt`
+      prints the group row and the file row.
+
+
+2. PROVE THE INDEX THE REPORTS READ
+
+ 2.1  Print the count of entries per `field` of data/summary_items.csv.
+      Done when: the printed table shows TOPICS, METHODS, EXPERIMENTS,
+      SUGGESTIONS, OPEN, CAUSAL, REASONS, PAPERS with their counts.
+ 2.2  Print the coverage per window level: answers, answers with index rows,
+      answers without index rows.
+      Done when: every level shows 0 answers without an index row, or the
+      reply names the level that does not and why.
+ 2.3  Write both tables into the head of the reply and into todo.txt.
+
+
+3. BUILD THE GROUP THAT RENDERS 1 ENTRY
+
+ 3.1  Create internal/t2-transcriptextraction-aggregate/directions/
+      n0850.t2-transcriptextraction-aggregate.[directions].go.
+      Done when: `go build ./...` exits 0.
+ 3.2  Add ReadReportInputTables, which reads data/summary_items.csv,
+      data/windows.csv, and data/messages.csv.
+ 3.3  Add windowRowByWindowId and messageRowByMessageKey, so a lookup costs 1
+      map read and not 1 scan per entry.
+ 3.4  Add contextTextOfWindow, which renders the messages of 1 window as
+      `<message_key> <from>: <text>`, and for a window of more than 20 messages
+      renders the first 10, a count line, and the last 10.
+ 3.5  Add entryRecordListOfField, which turns the rows of 1 field into records
+      that hold MessageKey, WindowId, EntryText, and ContextText.
+ 3.6  Add a unit test that prints 1 entry of TOPICS with its context, and check
+      the entry text against data/summary_items.csv by hand.
+      Done when: `go test ./internal/t2-transcriptextraction-aggregate/directions/` passes.
+
+
+4. CLASSIFY AND ROUTE EVERY ENTRY
+
+ 4.1  Add variantPhraseList: modify, change, replace, instead of, try, swap,
+      switch to, remove, drop, add, you need to try, you should try, what if we.
+ 4.2  Add matchedVariantPhraseOf(entryText), which returns the phrase and the
+      artifact text that follows it, in lower case comparison and the original
+      case in the output.
+ 4.3  Route 1 entry to 1 report: a SUGGESTIONS entry that matches a variant
+      phrase goes to llm-variants.txt; the rest stay in research-tasks.txt.
+ 4.4  Add causalSplitOf(entryText), which splits `<cause> -> <effect>` and fails
+      when the arrow is missing, so a CAUSAL row never lands without its split.
+ 4.5  Check the routing adds up: SUGGESTIONS = tasks + variants, printed by the
+      stage, and the sum is compared with summary_items.csv.
+
+
+5. WRITE THE 5 REPORTS
+
+ 5.1  reports/research-topics.txt     <- TOPICS, then OPEN as the directions.
+ 5.2  reports/research-tasks.txt      <- EXPERIMENTS, then SUGGESTIONS minus
+                                          the variants.
+ 5.3  reports/llm-variants.txt        <- the SUGGESTIONS the variant rule
+                                          matched, with the matched phrase and
+                                          the artifact.
+ 5.4  reports/papers-to-try.txt       <- data/papers.csv rows whose `said` text
+                                          asks a reader to read, try, or
+                                          reproduce the paper, with arxiv_id or
+                                          doi, title, the sentence, and the
+                                          context.
+ 5.5  reports/causal-reasons.txt      <- CAUSAL as `<cause> -> <effect>`, then
+                                          REASONS.
+ 5.6  Each report opens with a count table: the count the report holds, the
+      count data/summary_items.csv holds for the same field, and the field
+      name. The stage returns an error when the 2 counts differ.
+ 5.7  Run the stage and read 3 entries of each report against the chat.
+      Done when: `ls reports/` shows the 5 files and each head shows a count
+      table with equal numbers.
+
+
+6. WIRE THE COMMAND AND THE CHECKS
+
+ 6.1  Add the `directions` subcommand to cmd/subcommand and cmd/command.
+      Done when: `.build/transcriptextraction directions --help` exits 0.
+ 6.2  Add the `check-reports` subcommand: it reads the 5 reports, extracts
+      every message key, and prints `0 unknown message keys` when each one
+      exists in data/messages.csv, else the count and 5 examples.
+ 6.3  Add both subcommands to the `--help` loop of build.sh.
+      Done when: `./build.sh` prints `build ok` and the CSV line.
+
+
+7. RECORD AND MERGE
+
+ 7.1  Add the 5 reports and the `directions` command to AGENTS.md.
+ 7.2  Write the DONE lines into todo.txt, 1 line per step of this file.
+ 7.3  Commit on dev-261203-research-directions, push, open the pull request,
+      merge with `gh pr merge N --merge`, and confirm `git log --oneline -1`
+      on main shows the merge commit.
+
+
+8. WHAT EACH STEP IS TESTED AGAINST, AND WHY
+
+    step                      tested against                       the failure it prevents
+    ------------------------  -----------------------------------  ------------------------------------
+    3.4 context rendering     data/messages.csv, by hand on 5      an entry shown beside another
+                              random windows                       conversation
+    4.2 variant phrase        a hand-read sample of 20 matched     "modify this" advice hidden
+                              entries, precision printed           inside the task report
+    4.3 routing sum           SUGGESTIONS of summary_items.csv     an entry counted twice or lost
+    4.4 causal split          the arrow count of the CAUSAL        a cause list with no effect
+                              field                                beside it
+    5.4 papers filter         data/papers.csv, 351 rows            all papers listed as "to try"
+    5.6 count table           data/summary_items.csv per field     a silent drop or an invented entry
+    6.2 message key check     data/messages.csv                    a fabricated message id
+    5.7 idempotence           2 runs, sha256 of the 5 reports      a report that changes with no
+                                                                   data change
+    6.3 build                 ./build.sh, every --help exit 0      a command a reader cannot run
+    all code                  go test ./...                        a regression in the join or the
+                                                                   classifier
+    7.1 docs                  AGENTS.md and the design group table  a stage a reader cannot find

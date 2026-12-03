@@ -39,6 +39,8 @@ func main() {
 		"idea-concept":        subcommand.RunIdeaConcept,
 		"aggregate":           subcommand.RunAggregate,
 		"ml-list":             subcommand.RunMlList,
+		"directions":          subcommand.RunDirections,
+		"check-reports":       subcommand.RunCheckReports,
 		"job":                 subcommand.RunJob,
 		"pipeline":            subcommand.RunPipeline,
 	}

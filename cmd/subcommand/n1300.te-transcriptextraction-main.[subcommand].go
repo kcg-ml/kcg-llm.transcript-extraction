@@ -11,6 +11,7 @@ import (
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-split/part"
 	translatetable "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-translate/table"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t1-transcriptextraction-window/prompt"
+	directions "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-aggregate/directions"
 	aggregateindex "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-aggregate/index"
 	mllist "github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-aggregate/mllist"
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t2-transcriptextraction-aggregate/photoindex"
@@ -196,6 +197,22 @@ func RunMlList(projectFolderPath string, argumentList []string) error {
 	flagSet := flag.NewFlagSet("ml-list", flag.ExitOnError)
 	flagSet.Parse(argumentList)
 	return mllist.Run(projectFolderPath)
+}
+
+// RunDirections writes the 5 reports under reports/, which carry the research
+// topics, tasks, variants, papers to try, and causal reasons of the chat.
+func RunDirections(projectFolderPath string, argumentList []string) error {
+	flagSet := flag.NewFlagSet("directions", flag.ExitOnError)
+	flagSet.Parse(argumentList)
+	return directions.Run(projectFolderPath)
+}
+
+// RunCheckReports checks that every message key a report prints exists in
+// data/messages.csv.
+func RunCheckReports(projectFolderPath string, argumentList []string) error {
+	flagSet := flag.NewFlagSet("check-reports", flag.ExitOnError)
+	flagSet.Parse(argumentList)
+	return directions.CheckMessageKeys(projectFolderPath)
 }
 
 // AddJobFlags adds the flags every job shares to a flag set.

@@ -1,0 +1,95 @@
+RESEARCH DIRECTIONS WORKFLOW -- how research-directions.txt is built
+
+INTENT: The chat carries research topics, directions, methods, planned
+experiments, and variants ("modify this", "you need to try that"). A reader
+needs each one with the conversation that produced it, so this file states the
+5 steps that turn the answered windows into that report.
+
+
+1. WHAT THE STAGE READS
+
+    table                          holds
+    -----------------------------  ------------------------------------------
+    data/summary_items.csv         window_id, window_kind, month, field,
+                                   item_index, item, item_head
+    data/windows.csv               window_id, first_message_key,
+                                   last_message_key, message_count
+    data/messages.csv              message_key, date, from, text
+
+    summary_items.csv holds 1 row per entry of 1 field of 1 answered window.
+    The field names the kind: TOPICS, METHODS, EXPERIMENTS, RESULTS, REASONS,
+    CAUSAL, CLAIMS, OPEN, SUGGESTIONS, QUOTES, PAPERS, TALKS, CODE, MODELS.
+
+    The row carries the entry text but no message text, so the context of an
+    entry is reachable only through its window. That join is step 3.
+
+
+2. THE 5 STEPS
+
+    step  the stage does                                    writes
+    ----  -------------------------------------------------  ----------------
+    1     read summary_items.csv, windows.csv, messages.csv  (nothing)
+    2     keep the rows of the 6 kinds the report lists      (nothing)
+    3     join a row to its window, then to the messages of   (nothing)
+          that window, and render the message text
+    4     classify each entry as VARIANTS or as its own       (nothing)
+          field, by the change verb its text carries
+    5     write the file, then the count table of step 5a     research-
+                                                             directions.txt
+
+    5a    the count table states, for each kind, the count the file holds and
+          the count summary_items.csv holds. The 2 numbers must be equal; the
+          stage fails when they differ, so a dropped or invented entry cannot
+          reach the file.
+
+
+3. WHAT 1 ENTRY LOOKS LIKE
+
+    -- METHODS  entry 000412 --
+    message_key: 812345-260301
+    window_id:   summary-window-of-10-messages-00876
+    entry:       muon at 0.02 with a warmup of 100 steps
+    context:
+      812343-260301 Synth: what learning rate did you use for muon
+      812344-260301 Vlad [russia][ml]: 0.02, warmup 100
+      812345-260301 Vlad [russia][ml]: muon at 0.02 with a warmup of 100 steps
+
+    The context block prints the messages of the window in chat order, each as
+    <message_key> <from>: <text>. The window holds 10 messages, so the reader
+    reads the sentence and the exchange around it in one place.
+
+    A window of 100 messages prints its first and last 10 messages and the
+    count between them, because 100 messages do not fit beside 1 entry.
+
+
+4. THE VARIANT RULE
+
+    An entry is a variant when its text names a change to an artifact that
+    already exists. The stage tests the entry text against 1 list of change
+    verbs and phrases, in lower case:
+
+        modify, change, replace, instead of, try, swap, switch to,
+        remove, drop, add, use ... instead, you need to try,
+        you should try, what if we
+
+    The entry keeps the phrase it matched, so a reader sees why the stage
+    called it a variant:
+
+        matched: instead of
+        entry:   use 8 heads instead of 12 in the second block
+
+    A variant is listed under VARIANTS and not under SUGGESTIONS, so the 2
+    counts of step 5a are: SUGGESTIONS holds the suggestions the variant rule
+    did not match, and VARIANTS holds the ones it did. The file states both
+    counts, and their sum equals the SUGGESTIONS count of summary_items.csv.
+
+
+5. WHAT THE STAGE NEVER DOES
+
+    It makes no model call. Every entry comes from an answered window, so a
+    second run over the same data writes the same file.
+    It invents no entry: an entry text is copied from summary_items.csv and a
+    message text is copied from messages.csv.
+    It drops no entry: a row whose window has no row in windows.csv is written
+    with the reason, and the stage fails on it, because a silent drop is the
+    defect this stage exists to prevent.

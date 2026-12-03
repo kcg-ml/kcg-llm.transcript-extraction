@@ -305,8 +305,8 @@ func messageIndexOfKey(messageKey string, windowMessageRowList []map[string]stri
 // quoteTextOf collapses the whitespace of a message and cuts it at the cap.
 func quoteTextOf(messageText string, charCap int) string {
 	quoteText := strings.Join(strings.Fields(messageText), " ")
-	if len(quoteText) > charCap {
-		quoteText = quoteText[:charCap] + " ..."
+	if cutText, cutFound := cutRuneSafeOf(quoteText, charCap); cutFound {
+		quoteText = cutText + " ..."
 	}
 	return quoteText
 }

@@ -14,6 +14,10 @@ func TestMatchedVariantPhraseOf(t *testing.T) {
 		{"use 8 heads instead of 12 in the second block", "instead of"},
 		{"You need to try muon at 0.02", "you need to try"},
 		{"write the summary of the month", ""},
+		{"use 8 heads rather than 12", "rather than"},
+		{"give it a try", ""},
+		{"tokenizer choice -> result can change a lot", ""},
+		{"why X instead of Y", ""},
 	}
 	for _, caseRecord := range caseRecordList {
 		gotPhrase := matchedVariantPhraseOf(caseRecord.entryText)
@@ -157,7 +161,6 @@ func TestArtifactTextOf(t *testing.T) {
 		{"use 8 heads instead of 12 in the second block", "instead of", "8 heads"},
 		{"modify the tokenizer vocabulary to 32k", "modify", "the tokenizer vocabulary to 32k"},
 		{"give it a try | none", "try", noArtifactText},
-		{"tokenizer choice -> result can change a lot", "change", noArtifactText},
 		{"why X instead of Y", "instead of", noArtifactText},
 	}
 	for _, caseRecord := range caseRecordList {

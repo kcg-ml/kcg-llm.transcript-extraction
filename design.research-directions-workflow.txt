@@ -127,8 +127,14 @@ research-items`, and `transcriptextraction check-reports`.
     already exists. The stage tests the entry text against 1 list of phrases
     with a word boundary on each side:
 
-        instead of, you need to try, you should try, what if we, modify,
-        change, replace, swap, switch to, remove, drop, try
+        instead of, rather than, in place of, you need to try, you should try,
+        what if we, modify, change, replace, swap, switch to, remove, drop, try
+
+    An entry that holds `->` states what follows from what, and an entry that
+    opens with a question word asks about an artifact, so neither names a
+    change. A phrase whose artifact the stage cannot name marks no variant,
+    because a block that states no artifact would contradict its own label.
+    `give it a try` and `why X instead of Y` are therefore no variants.
 
     The entry keeps the phrase it matched and the artifact it names, so a
     reader sees why the stage called it a variant:
@@ -137,11 +143,13 @@ research-items`, and `transcriptextraction check-reports`.
         artifact: 8 heads
         entry:    use 8 heads instead of 12 in the second block
 
-    The artifact sits before `instead of`, `replace`, `swap`, and `switch to`,
-    because the phrase names the alternative, and after the other phrases. An
-    artifact that is a pronoun, a filler word (`a lot`, `none`, `etc`), or a
-    question (`why X`) names nothing, so the block states
-    `(the entry names no artifact)` instead.
+    The artifact sits before `instead of`, `rather than`, and `in place of`,
+    because the phrase names the alternative, and after the other phrases. The
+    artifact of `replace X with Y` is `X`, so the stage takes the first side and
+    falls back to the other side when the first names nothing. An artifact that
+    is a pronoun, a filler word (`a lot`, `none`, `etc`), or a question
+    (`why X`) names nothing, so no block states one: the stage marks no variant
+    instead.
 
     The stage scans 14 fields in this order: suggestions, methods, experiments,
     causal, reasons, claims, code, results, open, topics, papers, models, talks,
@@ -176,11 +184,17 @@ research-items`, and `transcriptextraction check-reports`.
     phrase as well.
 
     The ask sentence comes from a message that carries the entry first, then
-    from the rest of the window. A long title needs 2 content words in the
-    sentence, so `look at your results` never asks for a paper whose title
-    holds `your`. A row with no ask phrase, or with no sentence the stage can
-    attribute, keeps `kind: mention only` and states which of the 2 it is, so a
-    reader never sees a `try` row without the sentence and the key behind it.
+    from the rest of the window. The sentence must name the paper: a known title
+    needs 2 of its content words, or all of them when the title holds 2, and an
+    unknown title needs a word that names a written work or a code base. A
+    question (`did you read papers on X`), a report of a past action (`I also
+    ran the first simple experiment to reproduce ...`), a tool call or a pasted
+    block, and a `try` with a pronoun (`try it on baselines`) name no paper to
+    try, so the stage drops all 4. The ask phrase must sit within the first 150
+    runes of the sentence, because a directive puts its verb near the start. A
+    row with no ask phrase, or with no sentence the stage can attribute, keeps
+    `kind: mention only` and states which of the 2 it is, so a reader never sees
+    a `try` row without the sentence and the key behind it.
 
     The identifier comes from data/papers.csv, matched on the arXiv id of the
     entry text or on the normalized title, and otherwise from the 1 message

@@ -122,6 +122,14 @@ func matchedPaperAskPhraseOf(entryText string) string {
 	return ""
 }
 
+// paperHeaderNoteText states how a reader reads the papers report, including
+// the 2 gaps the chat itself leaves.
+const paperHeaderNoteText = `A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
+reader to read, try, or reproduce; the rest are papers the chat mentions and
+asks no action on. A paper whose window names no title, or no arXiv id and no
+DOI, states that, because the chat names none: data/papers.csv holds no title
+for 187 of its 350 rows.`
+
 // ReportInputTables holds the tables the stage reads.
 type ReportInputTables struct {
 	SummaryItemRowList []map[string]string
@@ -217,7 +225,7 @@ func Run(projectFolderPath string) error {
 	}
 
 	writeError := writeReportFile(projectFolderPath, ReportTopicFileName,
-		"the research topics and the directions the chat leaves open",
+		"the research topics and the directions the chat leaves open", "",
 		[]ReportSectionRecord{
 			{SectionTitle: "TOPICS", FieldName: "topics",
 				EntryRecordList: entryRecordListByFieldName["topics"],
@@ -253,7 +261,7 @@ func Run(projectFolderPath string) error {
 		experimentRecordList = append(experimentRecordList, entryRecord)
 	}
 	writeError = writeReportFile(projectFolderPath, ReportTaskFileName,
-		"every planned experiment and every proposed task, with its window",
+		"every planned experiment and every proposed task, with its window", "",
 		[]ReportSectionRecord{
 			{SectionTitle: "EXPERIMENTS", FieldName: "experiments",
 				EntryRecordList: experimentRecordList,
@@ -267,7 +275,7 @@ func Run(projectFolderPath string) error {
 	}
 
 	writeError = writeReportFile(projectFolderPath, ReportVariantFileName,
-		"every entry of every field, marked with whether it names a change",
+		"every entry of every field, marked with whether it names a change", "",
 		buildVariantSectionRecordList(entryRecordListByFieldName, summaryFieldCount))
 	if writeError != nil {
 		return writeError
@@ -277,6 +285,7 @@ func Run(projectFolderPath string) error {
 		messageIndexByKey, messageWordSetByKey, entryRecordListByFieldName["papers"])
 	writeError = writeReportFile(projectFolderPath, ReportPaperFileName,
 		"every paper the chat names, marked with whether it asks a reader to try it",
+		paperHeaderNoteText,
 		[]ReportSectionRecord{
 			{SectionTitle: "PAPERS", FieldName: "papers", EntryRecordList: paperRecordList,
 				SourceCount: summaryFieldCount["papers"]},
@@ -287,7 +296,7 @@ func Run(projectFolderPath string) error {
 
 	causalRecordList := entryRecordListByFieldName["causal"]
 	writeError = writeReportFile(projectFolderPath, ReportCausalFileName,
-		"the causal pairs and the reasons a speaker gives",
+		"the causal pairs and the reasons a speaker gives", "",
 		[]ReportSectionRecord{
 			{SectionTitle: "CAUSAL", FieldName: "causal", EntryRecordList: causalRecordList,
 				SourceCount: summaryFieldCount["causal"]},
@@ -779,6 +788,9 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			titleText = paperTitleFromNoteOf(noteText)
 		}
 		if paperTitleIsEmptyOf(titleText) {
+			titleText = quotedPaperTitleOf(noteText + " " + entryText)
+		}
+		if paperTitleIsEmptyOf(titleText) {
 			titleText = tableTitleText
 		}
 		if paperTitleIsEmptyOf(titleText) {
@@ -877,6 +889,33 @@ func paperTitleFromNoteOf(noteText string) string {
 		}
 	}
 	return titleText
+}
+
+// quotedPaperTitlePattern matches a quoted phrase of 3 words or more, which is
+// how the chat names a paper whose title it does not spell out.
+var quotedPaperTitlePattern = regexp.MustCompile(`"([^"]{12,120})"`)
+
+// quotedPaperTitleOf returns the quoted phrase a message uses to name a paper,
+// as in `the "evolutionary strategies at scale paper"`.
+func quotedPaperTitleOf(noteText string) string {
+	for _, quoteMatch := range quotedPaperTitlePattern.FindAllStringSubmatch(noteText, -1) {
+		quoteText := strings.TrimSpace(quoteMatch[1])
+		if len(strings.Fields(quoteText)) < 3 {
+			continue
+		}
+		firstWord := strings.ToLower(strings.Fields(quoteText)[0])
+		for _, stopWord := range []string{"we", "i", "you", "it", "this", "that", "they",
+			"he", "she", "the", "a", "an", "is", "are", "was", "do", "does", "did"} {
+			if firstWord == stopWord {
+				quoteText = ""
+				break
+			}
+		}
+		if quoteText != "" {
+			return quoteText
+		}
+	}
+	return ""
 }
 
 // paperTitleIsEmptyOf reports whether a title text holds no letter, which means
@@ -1071,7 +1110,7 @@ func normalizeTitleTextOf(titleText string) string {
 // data/summary_items.csv holds for the same field, and the 2 numbers are equal;
 // the stage returns an error, and writes no file, when they differ.
 func writeReportFile(projectFolderPath string, reportFileName string, reportSubject string,
-	sectionRecordList []ReportSectionRecord) error {
+	headerNoteText string, sectionRecordList []ReportSectionRecord) error {
 	textBuilder := &strings.Builder{}
 	fmt.Fprintf(textBuilder, "%s -- %s\n", reportFileName, reportSubject)
 	fmt.Fprintf(textBuilder, "source: data/summary_items.csv, data/windows.csv, data/messages.csv, data/papers.csv\n")
@@ -1084,6 +1123,10 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 	fmt.Fprintf(textBuilder, "content words, `weak 1` is 1 word, and `window` is the first message of the\n")
 	fmt.Fprintf(textBuilder, "window when no message shares a word. A multi-part entry prints 1 carrier\n")
 	fmt.Fprintf(textBuilder, "per part, so a list of 6 topics prints the 6 messages that carry them.\n")
+
+	if headerNoteText != "" {
+		fmt.Fprintf(textBuilder, "\n%s\n", headerNoteText)
+	}
 
 	fmt.Fprintf(textBuilder, "\n== COUNTS ==\n")
 	fmt.Fprintf(textBuilder, "   %-52s %8s %8s  %s\n", "section", "in file", "in source",

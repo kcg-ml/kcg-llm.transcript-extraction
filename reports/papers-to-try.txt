@@ -11,6 +11,12 @@ content words, `weak 1` is 1 word, and `window` is the first message of the
 window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
+A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
+reader to read, try, or reproduce; the rest are papers the chat mentions and
+asks no action on. A paper whose window names no title, or no arXiv id and no
+DOI, states that, because the chat names none: data/papers.csv holds no title
+for 187 of its 350 rows.
+
 == COUNTS ==
    section                                               in file in source  field counted
    PAPERS                                                    799      799  papers (equal)
@@ -4896,7 +4902,7 @@ message_key: 807824-260317 (identifier)
 window_id:   summary-window-of-10-messages-00629 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2410.01131
-title:       (the chat names this paper by its identifier only)
+title:       Normalized Transformer with Representation Learning on the Hypersphere
 also named:  6 other window(s) name this paper
 asked by:    nGPT: "Normalized Transformer with Representation Learning on the Hypersphere", proposed a similar normalization method and claimed it produced results
 entry:       2410.01131 | nGPT: "Normalized Transformer with Representation Learning on the Hypersphere", proposed a similar normalization method and claimed it produced results
@@ -6515,7 +6521,7 @@ message_key: 816638-260324 (identifier)
 window_id:   summary-window-of-10-messages-00673 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.14360
-title:       (the chat names this paper by its identifier only)
+title:       Long live RNN!
 also named:  3 other window(s) name this paper
 asked by:    M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao, forwarded as "Long live RNN!"
 entry:       2603.14360 | M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao, forwarded as "Long live RNN!"
@@ -6679,7 +6685,7 @@ message_key: 823359-260327 (identifier)
 window_id:   summary-window-of-10-messages-00699 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.14360
-title:       (the chat names this paper by its identifier only)
+title:       Long live RNN!
 also named:  3 other window(s) name this paper
 asked by:    M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling, by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao; forwarded with the slogan "Long live RNN!"
 entry:       2603.14360 | M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling, by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao; forwarded with the slogan "Long live RNN!"
@@ -7466,7 +7472,7 @@ message_key: 885796-260426 (weak 1) carries "cohere\""
 window_id:   summary-window-of-10-messages-00816 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.15953
-title:       (the chat names this paper by its identifier only)
+title:       some european research consortium, cohere
 also named:  4 other window(s) name this paper
 asked by:    Synth posts the arXiv link with no comment; the following messages say "they stole my idea" and name "some european research consortium, cohere"
 entry:       2603.15953 | Synth posts the arXiv link with no comment; the following messages say "they stole my idea" and name "some european research consortium, cohere"
@@ -8597,7 +8603,7 @@ message_key: 1173008-261106 (words 2) carries "Vlad's reply discusses its numeri
 window_id:   summary-window-of-10-messages-01021 (2026-11)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2406.05955
-title:       (the chat names this paper by its identifier only)
+title:       Exploiting activation sparsity ... achieve sufficient sparsity
 also named:  2 other window(s) name this paper
 asked by:    Synth links it, highlighting the phrase "Exploiting activation sparsity ... achieve sufficient sparsity"; Vlad's reply discusses its numerical slingshot mechanism and fp32 threshold
 entry:       2406.05955 | Synth links it, highlighting the phrase "Exploiting activation sparsity ... achieve sufficient sparsity"; Vlad's reply discusses its numerical slingshot mechanism and fp32 threshold
@@ -13527,7 +13533,7 @@ message_key: 798048-260311 (exact) carries "Hinton"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:1610.06258
-title:       (the chat names this paper by its identifier only)
+title:       Using Fast Weights to Attend to the Recent Past
 also named:  12 other window(s) name this paper
 asked by:    And so if you then try to trade your model on the raw token stream from Claude, like you're a Chinese company, you're DeepSeek, and if you have enough tokens from Claude, your model will perform similar to Claude
 ask_key:     798233-260311
@@ -13568,7 +13574,7 @@ message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2011.07831
-title:       (the chat names this paper by its identifier only)
+title:       Learning Associative Inference Using Fast Weight Memory
 asked by:    S is a finite-capacity memory that gets written to and read from:
 ask_key:     798046-260311
 note:        Schlag, Munkhdalai, Schmidhuber (2020) "Learning Associative Inference Using Fast Weight Memory", ICLR 2021 — fast weight memory for associative reasoning tasks
@@ -13608,7 +13614,7 @@ message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2102.11174
-title:       (the chat names this paper by its identifier only)
+title:       Linear Transformers Are Secretly Fast Weight Programmers
 asked by:    READ (retrieve from state):
 ask_key:     798046-260311
 note:        Schlag, Irie, Schmidhuber (2021) "Linear Transformers Are Secretly Fast Weight Programmers", ICML 2021 — THE KEY PAPER, proved linear attention = fast weight programming, state matrix in linear attention IS a fast weight matrix programmed by outer-product updates
@@ -13648,7 +13654,7 @@ message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2106.06295
-title:       (the chat names this paper by its identifier only)
+title:       Going Beyond Linear Transformers with Recurrent Fast Weight Programmers
 asked by:    Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
 ask_key:     798691-260311
 note:        Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", NeurIPS 2021 — extends fast weight programmers beyond simple linear attention with recurrent update rules
@@ -13742,7 +13748,7 @@ message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2210.06184
-title:       (the chat names this paper by its identifier only)
+title:       Images as Weight Matrices
 asked by:    S is a finite-capacity memory that gets written to and read from:
 ask_key:     798046-260311
 note:        Irie, Schmidhuber (2022) "Images as Weight Matrices" — images stored/retrieved as weight matrices in fast weight memory
@@ -13768,7 +13774,7 @@ message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2406.06484
-title:       (the chat names this paper by its identifier only)
+title:       Parallelizing Linear Transformers with the Delta Rule over Sequence Length
 asked by:    READ (retrieve from state):
 ask_key:     798046-260311
 note:        Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) — delta rule for linear attention state updates, parallelizable, direct descendant of fast weight programming
@@ -13794,7 +13800,7 @@ message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2412.06464
-title:       (the chat names this paper by its identifier only)
+title:       Gated Delta Networks: Improving Mamba2 with Delta Rule
 asked by:    Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
 ask_key:     798691-260311
 note:        Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule", ICLR 2025 — adds gating to DeltaNet, the architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers
@@ -13820,7 +13826,7 @@ message_key: 799721-260312 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2503.10566
-title:       (the chat names this paper by its identifier only)
+title:       ASIDE: Architectural Separation of Instructions and Data in Language Models
 also named:  1 other window(s) name this paper
 asked by:    And so if you then try to trade your model on the raw token stream from Claude, like you're a Chinese company, you're DeepSeek, and if you have enough tokens from Claude, your model will perform similar to Claude
 ask_key:     798233-260311
@@ -16310,10 +16316,10 @@ message_key: 816638-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.14360
-title:       (the chat names this paper by its identifier only)
+title:       Long live RNN!
 also named:  3 other window(s) name this paper
-asked by:    I'm still looking into this, but I had the idea to try having this auto-scientist write sparse matrix kernels for a start
-ask_key:     816629-260324
+asked by:    And try to order the weight matrix maybe
+ask_key:     816580-260324
 note:        M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling, by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao, forwarded as "Long live RNN!"
 entry:       2603.14360 | M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling, by Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao, forwarded as "Long live RNN!"
 carrier:     Synth: Long live RNN! M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao Статья: https://arxiv.org/abs/2603.14360 Ревью: https://arxiviq.substack.com/p/m2-rnn-non-linear-rnns-with-matrix Код: https://github.com/open-lm-engine/lm-engine Модель: https://huggingface.co/collections/open-lm-engine/m2rnn # TL;DR ЧТО сделали: Авторы представили Matrix-to-Matrix RNN (M²RNN) — новую архитектуру нелинейных рекуррентных нейросетей. Она расширяет традиционное скрытое состояние из п ...
@@ -16682,11 +16688,9 @@ message_key: 837324-260403 (identifier)
 window_id:   summary-window-of-100-messages-00072 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2604.01178
-title:       (the chat names this paper by its identifier only)
+title:       Screening Is Enough
 also named:  2 other window(s) name this paper
-asked by:    try this too
-ask_key:     838503-260404
-note:        Multiscreen, "Screening Is Enough": absolute query-key relevance via threshold screening, ~40% fewer parameters than Transformer baseline, up to 3.2x lower inference latency at 100K context
+asked by:    Multiscreen, "Screening Is Enough": absolute query-key relevance via threshold screening, ~40% fewer parameters than Transformer baseline, up to 3.2x lower inference latency at 100K context
 entry:       arxiv:2604.01178 | Multiscreen, "Screening Is Enough": absolute query-key relevance via threshold screening, ~40% fewer parameters than Transformer baseline, up to 3.2x lower inference latency at 100K context
 carrier:     Synth: add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggre ...
 context:
@@ -17004,7 +17008,7 @@ message_key: 855440-260411 (words 4) carries "Synth names it as the \"evolutiona
 window_id:   summary-window-of-100-messages-00076 (2026-04)
 kind:        try (matched: try)
 identifier:  arXiv:2509.24372
-title:       (the chat names this paper by its identifier only)
+title:       evolutionary strategies at scale paper
 also named:  1 other window(s) name this paper
 asked by:    try evolutionary strategies for grok; and find other metrics like the grok metrics
 ask_key:     855439-260411
@@ -20055,7 +20059,7 @@ message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2106.15013
-title:       (the chat names this paper by its identifier only)
+title:       Small random initialization is akin to spectral learning
 also named:  2 other window(s) name this paper
 asked by:    The paper's exact words: "current LLMs are not capable of genuine logical reasoning; instead, they attempt to replicate the reasoning steps observed in their training data
 ask_key:     843538-260407

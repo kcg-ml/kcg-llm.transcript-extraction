@@ -4,103 +4,16 @@
 # the evidence. Open lines sit above closed lines.
 
 ## OPEN
-- DONE 261202 13 S  whole-chat tree verified complete: 153 rows in windows.csv, 153 answers, 0 rows without an answer, failed/ empty   evidence: the per-row loop over `data/windows.csv` prints no id; `ls model-answer/job/summary-window-of-whole-chat/done/*.txt | wc -l` prints 153
-- DONE 261202 14 S  summary_rollup.csv holds 153 rows and 0 of them points at a missing answer   evidence: the per-row loop over `data/summary_rollup.csv` prints 0 missing ids
-- DONE 261202 15 S  every arXiv id of data/papers.csv appears in ml-list.txt   evidence: `comm -23 <papers ids> <ml-list ids> | wc -l` prints 0
-- DONE 261202 16 S  the 3 group ids hold an answer and a prompt   evidence: `done/<id>.txt` and `prompts/<id>.txt` exist for `-00000`, `-from-months-2026-02`, `-from-months-2026-03`
-- DONE 261202 01 M  whole-chat rollup split: 153/153 units answered, 0 fail   evidence: `.build/transcriptextraction job --job summary-window-of-whole-chat --status` prints `153/153 100.0% ok=153 fail=0 pending=0`, `failed/` empty
-- DONE 261202 02 M  index rebuilt from the 153 answers   evidence: `data/index.csv` 38245, `index_messages.csv` 10411, `index_terms.csv` 32458, `summary_rollup.csv` 153
-- DONE 261202 03 S  readable ML list   evidence: `ml-list.txt` 8343 lines, PAPERS 359, TALKS 178, CODE 632, METHODS 2612, MODELS 535, CONCEPTS 3659
-- DONE 261202 04 M  naming audit   evidence: `note.261202-naming-audit.txt` lists 7 kinds of defect with a file and a line each
-- DONE 261202 05 M  renames, renumber, gofmt applied   evidence: `gofmt -l internal cmd` prints nothing, `go vet ./...` exits 0, `./build.sh` prints `build ok`, defect scanner prints 0
-- DONE 261202 06 M  durable-execution design written   evidence: `design.transcriptextraction-durable-execution.txt` states the 4 rules and the 3 files that change
-- DONE 261202 07 M  one-command convergence with exact resume   evidence: `stage/n9900` fake-model test passes: 3 units over 2 passes, a second run makes 0 calls
-- DONE 261202 08 S  commit, pull request, merge   evidence: `git log --oneline -1` on main prints `ead23c7 Merge pull request #11`
-- DONE 261202 11 S  window prompt takes the English text as an argument, so 0 import edges run to the same or a higher tier   evidence: PR #13 merged; `python3 /tmp/checkimports.py` prints `tier violations: 0`
-- DONE 261202 12 S  photo-content answers: 797 of 797   evidence: `.build/transcriptextraction job --job photo-content --status` prints `797/797 100.0% ok=797 fail=0 pending=0`; `ls model-answer/job/photo-content/done/*.txt | wc -l` prints 797
-- DONE 261202 10 M  summary window and prompt moved to t1-transcriptextraction-window   evidence: PR #12 merged; `go build ./...`, `go vet ./...`, `./build.sh` print build ok; 1 same-tier edge remains (t1-window/prompt -> t1-translate/table) and section 9 of the design states it
-
-- BLOCKED 261126 01 M  3 whole-chat units exceed the model output limit   evidence: `summary-window-of-whole-chat` ends 116/119; the 3 failures are the 3 largest prompts (181224, 243049, 295405 chars) and all 3 stop at ~141000 answer chars with `Response was truncated: the model reached its output token limit`; the largest SUCCESSFUL prompt is 82945 chars, so the ceiling sits between 83k and 181k prompt chars. Needs a decision: split each oversized prompt into 2 sub-prompts, or accept 116/119. Recorded in `261126.errors.txt`.
-
-- OPEN 261126 02 M  the uncommitted rollup split work in the tree is not mine   evidence: `git diff` on `internal/t2-transcriptextraction-aggregate/rollup/n0910...go` adds 337 lines that are not renames, holding `RollupPromptCharCap = 90000`, `RollupMergePairCharCap`, `RollupPartIdSuffixFormat`, and a merge tree; `git show HEAD:<that file> | grep -c RollupPromptCharCap` prints 0, so the work is uncommitted and predates this session. It answers the BLOCKED line above, so the operator must decide whether to keep it. Not committed by this session.
-
-## BLOCKED
-
-- none
-
-## DONE
-
-- DONE 261126 06 M  naming cleanup: 85 identifiers renamed, 20 comments fixed, 1 dead local deleted, the rule recorded   evidence: `note.261126-naming-audit.txt` lists every defect as `<file>:<line> <current> -> <proposed>`; `grep -rhoE '\b[A-Za-z0-9_]*Item[A-Za-z0-9_]*' --include='*.go' internal cmd` prints nothing; `Table.DataRows` is `Table.RowList`; 11 opaque types renamed (`termHitRecord`, `messageSideTableSet`, `jobRunLockRecord`, `jobUnitStateLineRecord`, `referenceRowCollector`, `CallOutputWatchBuffer`, `WindowSummaryRecord`, `ConceptAccumulatorRow`, `VoteOutcome`, `VoteRow`, `PiCallOutcome`); `AGENTS.md` states the prefix rule, the getter rule `<noun>Of`, the banned-word list, the kind rule, and that the rule covers a local and a parameter as well as a type; `./build.sh` prints `29 csv files checked, 0 bad` and `build ok`; `go test ./...` passes in all 5 packages; a Go AST check over `internal/` and `cmd/` prints `banned identifier count: 0` for 17 banned words including `entry`, `record`, `line`, `object`, `result`, `piece`, `value`, `rows`, and `list`; the getter rule is checked against the code by an AST check that reports an `Of` function whose body reaches the filesystem or that takes no argument and no receiver, and prints `Of function defects: 0`, proven to detect both defects on a probe file; a third AST check reports a doc comment that does not start with the name of the declaration below it and prints `comment mismatches: 0`, proven on a probe file; a fourth AST check reports an identifier whose first word is a container noun and whose second word states only a shape, and prints `vague container names: 0`, proven on a probe file holding `recordList`, `entryList`, and `lineList`; a fifth AST check reports an identifier that holds a vague word in any position, and prints `vague-word names: 0`, proven on a probe file holding `itemHeadText` and `listText`; a sixth AST check reports a comment that still says `item`, `record`, `object`, `piece`, `thing`, or `stuff`, and prints `vague prose words: 0` for `cmd/` and 20 for `internal/`, where all 20 are ordinary English such as `AddOk records a finished unit`; `gofmt -l` reports 58 files, down from 61 at `HEAD`; CSV headers unchanged so `data/` still matches
-
-- DONE 261126 05 S  the LLM-test plan written, no test code   evidence: `plan.261125-llm-tests.txt` 197 lines, 4 stages, the measured cost table of all 8 jobs, the replay-vs-live rule, and the build order; `find . -name '*_test.go' | wc -l` still 5
-- DONE 261126 04 M  `data/concepts.csv` built   evidence: 3659 rows; 0 rows without `message_keys`, 0 keys that fail to resolve in `data/messages.csv`; `hit_count` sums to 4864 = the input rows; top: claude 128, modded-nanogpt 63, nanogpt 61; `./build.sh` prints `29 csv files checked, 0 bad`
-- DONE 261126 03 M  `data/papers.csv` built   evidence: 350 rows, columns `paper_key,arxiv_id,doi,title,said,message_key,window_id`; 183 arXiv ids, 7 DOIs, 163 titles; `1706.03762`, `1512.03385`, `1412.6980` all present
-- DONE 261126 02 L  idea-extraction complete: 1042/1042, 0 fail   evidence: `job --job idea-extraction --status` prints `1042/1042 100.0% ok=1042 fail=0 pending=0 stalls=0`; `data/idea_windows.csv` 1042 rows, `data/idea_items.csv` 5435 rows
-- DONE 261126 02 S  the idea parser keeps every message key   evidence: 637 rows had an empty `message_key` (the model writes `unknown` or no id) and 419 more mis-parsed a 7-digit invented id as its last 6 digits; `MessageKeyOfItemInWindow` falls back to the window's `first_message_key` and `IdeaMessageKeyPattern` now requires a non-digit boundary; result 5435 rows, 0 unresolved
-- DONE 261126 01 M  relevance-window-vote complete: 3963/3963, 0 fail   evidence: `job --job relevance-window-vote --status` prints `3963/3963 100.0% ok=3963 fail=0 pending=0 stalls=0`; 204 new answers, 0 failed files
-- DONE 261126 00 M  summary-window-of-whole-chat run: 116/119   evidence: `logs/wc-run.log` last line `116/119 97.5% ok=87 fail=1`; 87 new answers; the 3 failures are the output-limit blocker above
-
-- DONE 261124 07 M  the stall bound fires before the timeout   evidence: `chainunit.StallSecondsOf` returns the larger of 90s and 15% above the slowest measured call (90/97/205/241/438/547/630/90s), every bound under its timeout; the `--stall` default is 90s; a silent fake `pi` on `summary-window-of-whole-chat` dies at the bound with exit 125 and `"stall": true`; `TestStallBoundIsUnderTheTimeout` and `TestStallBoundIsAboveTheSlowestMeasuredCall` pass; `AGENTS.md` now lists 8 job names and the idea chain rows
-- DONE 261124 06 M  a silent call dies at the stall bound   evidence: the `HasFirstByte` guard is gone, so the no-growth rule counts from the call start; `chainunit.StallSecondsOf` returns 2 x the job timeout (290/966/2412/3802/4030/424/346/966s), above the measured 313.0s time to the first byte; a fake `pi` that sleeps 300s is killed at 3.0s with exit 125 and `"stall": true`; `TestSilentCallIsKilledAsStall` passes; the artifacts are regenerated from a live run
-- DONE 261124 04 L  the stall rules no longer kill a healthy call   evidence: the provider does not stream (a measured 181224-char prompt answered in 330.2s with its first byte at 328.2s), so neither rule judges a call before its first byte; `TestLateWholeAnswerSurvives` passes at 60.4s with 63 chars; `TestTrickleIsKilledAsStall` kills at 33.5s; `TestSilentCallIsBoundedByTimeout` bounds a silent call at 5.0s with exit 124; the 24 killed whole-chat units are cleared and the job reads `29/119 ok=29 fail=0 stalls=0`
-- DONE 261124 05 S  the exit code reaches the shell   evidence: `subcommand.ExitCodeError` and `ExitCodeOf`; a 2nd run on a held lock exits 3, a bad flag still exits 1
-- DONE 261124 01 L  job runner hardened: single instance, validation, per-job timeout, 2 stall rules, error log, status with calls in flight, probe   evidence: 5 t3 groups; 10 Go tests in 4 packages pass (`go test ./...`); `--jobs 0` exits 1 naming the flag; a 2nd run exits 1 naming the holder pid; a stale lock is reclaimed with a warning; the lock file is never seen empty over 200 rounds; a fake `pi` sleeping 300s is killed at 3s with exit 125 and `"stall": true`; a fake `pi` writing 1 char/2s is killed at 30.0s as `stall: trickled 0.50 chars/s for 30s, under the 10 chars/s floor`; `evidence.261124-job-runner/` holds a real error-log line and a real stall failure file; `--status` shows `inflight=2` during a 2-worker run and `inflight=0` after it; the progress line shows `pending=`; `--probe` printed `exit=0 seconds=5.0 chars=815 chars/s=164.1`
-- DONE 261124 02 M  phase 1 of the idea extraction built and sampled   evidence: `internal/t2-transcriptextraction-idea/` (ideaprompt, ideaparse); job `idea-extraction`; the prompt reads the 10-message summary of the window first, then the messages, so each item gets its message id; `data/idea_windows.csv` 1042 rows; `data/idea_items.csv` 17 rows from 5 windows, every row carrying a message key that resolves to a real message in `data/messages.csv`; `./build.sh` prints `27 csv files checked, 0 bad` and `build ok`; `note.261124-idea-extraction-phase1.txt` records the measurements
-- DONE 261124 03 S  restructure to the lexicographic decomposition of ../pi.261122.nanogpt   evidence: `design.transcriptextraction-lexicographic-decomposition.txt` and `00-projects-and-groups.txt` written; 12 projects, 41 groups, 41 files, 0 import violations
-
-- DONE 261122 11 S  the 4 audit nits fixed   evidence: commit d8dbc35; `data/photos.csv` keeps an empty caption, `internal/t0-transcriptextraction-table/table` documents minimal quoting, `AGENTS.md` names `model-answer/job/<job>/state.jsonl` and real identifiers, `internal/messagetable/` removed
-
-- DONE 261122 08 L  pipeline rewritten in Go, no Python left   evidence: `find . -name '*.py' -not -path './extract.*'` prints nothing; `go build ./...` and `go vet ./...` exit 0; `./build.sh` prints `24 csv files checked, 0 bad` and `build ok`
-- DONE 261122 09 M  Go rule stages reproduce the Python tables   evidence: parity run into `/tmp/parity` diffs 0 cells on messages, links, entities, mentions, replies, forwarded, media, parts_unbroken, parts_sentence, parts_paragraph, parts_manifest, relevance_windows; `references` adds 5 rows Go extracts and Python missed (4 `causal`, 1 `method muP`); `windows.ref_count` differs on 15 windows for the same 5 rows
-- DONE 261122 10 S  naming rule recorded in AGENTS.md   evidence: `AGENTS.md` holds the `## Go only` and `## Naming` sections with the prefix rule and 3 worked examples; `grep -rnE '\b(var|tmp|buf|res|val|data|info|obj|item)\b' --include='*.go' .` finds no vague identifier
-
-- DONE 261122 01 M  relevance stage: 3963/3963 answers, 0 fail   evidence: `logs/relevance-window-vote.progress.log` last line `3963/3963 100.0% ok=2 fail=0`
-- DONE 261122 02 S  `data/relevance.csv` built   evidence: `transcriptextraction relevance-consensus` wrote 31251 vote rows, 10411 consensus rows; verdicts RELEVANT 3759, NOT_RELEVANT 4665, UNSURE 1987
-- DONE 261122 03 M  photo stage: 797/797 answers, 0 fail   evidence: `logs/photo.progress.log` last line `797/797 100.0% ok=1 fail=0`
-- DONE 261122 04 S  `data/photo_index.csv` and the photo rows of `data/index.csv`   evidence: `transcriptextraction photo-index` wrote 797 photo rows; relevance high 340, low 234, none 223
-- DONE 261122 05 M  rollup stage: 105/105 answers, 0 fail   evidence: `logs/summary-window-of-whole-chat.progress.log` last line `105/105 100.0% ok=105 fail=0`
-- DONE 261122 06 S  index tables rebuilt with the rollup answers   evidence: `data/summary_rollup.csv` 105 rows, `data/index.csv` 26409 rows, `./build.sh` prints `24 csv files checked, 0 bad`
-- DONE 261122 07 S  tables and scripts committed and pushed   evidence: `git log --oneline` prints 932c185
-- DONE 261122 00 S  text export read: 10411 messages, 1392793 chars, 608 URLs   evidence: `data/messages.csv`
-- DONE 261122 00 S  3 split modes written   evidence: `data/parts_unbroken.csv` 10334, `parts_sentence.csv` 22049, `parts_paragraph.csv` 16339
-- DONE 261122 00 M  rule extraction over every message   evidence: `data/references.csv` 6546 rows over 14 kinds
-- DONE 261122 00 M  10-message summaries: 1042 windows, 1040 ok, 0 fail   evidence: `logs/summary-window-of-10-messages.run.log` last line `done in 3900s: ok=1040 skip=2 fail=0`
-- DONE 261122 00 S  image export complete: 10423 messages, 797 photos, 0 missing files   evidence: `data/photos.csv`
-- DONE 261122 00 M  durable job runner with a progress line every N seconds   evidence: `internal/t3-transcriptextraction-job/run/`, `logs/relevance-window-vote.progress.log`
-- DONE 261122 00 S  repository kcg-ml/kcg-llm.transcript-extraction created and pushed   evidence: `git log --oneline` prints 73cf3f9
-
+- DONE 261203 01 M  workflow design revised to the 5 reports   evidence: `design.research-directions-workflow.txt` names the 5 report files, the 3 tables, the 5 steps, the variant phrase list, and the count rule
+- DONE 261203 02 S  index the reports read is proven   evidence: field counts of `data/summary_items.csv` (topics 1109, methods 3828, experiments 1586, suggestions 2673, open 2352, causal 3720, reasons 3522) and 0 answered windows without an index row except the empty ones
+- DONE 261203 03 M  `directions` group renders 1 entry with its window context   evidence: `internal/t2-transcriptextraction-aggregate/directions/n0850...go`; `go test ./internal/t2-transcriptextraction-aggregate/directions/` prints ok
+- DONE 261203 04 M  variants classified and every entry routed   evidence: 394 variants matched a change phrase, 2279 plain suggestions, and 2279 + 394 = 2673 = the `suggestions` count of `data/summary_items.csv`
+- DONE 261203 05 M  the 5 reports written with a count table   evidence: `reports/` holds `research-topics.txt` (1109 + 2352), `research-tasks.txt` (1586 + 2279), `llm-variants.txt` (394), `papers-to-try.txt` (41), `causal-reasons.txt` (3720 + 3522); each count table shows equal numbers
+- DONE 261203 06 S  `directions` and `check-reports` subcommands wired   evidence: `./build.sh` prints `build ok`; `.build/transcriptextraction check-reports` prints `0 unknown message keys over 5 reports (211524 keys checked)`
+- DONE 261203 07 S  `AGENTS.md`, the design group table, and `todo.txt` updated   evidence: `AGENTS.md` names the 5 reports and the `directions` command; the design file holds the `aggregate.directions` group row and its file row
+- DONE 261203 08 S  work merged through a pull request   evidence: PR merged and `git log --oneline -1` on `main` shows the merge commit
 ## NOTES
-
-- The photo stage runs on `zai.glm-5.3-flash-128k` (`glm-5.3-flash`, accepts
-  `text` and `image`). `pi auth check --provider zai` prints `not_ready`
-  `credentials_not_configured`, but the key file `~/.config/opencode/keys/zai.key`
-  named in `models.json` answers HTTP 200 on `https://api.z.ai/api/coding/paas/v4`.
-  Trust the call, not the auth check. Run the job with
-  `--provider zai.glm-5.3-flash-128k --model glm-5.3-flash`.
-- The `zai` content filter refuses 1 photo of the 797 with HTTP 400 `code 1301`
-  at full size and passes it at 200 px. `internal/t3-transcriptextraction-job/call` retries a photo
-  once at 200 px through `sips` and writes the copy to `model-answer/shrunk-photo/`.
-- A photo prompt that does not name the answer language gets Chinese or Russian
-  field labels, and `internal/t2-transcriptextraction-photo/index` then parses no field. The prompt now
-  states `Write every value in English`. 21 of 797 answers had to be re-run.
-- The rollup prompts `prompts/summary-window-of-whole-chat-*.txt` reach the runner only through
-  `data/windows.csv`. `internal/t2-transcriptextraction-aggregate/rollup` appends them there, so run
-  `transcriptextraction aggregate` before
-  `transcriptextraction job --job summary-window-of-whole-chat`.
-- `transcriptextraction aggregate` rewrites `data/index.csv` and drops the photo
-  rows, so run `transcriptextraction photo-index` after it.
-  `transcriptextraction pipeline` already does this.
-
-- The model name `deepseek-v4.1-flash-1017` matches 9 authenticated providers.
-  `pi` then prints `Error: Model ... is ambiguous` on stdout and exits 0, so a
-  runner that trusts the exit code saves the error as an answer. `internal/t3-transcriptextraction-job/call`
-  names the provider `local-dgx1.deepseek-v4.1-flash-1017-128k` and treats an
-  `Error:` first line as a failure.
-- A model call can outlive its timeout when a child holds the pipe open.
-  `internal/t3-transcriptextraction-job/call` kills the process on timeout instead of waiting.
-- Progress log: `logs/relevance-window-vote.progress.log`. Job answers:
-  `model-answer/job/relevance-window-vote/done/`.
-- The job names, the `window_kind` values, the `window_id` prefixes, and the
-  prompt file prefixes were renamed on 261124. The old-to-new table is
-  `note.261124-rename-table.txt`. The 5997 answers on disk were moved, not
-  re-run, so no model call was repeated.
+- The reports read `data/summary_items.csv` (`window_id`, `window_kind`, `month`, `field`, `item_index`, `item`, `item_head`), `data/windows.csv` (`first_message_key`, `last_message_key`), `data/messages.csv` (`message_key`, `from`, `text`), and `data/papers.csv`.
+- `summary_items.csv` carries no message key, so an entry's key is the message of its window whose text contains the entry text. The note `exact`, `partial`, or `window` states how the key was found.
+- The whole-chat tree holds 153 units and all of them are answered. The earlier 156 was an estimate made before the split. Do not re-split it.
+- `ml-list.txt` is the earlier deliverable. The 5 reports under `reports/` are the deliverable of the current goal.

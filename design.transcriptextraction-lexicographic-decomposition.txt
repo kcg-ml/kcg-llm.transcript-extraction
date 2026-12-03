@@ -226,6 +226,10 @@ The 2 rules that decide the split:
                                                  .parse, .rollup
     t2-transcriptextraction-aggregate.mllist     the readable ML list; imports
                                                  nothing outside t0
+    t2-transcriptextraction-aggregate.directions the 5 reports a reader opens:
+                                                 topics, tasks, variants,
+                                                 papers, causal; imports
+                                                 nothing outside t0
     t2-transcriptextraction-aggregate.photoindex the photo answer parse and the
                                                  photo rows of the index;
                                                  imports .index
@@ -287,6 +291,74 @@ The number states the position of the file in the import order of its group.
 A file that imports nothing takes the lowest number of its group, and a file
 that imports a second file of the same group takes a higher number.
 
+    file                                                                                                           imports
+    --------------------------------------------------------------------------------------------------------------  ----------
+    internal/t0-transcriptextraction-table/path/n0100.t0-transcriptextraction-table.[path].go                      (nothing)
+    internal/t0-transcriptextraction-table/pattern/n0110.t0-transcriptextraction-table.[pattern].go                (nothing)
+    internal/t0-transcriptextraction-table/table/n0120.t0-transcriptextraction-table.[table].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0200.t1-transcriptextraction-export.[read].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0201.t1-transcriptextraction-export.[read].go                    (nothing)
+    internal/t1-transcriptextraction-export/read/n0202.t1-transcriptextraction-export.[read].go                    n0110
+    internal/t1-transcriptextraction-export/label/n0210.t1-transcriptextraction-export.[label].go                  (nothing)
+    internal/t1-transcriptextraction-export/write/n0220.t1-transcriptextraction-export.[write].go                  n0110, n0120, n0200, n0201, n0202, n0210
+    internal/t1-transcriptextraction-split/paragraph/n0300.t1-transcriptextraction-split.[paragraph].go            (nothing)
+    internal/t1-transcriptextraction-split/source/n0310.t1-transcriptextraction-split.[source].go                  n0110, n0300
+    internal/t1-transcriptextraction-split/sentence/n0320.t1-transcriptextraction-split.[sentence].go              n0300
+    internal/t1-transcriptextraction-split/part/n0330.t1-transcriptextraction-split.[part].go                      n0110, n0120, n0300, n0310, n0320
+    internal/t1-transcriptextraction-reference/kind/n0400.t1-transcriptextraction-reference.[kind].go              (nothing)
+    internal/t1-transcriptextraction-reference/sentence/n0410.t1-transcriptextraction-reference.[sentence].go      n0110
+    internal/t1-transcriptextraction-reference/refpattern/n0420.t1-transcriptextraction-reference.[refpattern].go  (nothing)
+    internal/t1-transcriptextraction-reference/collect/n0430.t1-transcriptextraction-reference.[collect].go        n0110, n0120, n0400, n0410, n0420
+    internal/t1-transcriptextraction-translate/prompt/n0500.t1-transcriptextraction-translate.[prompt].go          (nothing)
+    internal/t1-transcriptextraction-translate/table/n0510.t1-transcriptextraction-translate.[table].go            n0120, n0500
+    internal/t1-transcriptextraction-window/window/n0600.t1-transcriptextraction-window.[window].go                n0110
+    internal/t1-transcriptextraction-window/window/n0601.t1-transcriptextraction-window.[window].go                (nothing)
+    internal/t1-transcriptextraction-window/prompt/n0610.t1-transcriptextraction-window.[prompt].go                n0120, n0600, n0601
+    internal/t2-transcriptextraction-relevance/window/n0700.t2-transcriptextraction-relevance.[window].go          n0600, n0601
+    internal/t2-transcriptextraction-relevance/relprompt/n0710.t2-transcriptextraction-relevance.[relprompt].go    n0120, n0510, n0700
+    internal/t2-transcriptextraction-relevance/vote/n0720.t2-transcriptextraction-relevance.[vote].go              n0110
+    internal/t2-transcriptextraction-relevance/solo/n0730.t2-transcriptextraction-relevance.[solo].go              n0120, n0700, n0720
+    internal/t2-transcriptextraction-relevance/consensus/n0740.t2-transcriptextraction-relevance.[consensus].go    (nothing)
+    internal/t2-transcriptextraction-relevance/consensus/n0741.t2-transcriptextraction-relevance.[consensus].go    n0110, n0120
+    internal/t2-transcriptextraction-aggregate/parse/n0800.t2-transcriptextraction-aggregate.[parse].go            (nothing)
+    internal/t2-transcriptextraction-aggregate/parse/n0801.t2-transcriptextraction-aggregate.[parse].go            n0120, n0600, n0601, n0610
+    internal/t2-transcriptextraction-aggregate/rollup/n0810.t2-transcriptextraction-aggregate.[rollup].go          n0120, n0600, n0601, n0610, n0800, n0801
+    internal/t2-transcriptextraction-aggregate/index/n0820.t2-transcriptextraction-aggregate.[index].go            n0110, n0120, n0600, n0601, n0800, n0801, n0810
+    internal/t2-transcriptextraction-aggregate/mllist/n0830.t2-transcriptextraction-aggregate.[mllist].go          n0120
+    internal/t2-transcriptextraction-aggregate/photoindex/n0840.t2-transcriptextraction-aggregate.[photoindex].go  n0110, n0120, n0820
+    internal/t2-transcriptextraction-aggregate/directions/n0850.t2-transcriptextraction-aggregate.[directions].go  n0120
+    internal/t2-transcriptextraction-photo/photoprompt/n0900.t2-transcriptextraction-photo.[photoprompt].go        (nothing)
+    internal/t2-transcriptextraction-photo/table/n0910.t2-transcriptextraction-photo.[table].go                    (nothing)
+    internal/t2-transcriptextraction-photo/table/n0911.t2-transcriptextraction-photo.[table].go                    n0110, n0120, n0200, n0201, n0202, n0510, n0900
+    internal/t2-transcriptextraction-idea/ideaprompt/n1000.t2-transcriptextraction-idea.[ideaprompt].go            (nothing)
+    internal/t2-transcriptextraction-idea/ideaprompt/n1001.t2-transcriptextraction-idea.[ideaprompt].go            n0120, n0510
+    internal/t2-transcriptextraction-idea/ideaparse/n1010.t2-transcriptextraction-idea.[ideaparse].go              n0110, n0120, n1000, n1001
+    internal/t2-transcriptextraction-idea/ideapaper/n1020.t2-transcriptextraction-idea.[ideapaper].go              n0110, n0120
+    internal/t2-transcriptextraction-idea/ideaconcept/n1030.t2-transcriptextraction-idea.[ideaconcept].go          n0110, n0120
+    internal/t3-transcriptextraction-job/store/n1100.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1101.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1102.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1103.t3-transcriptextraction-job.[store].go                        n0110
+    internal/t3-transcriptextraction-job/store/n1104.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/store/n1105.t3-transcriptextraction-job.[store].go                        (nothing)
+    internal/t3-transcriptextraction-job/call/n1110.t3-transcriptextraction-job.[call].go                          n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/call/n1111.t3-transcriptextraction-job.[call].go                          (nothing)
+    internal/t3-transcriptextraction-job/call/n1112.t3-transcriptextraction-job.[call].go                          (nothing)
+    internal/t3-transcriptextraction-job/answer/n1120.t3-transcriptextraction-job.[answer].go                      n0110
+    internal/t3-transcriptextraction-job/lock/n1130.t3-transcriptextraction-job.[lock].go                          (nothing)
+    internal/t3-transcriptextraction-job/lock/n1131.t3-transcriptextraction-job.[lock].go                          (nothing)
+    internal/t3-transcriptextraction-job/run/n1140.t3-transcriptextraction-job.[run].go                            n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/run/n1141.t3-transcriptextraction-job.[run].go                            n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t3-transcriptextraction-job/run/n1142.t3-transcriptextraction-job.[run].go                            n0110, n0120, n1100, n1101, n1102, n1103, n1104, n1105, n1110, n1111, n1112, n1120, n1130, n1131
+    internal/t4-transcriptextraction-chain/chainunit/n1200.t4-transcriptextraction-chain.[chainunit].go            (nothing)
+    internal/t4-transcriptextraction-chain/chainunit/n1201.t4-transcriptextraction-chain.[chainunit].go            (nothing)
+    internal/t4-transcriptextraction-chain/chainunit/n1202.t4-transcriptextraction-chain.[chainunit].go            n0120, n0510, n1100, n1101, n1102, n1103, n1104, n1105
+    internal/t4-transcriptextraction-chain/stage/n1210.t4-transcriptextraction-chain.[stage].go                    n1100, n1101, n1102, n1103, n1104, n1105, n1140, n1141, n1142, n1200, n1201, n1202
+    internal/t4-transcriptextraction-chain/chainrun/n1220.t4-transcriptextraction-chain.[chainrun].go              n0220, n0330, n0430, n0510, n0610, n0710, n0730, n0740, n0741, n0820, n0840, n0910, n0911, n1200, n1201, n1202, n1210
+    cmd/subcommand/n1300.te-transcriptextraction-main.[subcommand].go                                              n0220, n0330, n0430, n0510, n0610, n0710, n0730, n0740, n0741, n0820, n0830, n0840, n0850, n0910, n0911, n1000, n1001, n1010, n1020, n1030, n1100, n1101, n1102, n1103, n1104, n1105, n1140, n1141, n1142, n1200, n1201, n1202, n1210, n1220
+    cmd/subcommand/n1301.te-transcriptextraction-main.[subcommand].go                                              (nothing)
+    cmd/command/n1310.te-transcriptextraction-main.[command].go                                                    n0100, n1300, n1301
+    cmd/csvcheck/n1400.te-transcriptextraction-main.[csvcheck].go                                                  (nothing)
     file                                                                                                           imports
     --------------------------------------------------------------------------------------------------------------  ----------
     internal/t0-transcriptextraction-table/path/n0100.t0-transcriptextraction-table.[path].go                      (nothing)

@@ -76,11 +76,11 @@ context:
    593130-251115 Synth: A year ago, I had a lot of interns, doing a lot of research; but larger company came in an stole them, very annoying; still need students.
 
 -- CAUSAL entry 000004 --
-message_key: 593122-251115 (words 4)
+message_key: 593122-251115 (id)
 window_id:   summary-window-of-10-messages-00001 (2025-11)
-entry:       entries correlated over a batch -> training slows down a lot | 593122, 593123
+entry:       entries correlated over a batch -> training slows down a lot
 cause:       entries correlated over a batch
-effect:      training slows down a lot | 593122, 593123
+effect:      training slows down a lot
 carrier:     Synth: so you have to ensure, over a batch, that the entries are independent (not correlated according to simple linear correlation)
 context:
    593110-251115 Synth: ---
@@ -209,11 +209,13 @@ context:
    593197-251115 Synth: What is vector/vector multiplication? indexing, copy, multiple? shuffle/pull, add, merge?
 
 -- CAUSAL entry 000011 --
-message_key: 593194-251115 (words 5)
+message_key: 593192-251115 (id)
+message_key: 593194-251115 (words 5) carries "phone has only 16 GB RAM -> special ASIC decompresses sparse layers to fit a 256B model"
 window_id:   summary-window-of-10-messages-00006 (2025-11)
-entry:       phone has only 16 GB RAM -> special ASIC decompresses sparse layers to fit a 256B model | 593192, 593194, 593195
+entry:       phone has only 16 GB RAM -> special ASIC decompresses sparse layers to fit a 256B model
 cause:       phone has only 16 GB RAM
-effect:      special ASIC decompresses sparse layers to fit a 256B model | 593192, 593194, 593195
+effect:      special ASIC decompresses sparse layers to fit a 256B model
+carrier:     Synth: apple only has 16 GB ram on phone
 carrier:     Synth: they developed a very special asic, to take the RAM on phone and decompress the sparse layers
 context:
    593185-251115 Synth: The new models are going to be VERY large, over 1 TB and VERY sparse; they will run on 256 core, arm with SIMD (1024, or more operations in one command). So in 2 or 4 years, these "Sparse" models will be very popular And there will be hardware developed for it. OpenAI is developing secret, custom hardware, with Apple, for this application. For sparse neural networks.
@@ -648,11 +650,11 @@ context:
    594472-251116 Synth: lets do 1. get 1024, 4096, 16*1024 vectors - 1. input to layer - 2. output from layer 2. for llm 3. Make a dataset 4. compute the intrinsic dimension (ID)
 
 -- CAUSAL entry 000034 --
-message_key: 594596-251116 (words 4)
+message_key: 594596-251116 (id)
 window_id:   summary-window-of-10-messages-00016 (2025-11)
-entry:       L2 loss cannot represent multimodal distributions -> it does not converge | 594596-251116, 594597-251116
+entry:       L2 loss cannot represent multimodal distributions -> it does not converge
 cause:       L2 loss cannot represent multimodal distributions
-effect:      it does not converge | 594596-251116, 594597-251116
+effect:      it does not converge
 carrier:     Synth: l2 loss cannot represent multi modal distributions
 context:
    594490-251116 Synth: --
@@ -1359,11 +1361,13 @@ context:
    625340-251205 Synth: >integrating just three models of moderate size (6B/13B paramaeters) can rival or even surpass the performance metrics of a substantially larger model like ChatGPT (175B+ paramaters)
 
 -- CAUSAL entry 000071 --
-message_key: 625378-251205 (words 3)
+message_key: 625377-251205 (id)
+message_key: 625378-251205 (words 3) carries "GPU plugged into USB at 40 Gb/s -> 128 GPUs each holding one expert"
 window_id:   summary-window-of-10-messages-00035 (2025-12)
-entry:       GPU plugged into USB at 40 Gb/s -> 128 GPUs each holding one expert | 625377, 625378
+entry:       GPU plugged into USB at 40 Gb/s -> 128 GPUs each holding one expert
 cause:       GPU plugged into USB at 40 Gb/s
-effect:      128 GPUs each holding one expert | 625377, 625378
+effect:      128 GPUs each holding one expert
+carrier:     Synth: GPU can be plugged into USB, 40 Gb/s
 carrier:     Synth: and just plug in 128 GPUs and put one expert for each
 context:
    625342-251205 Vlad [russia][ml]: Your cluster is stronger than most of my puppies, except maybe one. 😄😂
@@ -2407,11 +2411,13 @@ context:
    632268-251209 Synth: - hessian of GELU is -0.169 to 0.585 - hessian of Relu is min/max 0.00 - hessian of Tanh is -0.385 to 0.385
 
 -- CAUSAL entry 000125 --
-message_key: 632265-251209 (words 2)
+message_key: 632264-251209 (id)
+message_key: 632265-251209 (words 2) carries "sin Hessian ranges -1 to +1 -> not positive semidefinite"
 window_id:   summary-window-of-10-messages-00055 (2025-12)
-entry:       sin Hessian ranges -1 to +1 -> not positive semidefinite | 632264-251209, 632265-251209
+entry:       sin Hessian ranges -1 to +1 -> not positive semidefinite
 cause:       sin Hessian ranges -1 to +1
-effect:      not positive semidefinite | 632264-251209, 632265-251209
+effect:      not positive semidefinite
+carrier:     Synth: hessian for sin goes -1 to +1
 carrier:     Synth: so is not positive semidefinite
 context:
    632256-251209 Synth: when 2nd derivative is zero, hessian is 0, not identity, so infinite step size is optimal
@@ -2675,11 +2681,13 @@ context:
    639333-251211 Synth: but number of weights in fully connected network is N^2, and N^2 applied to sqrt(N) = N , lol
 
 -- CAUSAL entry 000139 --
-message_key: 639332-251211 (words 9)
+message_key: 639331-251211 (id)
+message_key: 639332-251211 (words 9) carries "sum of N mean-zero random variables gives square root of N average noise level -> gradient noise increases linearly with network width"
 window_id:   summary-window-of-10-messages-00058 (2025-12)
-entry:       sum of N mean-zero random variables gives square root of N average noise level -> gradient noise increases linearly with network width | 639331, 639332
+entry:       sum of N mean-zero random variables gives square root of N average noise level -> gradient noise increases linearly with network width
 cause:       sum of N mean-zero random variables gives square root of N average noise level
-effect:      gradient noise increases linearly with network width | 639331, 639332
+effect:      gradient noise increases linearly with network width
+carrier:     Synth: the "Gradient noise" increases linearly as width of network
 carrier:     Synth: because sum of N random variables, mean zero is square root of N for average noise level
 context:
    639321-251211 Synth: but not one uses it
@@ -3122,11 +3130,13 @@ context:
    639404-251211 Synth: Lol
 
 -- CAUSAL entry 000162 --
-message_key: 639413-251211 (words 5)
+message_key: 639412-251211 (id)
+message_key: 639413-251211 (words 5) carries "dropping weights without normalization -> colinearity and auto correlation remain"
 window_id:   summary-window-of-10-messages-00065 (2025-12)
-entry:       dropping weights without normalization -> colinearity and auto correlation remain | 639412, 639413
+entry:       dropping weights without normalization -> colinearity and auto correlation remain
 cause:       dropping weights without normalization
-effect:      colinearity and auto correlation remain | 639412, 639413
+effect:      colinearity and auto correlation remain
+carrier:     Synth: So you must not only drop weights
 carrier:     Synth: You must apply a normalization, when dropping them To remove colinearity and auto correlation
 context:
    639405-251211 Synth: --
@@ -3274,12 +3284,12 @@ context:
    639469-251211 Synth: recurrent neural networks were abandoned
 
 -- CAUSAL entry 000170 --
-message_key: 639472-251211 (words 5)
+message_key: 639472-251211 (id)
 message_key: 639473-251211 (words 2) carries "no one read the paper"
 window_id:   summary-window-of-10-messages-00068 (2025-12)
-entry:       20 people figured out unbiased gradient estimators -> no one cares, no one read the paper | 639472-251211, 639473-251211
+entry:       20 people figured out unbiased gradient estimators -> no one cares, no one read the paper
 cause:       20 people figured out unbiased gradient estimators
-effect:      no one cares, no one read the paper | 639472-251211, 639473-251211
+effect:      no one cares, no one read the paper
 carrier:     Synth: then 20 people, figured out how to compute unbiased gradient estimators
 carrier:     Synth: but no one cares; no one read paper; no one did anything; no one cares about mathematics!
 context:
@@ -3314,11 +3324,13 @@ context:
    640165-251212 Synth: --
 
 -- CAUSAL entry 000172 --
-message_key: 639471-251211 (words 5)
+message_key: 639470-251211 (id)
+message_key: 639471-251211 (words 5) carries "cannot compute unrolled gradients -> used forward feedback networks only"
 window_id:   summary-window-of-10-messages-00068 (2025-12)
-entry:       cannot compute unrolled gradients -> used forward feedback networks only | 639470-251211, 639471-251211
+entry:       cannot compute unrolled gradients -> used forward feedback networks only
 cause:       cannot compute unrolled gradients
-effect:      used forward feedback networks only | 639470-251211, 639471-251211
+effect:      used forward feedback networks only
+carrier:     Synth: they could not compute the gradients, the unrolled gradients
 carrier:     Synth: so they used forward feedback networks only
 context:
    639470-251211 Synth: they could not compute the gradients, the unrolled gradients
@@ -3791,12 +3803,12 @@ context:
    640314-251212 Synth: also very very very funny
 
 -- CAUSAL entry 000197 --
-message_key: 640318-251212 (exact)
+message_key: 640318-251212 (id)
 message_key: 640323-251212 (words 6) carries "and executive priorities across companies -> one giant closed-source model cannot serve them and will fail"
 window_id:   summary-window-of-10-messages-00077 (2025-12)
-entry:       different language, reports, jargon, frameworks, and executive priorities across companies -> one giant closed-source model cannot serve them and will fail | 640318, 640323
+entry:       different language, reports, jargon, frameworks, and executive priorities across companies -> one giant closed-source model cannot serve them and will fail
 cause:       different language, reports, jargon, frameworks, and executive priorities across companies
-effect:      one giant closed-source model cannot serve them and will fail | 640318, 640323
+effect:      one giant closed-source model cannot serve them and will fail
 carrier:     Synth: all companies use different language, different reports; different internal language; jargons; every executive cares about completely different things; they use different frameworks completely; one manager uses DSM and other uses critical path and you cannot "Average" together 250 unrelated things and be expert in them
 carrier:     Synth: so the "one giant, closed source model" is bullshit; it will fail And the local models, running on company hardware, trained locally/adjusted on their own workflows; will outperform, the "big closed source model" by 3 sigma, minimum always; they have no hope of competition; once local tuning and local execution is possible The market will quickly move in that direction
 context:
@@ -4061,11 +4073,11 @@ context:
    642682-251212 Synth: all of the low less networks
 
 -- CAUSAL entry 000211 --
-message_key: 642699-251212 (words 4)
+message_key: 642699-251212 (id)
 window_id:   summary-window-of-10-messages-00082 (2025-12)
-entry:       Google shut down the Google Brain team -> the team that did this work no longer exists | 642699-251212, 642700-251212
+entry:       Google shut down the Google Brain team -> the team that did this work no longer exists
 cause:       Google shut down the Google Brain team
-effect:      the team that did this work no longer exists | 642699-251212, 642700-251212
+effect:      the team that did this work no longer exists
 carrier:     Synth: this was google brain team
 context:
    642683-251212 Synth: can be connected by straight lines; the weights
@@ -4196,11 +4208,11 @@ context:
    645417-251214 Synth: --
 
 -- CAUSAL entry 000218 --
-message_key: 645413-251214 (exact)
+message_key: 645413-251214 (id)
 window_id:   summary-window-of-10-messages-00085 (2025-12)
-entry:       singular points have reduced dimension than full weight matrix -> weight matrix for singular point is sparse | 645413, 645414
+entry:       singular points have reduced dimension than full weight matrix -> weight matrix for singular point is sparse
 cause:       singular points have reduced dimension than full weight matrix
-effect:      weight matrix for singular point is sparse | 645413, 645414
+effect:      weight matrix for singular point is sparse
 carrier:     Synth: singular points have reduced dimension than full weight matrix
 context:
    645408-251214 Synth: that the sparse subnets are singular points
@@ -4215,11 +4227,13 @@ context:
    645417-251214 Synth: --
 
 -- CAUSAL entry 000219 --
-message_key: 645409-251214 (words 7)
+message_key: 645408-251214 (id)
+message_key: 645409-251214 (words 7) carries "sparse subnets are singular points -> permutational symmetry is going to destroy sparseness in weight matrix"
 window_id:   summary-window-of-10-messages-00085 (2025-12)
-entry:       sparse subnets are singular points -> permutational symmetry is going to destroy sparseness in weight matrix | 645408, 645409
+entry:       sparse subnets are singular points -> permutational symmetry is going to destroy sparseness in weight matrix
 cause:       sparse subnets are singular points
-effect:      permutational symmetry is going to destroy sparseness in weight matrix | 645408, 645409
+effect:      permutational symmetry is going to destroy sparseness in weight matrix
+carrier:     Synth: that the sparse subnets are singular points
 carrier:     Synth: and therefore permutational symmetry is going to destroy sparseness in weight matrix
 context:
    645408-251214 Synth: that the sparse subnets are singular points
@@ -5443,11 +5457,13 @@ context:
    713753-260127 Synth: —-
 
 -- CAUSAL entry 000283 --
-message_key: 713741-260127 (words 9)
+message_key: 713740-260127 (id)
+message_key: 713741-260127 (words 9) carries "zuckenberg saw users flee -> said \"We want AI personalization\" and that was going to be flag ship meta thing"
 window_id:   summary-window-of-10-messages-00106 (2026-01)
-entry:       zuckenberg saw users flee -> said "We want AI personalization" and that was going to be flag ship meta thing | 713740, 713741
+entry:       zuckenberg saw users flee -> said "We want AI personalization" and that was going to be flag ship meta thing
 cause:       zuckenberg saw users flee
-effect:      said "We want AI personalization" and that was going to be flag ship meta thing | 713740, 713741
+effect:      said "We want AI personalization" and that was going to be flag ship meta thing
+carrier:     Synth: and then zuckenberg saw that
 carrier:     Synth: and said "We want AI personalization" and that was going to be flag ship meta thing
 context:
    713736-260127 Synth: the guy; figured out how to take two RTX3090 and run 30 B model and found script to do RL training with small VRAM, lmao and then investors threw 150 million dollars on him
@@ -5903,11 +5919,11 @@ context:
    713846-260127 Synth: —-
 
 -- CAUSAL entry 000307 --
-message_key: 713841-260127 (words 3)
+message_key: 713841-260127 (id)
 window_id:   summary-window-of-10-messages-00113 (2026-01)
-entry:       ultra wide network -> no need for KV cache | 713841-260127,713842-260127
+entry:       ultra wide network -> no need for KV cache
 cause:       ultra wide network
-effect:      no need for KV cache | 713841-260127,713842-260127
+effect:      no need for KV cache
 carrier:     Synth: if you have ultra wide network
 context:
    713833-260127 Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement th ...
@@ -6612,11 +6628,13 @@ context:
    714560-260128 Synth: because it is being targetted for removal
 
 -- CAUSAL entry 000344 --
-message_key: 714563-260128 (words 2)
+message_key: 714561-260128 (id)
+message_key: 714563-260128 (words 2) carries "redesigning the matrix multiplication -> an LLM can run on LPDDR RAM"
 window_id:   summary-window-of-10-messages-00125 (2026-01)
-entry:       redesigning the matrix multiplication -> an LLM can run on LPDDR RAM | 714561, 714563
+entry:       redesigning the matrix multiplication -> an LLM can run on LPDDR RAM
 cause:       redesigning the matrix multiplication
-effect:      an LLM can run on LPDDR RAM | 714561, 714563
+effect:      an LLM can run on LPDDR RAM
+carrier:     Synth: to allow LLM to run on LPDDR ram
 carrier:     Synth: but we need to redesign the matrix multiplication
 context:
    714561-260128 Synth: to allow LLM to run on LPDDR ram
@@ -6823,11 +6841,11 @@ context:
    714957-260128 Synth: you are just doing it wrong
 
 -- CAUSAL entry 000355 --
-message_key: 714970-260128 (exact)
+message_key: 714970-260128 (id)
 window_id:   summary-window-of-10-messages-00132 (2026-01)
-entry:       Sakana AI automated their research pipeline -> it is pumping out algorithms competitive to transformers | 714970-260128, 714971-260128
+entry:       Sakana AI automated their research pipeline -> it is pumping out algorithms competitive to transformers
 cause:       Sakana AI automated their research pipeline
-effect:      it is pumping out algorithms competitive to transformers | 714970-260128, 714971-260128
+effect:      it is pumping out algorithms competitive to transformers
 carrier:     Synth: Sakana AI automated their research pipeline
 context:
    714958-260128 Synth: you are not using heavy automation; you dont have automation pipeline; you are not doing 10,000 experiments/hour; and you dont have infrastructure team or gpus, etc and are one manning everything
@@ -7650,11 +7668,11 @@ context:
    716742-260128 Synth: the quanta theory paper
 
 -- CAUSAL entry 000398 --
-message_key: 716726-260128 (words 6)
+message_key: 716726-260128 (id)
 window_id:   summary-window-of-10-messages-00148 (2026-01)
-entry:       L2 loss cannot represent a multi-modal distribution (sum of two gaussians) -> any LLM trained by L2 loss has severe problems | 716726, 716728
+entry:       L2 loss cannot represent a multi-modal distribution (sum of two gaussians) -> any LLM trained by L2 loss has severe problems
 cause:       L2 loss cannot represent a multi-modal distribution (sum of two gaussians)
-effect:      any LLM trained by L2 loss has severe problems | 716726, 716728
+effect:      any LLM trained by L2 loss has severe problems
 carrier:     Synth: cannot represent multi-modal distribution (sum of two gaussians)
 context:
    716724-260128 Synth: another thing
@@ -7787,11 +7805,11 @@ context:
    716766-260128 Synth: we didnt have claude back then
 
 -- CAUSAL entry 000405 --
-message_key: 716833-260128 (words 6)
+message_key: 716833-260128 (id)
 window_id:   summary-window-of-10-messages-00151 (2026-01)
-entry:       you have an environment where a human can perform a task -> then we put an agent in that environment | 716833, 716834
+entry:       you have an environment where a human can perform a task -> then we put an agent in that environment
 cause:       you have an environment where a human can perform a task
-effect:      then we put an agent in that environment | 716833, 716834
+effect:      then we put an agent in that environment
 carrier:     Synth: you have environment, where human can perform task
 context:
    716767-260128 Synth: and had to write code by hand and lol
@@ -8304,11 +8322,13 @@ context:
    727958-260203 Synth: related to mathematics of bijections
 
 -- CAUSAL entry 000432 --
-message_key: 728361-260203 (words 3)
+message_key: 728358-260203 (id)
+message_key: 728361-260203 (words 3) carries "perturb + sample is inference only -> it does not store gradients and does not go forward then backwards"
 window_id:   summary-window-of-10-messages-00161 (2026-02)
-entry:       perturb + sample is inference only -> it does not store gradients and does not go forward then backwards | 728358-260203, 728359-260203, 728360-260203, 728361-260203
+entry:       perturb + sample is inference only -> it does not store gradients and does not go forward then backwards
 cause:       perturb + sample is inference only
-effect:      it does not store gradients and does not go forward then backwards | 728358-260203, 728359-260203, 728360-260203, 728361-260203
+effect:      it does not store gradients and does not go forward then backwards
+carrier:     Synth: that when you do perturb + sample
 carrier:     Synth: and go "forward", then "backwards"
 context:
    727959-260203 Synth: N customers, and they use the same concept in different ways
@@ -8399,11 +8419,13 @@ context:
    729793-260204 Synth: i wrote it down for todo
 
 -- CAUSAL entry 000437 --
-message_key: 729800-260204 (words 4)
+message_key: 729798-260204 (id)
+message_key: 729800-260204 (words 4) carries "training past alpha 2 -> collapse with rank collapse that blackholes or wipes all input data"
 window_id:   summary-window-of-10-messages-00164 (2026-02)
-entry:       training past alpha 2 -> collapse with rank collapse that blackholes or wipes all input data | 729798, 729799, 729800
+entry:       training past alpha 2 -> collapse with rank collapse that blackholes or wipes all input data
 cause:       training past alpha 2
-effect:      collapse with rank collapse that blackholes or wipes all input data | 729798, 729799, 729800
+effect:      collapse with rank collapse that blackholes or wipes all input data
+carrier:     Synth: and over training after 2 causes collapse
 carrier:     Synth: and blackholes or wipes all input data
 context:
    729794-260204 Synth: look at weight matrix and fit power law to its eigen values
@@ -8418,11 +8440,13 @@ context:
    729806-260204 Synth: what they do with neural networks is not optimal
 
 -- CAUSAL entry 000438 --
-message_key: 729808-260204 (words 4)
+message_key: 729807-260204 (id)
+message_key: 729808-260204 (words 4) carries "end-to-end computation through a very deep network -> nobody knows why it works"
 window_id:   summary-window-of-10-messages-00165 (2026-02)
-entry:       end-to-end computation through a very deep network -> nobody knows why it works | 729807-260204, 729809-260204
+entry:       end-to-end computation through a very deep network -> nobody knows why it works
 cause:       end-to-end computation through a very deep network
-effect:      nobody knows why it works | 729807-260204, 729809-260204
+effect:      nobody knows why it works
+carrier:     Synth: they are computing end to end
 carrier:     Synth: through a very deep network
 context:
    729807-260204 Synth: they are computing end to end
@@ -8437,11 +8461,13 @@ context:
    730145-260204 Synth: ---
 
 -- CAUSAL entry 000439 --
-message_key: 729816-260204 (words 6)
+message_key: 729814-260204 (id)
+message_key: 729816-260204 (words 6) carries "lack of understanding of what neural networks do -> we do not know what computations are essential and which can be discarded"
 window_id:   summary-window-of-10-messages-00165 (2026-02)
-entry:       lack of understanding of what neural networks do -> we do not know what computations are essential and which can be discarded | 729814-260204, 729816-260204
+entry:       lack of understanding of what neural networks do -> we do not know what computations are essential and which can be discarded
 cause:       lack of understanding of what neural networks do
-effect:      we do not know what computations are essential and which can be discarded | 729814-260204, 729816-260204
+effect:      we do not know what computations are essential and which can be discarded
+carrier:     Synth: we dont actually know, at all, what the neural networks are doing or why they converge
 carrier:     Synth: and we dont know what computations are essential and which can be discarded
 context:
    729807-260204 Synth: they are computing end to end
@@ -9726,12 +9752,12 @@ context:
    737742-260208 Synth: --
 
 -- CAUSAL entry 000506 --
-message_key: 737748-260208 (words 2)
+message_key: 737748-260208 (id)
 message_key: 737749-260208 (words 8) carries "DMA -> stops people from running 2 billion parameter sparse MoE on $5000 box"
 window_id:   summary-window-of-10-messages-00191 (2026-02)
-entry:       disabling infiniband and direct to SSD/GPU, DMA -> stops people from running 2 billion parameter sparse MoE on $5000 box | 737748, 737749
+entry:       disabling infiniband and direct to SSD/GPU, DMA -> stops people from running 2 billion parameter sparse MoE on $5000 box
 cause:       disabling infiniband and direct to SSD/GPU, DMA
-effect:      stops people from running 2 billion parameter sparse MoE on $5000 box | 737748, 737749
+effect:      stops people from running 2 billion parameter sparse MoE on $5000 box
 carrier:     Synth: infiniband and direct to SSD/GPU, DMA was disabled
 carrier:     Synth: which stops people from running 2 billion parameter, sparse MoE on $5000 box
 context:
@@ -9766,11 +9792,13 @@ context:
    737752-260208 Synth: it can run 70 B sparse MoE very well, and was bandwidth limited; but is compute limited now
 
 -- CAUSAL entry 000508 --
-message_key: 737752-260208 (words 2)
+message_key: 737751-260208 (id)
+message_key: 737752-260208 (words 2) carries "nerfing the DGX -> it was bandwidth limited"
 window_id:   summary-window-of-10-messages-00191 (2026-02)
-entry:       nerfing the DGX -> it was bandwidth limited, but is compute limited now | 737751, 737752
+entry:       nerfing the DGX -> it was bandwidth limited, but is compute limited now
 cause:       nerfing the DGX
-effect:      it was bandwidth limited, but is compute limited now | 737751, 737752
+effect:      it was bandwidth limited, but is compute limited now
+carrier:     Synth: but even with nerf
 carrier:     Synth: it can run 70 B sparse MoE very well, and was bandwidth limited; but is compute limited now
 context:
    737743-260208 Synth: my feeling
@@ -9920,11 +9948,13 @@ context:
    739970-260209 Synth: but his memory fragmentation will slow down alot
 
 -- CAUSAL entry 000516 --
-message_key: 739975-260209 (words 3)
+message_key: 739973-260209 (id)
+message_key: 739975-260209 (words 3) carries "blocking data loading -> GPU stalls"
 window_id:   summary-window-of-10-messages-00197 (2026-02)
-entry:       blocking data loading -> GPU stalls | 739973, 739975
+entry:       blocking data loading -> GPU stalls
 cause:       blocking data loading
-effect:      GPU stalls | 739973, 739975
+effect:      GPU stalls
+carrier:     Synth: he is causing gpu stalls
 carrier:     Synth: the data loading is blocking
 context:
    739971-260209 Synth: its addressing 500 gb virtual memory because pytorch fragmentation because he didnt clear and release data after eval
@@ -9977,11 +10007,13 @@ context:
    740285-260209 Synth: 
 
 -- CAUSAL entry 000519 --
-message_key: 739974-260209 (words 3)
+message_key: 739973-260209 (id)
+message_key: 739974-260209 (words 3) carries "not implementing the CSP pattern for data loaders -> GPU stalls"
 window_id:   summary-window-of-10-messages-00197 (2026-02)
-entry:       not implementing the CSP pattern for data loaders -> GPU stalls | 739973, 739974
+entry:       not implementing the CSP pattern for data loaders -> GPU stalls
 cause:       not implementing the CSP pattern for data loaders
-effect:      GPU stalls | 739973, 739974
+effect:      GPU stalls
+carrier:     Synth: he is causing gpu stalls
 carrier:     Synth: because didbt inplement CSP pattern for data loaders
 context:
    739971-260209 Synth: its addressing 500 gb virtual memory because pytorch fragmentation because he didnt clear and release data after eval
@@ -11095,11 +11127,13 @@ context:
    747433-260212 Synth: python is OK because per work entropy is low; but its because verbose;
 
 -- CAUSAL entry 000577 --
-message_key: 747444-260212 (words 7)
+message_key: 747441-260212 (id)
+message_key: 747444-260212 (words 7) carries "information about scope is not in the token stream by default -> the LLM has to actively seek required information and pull it into context"
 window_id:   summary-window-of-10-messages-00222 (2026-02)
-entry:       information about scope is not in the token stream by default -> the LLM has to actively seek required information and pull it into context | 747441, 747444
+entry:       information about scope is not in the token stream by default -> the LLM has to actively seek required information and pull it into context
 cause:       information about scope is not in the token stream by default
-effect:      the LLM has to actively seek required information and pull it into context | 747441, 747444
+effect:      the LLM has to actively seek required information and pull it into context
+carrier:     Synth: but is not in the token stream by default
 carrier:     Synth: so llm has to actively seek required information and pull into context
 context:
    747435-260212 Synth: but error rate is not improved and is only in middle
@@ -11494,12 +11528,12 @@ context:
    747560-260212 Synth: for cell phone chips and sparse processing; we can file a bunch of patent and 10 million to 250 million dollars each; and license/sell them to samsung or sell to apple, so samsung cant use them;
 
 -- CAUSAL entry 000598 --
-message_key: 747549-260212 (weak 1)
+message_key: 747549-260212 (id)
 message_key: 747550-260212 (words 4) carries "because publicity draws hate and problems"
 window_id:   summary-window-of-10-messages-00229 (2026-02)
-entry:       wanting to be famous -> doomed, because publicity draws hate and problems | 747549, 747550
+entry:       wanting to be famous -> doomed, because publicity draws hate and problems
 cause:       wanting to be famous
-effect:      doomed, because publicity draws hate and problems | 747549, 747550
+effect:      doomed, because publicity draws hate and problems
 carrier:     Synth: so if you want to be famious, you want peoeple to care you exist; LOL its doomed; but you can make some money and get a few million dollars and live comfortably, and do some interesting research
 carrier:     Synth: but publicity or public attention; draws nothing but hate and problems
 context:
@@ -11787,11 +11821,11 @@ context:
    747947-260212 Synth: it doesnt go over normal IP
 
 -- CAUSAL entry 000613 --
-message_key: 747945-260212 (words 3)
+message_key: 747945-260212 (id)
 window_id:   summary-window-of-10-messages-00237 (2026-02)
-entry:       going over a BGP route/trunk -> the traffic cannot be blocked | 747945-260212, 747946-260212
+entry:       going over a BGP route/trunk -> the traffic cannot be blocked
 cause:       going over a BGP route/trunk
-effect:      the traffic cannot be blocked | 747945-260212, 747946-260212
+effect:      the traffic cannot be blocked
 carrier:     Synth: then it goes over BGP route/trunk
 context:
    747938-260212 Synth: --
@@ -11827,11 +11861,11 @@ context:
    747947-260212 Synth: it doesnt go over normal IP
 
 -- CAUSAL entry 000615 --
-message_key: 747943-260212 (weak 1)
+message_key: 747943-260212 (id)
 window_id:   summary-window-of-10-messages-00237 (2026-02)
-entry:       using a CDN network -> the traffic is hidden | 747943-260212, 747944-260212
+entry:       using a CDN network -> the traffic is hidden
 cause:       using a CDN network
-effect:      the traffic is hidden | 747943-260212, 747944-260212
+effect:      the traffic is hidden
 carrier:     Synth: they use "CDN" network
 context:
    747938-260212 Synth: --
@@ -12044,11 +12078,13 @@ context:
    748063-260212 Synth: and we will run the singla through finite time fourier transform, to get an image from 1d signal
 
 -- CAUSAL entry 000626 --
-message_key: 748058-260212 (words 5)
+message_key: 748055-260212 (id)
+message_key: 748058-260212 (words 5) carries "showing a user two images A/B and getting a signal -> predicting which image they will click"
 window_id:   summary-window-of-10-messages-00244 (2026-02)
-entry:       showing a user two images A/B and getting a signal -> predicting which image they will click | 748055, 748058
+entry:       showing a user two images A/B and getting a signal -> predicting which image they will click
 cause:       showing a user two images A/B and getting a signal
-effect:      predicting which image they will click | 748055, 748058
+effect:      predicting which image they will click
+carrier:     Synth: where we show user two images , A/B and then get signal
 carrier:     Synth: and then predict which image they will click
 context:
    748048-260212 Synth: 
@@ -12409,11 +12445,13 @@ context:
    748754-260212 Synth: for sensitive research, we will use local llm
 
 -- CAUSAL entry 000645 --
-message_key: 748817-260212 (words 5)
+message_key: 748763-260212 (id)
+message_key: 748817-260212 (words 5) carries "intrinsic dimension drops with network depth -> fewer non-sparse weights are needed to represent the layer"
 window_id:   summary-window-of-10-messages-00253 (2026-02)
-entry:       intrinsic dimension drops with network depth -> fewer non-sparse weights are needed to represent the layer | 748763, 748764
+entry:       intrinsic dimension drops with network depth -> fewer non-sparse weights are needed to represent the layer
 cause:       intrinsic dimension drops with network depth
-effect:      fewer non-sparse weights are needed to represent the layer | 748763, 748764
+effect:      fewer non-sparse weights are needed to represent the layer
+carrier:     Synth: is that the intrinsic dimension drops; the deeper the network
 carrier:     Synth: Reasoning: <tool_call>write<arg_key>content</arg_key><arg_value>NEURAL NETWORK PRUNING AND LLM ANALYSIS TASKS ================================================ Date: 260211 (Feb 11, 2026) Project: 260211-p0009-llm-pruning-research (Task Addition) Task: Research neural pruning strategies, dropout methods, layer-wise analysis, _ test/inference framework, and transformer block analysis_ PROJECTS UPDATED =================== 1. 260211-p0009-llm-pruning-research _ - Purpose: Research extreme unstructured pruning, dropout, retention, layer-wise sensitivity_ _ - Tasks: 100+ tasks across 8 research areas_ _ - Status: Created and documented_ _ - Task Lists: Extreme unstructured pruning (13 tasks), Drop ...
 context:
    748755-260212 Synth: it is good to give llm hard task like "do this llm research, write report" and see if it can do it or fails
@@ -15929,11 +15967,11 @@ context:
    755594-260216 Vlad [russia][ml]: Those that Russia had weighed 80. I was very familiar with the person who would have to apply them if necessary. Spec ops man
 
 -- CAUSAL entry 000829 --
-message_key: 755604-260216 (words 5)
+message_key: 755604-260216 (id)
 window_id:   summary-window-of-10-messages-00316 (2026-02)
-entry:       Americans assuming everyone is good and honest -> they are "shocked" when someone appears to exploit them | 755604, 755605, 755606
+entry:       Americans assuming everyone is good and honest -> they are "shocked" when someone appears to exploit them
 cause:       Americans assuming everyone is good and honest
-effect:      they are "shocked" when someone appears to exploit them | 755604, 755605, 755606
+effect:      they are "shocked" when someone appears to exploit them
 carrier:     Synth: and americans are like giant babies/children and never have to deal with this stuff; and assume everyone is good and nothing think people are trying to scam them or screw them over and think everyone in world is like them and honest
 context:
    755595-260216 Vlad [russia][ml]: _/(^v^)\_
@@ -17535,11 +17573,11 @@ context:
    757599-260217 Synth: and there are intentional; unpatched things, related to ROCm ; and also issues the vendor themselves refuses to fix
 
 -- CAUSAL entry 000913 --
-message_key: 757609-260217 (words 3)
+message_key: 757609-260217 (id)
 window_id:   summary-window-of-10-messages-00345 (2026-02)
-entry:       bugs being automated and detected -> no time spent on these bugs by the speaker | 757609, 757610, 757611
+entry:       bugs being automated and detected -> no time spent on these bugs by the speaker
 cause:       bugs being automated and detected
-effect:      no time spent on these bugs by the speaker | 757609, 757610, 757611
+effect:      no time spent on these bugs by the speaker
 carrier:     Synth: I wont spend any time on these bugs
 context:
    757600-260217 Synth: ---
@@ -18286,12 +18324,14 @@ context:
    757930-260218 Synth: get noopept and 5mg/day selegine from the pharmacy Learning to do this, can be very hard; frustrating; But after you get it working; you will be able to do the work of 200 people and will feel like god
 
 -- CAUSAL entry 000952 --
-message_key: 758398-260218 (words 2)
+message_key: 758397-260218 (id)
+message_key: 758398-260218 (words 2) carries "running on the dev box -> the account will get banned"
 message_key: 758385-260218 (weak 1) carries "because the dev box is in China"
 window_id:   summary-window-of-10-messages-00360 (2026-02)
-entry:       running on the dev box -> the account will get banned, because the dev box is in China | 758397-260218, 758398-260218
+entry:       running on the dev box -> the account will get banned, because the dev box is in China
 cause:       running on the dev box
-effect:      the account will get banned, because the dev box is in China | 758397-260218, 758398-260218
+effect:      the account will get banned, because the dev box is in China
+carrier:     Synth: dont run on dev box
 carrier:     Synth: its in china; will get banned
 carrier:     Vlad [russia][ml]: ssh is working, but it's very slow: PING 103.20.60.90 (103.20.60.90) 56(84) bytes of data. 64 bytes from 103.20.60.90: icmp_seq=1 ttl=55 time=326 ms It's even difficult to type because of the lag. Without a VPN, my ping to America is 250, so that's not the issue.
 context:
@@ -18554,12 +18594,12 @@ context:
    759010-260219 Synth: he said aging is aluminum
 
 -- CAUSAL entry 000966 --
-message_key: 758838-260219 (words 2)
+message_key: 758838-260219 (id)
 message_key: 758839-260219 (words 2) carries "going on for months -> the work was not done in one request"
 window_id:   summary-window-of-10-messages-00366 (2026-02)
-entry:       not a single prompt, going on for months -> the work was not done in one request | 758838, 758839
+entry:       not a single prompt, going on for months -> the work was not done in one request
 cause:       not a single prompt, going on for months
-effect:      the work was not done in one request | 758838, 758839
+effect:      the work was not done in one request
 carrier:     Synth: not single prompt
 carrier:     Synth: this is going on for months
 context:
@@ -18807,11 +18847,11 @@ context:
    759119-260219 Synth: and tehy are all phychotic and have wrecked family lives, lmao
 
 -- CAUSAL entry 000979 --
-message_key: 759128-260219 (words 6)
+message_key: 759128-260219 (id)
 window_id:   summary-window-of-10-messages-00371 (2026-02)
-entry:       sodium succinate sprayed on an old rat with grey hair -> the grey hair went away | 759128-260219, 759129-260219
+entry:       sodium succinate sprayed on an old rat with grey hair -> the grey hair went away
 cause:       sodium succinate sprayed on an old rat with grey hair
-effect:      the grey hair went away | 759128-260219, 759129-260219
+effect:      the grey hair went away
 carrier:     Synth: and he sprayed sodium succinate on old rat with grey hair
 context:
    759120-260219 Synth: —-
@@ -19493,14 +19533,14 @@ context:
    760939-260220 Synth: adn using the "make task"
 
 -- CAUSAL entry 001015 --
-message_key: 760894-260220 (exact)
-message_key: 760892-260220 (words 5) carries "and Claude Code bugs -> the ideal of fully automatic execution is not achieved"
+message_key: 760892-260220 (id)
+message_key: 760894-260220 (exact) carries "LLM hangup"
 window_id:   summary-window-of-10-messages-00387 (2026-02)
-entry:       LLM hangup, hangup detection, TTL terminal, and Claude Code bugs -> the ideal of fully automatic execution is not achieved | 760892, 760894
+entry:       LLM hangup, hangup detection, TTL terminal, and Claude Code bugs -> the ideal of fully automatic execution is not achieved
 cause:       LLM hangup, hangup detection, TTL terminal, and Claude Code bugs
-effect:      the ideal of fully automatic execution is not achieved | 760892, 760894
-carrier:     Synth: we are finding bugs, with llm hangup; hangup detection; ttl terminal bugs; bugs with claude code, etc
+effect:      the ideal of fully automatic execution is not achieved
 carrier:     Synth: the ideal work of fully automatic execution, we have not achieved
+carrier:     Synth: we are finding bugs, with llm hangup; hangup detection; ttl terminal bugs; bugs with claude code, etc
 context:
    760891-260220 Synth: BUT
    760892-260220 Synth: the ideal work of fully automatic execution, we have not achieved
@@ -19533,11 +19573,11 @@ context:
    760939-260220 Synth: adn using the "make task"
 
 -- CAUSAL entry 001017 --
-message_key: 760941-260220 (words 2)
+message_key: 760941-260220 (id)
 window_id:   summary-window-of-10-messages-00388 (2026-02)
-entry:       keeping task small -> very important | 760941, 760942
+entry:       keeping task small -> very important
 cause:       keeping task small
-effect:      very important | 760941, 760942
+effect:      very important
 carrier:     Synth: and keep task small
 context:
    760941-260220 Synth: and keep task small
@@ -19571,12 +19611,12 @@ context:
    760951-260220 Synth: and the unit of work fed in, is very small; 5 to 15 minutes of work max
 
 -- CAUSAL entry 001019 --
-message_key: 760948-260220 (words 4)
+message_key: 760948-260220 (id)
 message_key: 760950-260220 (exact) carries "it becomes a \"Workflow automation system\""
 window_id:   summary-window-of-10-messages-00388 (2026-02)
-entry:       putting so many restrictions on the LLM -> it no longer appears to be an "llm", it becomes a "Workflow automation system" | 760948, 760950
+entry:       putting so many restrictions on the LLM -> it no longer appears to be an "llm", it becomes a "Workflow automation system"
 cause:       putting so many restrictions on the LLM
-effect:      it no longer appears to be an "llm", it becomes a "Workflow automation system" | 760948, 760950
+effect:      it no longer appears to be an "llm", it becomes a "Workflow automation system"
 carrier:     Synth: the LLM, after you put so many restrictions on it, it no longer, even appears to be an "llm" it is something else
 carrier:     Synth: it becomes a "Workflow automation system"
 context:
@@ -20611,11 +20651,13 @@ context:
    763486-260221 Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================= ...
 
 -- CAUSAL entry 001073 --
-message_key: 763340-260221 (words 6)
+message_key: 763337-260221 (id)
+message_key: 763340-260221 (words 6) carries "transformer holds only KV and no internal state -> transformer cannot copy stuff from list A to B"
 window_id:   summary-window-of-10-messages-00408 (2026-02)
-entry:       transformer holds only KV and no internal state -> transformer cannot copy stuff from list A to B | 763337-260221, 763340-260221
+entry:       transformer holds only KV and no internal state -> transformer cannot copy stuff from list A to B
 cause:       transformer holds only KV and no internal state
-effect:      transformer cannot copy stuff from list A to B | 763337-260221, 763340-260221
+effect:      transformer cannot copy stuff from list A to B
+carrier:     Synth: Transformer has no internal state. Only KV. Which is retarded
 carrier:     Synth: Transformer cannot do operation. Like, copy stuff from list from.A to B
 context:
    763337-260221 Synth: Transformer has no internal state. Only KV. Which is retarded
@@ -20839,11 +20881,13 @@ context:
    763917-260222 Synth: but in general, you have "How to manage things, without looking at them!"
 
 -- CAUSAL entry 001085 --
-message_key: 763915-260222 (words 4)
+message_key: 763913-260222 (id)
+message_key: 763915-260222 (words 4) carries "launching 35 ASIC products -> CEO knows nothing about the products or their details"
 window_id:   summary-window-of-10-messages-00412 (2026-02)
-entry:       launching 35 ASIC products -> CEO knows nothing about the products or their details | 763913, 763915
+entry:       launching 35 ASIC products -> CEO knows nothing about the products or their details
 cause:       launching 35 ASIC products
-effect:      CEO knows nothing about the products or their details | 763913, 763915
+effect:      CEO knows nothing about the products or their details
+carrier:     Synth: you can imagine launching 35 asic products
 carrier:     Synth: but he obviously doesnt know anything about the products or their details and then competitors and etc
 context:
    763908-260222 Synth: --
@@ -20972,12 +21016,12 @@ context:
    764023-260222 Synth: and came over and I showed them
 
 -- CAUSAL entry 001092 --
-message_key: 764026-260222 (exact)
+message_key: 764026-260222 (id)
 message_key: 764028-260222 (words 8) carries "sell it\" thinking -> after 2 hours they only remember VR glasses need some chip but not which chip"
 window_id:   summary-window-of-10-messages-00414 (2026-02)
-entry:       "asic, chip; goes in thing; sell it" thinking -> after 2 hours they only remember VR glasses need some chip but not which chip | 764026-260222, 764028-260222
+entry:       "asic, chip; goes in thing; sell it" thinking -> after 2 hours they only remember VR glasses need some chip but not which chip
 cause:       "asic, chip; goes in thing; sell it" thinking
-effect:      after 2 hours they only remember VR glasses need some chip but not which chip | 764026-260222, 764028-260222
+effect:      after 2 hours they only remember VR glasses need some chip but not which chip
 carrier:     Synth: they just thinkg "asic, chip; goes in thing; sell it" LOL
 carrier:     Synth: and you talk to them for 2 hours and they only remember VR glasses need some chip but cant remmeber what chip; but that we would be only company with that chip so everyone else has to buy it from us
 context:
@@ -20993,15 +21037,15 @@ context:
    764200-260222 Synth: alot of people are trying, half assed
 
 -- CAUSAL entry 001093 --
-message_key: 764028-260222 (words 3)
-message_key: 764024-260222 (exact) carries "xreal"
+message_key: 764024-260222 (id)
+message_key: 764028-260222 (words 3) carries "investors remember only VR glasses"
 message_key: 764025-260222 (words 5) carries "and eye tracking -> they don't understand the LLM or machine learning or how it makes money"
 window_id:   summary-window-of-10-messages-00414 (2026-02)
-entry:       investors remember only VR glasses, xreal, and eye tracking -> they don't understand the LLM or machine learning or how it makes money | 764024-260222, 764025-260222
+entry:       investors remember only VR glasses, xreal, and eye tracking -> they don't understand the LLM or machine learning or how it makes money
 cause:       investors remember only VR glasses, xreal, and eye tracking
-effect:      they don't understand the LLM or machine learning or how it makes money | 764024-260222, 764025-260222
-carrier:     Synth: and you talk to them for 2 hours and they only remember VR glasses need some chip but cant remmeber what chip; but that we would be only company with that chip so everyone else has to buy it from us
+effect:      they don't understand the LLM or machine learning or how it makes money
 carrier:     Synth: the VR glasses and xreal and eye tracking and that is all they remember
+carrier:     Synth: and you talk to them for 2 hours and they only remember VR glasses need some chip but cant remmeber what chip; but that we would be only company with that chip so everyone else has to buy it from us
 carrier:     Synth: they dont understand the LLM or machine learnign or how it makes money
 context:
    764024-260222 Synth: the VR glasses and xreal and eye tracking and that is all they remember
@@ -21054,11 +21098,11 @@ context:
    764613-260222 Synth: or sonnet
 
 -- CAUSAL entry 001096 --
-message_key: 765074-260222 (exact)
+message_key: 765074-260222 (id)
 window_id:   summary-window-of-10-messages-00417 (2026-02)
-entry:       dropout as trainable parameter -> network sparsifies automatically | 765074, 765075
+entry:       dropout as trainable parameter -> network sparsifies automatically
 cause:       dropout as trainable parameter
-effect:      network sparsifies automatically | 765074, 765075
+effect:      network sparsifies automatically
 carrier:     Synth: dropout as trainable parameter
 context:
    764928-260222 Synth: training is 14 days, but we nee benchmark
@@ -21151,11 +21195,11 @@ context:
    765896-260223 Synth: Added REQ-009: Cognitively Plausible Operator Decomposition to project.lm-capacity-requirements/REQUIREMENTS.txt. Core constraint: every output must decompose into a sequence of named, individually testable cognitive operators — no opaque end-to-end mappings, no "magic steps" that collapse unbounded computation into a single operator. Each operator must be a recognizable cognitive skill (retriev ...
 
 -- CAUSAL entry 001101 --
-message_key: 765612-260223 (exact)
+message_key: 765612-260223 (id)
 window_id:   summary-window-of-10-messages-00418 (2026-02)
-entry:       Facebook tried to buy Manus -> Chinese government is stopping the sale | 765612, 765613
+entry:       Facebook tried to buy Manus -> Chinese government is stopping the sale
 cause:       Facebook tried to buy Manus
-effect:      Chinese government is stopping the sale | 765612, 765613
+effect:      Chinese government is stopping the sale
 carrier:     Synth: Facebook tried to buy manus
 context:
    765609-260223 Synth: --
@@ -21993,11 +22037,13 @@ context:
    769710-260225 Synth: ---
 
 -- CAUSAL entry 001145 --
-message_key: 769718-260225 (words 5)
+message_key: 769717-260225 (id)
+message_key: 769718-260225 (words 5) carries "5000 TB of storage -> store all of the checkpoints and do data analysis retroactively"
 window_id:   summary-window-of-10-messages-00434 (2026-02)
-entry:       5000 TB of storage -> store all of the checkpoints and do data analysis retroactively | 769717, 769718
+entry:       5000 TB of storage -> store all of the checkpoints and do data analysis retroactively
 cause:       5000 TB of storage
-effect:      store all of the checkpoints and do data analysis retroactively | 769717, 769718
+effect:      store all of the checkpoints and do data analysis retroactively
+carrier:     Synth: we have 5000 TB of storage, and 2x 10 gb/line
 carrier:     Synth: so we can store all of the checkpoints and then do data analysis retroactively
 context:
    769711-260225 Synth: basicly
@@ -23011,11 +23057,13 @@ context:
    773701-260226 Synth: I had meeting with investor
 
 -- CAUSAL entry 001197 --
-message_key: 773693-260226 (words 3)
+message_key: 773692-260226 (id)
+message_key: 773693-260226 (words 3) carries "prototype built for VR and robotics -> too much work for the result"
 window_id:   summary-window-of-10-messages-00464 (2026-02)
-entry:       prototype built for VR and robotics -> too much work for the result | 773692-260226, 773693-260226
+entry:       prototype built for VR and robotics -> too much work for the result
 cause:       prototype built for VR and robotics
-effect:      too much work for the result | 773692-260226, 773693-260226
+effect:      too much work for the result
+carrier:     Synth: and it was prototype, for VR and robotics later,
 carrier:     Synth: but was way too much work, for result,
 context:
    773692-260226 Synth: and it was prototype, for VR and robotics later,
@@ -23722,11 +23770,11 @@ context:
    775740-260227 Synth: Soon KV will be offloaded to CPU and RAM and off gpu entirely And then the cluster setup will be very powerful
 
 -- CAUSAL entry 001234 --
-message_key: 775748-260227 (words 2)
+message_key: 775748-260227 (id)
 window_id:   summary-window-of-10-messages-00479 (2026-02)
-entry:       MoE can only memorize -> MoE cant reason | 775748, 775749
+entry:       MoE can only memorize -> MoE cant reason
 cause:       MoE can only memorize
-effect:      MoE cant reason | 775748, 775749
+effect:      MoE cant reason
 carrier:     Synth: MoE cant reason
 context:
    775741-260227 Synth: --
@@ -23741,11 +23789,11 @@ context:
    775750-260227 Synth: There is special expert
 
 -- CAUSAL entry 001235 --
-message_key: 775742-260227 (words 5)
+message_key: 775742-260227 (id)
 window_id:   summary-window-of-10-messages-00479 (2026-02)
-entry:       Qwen drops 80% of KV queries -> LLM for qwen 3.5 runs at 120 tok/second on even one rtx3090 | 775742, 775744
+entry:       Qwen drops 80% of KV queries -> LLM for qwen 3.5 runs at 120 tok/second on even one rtx3090
 cause:       Qwen drops 80% of KV queries
-effect:      LLM for qwen 3.5 runs at 120 tok/second on even one rtx3090 | 775742, 775744
+effect:      LLM for qwen 3.5 runs at 120 tok/second on even one rtx3090
 carrier:     Synth: We could not run anything Now LLM for qwen 3.5 runs at 120 tok/second For even one rtx3090
 context:
    775741-260227 Synth: --
@@ -23935,11 +23983,11 @@ context:
    775859-260227 Synth: and nvidia doesnt want that
 
 -- CAUSAL entry 001245 --
-message_key: 775856-260227 (words 2)
+message_key: 775856-260227 (id)
 window_id:   summary-window-of-10-messages-00485 (2026-02)
-entry:       fix all math errors -> you can speed up 1,000 times | 775856, 775857
+entry:       fix all math errors -> you can speed up 1,000 times
 cause:       fix all math errors
-effect:      you can speed up 1,000 times | 775856, 775857
+effect:      you can speed up 1,000 times
 carrier:     Synth: if you fix all math errors
 context:
    775850-260227 Synth: above 3, then mean and variance have no finite value and depend upon sample size
@@ -23954,11 +24002,13 @@ context:
    775859-260227 Synth: and nvidia doesnt want that
 
 -- CAUSAL entry 001246 --
-message_key: 775858-260227 (words 3)
+message_key: 775856-260227 (id)
+message_key: 775858-260227 (words 3) carries "fix all math errors -> you dont need 20,000 GPUs"
 window_id:   summary-window-of-10-messages-00485 (2026-02)
-entry:       fix all math errors -> you dont need 20,000 GPUs, you can do with 20 | 775856, 775858
+entry:       fix all math errors -> you dont need 20,000 GPUs, you can do with 20
 cause:       fix all math errors
-effect:      you dont need 20,000 GPUs, you can do with 20 | 775856, 775858
+effect:      you dont need 20,000 GPUs, you can do with 20
+carrier:     Synth: if you fix all math errors
 carrier:     Synth: you dont need 20,000 GPUs, you can do with 20
 context:
    775850-260227 Synth: above 3, then mean and variance have no finite value and depend upon sample size
@@ -24146,11 +24196,11 @@ context:
    775916-260227 Synth: But in fourier basis we can easily
 
 -- CAUSAL entry 001256 --
-message_key: 775914-260227 (words 4)
+message_key: 775914-260227 (id)
 window_id:   summary-window-of-10-messages-00489 (2026-02)
-entry:       function is not really invariant to truncation -> training at all widths up to 4096 at the same time is hard | 775914, 775915
+entry:       function is not really invariant to truncation -> training at all widths up to 4096 at the same time is hard
 cause:       function is not really invariant to truncation
-effect:      training at all widths up to 4096 at the same time is hard | 775914, 775915
+effect:      training at all widths up to 4096 at the same time is hard
 carrier:     Synth: Doing 64 dim 128 dim 256 dim And train at all width upto 4096 at same time is hard
 context:
    775901-260227 Synth: 
@@ -24279,12 +24329,12 @@ context:
    775983-260227 Synth: and then there is covariance matrix and jabocian and hessian conditioning; depends upon input data and activations
 
 -- CAUSAL entry 001263 --
-message_key: 775981-260227 (words 7)
+message_key: 775981-260227 (id)
 message_key: 775982-260227 (words 4) carries "does not matter what input data is"
 window_id:   summary-window-of-10-messages-00491 (2026-02)
-entry:       few well-conditioned matrices with nice 1st and 2nd order statistics -> conditioning is data independent, does not matter what input data is | 775981, 775982
+entry:       few well-conditioned matrices with nice 1st and 2nd order statistics -> conditioning is data independent, does not matter what input data is
 cause:       few well-conditioned matrices with nice 1st and 2nd order statistics
-effect:      conditioning is data independent, does not matter what input data is | 775981, 775982
+effect:      conditioning is data independent, does not matter what input data is
 carrier:     Synth: that there are only very few "well conditioned matrices" with nice 1st and 2nd order statistics
 carrier:     Synth: there are DATA INDEPENDENT <-- doesnt matter what input data is
 context:
@@ -24454,11 +24504,11 @@ context:
    777107-260228 Synth: Over 30 tensor and kernel errors
 
 -- CAUSAL entry 001272 --
-message_key: 777106-260228 (words 4)
+message_key: 777106-260228 (id)
 window_id:   summary-window-of-10-messages-00495 (2026-02)
-entry:       running video and music models on AMD -> over 30 tensor and kernel errors | 777106, 777107
+entry:       running video and music models on AMD -> over 30 tensor and kernel errors
 cause:       running video and music models on AMD
-effect:      over 30 tensor and kernel errors | 777106, 777107
+effect:      over 30 tensor and kernel errors
 carrier:     Synth: I have guy running video and music models on amd and its really hell
 context:
    777098-260228 Synth: And let AI and MCTS do this for us
@@ -24473,11 +24523,11 @@ context:
    777107-260228 Synth: Over 30 tensor and kernel errors
 
 -- CAUSAL entry 001273 --
-message_key: 777103-260228 (words 3)
+message_key: 777103-260228 (id)
 window_id:   summary-window-of-10-messages-00495 (2026-02)
-entry:       too many dependencies drawn in -> Diffusers is very very bad | 777103, 777104
+entry:       too many dependencies drawn in -> Diffusers is very very bad
 cause:       too many dependencies drawn in
-effect:      Diffusers is very very bad | 777103, 777104
+effect:      Diffusers is very very bad
 carrier:     Synth: and too many dependencies drawn in
 context:
    777098-260228 Synth: And let AI and MCTS do this for us
@@ -24760,11 +24810,13 @@ context:
    777330-260228 Synth: total n00b
 
 -- CAUSAL entry 001288 --
-message_key: 777813-260301 (words 4)
+message_key: 777811-260301 (id)
+message_key: 777813-260301 (words 4) carries "one dev making 40 branches instead of 40 folders -> no commits reach main"
 window_id:   summary-window-of-10-messages-00502 (2026-03)
-entry:       one dev making 40 branches instead of 40 folders -> no commits reach main | 777811, 777813
+entry:       one dev making 40 branches instead of 40 folders -> no commits reach main
 cause:       one dev making 40 branches instead of 40 folders
-effect:      no commits reach main | 777811, 777813
+effect:      no commits reach main
+carrier:     Synth: One dev, one repo, forty branches, zero commits
 carrier:     Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
 context:
    777792-260301 Synth: --
@@ -25011,11 +25063,13 @@ context:
    778229-260301 Synth: and they didnt use internally
 
 -- CAUSAL entry 001301 --
-message_key: 778225-260301 (words 4)
+message_key: 778222-260301 (id)
+message_key: 778225-260301 (words 4) carries "nonprofits replicate research -> a company avoids spending 5 billion dollars on a dead end"
 window_id:   summary-window-of-10-messages-00509 (2026-03)
-entry:       nonprofits replicate research -> a company avoids spending 5 billion dollars on a dead end | 778222, 778223, 778225
+entry:       nonprofits replicate research -> a company avoids spending 5 billion dollars on a dead end
 cause:       nonprofits replicate research
-effect:      a company avoids spending 5 billion dollars on a dead end | 778222, 778223, 778225
+effect:      a company avoids spending 5 billion dollars on a dead end
+carrier:     Synth: to replicate the research
 carrier:     Synth: before company spends 5 billion dollars on dead end
 context:
    778220-260301 Synth: some non profits
@@ -25030,11 +25084,13 @@ context:
    778229-260301 Synth: and they didnt use internally
 
 -- CAUSAL entry 001302 --
-message_key: 778227-260301 (words 5)
+message_key: 778228-260301 (id)
+message_key: 778227-260301 (words 5) carries "reinforcement from human learning was a dead end that did not work -> OpenAI did not use it internally"
 window_id:   summary-window-of-10-messages-00509 (2026-03)
-entry:       reinforcement from human learning was a dead end that did not work -> OpenAI did not use it internally | 778228, 778229
+entry:       reinforcement from human learning was a dead end that did not work -> OpenAI did not use it internally
 cause:       reinforcement from human learning was a dead end that did not work
-effect:      OpenAI did not use it internally | 778228, 778229
+effect:      OpenAI did not use it internally
+carrier:     Synth: because it was a deadend that didnt work
 carrier:     Synth: openai invented reinforcement from human learning; to slow down the other labs by 4 years and waste their time
 context:
    778220-260301 Synth: some non profits
@@ -26416,13 +26472,15 @@ context:
    789058-260307 Synth: its not that useful
 
 -- CAUSAL entry 001374 --
-message_key: 789063-260307 (words 4)
+message_key: 789066-260307 (id)
+message_key: 789063-260307 (words 4) carries "each task causes interference -> the model should never actually converge"
 message_key: 789065-260307 (words 5) carries "transformer is a fast weight programmer -> it can converge on N tasks with only some inference"
 message_key: 789067-260307 (words 7) carries "convergence on N tasks with only some inference -> the probability of using each skill in each situation becomes fixed"
 window_id:   summary-window-of-10-messages-00540 (2026-03)
-entry:       each task causes interference -> the model should never actually converge | 789063, 789064; transformer is a fast weight programmer -> it can converge on N tasks with only some inference | 789065, 789066; convergence on N tasks with only some inference -> the probability of using each skill in each situation becomes fixed | 789066, 789067
+entry:       each task causes interference -> the model should never actually converge; transformer is a fast weight programmer -> it can converge on N tasks with only some inference; convergence on N tasks with only some inference -> the probability of using each skill in each situation becomes fixed
 cause:       each task causes interference
-effect:      the model should never actually converge | 789063, 789064; transformer is a fast weight programmer -> it can converge on N tasks with only some inference | 789065, 789066; convergence on N tasks with only some inference -> the probability of using each skill in each situation becomes fixed | 789066, 789067
+effect:      the model should never actually converge; transformer is a fast weight programmer -> it can converge on N tasks with only some inference; convergence on N tasks with only some inference -> the probability of using each skill in each situation becomes fixed
+carrier:     Synth: on N tasks, with only some inference
 carrier:     Synth: so it turns out; each task should cause interference
 carrier:     Synth: but if the transformer is a "fast weight programmer" than can converge
 carrier:     Synth: BUT the probability of using each skill, in each situation, then becomes fixed
@@ -29096,11 +29154,11 @@ context:
    799952-260312 Synth: it turns out, there wont be a gradient for some of the problems we need to test LLM on; so we wont have a gradient
 
 -- CAUSAL entry 001512 --
-message_key: 799965-260312 (words 3)
+message_key: 799965-260312 (id)
 window_id:   summary-window-of-10-messages-00577 (2026-03)
-entry:       LLM uses a whole vector for 1 character -> the KV cache is wasteful | 799965, 799966
+entry:       LLM uses a whole vector for 1 character -> the KV cache is wasteful
 cause:       LLM uses a whole vector for 1 character
-effect:      the KV cache is wasteful | 799965, 799966
+effect:      the KV cache is wasteful
 carrier:     Synth: the LLM is using a WHOLE VECTOR for 1 character
 context:
    799953-260312 Synth: --
@@ -29115,11 +29173,13 @@ context:
    799967-260312 Synth: so you should shove paragraph or 50 to 100 letters or words in there
 
 -- CAUSAL entry 001513 --
-message_key: 799957-260312 (words 6)
+message_key: 799955-260312 (id)
+message_key: 799957-260312 (words 6) carries "LoRA ID known and dimensionality very small -> brute force or forward sample is possible for problems with no gradient"
 window_id:   summary-window-of-10-messages-00577 (2026-03)
-entry:       LoRA ID known and dimensionality very small -> brute force or forward sample is possible for problems with no gradient, no dataset | 799955, 799956, 799957
+entry:       LoRA ID known and dimensionality very small -> brute force or forward sample is possible for problems with no gradient, no dataset
 cause:       LoRA ID known and dimensionality very small
-effect:      brute force or forward sample is possible for problems with no gradient, no dataset | 799955, 799956, 799957
+effect:      brute force or forward sample is possible for problems with no gradient, no dataset
+carrier:     Synth: but we know the ID of the LORA or whaever
 carrier:     Synth: so we can in theory, brute force it or forward sample, for problems where LLM will have no gradient, no dataset
 context:
    799953-260312 Synth: --
@@ -29269,11 +29329,13 @@ context:
    799999-260312 Synth: qwen3.5 pushes 120 tokens/second on RTX3090
 
 -- CAUSAL entry 001521 --
-message_key: 800005-260312 (words 2)
+message_key: 800004-260312 (id)
+message_key: 800005-260312 (words 2) carries "6 layers per card -> 42 layers spread over multiple cards"
 window_id:   summary-window-of-10-messages-00580 (2026-03)
-entry:       6 layers per card -> 42 layers spread over multiple cards | 800004, 800005
+entry:       6 layers per card -> 42 layers spread over multiple cards
 cause:       6 layers per card
-effect:      42 layers spread over multiple cards | 800004, 800005
+effect:      42 layers spread over multiple cards
+carrier:     Synth: we have 42 layers, etc
 carrier:     Synth: we do 6 layers per card
 context:
    800000-260312 Synth: for 30BA3, which is crazy
@@ -30151,11 +30213,13 @@ context:
    802602-260313 Synth: we may not care about grokking as much as we care about the limits of what a transformer can do in one step -- if we add internal state and we add 'wait token' then the transformer can compute anything that can be computed within the memory limit
 
 -- CAUSAL entry 001567 --
-message_key: 802613-260313 (words 5)
+message_key: 802612-260313 (id)
+message_key: 802613-260313 (words 5) carries "allow more memory or allow N rounds -> you can really get away with 2 layer transformer"
 window_id:   summary-window-of-10-messages-00596 (2026-03)
-entry:       allow more memory or allow N rounds -> you can really get away with 2 layer transformer | 802612-260313, 802613-260313
+entry:       allow more memory or allow N rounds -> you can really get away with 2 layer transformer
 cause:       allow more memory or allow N rounds
-effect:      you can really get away with 2 layer transformer | 802612-260313, 802613-260313
+effect:      you can really get away with 2 layer transformer
+carrier:     Synth: when we allow more memory or we allow N rounds
 carrier:     Synth: then you can really get away with 2 layer transformer lol
 context:
    802603-260313 Synth: groking is a fad but let the children have their fads lol
@@ -35366,11 +35430,13 @@ context:
    814183-260321 Synth: And Israel refuses to apply sanctions to Russian money lol
 
 -- CAUSAL entry 001838 --
-message_key: 814175-260321 (words 6)
+message_key: 814180-260321 (id)
+message_key: 814175-260321 (words 6) carries "Israeli lobbying of the US government for sanctions on Russian oligarchs -> money forced into collapsing Israeli banks"
 window_id:   summary-window-of-10-messages-00665 (2026-03)
-entry:       Israeli lobbying of the US government for sanctions on Russian oligarchs -> money forced into collapsing Israeli banks | 814180, 814181, 814182
+entry:       Israeli lobbying of the US government for sanctions on Russian oligarchs -> money forced into collapsing Israeli banks
 cause:       Israeli lobbying of the US government for sanctions on Russian oligarchs
-effect:      money forced into collapsing Israeli banks | 814180, 814181, 814182
+effect:      money forced into collapsing Israeli banks
+carrier:     Synth: Israelis lobby US government
 carrier:     Synth: Israel investment is only from russian oligarchs And only because Israel will not apply sanctions. Sanctions forced money into israel, argentine, south african banking system.
 context:
    814174-260321 Vlad [russia][ml]: Британцы ненавидят Россию Была такая русская поговорка - "Англичанка гадит" про постоянные попытки англичан что-нибудь нам испортить. Она была ещё про королеву Викторию. :) Ничего с тех пор не поменялось
@@ -35442,11 +35508,13 @@ context:
    814211-260321 Synth: they are cultists
 
 -- CAUSAL entry 001842 --
-message_key: 814773-260321 (words 2)
+message_key: 814772-260321 (id)
+message_key: 814773-260321 (words 2) carries "SGD or AdamW -> the manifold structure is destroyed"
 window_id:   summary-window-of-10-messages-00670 (2026-03)
-entry:       SGD or AdamW -> the manifold structure is destroyed | 814772-260321, 814773-260321
+entry:       SGD or AdamW -> the manifold structure is destroyed
 cause:       SGD or AdamW
-effect:      the manifold structure is destroyed | 814772-260321, 814773-260321
+effect:      the manifold structure is destroyed
+carrier:     Synth: I dont think we can use SGD, or adamw
 carrier:     Synth: it destroys the manifold structure
 context:
    814483-260321 Synth: ---
@@ -35672,11 +35740,11 @@ context:
    817568-260324 Synth: —-
 
 -- CAUSAL entry 001854 --
-message_key: 817566-260324 (words 4)
+message_key: 817566-260324 (id)
 window_id:   summary-window-of-10-messages-00675 (2026-03)
-entry:       starting on the manifold with perfect structure -> AdamW will also collapse it | 817566-260324, 817567-260324
+entry:       starting on the manifold with perfect structure -> AdamW will also collapse it
 cause:       starting on the manifold with perfect structure
-effect:      AdamW will also collapse it | 817566-260324, 817567-260324
+effect:      AdamW will also collapse it
 carrier:     Synth: if you start on manifold, with perfect structure
 context:
    816765-260324 Synth: --
@@ -36349,11 +36417,13 @@ context:
    819833-260325 Vlad [russia][ml]: Finished the experiment with 1:2 and 2:4 sparsification, it's not promising. It doesn't save space and makes training unstable. Although if gradient-informed pruning is implemented, it might take off eventually. But that's a separate, meticulous piece of work. Besides, removing only half the weights isn't that big of a gain.
 
 -- CAUSAL entry 001889 --
-message_key: 820102-260326 (words 4)
+message_key: 820099-260326 (id)
+message_key: 820102-260326 (words 4) carries "memorization by shallow predictor circuits -> low loss without out-of-distribution generalization"
 window_id:   summary-window-of-10-messages-00688 (2026-03)
-entry:       memorization by shallow predictor circuits -> low loss without out-of-distribution generalization | 820099, 820102
+entry:       memorization by shallow predictor circuits -> low loss without out-of-distribution generalization
 cause:       memorization by shallow predictor circuits
-effect:      low loss without out-of-distribution generalization | 820099, 820102
+effect:      low loss without out-of-distribution generalization
+carrier:     Synth: llm produces low loss, by memorizing and has no generalization out of distribution
 carrier:     Synth: the LLM can be thought of, as a number of shallow, weak predictors. or shallow predictor circuits. it operates, converges, by memorization
 context:
    819875-260325 Synth: we have alot of gpus. 99% idle
@@ -37683,11 +37753,13 @@ context:
    824569-260328 Synth: ahahahaha
 
 -- CAUSAL entry 001959 --
-message_key: 824565-260328 (words 3)
+message_key: 824563-260328 (id)
+message_key: 824565-260328 (words 3) carries "progress must be metered out -> investors can make money"
 window_id:   summary-window-of-10-messages-00707 (2026-03)
-entry:       progress must be metered out -> investors can make money | 824563,824564,824565
+entry:       progress must be metered out -> investors can make money
 cause:       progress must be metered out
-effect:      investors can make money | 824563,824564,824565
+effect:      investors can make money
+carrier:     Synth: but advances, "progress"
 carrier:     Synth: so the investors can make money
 context:
    824560-260328 Synth: but then when first person opens mouth and is brave enough and they publish, article, in some unknown news paper , like "Transexuals are synthetic sexual identities" Then the thing gets mailed around, 2 million people and the "policy elite" And its only 10,000 people; max; really 200 people that matter and they said "Ya. We knew it was a scam. But we didnt know why it was a scam. Now we know the s ...
@@ -37778,11 +37850,11 @@ context:
    824596-260328 Synth: and adding lm-proxy support, etc
 
 -- CAUSAL entry 001964 --
-message_key: 824594-260328 (words 4)
+message_key: 824594-260328 (id)
 window_id:   summary-window-of-10-messages-00709 (2026-03)
-entry:       python scanning and cleanup -> autoresearch code should be committed asap | 824594, 824595
+entry:       python scanning and cleanup -> autoresearch code should be committed asap
 cause:       python scanning and cleanup
-effect:      autoresearch code should be committed asap | 824594, 824595
+effect:      autoresearch code should be committed asap
 carrier:     Synth: you should commit the autoresearch code, asap
 context:
    824581-260328 Synth: 
@@ -37951,11 +38023,13 @@ context:
    825257-260329 Synth: nvidia is releasing; pushing out, things from 12 years ago, that they surpressed to sell more GPUs....
 
 -- CAUSAL entry 001973 --
-message_key: 825256-260329 (words 7)
+message_key: 825255-260329 (id)
+message_key: 825256-260329 (words 7) carries "LLMs hit a wall -> the bubble will burst unless they can keep it going"
 window_id:   summary-window-of-10-messages-00711 (2026-03)
-entry:       LLMs hit a wall -> the bubble will burst unless they can keep it going | 825255, 825256
+entry:       LLMs hit a wall -> the bubble will burst unless they can keep it going
 cause:       LLMs hit a wall
-effect:      the bubble will burst unless they can keep it going | 825255, 825256
+effect:      the bubble will burst unless they can keep it going
+carrier:     Synth: they hit wall
 carrier:     Synth: on the LLM, the bubble will burst, unless they can keep it going
 context:
    824714-260328 Synth: antropic knows this that the llm is just ensemble of 1/2 layer, linear models MoE inceases effective width and if M is width then 1/2 layer can approximate square M or m ^2/3 etc circuit depth but its still finish and depth limited but its a universal approximation theorem
@@ -38504,16 +38578,16 @@ context:
    838290-260403 Vlad [russia][ml]: https://github.com/kk-digital/kcg-ml-llm/commits?author=kraidiky
 
 -- CAUSAL entry 002002 --
-message_key: 838506-260404 (exact)
+message_key: 838505-260404 (id)
+message_key: 838506-260404 (exact) carries "no pull requests"
 message_key: 838507-260404 (words 2) carries "no talking to anyone in the company"
-message_key: 838505-260404 (words 3) carries "and no posts -> managers say \"this guy isnt working\" and he gets automatically fired"
 window_id:   summary-window-of-10-messages-00723 (2026-04)
-entry:       no pull requests, no talking to anyone in the company, and no posts -> managers say "this guy isnt working" and he gets automatically fired | 838505, 838506, 838507, 838508, 838509
+entry:       no pull requests, no talking to anyone in the company, and no posts -> managers say "this guy isnt working" and he gets automatically fired
 cause:       no pull requests, no talking to anyone in the company, and no posts
-effect:      managers say "this guy isnt working" and he gets automatically fired | 838505, 838506, 838507, 838508, 838509
+effect:      managers say "this guy isnt working" and he gets automatically fired
+carrier:     Synth: they say "this guy isnt working"
 carrier:     Synth: "no pull requests"
 carrier:     Synth: "doesnt talk to anyone in company"
-carrier:     Synth: they say "this guy isnt working"
 context:
    838392-260404 Vlad [russia][ml]: There are no messages in the group because I've been continuing the experiments I started even before someone suddenly woke up in the group this week. I've finished two of them, and the reports have been pushed to the repository. You have one of the reports (the Claude one); I haven't finished the manual one with detailed explanations yet. The third one—autoresearch for sparse matrices—I'm sta ...
    838502-260404 Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
@@ -38546,11 +38620,13 @@ context:
    838510-260404 Synth: just from opinion of people
 
 -- CAUSAL entry 002004 --
-message_key: 838514-260404 (words 4)
+message_key: 838513-260404 (id)
+message_key: 838514-260404 (words 4) carries "they cant communicate -> no one is using the code they are producing"
 window_id:   summary-window-of-10-messages-00724 (2026-04)
-entry:       they cant communicate -> no one is using the code they are producing | 838513, 838514
+entry:       they cant communicate -> no one is using the code they are producing
 cause:       they cant communicate
-effect:      no one is using the code they are producing | 838513, 838514
+effect:      no one is using the code they are producing
+carrier:     Synth: "they cant communicate"
 carrier:     Synth: "no one is using the code they are producing"
 context:
    838511-260404 Synth: "who is this person; what are they working on; why did no one talk to him; I dont know what what he is doing"
@@ -38565,11 +38641,13 @@ context:
    838520-260404 Synth: —-
 
 -- CAUSAL entry 002005 --
-message_key: 838511-260404 (words 3)
+message_key: 838515-260404 (id)
+message_key: 838511-260404 (words 3) carries "they have no messages -> no one knows what he is doing"
 window_id:   summary-window-of-10-messages-00724 (2026-04)
-entry:       they have no messages -> no one knows what he is doing | 838515, 838519
+entry:       they have no messages -> no one knows what he is doing
 cause:       they have no messages
-effect:      no one knows what he is doing | 838515, 838519
+effect:      no one knows what he is doing
+carrier:     Synth: "They have no messages"
 carrier:     Synth: "who is this person; what are they working on; why did no one talk to him; I dont know what what he is doing"
 context:
    838511-260404 Synth: "who is this person; what are they working on; why did no one talk to him; I dont know what what he is doing"
@@ -38584,11 +38662,11 @@ context:
    838520-260404 Synth: —-
 
 -- CAUSAL entry 002006 --
-message_key: 838516-260404 (words 4)
+message_key: 838516-260404 (id)
 window_id:   summary-window-of-10-messages-00724 (2026-04)
-entry:       they have no pull requests -> why are we paying them | 838516, 838517
+entry:       they have no pull requests -> why are we paying them
 cause:       they have no pull requests
-effect:      why are we paying them | 838516, 838517
+effect:      why are we paying them
 carrier:     Synth: "they have no pull requests"
 context:
    838511-260404 Synth: "who is this person; what are they working on; why did no one talk to him; I dont know what what he is doing"
@@ -38622,11 +38700,13 @@ context:
    838530-260404 Synth: —-
 
 -- CAUSAL entry 002008 --
-message_key: 838527-260404 (words 4)
+message_key: 838525-260404 (id)
+message_key: 838527-260404 (words 4) carries "no visible progress on auto research -> someone else runs out of work and starts doing it"
 window_id:   summary-window-of-10-messages-00725 (2026-04)
-entry:       no visible progress on auto research -> someone else runs out of work and starts doing it | 838525-260404, 838527-260404
+entry:       no visible progress on auto research -> someone else runs out of work and starts doing it
 cause:       no visible progress on auto research
-effect:      someone else runs out of work and starts doing it | 838525-260404, 838527-260404
+effect:      someone else runs out of work and starts doing it
+carrier:     Synth: is if they dont see progress on auto research
 carrier:     Synth: then someone else will run out of work, will see its not being done; then will start doing it
 context:
    838521-260404 Synth: —-
@@ -38776,11 +38856,13 @@ context:
    840335-260405 Synth: Show 1. Nodes 2. State 3. Transitions/operations Inputs/output What input/output for each stage of pipeline is
 
 -- CAUSAL entry 002016 --
-message_key: 840533-260406 (words 2)
+message_key: 840535-260406 (id)
+message_key: 840533-260406 (words 2) carries "no one uses the work product or it has no impact -> it was useless"
 window_id:   summary-window-of-10-messages-00729 (2026-04)
-entry:       no one uses the work product or it has no impact -> it was useless | 840535-260406, 840536-260406, 840538-260406
+entry:       no one uses the work product or it has no impact -> it was useless
 cause:       no one uses the work product or it has no impact
-effect:      it was useless | 840535-260406, 840536-260406, 840538-260406
+effect:      it was useless
+carrier:     Synth: and hopefully someone uses it for something
 carrier:     Synth: there is thing called a work product
 context:
    840336-260405 Synth: And show flow of data
@@ -39310,11 +39392,11 @@ context:
    848250-260408 Synth: See what I said before
 
 -- CAUSAL entry 002044 --
-message_key: 848398-260408 (exact)
+message_key: 848398-260408 (id)
 window_id:   summary-window-of-10-messages-00739 (2026-04)
-entry:       autotask is local -> it is for local code modification | 848398, 848400
+entry:       autotask is local -> it is for local code modification
 cause:       autotask is local
-effect:      it is for local code modification | 848398, 848400
+effect:      it is for local code modification
 carrier:     Synth: Autotask is local
 context:
    848251-260408 Synth: About that token masking techniwue
@@ -39445,11 +39527,11 @@ context:
    848466-260408 Synth: its not most reliable test
 
 -- CAUSAL entry 002051 --
-message_key: 848486-260408 (words 4)
+message_key: 848486-260408 (id)
 window_id:   summary-window-of-10-messages-00742 (2026-04)
-entry:       crash early with no recovery attempt -> error propagation stops | 848486, 848498
+entry:       crash early with no recovery attempt -> error propagation stops
 cause:       crash early with no recovery attempt
-effect:      error propagation stops | 848486, 848498
+effect:      error propagation stops
 carrier:     Synth: Mathematical assertion of precondition, invarient, post condition And strict validation is important And crash early/no recovery attempt
 context:
    848479-260408 Synth: In code base
@@ -39464,11 +39546,11 @@ context:
    848568-260408 Synth: and implement single writer principle
 
 -- CAUSAL entry 002052 --
-message_key: 848556-260408 (exact)
+message_key: 848556-260408 (id)
 window_id:   summary-window-of-10-messages-00742 (2026-04)
-entry:       simplify flow paths and reduce branching -> control flow flattens | 848556, 848567
+entry:       simplify flow paths and reduce branching -> control flow flattens
 cause:       simplify flow paths and reduce branching
-effect:      control flow flattens | 848556, 848567
+effect:      control flow flattens
 carrier:     Synth: And simplify flow paths and reduce branching Document state changes
 context:
    848479-260408 Synth: In code base
@@ -39791,11 +39873,11 @@ context:
    852920-260410 Synth: People were making too many funny videos
 
 -- CAUSAL entry 002069 --
-message_key: 852977-260410 (words 7)
+message_key: 852977-260410 (id)
 window_id:   summary-window-of-10-messages-00750 (2026-04)
-entry:       an error is not logged as a task with root cause analysis -> kenjis system wont pick up what problems we are having | 852977-260410, 852978-260410
+entry:       an error is not logged as a task with root cause analysis -> kenjis system wont pick up what problems we are having
 cause:       an error is not logged as a task with root cause analysis
-effect:      kenjis system wont pick up what problems we are having | 852977-260410, 852978-260410
+effect:      kenjis system wont pick up what problems we are having
 carrier:     Synth: IF THERE IS ERROR Then you have to log the error with a task/ and do root cause analysis; task; and execute; so it can fix error and so its logged
 context:
    852921-260410 Synth: They dont really want people to have ai
@@ -39848,11 +39930,13 @@ context:
    853016-260410 Synth: >half of the report is just rephrasing what I dictated to it. which documentation? what is input
 
 -- CAUSAL entry 002072 --
-message_key: 853032-260410 (exact)
+message_key: 853031-260410 (id)
+message_key: 853032-260410 (exact) carries "everyone is switching to hermes -> claude is pissed / they are but hurt"
 window_id:   summary-window-of-10-messages-00752 (2026-04)
-entry:       everyone is switching to hermes -> claude is pissed / they are but hurt | 853031, 853032, 853033
+entry:       everyone is switching to hermes -> claude is pissed / they are but hurt
 cause:       everyone is switching to hermes
-effect:      claude is pissed / they are but hurt | 853031, 853032, 853033
+effect:      claude is pissed / they are but hurt
+carrier:     Synth: claude is pissed
 carrier:     Synth: everyone is switching to hermes
 context:
    853017-260410 Synth: reports for what?
@@ -39981,11 +40065,13 @@ context:
    853050-260410 Synth: https://www.reddit.com/r/coolgithubprojects/comments/1sc7pxn/i_ran_12_ai_agents_on_one_laptop_for_47_hours_737/
 
 -- CAUSAL entry 002079 --
-message_key: 853067-260410 (words 4)
+message_key: 853063-260410 (id)
+message_key: 853067-260410 (words 4) carries "using md instead of .txt output -> the format is wrong and readers think you are an idiot who can't configure claude"
 window_id:   summary-window-of-10-messages-00754 (2026-04)
-entry:       using md instead of .txt output -> the format is wrong and readers think you are an idiot who can't configure claude | 853063-260410, 853065-260410, 853066-260410, 853067-260410
+entry:       using md instead of .txt output -> the format is wrong and readers think you are an idiot who can't configure claude
 cause:       using md instead of .txt output
-effect:      the format is wrong and readers think you are an idiot who can't configure claude | 853063-260410, 853065-260410, 853066-260410, 853067-260410
+effect:      the format is wrong and readers think you are an idiot who can't configure claude
+carrier:     Synth: our system
 carrier:     Synth: they will think you are an idiot who cant configure claude
 context:
    853051-260410 Synth: >I ran 12 AI agents on one laptop for 47 hours. 737 tickets closed, 826 commits. Here's everything that went wrong.
@@ -40228,11 +40314,13 @@ context:
    857955-260413 Synth: Then refine workflow to fix defects
 
 -- CAUSAL entry 002092 --
-message_key: 857955-260413 (words 3)
+message_key: 857953-260413 (id)
+message_key: 857955-260413 (words 3) carries "generating 100 shit reports and logging defects -> refine workflow to fix defects"
 window_id:   summary-window-of-10-messages-00764 (2026-04)
-entry:       generating 100 shit reports and logging defects -> refine workflow to fix defects | 857953, 857954, 857955
+entry:       generating 100 shit reports and logging defects -> refine workflow to fix defects
 cause:       generating 100 shit reports and logging defects
-effect:      refine workflow to fix defects | 857953, 857954, 857955
+effect:      refine workflow to fix defects
+carrier:     Synth: You generate 100 shit reports
 carrier:     Synth: Then refine workflow to fix defects
 context:
    857946-260413 Vlad [russia][ml]: For now, I can't get around to putting this together into a single ready-to-go launch - reports and sorting through messages in the group are taking up most of my time, but I was planning to work on this today, in particular. Пока я не могу приступить к оформлению этого в один готовый запуск - большую часть времени зани� ...
@@ -40285,11 +40373,13 @@ context:
    857955-260413 Synth: Then refine workflow to fix defects
 
 -- CAUSAL entry 002095 --
-message_key: 857979-260413 (words 2)
+message_key: 857976-260413 (id)
+message_key: 857979-260413 (words 2) carries "assuming anything about a blackbox -> fatal presumptions"
 window_id:   summary-window-of-10-messages-00765 (2026-04)
-entry:       assuming anything about a blackbox -> fatal presumptions | 857976, 857979
+entry:       assuming anything about a blackbox -> fatal presumptions
 cause:       assuming anything about a blackbox
-effect:      fatal presumptions | 857976, 857979
+effect:      fatal presumptions
+carrier:     Synth: dont assume anything
 carrier:     Synth: Presumptions are fatal
 context:
    857956-260413 Vlad [russia][ml]: No. Claude performed very well. I ran into a problem when I tried to measure z.ai's capabilities, and it turned out they are way lower. I sent you the first preliminary report because I haven't completely finished the procedure yet. When I run the measurement, I'll find out exactly how much worse z.ai is, and whether it can be used for auto-research in any way at all. Нет. Claude отработ ...
@@ -40559,11 +40649,11 @@ context:
    859492-260414 Synth: and the quants only work because they are shit
 
 -- CAUSAL entry 002109 --
-message_key: 860585-260414 (words 2)
+message_key: 860585-260414 (id)
 window_id:   summary-window-of-10-messages-00772 (2026-04)
-entry:       mapping to "tiles" with no determinism -> the GPU time is not accurate | 860585, 860591
+entry:       mapping to "tiles" with no determinism -> the GPU time is not accurate
 cause:       mapping to "tiles" with no determinism
-effect:      the GPU time is not accurate | 860585, 860591
+effect:      the GPU time is not accurate
 carrier:     Synth: etc its going to map to "tiles" and there is no determinism
 context:
    860582-260414 Synth: —
@@ -40578,11 +40668,11 @@ context:
    860591-260414 Synth: but the GPU also, the time is not accurate
 
 -- CAUSAL entry 002110 --
-message_key: 860584-260414 (words 2)
+message_key: 860584-260414 (id)
 window_id:   summary-window-of-10-messages-00772 (2026-04)
-entry:       memory load -> the run maps to "tiles" with no determinism | 860584, 860585
+entry:       memory load -> the run maps to "tiles" with no determinism
 cause:       memory load
-effect:      the run maps to "tiles" with no determinism | 860584, 860585
+effect:      the run maps to "tiles" with no determinism
 carrier:     Synth: depending on memory load
 context:
    860582-260414 Synth: —
@@ -40673,11 +40763,11 @@ context:
    860715-260414 Synth: and I cannot really tell them, because I am busy
 
 -- CAUSAL entry 002115 --
-message_key: 860725-260414 (words 5)
+message_key: 860725-260414 (id)
 window_id:   summary-window-of-10-messages-00774 (2026-04)
-entry:       split the model across 3 or 2 GPUs by layer -> triple throughput | 860725, 860726
+entry:       split the model across 3 or 2 GPUs by layer -> triple throughput
 cause:       split the model across 3 or 2 GPUs by layer
-effect:      triple throughput | 860725, 860726
+effect:      triple throughput
 carrier:     Synth: you can split the model across 3 gpus or 2 gpus; by layer
 context:
    860719-260414 Vlad [russia][ml]: Mert, Kenje? Кому отправлять?
@@ -40770,11 +40860,11 @@ context:
    862281-260415 Synth: gio cant find it either
 
 -- CAUSAL entry 002120 --
-message_key: 862310-260415 (words 3)
+message_key: 862310-260415 (id)
 window_id:   summary-window-of-10-messages-00777 (2026-04)
-entry:       answer "never use his code" -> fire them | 862310-260415, 862311-260415
+entry:       answer "never use his code" -> fire them
 cause:       answer "never use his code"
-effect:      fire them | 862310-260415, 862311-260415
+effect:      fire them
 carrier:     Synth: and half of them say "never say his code; dont use it"
 context:
    862282-260415 Synth: but diane found it somehow
@@ -41154,11 +41244,11 @@ context:
    863898-260415 Synth: and is using obisidian and document based
 
 -- CAUSAL entry 002140 --
-message_key: 863897-260415 (words 4)
+message_key: 863897-260415 (id)
 window_id:   summary-window-of-10-messages-00789 (2026-04)
-entry:       industry went to auto research -> is using Obsidian and document based tooling | 863897, 863898
+entry:       industry went to auto research -> is using Obsidian and document based tooling
 cause:       industry went to auto research
-effect:      is using Obsidian and document based tooling | 863897, 863898
+effect:      is using Obsidian and document based tooling
 carrier:     Synth: also the whole industry, went to auto research two weeks ago
 context:
    863889-260415 Synth: it is based upon gpt 2
@@ -41173,11 +41263,13 @@ context:
    863898-260415 Synth: and is using obisidian and document based
 
 -- CAUSAL entry 002141 --
-message_key: 863894-260415 (words 5)
+message_key: 863893-260415 (id)
+message_key: 863894-260415 (words 5) carries "loss on text -> cannot tell ability to perform cognitive operations"
 window_id:   summary-window-of-10-messages-00789 (2026-04)
-entry:       loss on text -> cannot tell ability to perform cognitive operations | 863893, 863894
+entry:       loss on text -> cannot tell ability to perform cognitive operations
 cause:       loss on text
-effect:      cannot tell ability to perform cognitive operations | 863893, 863894
+effect:      cannot tell ability to perform cognitive operations
+carrier:     Synth: loss on text, just measures memorization
 carrier:     Synth: only task based assay can tell you ability to perform cognitive operations
 context:
    863889-260415 Synth: it is based upon gpt 2
@@ -41211,11 +41303,11 @@ context:
    863898-260415 Synth: and is using obisidian and document based
 
 -- CAUSAL entry 002143 --
-message_key: 863890-260415 (words 6)
+message_key: 863890-260415 (id)
 window_id:   summary-window-of-10-messages-00789 (2026-04)
-entry:       no delta layer or matrix valued persisted values -> training stability may improve or decrease | 863890, 863891
+entry:       no delta layer or matrix valued persisted values -> training stability may improve or decrease
 cause:       no delta layer or matrix valued persisted values
-effect:      training stability may improve or decrease | 863890, 863891
+effect:      training stability may improve or decrease
 carrier:     Synth: and doesnt have delta layer or any matrix valued persisted values
 context:
    863889-260415 Synth: it is based upon gpt 2
@@ -41633,11 +41725,11 @@ context:
    864339-260415 Synth: 
 
 -- CAUSAL entry 002165 --
-message_key: 864351-260415 (words 3)
+message_key: 864351-260415 (id)
 window_id:   summary-window-of-10-messages-00799 (2026-04)
-entry:       action transformer has no gradient -> ES support must be added to the pipeline | 864351, 864352, 864353
+entry:       action transformer has no gradient -> ES support must be added to the pipeline
 cause:       action transformer has no gradient
-effect:      ES support must be added to the pipeline | 864351, 864352, 864353
+effect:      ES support must be added to the pipeline
 carrier:     Synth: I have to train llm for "action transformer" that doesnt have gradient
 context:
    864340-260415 Synth: I need to run the vr pipeline
@@ -41998,12 +42090,12 @@ context:
    874307-260420 Synth: SGD is exhausted
 
 -- CAUSAL entry 002184 --
-message_key: 874313-260420 (words 3)
+message_key: 874313-260420 (id)
 message_key: 874315-260420 (exact) carries "and Muon are being abandoned by frontier labs"
 window_id:   summary-window-of-10-messages-00809 (2026-04)
-entry:       SGD destroys manifold structure -> AdamW, SGD, and Muon are being abandoned by frontier labs | 874313-260420, 874315-260420
+entry:       SGD destroys manifold structure -> AdamW, SGD, and Muon are being abandoned by frontier labs
 cause:       SGD destroys manifold structure
-effect:      AdamW, SGD, and Muon are being abandoned by frontier labs | 874313-260420, 874315-260420
+effect:      AdamW, SGD, and Muon are being abandoned by frontier labs
 carrier:     Synth: Then training with sgd, destroys manifold structure
 carrier:     Synth: So Adamw and SGD and muon are being abandoned by frontier labs now
 context:
@@ -42019,11 +42111,13 @@ context:
    874318-260420 Synth: Holding it back 3 years
 
 -- CAUSAL entry 002185 --
-message_key: 874317-260420 (words 6)
+message_key: 874315-260420 (id)
+message_key: 874317-260420 (words 6) carries "optimizers are being abandoned -> NVIDIA released the evolutionary strategies at scale paper"
 window_id:   summary-window-of-10-messages-00809 (2026-04)
-entry:       optimizers are being abandoned -> NVIDIA released the evolutionary strategies at scale paper | 874315-260420, 874317-260420
+entry:       optimizers are being abandoned -> NVIDIA released the evolutionary strategies at scale paper
 cause:       optimizers are being abandoned
-effect:      NVIDIA released the evolutionary strategies at scale paper | 874315-260420, 874317-260420
+effect:      NVIDIA released the evolutionary strategies at scale paper
+carrier:     Synth: So Adamw and SGD and muon are being abandoned by frontier labs now
 carrier:     Synth: That is why nvidia released The evolutionary strategies at scale paper
 context:
    874308-260420 Synth: There are no performance gains left
@@ -42038,11 +42132,11 @@ context:
    874318-260420 Synth: Holding it back 3 years
 
 -- CAUSAL entry 002186 --
-message_key: 874312-260420 (words 3)
+message_key: 874312-260420 (id)
 window_id:   summary-window-of-10-messages-00809 (2026-04)
-entry:       the neural network is on a manifold and training uses SGD -> manifold structure is destroyed | 874312-260420, 874313-260420
+entry:       the neural network is on a manifold and training uses SGD -> manifold structure is destroyed
 cause:       the neural network is on a manifold and training uses SGD
-effect:      manifold structure is destroyed | 874312-260420, 874313-260420
+effect:      manifold structure is destroyed
 carrier:     Synth: If the neural network is on a manifold
 context:
    874308-260420 Synth: There are no performance gains left
@@ -42863,11 +42957,11 @@ context:
    946314-260607 Vlad [russia][ml]: 
 
 -- CAUSAL entry 002229 --
-message_key: 955742-260612 (words 3)
+message_key: 955742-260612 (id)
 window_id:   summary-window-of-10-messages-00831 (2026-06)
-entry:       LLMs already optimal -> no more improvement in LLMs | 955742-260612, 957628-260612
+entry:       LLMs already optimal -> no more improvement in LLMs
 cause:       LLMs already optimal
-effect:      no more improvement in LLMs | 955742-260612, 957628-260612
+effect:      no more improvement in LLMs
 carrier:     Synth: llms are already optimal
 context:
    955739-260612 Synth: https://arxiv.org/abs/2604.07569v1
@@ -43312,11 +43406,13 @@ context:
    994329-260710 Synth: ---
 
 -- CAUSAL entry 002252 --
-message_key: 994027-260710 (words 5)
+message_key: 994026-260710 (id)
+message_key: 994027-260710 (words 5) carries "successive estimation of each element -> the closed loop optimal elm formula works"
 window_id:   summary-window-of-10-messages-00853 (2026-07)
-entry:       successive estimation of each element -> the closed loop optimal elm formula works | 994026, 994027
+entry:       successive estimation of each element -> the closed loop optimal elm formula works
 cause:       successive estimation of each element
-effect:      the closed loop optimal elm formula works | 994026, 994027
+effect:      the closed loop optimal elm formula works
+carrier:     Synth: there is closed loop , optimal elm formula
 carrier:     Synth: and it works by successive estimation of each element
 context:
    984059-260705 Synth: M????
@@ -43407,11 +43503,11 @@ context:
    996561-260712 Synth: ---
 
 -- CAUSAL entry 002257 --
-message_key: 996555-260712 (words 7)
+message_key: 996555-260712 (id)
 window_id:   summary-window-of-10-messages-00856 (2026-07)
-entry:       zeroing one vector at a time by residuals in succession with a batch of data -> there is a closed form expression | 996555-260712, 996556-260712
+entry:       zeroing one vector at a time by residuals in succession with a batch of data -> there is a closed form expression
 cause:       zeroing one vector at a time by residuals in succession with a batch of data
-effect:      there is a closed form expression | 996555-260712, 996556-260712
+effect:      there is a closed form expression
 carrier:     Synth: If you are only zeroing one vector at a time, by residuals, in succession and you have batch of data
 context:
    996552-260712 Synth: by zeroing out first eigenvector
@@ -43715,11 +43811,11 @@ context:
    1069522-260827 Synth: 
 
 -- CAUSAL entry 002273 --
-message_key: 1069515-260827 (words 3)
+message_key: 1069515-260827 (id)
 window_id:   summary-window-of-10-messages-00864 (2026-08)
-entry:       software being much work -> it takes forever | 1069515, 1069516
+entry:       software being much work -> it takes forever
 cause:       software being much work
-effect:      it takes forever | 1069515, 1069516
+effect:      it takes forever
 carrier:     Synth: software is soooo much work
 context:
    1069512-260827 Synth: do you know why cia director was in russia? is that true?
@@ -43949,11 +44045,11 @@ context:
    1069578-260827 Synth: the llms are massively overtrained
 
 -- CAUSAL entry 002285 --
-message_key: 1069579-260827 (words 2)
+message_key: 1069579-260827 (id)
 window_id:   summary-window-of-10-messages-00870 (2026-08)
-entry:       excessive accuracy -> models slow | 1069579-260827, 1069581-260827
+entry:       excessive accuracy -> models slow
 cause:       excessive accuracy
-effect:      models slow | 1069579-260827, 1069581-260827
+effect:      models slow
 carrier:     Synth: to level of excessive accuracy
 context:
    1069579-260827 Synth: to level of excessive accuracy
@@ -43968,11 +44064,11 @@ context:
    1069588-260827 Synth: --
 
 -- CAUSAL entry 002286 --
-message_key: 1069579-260827 (words 2)
+message_key: 1069579-260827 (id)
 window_id:   summary-window-of-10-messages-00870 (2026-08)
-entry:       excessive accuracy -> weights made unnecessarily large | 1069579-260827, 1069580-260827
+entry:       excessive accuracy -> weights made unnecessarily large
 cause:       excessive accuracy
-effect:      weights made unnecessarily large | 1069579-260827, 1069580-260827
+effect:      weights made unnecessarily large
 carrier:     Synth: to level of excessive accuracy
 context:
    1069579-260827 Synth: to level of excessive accuracy
@@ -45971,11 +46067,13 @@ context:
    1105026-260921 Synth: --
 
 -- CAUSAL entry 002389 --
-message_key: 1105355-260921 (words 3)
+message_key: 1105354-260921 (id)
+message_key: 1105355-260921 (words 3) carries "LLM shit coding -> makes people retarded"
 window_id:   summary-window-of-10-messages-00922 (2026-09)
-entry:       LLM shit coding -> makes people retarded | 1105354-260921, 1105355-260921
+entry:       LLM shit coding -> makes people retarded
 cause:       LLM shit coding
-effect:      makes people retarded | 1105354-260921, 1105355-260921
+effect:      makes people retarded
+carrier:     Synth: And LLM shit coding is a problem.
 carrier:     Synth: And makes people retarded
 context:
    1105155-260921 Synth: They are getting dev box
@@ -46047,11 +46145,11 @@ context:
    1105404-260921 Synth: and need to measure, bandwidth of l2/l3 cache, when gpu memory isnt used at all Such as stream from pcie or stream from network
 
 -- CAUSAL entry 002393 --
-message_key: 1105372-260921 (words 3)
+message_key: 1105372-260921 (id)
 window_id:   summary-window-of-10-messages-00924 (2026-09)
-entry:       NVIDIA design being shit -> extra VRAM cooler had to be added | 1105372, 1105373
+entry:       NVIDIA design being shit -> extra VRAM cooler had to be added
 cause:       NVIDIA design being shit
-effect:      extra VRAM cooler had to be added | 1105372, 1105373
+effect:      extra VRAM cooler had to be added
 carrier:     Synth: And.nvidia design is shit
 context:
    1105371-260921 Synth: Its $500 for 8 gpu omfg
@@ -46986,11 +47084,13 @@ context:
    1123372-261004 Synth: 
 
 -- CAUSAL entry 002442 --
-message_key: 1123407-261004 (words 4)
+message_key: 1123408-261004 (id)
+message_key: 1123407-261004 (words 4) carries "closed domain with fixed concepts and fixed lexical words -> LLM runs for infinite horizon without errors or semantic drift"
 window_id:   summary-window-of-10-messages-00943 (2026-10)
-entry:       closed domain with fixed concepts and fixed lexical words -> LLM runs for infinite horizon without errors or semantic drift | 1123408-261004, 1123409-261004
+entry:       closed domain with fixed concepts and fixed lexical words -> LLM runs for infinite horizon without errors or semantic drift
 cause:       closed domain with fixed concepts and fixed lexical words
-effect:      LLM runs for infinite horizon without errors or semantic drift | 1123408-261004, 1123409-261004
+effect:      LLM runs for infinite horizon without errors or semantic drift
+carrier:     Synth: But only if domain is closed
 carrier:     Synth: Without any errors or semantic drift
 context:
    1123373-261004 Synth: 
@@ -47646,11 +47746,13 @@ context:
    1126251-261006 Synth: and it somehow fell apart,
 
 -- CAUSAL entry 002476 --
-message_key: 1126242-261006 (words 5)
+message_key: 1126241-261006 (id)
+message_key: 1126242-261006 (words 5) carries "promoting minorities over Slavs in St Petersburg -> police and intelligence services stacked with hostile foreign minorities"
 window_id:   summary-window-of-10-messages-00953 (2026-10)
-entry:       promoting minorities over Slavs in St Petersburg -> police and intelligence services stacked with hostile foreign minorities | 1126241, 1126242
+entry:       promoting minorities over Slavs in St Petersburg -> police and intelligence services stacked with hostile foreign minorities
 cause:       promoting minorities over Slavs in St Petersburg
-effect:      police and intelligence services stacked with hostile foreign minorities | 1126241, 1126242
+effect:      police and intelligence services stacked with hostile foreign minorities
+carrier:     Synth: in st petersberg, they promote minorities over slavs
 carrier:     Synth: to stack police, intelligence service with hostile foreign minotities
 context:
    1126237-261006 Synth: the oligarchs hate slav generals israel is involved to keep putin, oligarchs in power and prevent slavs or slav general from taking control of government
@@ -47745,11 +47847,13 @@ context:
    1126261-261006 Synth: There were 120 miles of trucks/cars to invade kiev, and they stopped, sat there a week and then turned around
 
 -- CAUSAL entry 002481 --
-message_key: 1126255-261006 (words 7)
+message_key: 1126254-261006 (id)
+message_key: 1126255-261006 (words 7) carries "the western elite controlling Russia as a semi-colony and needing to knock off the oligarchs -> the war has a secret purpose"
 window_id:   summary-window-of-10-messages-00954 (2026-10)
-entry:       the western elite controlling Russia as a semi-colony and needing to knock off the oligarchs -> the war has a secret purpose | 1126254, 1126255
+entry:       the western elite controlling Russia as a semi-colony and needing to knock off the oligarchs -> the war has a secret purpose
 cause:       the western elite controlling Russia as a semi-colony and needing to knock off the oligarchs
-effect:      the war has a secret purpose | 1126254, 1126255
+effect:      the war has a secret purpose
+carrier:     Synth: the war has a secret purpose
 carrier:     Synth: the western elite, control russia as a semi-colony; and they have to knock off the oligarchs
 context:
    1126252-261006 Vlad [russia][ml]: Ну да, национальная политика сейчас находится в каком-то странном состоянии. Война во многом вымораживает этот вопрос.
@@ -48365,11 +48469,13 @@ context:
    1129018-261009 Synth: or have troops wander over border
 
 -- CAUSAL entry 002513 --
-message_key: 1129549-261009 (words 4)
+message_key: 1129548-261009 (id)
+message_key: 1129549-261009 (words 4) carries "moving to Poland and doing contracts and escrows for artillery shells -> making 6 million dollars a year"
 window_id:   summary-window-of-10-messages-00971 (2026-10)
-entry:       moving to Poland and doing contracts and escrows for artillery shells -> making 6 million dollars a year | 1129548, 1129549, 1129550
+entry:       moving to Poland and doing contracts and escrows for artillery shells -> making 6 million dollars a year
 cause:       moving to Poland and doing contracts and escrows for artillery shells
-effect:      making 6 million dollars a year | 1129548, 1129549, 1129550
+effect:      making 6 million dollars a year
+carrier:     Synth: He moved to poland
 carrier:     Synth: and started making 6 million dollars a year
 context:
    1129548-261009 Synth: He moved to poland
@@ -48443,11 +48549,11 @@ context:
    1130757-261010 Synth: The US has global coverage of whole earth with SAR radar Starlink is SAR radar. Its not civilian. They just launched illumimators and jammer satilite recently. And star link is receiver satilite.
 
 -- CAUSAL entry 002517 --
-message_key: 1130768-261010 (words 4)
+message_key: 1130768-261010 (id)
 window_id:   summary-window-of-10-messages-00973 (2026-10)
-entry:       China not wanting to fight 25 countries and Asia staying out -> a big war is probably impossible | 1130768-261010, 1130769-261010
+entry:       China not wanting to fight 25 countries and Asia staying out -> a big war is probably impossible
 cause:       China not wanting to fight 25 countries and Asia staying out
-effect:      a big war is probably impossible | 1130768-261010, 1130769-261010
+effect:      a big war is probably impossible
 carrier:     Synth: china doesnt want to fight 25 countries and asia wants to stay out of war
 context:
    1130758-261010 Synth: The detonator at airport This is defence company drill Trying to get 10 billion dollar contract. Lol Just normal To push through funding.
@@ -48557,11 +48663,11 @@ context:
    1130769-261010 Synth: But its probably impossible
 
 -- CAUSAL entry 002523 --
-message_key: 1130770-261010 (words 5)
+message_key: 1130770-261010 (id)
 window_id:   summary-window-of-10-messages-00974 (2026-10)
-entry:       China and US split russia up and china takes eastern russia -> not the plan | 1130770-261010, 1130771-261010
+entry:       China and US split russia up and china takes eastern russia -> not the plan
 cause:       China and US split russia up and china takes eastern russia
-effect:      not the plan | 1130770-261010, 1130771-261010
+effect:      not the plan
 carrier:     Synth: China and US may split russia up and china takes eastern russia
 context:
    1130770-261010 Synth: China and US may split russia up and china takes eastern russia
@@ -49069,11 +49175,11 @@ context:
    1134920-261013 Synth: The llm base
 
 -- CAUSAL entry 002549 --
-message_key: 1134924-261013 (words 3)
+message_key: 1134924-261013 (id)
 window_id:   summary-window-of-10-messages-00986 (2026-10)
-entry:       fixing the bugs -> the model gets better at generalization and groking | 1134924-261013, 1134926-261013
+entry:       fixing the bugs -> the model gets better at generalization and groking
 cause:       fixing the bugs
-effect:      the model gets better at generalization and groking | 1134924-261013, 1134926-261013
+effect:      the model gets better at generalization and groking
 carrier:     Synth: Fixing the bugs can make model worse
 context:
    1134921-261013 Synth: Is unstable
@@ -49088,11 +49194,11 @@ context:
    1134934-261013 Synth: I might get killed Except they are fighting against elon musk and like 10,000 people
 
 -- CAUSAL entry 002550 --
-message_key: 1134924-261013 (words 4)
+message_key: 1134924-261013 (id)
 window_id:   summary-window-of-10-messages-00986 (2026-10)
-entry:       fixing the bugs -> the model gets worse at text loss memorization | 1134924-261013, 1134925-261013
+entry:       fixing the bugs -> the model gets worse at text loss memorization
 cause:       fixing the bugs
-effect:      the model gets worse at text loss memorization | 1134924-261013, 1134925-261013
+effect:      the model gets worse at text loss memorization
 carrier:     Synth: Fixing the bugs can make model worse
 context:
    1134921-261013 Synth: Is unstable
@@ -49107,11 +49213,13 @@ context:
    1134934-261013 Synth: I might get killed Except they are fighting against elon musk and like 10,000 people
 
 -- CAUSAL entry 002551 --
-message_key: 1134923-261013 (words 3)
+message_key: 1134921-261013 (id)
+message_key: 1134923-261013 (words 3) carries "math and normalization bugs -> the model is numerically unstable"
 window_id:   summary-window-of-10-messages-00986 (2026-10)
-entry:       math and normalization bugs -> the model is numerically unstable | 1134921-261013, 1134923-261013
+entry:       math and normalization bugs -> the model is numerically unstable
 cause:       math and normalization bugs
-effect:      the model is numerically unstable | 1134921-261013, 1134923-261013
+effect:      the model is numerically unstable
+carrier:     Synth: Is unstable
 carrier:     Synth: And had math and normalization bugs
 context:
    1134921-261013 Synth: Is unstable
@@ -50219,11 +50327,13 @@ context:
    1174668-261108 Synth: This is a historic result paper: 'backprop only generalizes because of math bug' Ahahaha
 
 -- CAUSAL entry 002609 --
-message_key: 1174692-261108 (weak 1)
+message_key: 1174691-261108 (id)
+message_key: 1174692-261108 (weak 1) carries "low review ratings (avg 1.33) -> the article won't be published"
 window_id:   summary-window-of-10-messages-01026 (2026-11)
-entry:       low review ratings (avg 1.33) -> the article won't be published | 1174691, 1174692
+entry:       low review ratings (avg 1.33) -> the article won't be published
 cause:       low review ratings (avg 1.33)
-effect:      the article won't be published | 1174691, 1174692
+effect:      the article won't be published
+carrier:     Vlad [russia][ml]: По всей видимости статья опубликована не будет...
 carrier:     Vlad [russia][ml]: 3 Official Reviews Submitted Reviewer 1: Rating: 1 / Confidence: 4 Read Official Review Reviewer 2: Rating: 2 / Confidence: 3 Read Official Review Reviewer 3: Rating: 1 / Confidence: 4 Read Official Review Average Rating: 1.33 (Min: 1, Max: 2) Average Confidence: 3.67 (Min: 3, Max: 4)
 context:
    1174670-261108 Synth: Send again
@@ -51017,11 +51127,11 @@ context:
    610198-251127 Synth: because path is so auto correlated with previous steps
 
 -- CAUSAL entry 002649 --
-message_key: 593302-251115 (words 7)
+message_key: 593302-251115 (id)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-entry:       regular sparsity leaves needed weights unevenly distributed -> a 1/256-sparse matrix keeps only 2 elements per row | 593302, 593309
+entry:       regular sparsity leaves needed weights unevenly distributed -> a 1/256-sparse matrix keeps only 2 elements per row
 cause:       regular sparsity leaves needed weights unevenly distributed
-effect:      a 1/256-sparse matrix keeps only 2 elements per row | 593302, 593309
+effect:      a 1/256-sparse matrix keeps only 2 elements per row
 carrier:     Vlad [russia][ml]: The problem with regular sparsity, whether 1/4 or 1/64, is that the weights actually needed by the network are very unevenly distributed. This is an example of what non-null weights look like in a 100x pruned nxn matrix of transformers.
 context:
    593300-251115 Synth: maybe math error in calculation
@@ -51672,11 +51782,11 @@ context:
    632200-251209 Synth: all major groups use weight waters too and layer resets, because of degeneracy
 
 -- CAUSAL entry 002677 --
-message_key: 632247-251209 (words 4)
+message_key: 632247-251209 (id)
 window_id:   summary-window-of-100-messages-00005 (2025-12)
-entry:       ReLU has zero curvature -> the optimizer goes in a straight line, hits a wall, and bounces | 632247, 632248
+entry:       ReLU has zero curvature -> the optimizer goes in a straight line, hits a wall, and bounces
 cause:       ReLU has zero curvature
-effect:      the optimizer goes in a straight line, hits a wall, and bounces | 632247, 632248
+effect:      the optimizer goes in a straight line, hits a wall, and bounces
 carrier:     Synth: is that optimizer goes in straight line, hits wall, bounces!
 context:
    ... 37 messages ...
@@ -51716,11 +51826,11 @@ context:
    ... 80 messages ...
 
 -- CAUSAL entry 002679 --
-message_key: 632251-251209 (words 6)
+message_key: 632251-251209 (id)
 window_id:   summary-window-of-100-messages-00005 (2025-12)
-entry:       flat Hessian -> infinite optimal step size | 632251, 632256
+entry:       flat Hessian -> infinite optimal step size
 cause:       flat Hessian
-effect:      infinite optimal step size | 632251, 632256
+effect:      infinite optimal step size
 carrier:     Synth: notice; that optimal step size is smaller for higher curvature larger for flat Under "natural gradient" optimal steps size Flat hessian is infinite/maximum step size! It means "keep going in straight line until you hit something!" (aka the wall) lol
 context:
    ... 41 messages ...
@@ -51777,11 +51887,11 @@ context:
    ... 93 messages ...
 
 -- CAUSAL entry 002682 --
-message_key: 632271-251209 (words 4)
+message_key: 632271-251209 (id)
 window_id:   summary-window-of-100-messages-00005 (2025-12)
-entry:       negative Hessian component -> Hessian not positive semidefinite, Adam will not converge well | 632271, 632272
+entry:       negative Hessian component -> Hessian not positive semidefinite, Adam will not converge well
 cause:       negative Hessian component
-effect:      Hessian not positive semidefinite, Adam will not converge well | 632271, 632272
+effect:      Hessian not positive semidefinite, Adam will not converge well
 carrier:     Synth: hessian with negative component = not positive semi-definite - adam wont converge well (not locally convex)
 context:
    ... 57 messages ...
@@ -53101,11 +53211,11 @@ context:
    ... 14 messages ...
 
 -- CAUSAL entry 002739 --
-message_key: 713882-260127 (words 6)
+message_key: 713882-260127 (id)
 window_id:   summary-window-of-100-messages-00011 (2026-01)
-entry:       general demanded the stolen equipment be sent to the front -> the man pocketing the money had him thrown in prison | 713882, 713883
+entry:       general demanded the stolen equipment be sent to the front -> the man pocketing the money had him thrown in prison
 cause:       general demanded the stolen equipment be sent to the front
-effect:      the man pocketing the money had him thrown in prison | 713882, 713883
+effect:      the man pocketing the money had him thrown in prison
 carrier:     Synth: about the "diversion" of the units; that were not being sent to the front; that the government bought And the guy pocketing the money $$$ had to have him thrown in prison, lol
 context:
    ... 62 messages ...
@@ -53123,14 +53233,18 @@ context:
    ... 27 messages ...
 
 -- CAUSAL entry 002740 --
-message_key: 713815-260127 (words 3)
+message_key: 713813-260127 (id)
+message_key: 713815-260127 (words 3) carries "investor controls customer relationship -> tech is almost worthless"
 window_id:   summary-window-of-100-messages-00011 (2026-01)
-entry:       investor controls customer relationship -> tech is almost worthless | 713813, 713814, 713815
+entry:       investor controls customer relationship -> tech is almost worthless
 cause:       investor controls customer relationship
-effect:      tech is almost worthless | 713813, 713814, 713815
+effect:      tech is almost worthless
+carrier:     Synth: the key is controlling customer relationship
 carrier:     Synth: the tech is almost worthless, no matter how good it is
 context:
-   ... 7 messages ...
+   ... 5 messages ...
+   713804-260127 Vlad [russia][ml]: I haven't yet figured out how to calculate this rotation without backpropagation. My work on studying the ravine in the loss function landscape focused precisely on finding this rotation, but I used backpropagation—or, more precisely, the direction in which the gradient rotates. If the same direction could be obtained by sampling, that would certainly make life much easier. In fact, you can use  ...
+   713805-260127 Synth: If you invent anything. You publish it. These people will find you. Will watch you. Anything you publish, they will steal and use themselves. They will never give you a dollar. They will only give money to their friends; from their left pocket to their right pocket. You have no chance, its not a fair system.
    713807-260127 Synth: I had friend of friend; he made machine for cutting fabric, in lisp and invented new interpolation method for customizing fabric and benzier curves He had meeting with Hanes executives they didnt give him a dollar; they hired company to hack his company and steal all his software, lol.
    713811-260127 Synth: Its literally syndicate wars. We do not live in a fair world. Good people do not win. And there are no billionaires who are not psychotics. None of them have intact families or are good people.
    713812-260127 Vlad [russia][ml]: That's why I've never published the key algorithms I consider promising, or even transferred them over the Internet from one computer to another. This won't protect me if they're seriously interested, but so far they have no reason to be, and a simple check of my online mentions won't reveal anything interesting in my publications. I disclose the remaining 80%. Of course, perhaps I'm overestimatin ...
@@ -54130,14 +54244,28 @@ context:
    ... 91 messages ...
 
 -- CAUSAL entry 002785 --
-message_key: 731436-260204 (words 4)
+message_key: 729798-260204 (id)
+message_key: 731436-260204 (words 4) carries "over training past alpha 2 -> rank collapse of the matrix and deletion of input data"
 window_id:   summary-window-of-100-messages-00016 (2026-02)
-entry:       over training past alpha 2 -> rank collapse of the matrix and deletion of input data | 729798, 729799, 729800
+entry:       over training past alpha 2 -> rank collapse of the matrix and deletion of input data
 cause:       over training past alpha 2
-effect:      rank collapse of the matrix and deletion of input data | 729798, 729799, 729800
+effect:      rank collapse of the matrix and deletion of input data
+carrier:     Synth: and over training after 2 causes collapse
 carrier:     Vlad [russia][ml]: There's a hidden assumption in your experiments, but we first need to verify that it's even true. This idea was prompted by the results of the experiment with low-rank learning. More specifically, by the fact that low-rank learning hit the limit of loss improvement much earlier. I sent you the results. The rapidly decreasing eigenvalues ​​indicate that the matrix has selected directions along which most of the changes are concentrated. And these directions are few. When I trained the adapter, by transferring weights from the adapter to the larger direct matrix, I reset, or rather reduced by x0.9, only the weights of the second adapter matrix. So the first matrix continued learning, and i ...
 context:
-   ... 67 messages ...
+   ... 39 messages ...
+   729793-260204 Synth: i wrote it down for todo
+   729794-260204 Synth: look at weight matrix and fit power law to its eigen values
+   729795-260204 Synth: there is some paper from 1980s
+   729796-260204 Synth: about linear fit and teacher/learner and phase transition
+   729797-260204 Synth: and it starts out with alpha 10 and goes to 3 and then 2
+   729798-260204 Synth: and over training after 2 causes collapse
+   729799-260204 Synth: where matrix has rank collapse
+   729800-260204 Synth: and blackholes or wipes all input data
+   729801-260204 Synth: in linear teacher/learner model, alpha =2 is well conditioned and optimal
+   729805-260204 Synth: --
+   729806-260204 Synth: what they do with neural networks is not optimal
+   ... 17 messages ...
    730159-260204 Synth: then with more training the "rank collapses" and it starts deleting data
    730160-260204 Synth: the mean is unbounded; meaning more sample points, continiously increase mean or variance is unbounded; meaning estimates of variance from sample points dont converge; and keep increasing as the sample points for estimator are increased for majority of regions of weight matrix
    730161-260204 Synth: --
@@ -54982,11 +55110,11 @@ context:
    ... 61 messages ...
 
 -- CAUSAL entry 002822 --
-message_key: 744086-260211 (words 3)
+message_key: 744086-260211 (id)
 window_id:   summary-window-of-100-messages-00020 (2026-02)
-entry:       different weight initializer or weight decay -> a paper's claim about grokking does not hold | 744086, 744087
+entry:       different weight initializer or weight decay -> a paper's claim about grokking does not hold
 cause:       different weight initializer or weight decay
-effect:      a paper's claim about grokking does not hold | 744086, 744087
+effect:      a paper's claim about grokking does not hold
 carrier:     Synth: but if you use different weight intializer; their paper is bullshit!
 context:
    ... 49 messages ...
@@ -55048,14 +55176,17 @@ context:
    ... 66 messages ...
 
 -- CAUSAL entry 002825 --
-message_key: 746954-260212 (words 6)
+message_key: 746952-260212 (id)
+message_key: 746954-260212 (words 6) carries "the company saw our upwork jobs -> they aggressively sent fake workers and people to apply"
 window_id:   summary-window-of-100-messages-00020 (2026-02)
-entry:       the company saw our upwork jobs -> they aggressively sent fake workers and people to apply | 746952, 746954
+entry:       the company saw our upwork jobs -> they aggressively sent fake workers and people to apply
 cause:       the company saw our upwork jobs
-effect:      they aggressively sent fake workers and people to apply | 746952, 746954
+effect:      they aggressively sent fake workers and people to apply
+carrier:     Synth: and company saw
 carrier:     Synth: so they aggrrssively sent fake workers and people to apply
 context:
-   ... 90 messages ...
+   ... 89 messages ...
+   746944-260212 Synth: the ip clause is not meant to cover independent or personal work for contract
    746945-260212 Synth: so can ask for amendment or side letter
    746948-260212 Synth: --
    746949-260212 Synth: honestly tho
@@ -55374,11 +55505,11 @@ context:
    ... 67 messages ...
 
 -- CAUSAL entry 002840 --
-message_key: 747439-260212 (words 4)
+message_key: 747439-260212 (id)
 window_id:   summary-window-of-100-messages-00022 (2026-02)
-entry:       non local information is not in the token stream by default -> you cannot just train on tokens | 747439, 747441
+entry:       non local information is not in the token stream by default -> you cannot just train on tokens
 cause:       non local information is not in the token stream by default
-effect:      you cannot just train on tokens | 747439, 747441
+effect:      you cannot just train on tokens
 carrier:     Synth: you cannot just "Train on tokens"
 context:
    ... 18 messages ...
@@ -55883,14 +56014,17 @@ context:
    ... 77 messages ...
 
 -- CAUSAL entry 002863 --
-message_key: 748008-260212 (words 3)
+message_key: 748007-260212 (id)
+message_key: 748008-260212 (words 3) carries "intelligence agency buys out all persistent IPs -> public service runs out of IPs and shuts down"
 window_id:   summary-window-of-100-messages-00024 (2026-02)
-entry:       intelligence agency buys out all persistent IPs -> public service runs out of IPs and shuts down | 748007, 748008, 748010
+entry:       intelligence agency buys out all persistent IPs -> public service runs out of IPs and shuts down
 cause:       intelligence agency buys out all persistent IPs
-effect:      public service runs out of IPs and shuts down | 748007, 748008, 748010
+effect:      public service runs out of IPs and shuts down
+carrier:     Synth: and then in 2018 we have intelligence agency come in and buy out all of the IPs and rent them for monthly fees
 carrier:     Synth: until we ran out of IPs and have to shut down public service,
 context:
-   ... 18 messages ...
+   ... 17 messages ...
+   748002-260212 Synth: they are just "block foreign ip" so "we can make people use VPN owned by my family"
    748003-260212 Synth: 
    748004-260212 Synth: >Vassil Terziev – Managing Partner (Bulgarian, currently Mayor of Sofia)
    748005-260212 Synth: --
@@ -56437,14 +56571,17 @@ context:
    ... 27 messages ...
 
 -- CAUSAL entry 002888 --
-message_key: 753787-260215 (words 2)
+message_key: 753786-260215 (id)
+message_key: 753787-260215 (words 2) carries "free VPN offer -> harvesting/hacking"
 window_id:   summary-window-of-100-messages-00028 (2026-02)
-entry:       free VPN offer -> harvesting/hacking | 753786, 753787
+entry:       free VPN offer -> harvesting/hacking
 cause:       free VPN offer
-effect:      harvesting/hacking | 753786, 753787
+effect:      harvesting/hacking
+carrier:     Synth: No such thing as free
 carrier:     Synth: Harvesting/hacking
 context:
-   ... 15 messages ...
+   ... 14 messages ...
+   753742-260215 Synth: These providers are verified. For mosow/russia
    753746-260215 Synth: --
    753748-260215 Synth: I talked to banker/investor yesterday And showed them xreal and vr and eye tracking and mac pro and lm.studio. and kvm And they never saw anything like it or dont Know Its like alien technology to normal person Even vr screen with head tracking, they never saw before. lmao
    753749-260215 Synth: I think I am the only one who cares or is excited by AI.
@@ -56543,11 +56680,11 @@ context:
    ... 50 messages ...
 
 -- CAUSAL entry 002893 --
-message_key: 754379-260216 (words 4)
+message_key: 754379-260216 (id)
 window_id:   summary-window-of-100-messages-00028 (2026-02)
-entry:       repeated sub-networks summed n up -> sqrt(n) gradient noise that confuses the gradient | 754379, 754380
+entry:       repeated sub-networks summed n up -> sqrt(n) gradient noise that confuses the gradient
 cause:       repeated sub-networks summed n up
-effect:      sqrt(n) gradient noise that confuses the gradient | 754379, 754380
+effect:      sqrt(n) gradient noise that confuses the gradient
 carrier:     Synth: If they are repeated And you sum n up You get sqrt(n) gradient noise
 context:
    ... 63 messages ...
@@ -58843,14 +58980,17 @@ context:
    ... 35 messages ...
 
 -- CAUSAL entry 002994 --
-message_key: 762627-260221 (words 7)
+message_key: 762626-260221 (id)
+message_key: 762627-260221 (words 7) carries "Claude code config in the repo -> non determinism and unpredictable behavior"
 window_id:   summary-window-of-100-messages-00040 (2026-02)
-entry:       Claude code config in the repo -> non determinism and unpredictable behavior | 762626, 762627, 762629
+entry:       Claude code config in the repo -> non determinism and unpredictable behavior
 cause:       Claude code config in the repo
-effect:      non determinism and unpredictable behavior | 762626, 762627, 762629
+effect:      non determinism and unpredictable behavior
+carrier:     Synth: Claude code config in repo causes non determinism
 carrier:     Synth: And claude code config in repo causes unpredictable behavior And non determinism
 context:
-   ... 52 messages ...
+   ... 51 messages ...
+   762526-260221 Synth: 
    762529-260221 Synth: claude claude / project folder <— working directory claude /project folder /repo1 claude /project folder /repo2 Etc
    762559-260221 Vlad [russia][ml]: We have different situation: repo/b1.reports repo/mingru repo/grokking Now Claude started at repo, and have first prompt "Use grokkking folder". Do I need to rebuild the repository or start it in different place?
    762560-260221 Vlad [russia][ml]: 
@@ -60110,11 +60250,11 @@ context:
    ... 71 messages ...
 
 -- CAUSAL entry 003049 --
-message_key: 773172-260226 (words 4)
+message_key: 773172-260226 (id)
 window_id:   summary-window-of-100-messages-00045 (2026-02)
-entry:       using NVIDIA base images -> random changes to the base image and different python wheels | 773172, 773173
+entry:       using NVIDIA base images -> random changes to the base image and different python wheels
 cause:       using NVIDIA base images
-effect:      random changes to the base image and different python wheels | 773172, 773173
+effect:      random changes to the base image and different python wheels
 carrier:     Synth: random changes, to base image,
 context:
    ... 32 messages ...
@@ -61675,12 +61815,14 @@ context:
    ... 19 messages ...
 
 -- CAUSAL entry 003117 --
-message_key: 786239-260305 (words 3)
+message_key: 786241-260305 (id)
+message_key: 786239-260305 (words 3) carries "more tasks -> possible interference"
 message_key: 786242-260305 (words 4) carries "since they put gradient in different directions"
 window_id:   summary-window-of-100-messages-00053 (2026-03)
-entry:       more tasks -> possible interference, since they put gradient in different directions | 786241, 786242
+entry:       more tasks -> possible interference, since they put gradient in different directions
 cause:       more tasks
-effect:      possible interference, since they put gradient in different directions | 786241, 786242
+effect:      possible interference, since they put gradient in different directions
+carrier:     Synth: if we have 3 tasks, 16 tasks do they interfere with each other?
 carrier:     Synth: we want to know if N skills/N tasks if there is generalization/transfer and adding more tasks; increases grok speed; or if it causes interference
 carrier:     Synth: because they put gradient in different directions?
 context:
@@ -61831,11 +61973,11 @@ context:
    ... 11 messages ...
 
 -- CAUSAL entry 003124 --
-message_key: 789067-260307 (words 6)
+message_key: 789067-260307 (id)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-entry:       convergence on N tasks -> probability of using each skill becomes a fixed distribution | 789067, 789069
+entry:       convergence on N tasks -> probability of using each skill becomes a fixed distribution
 cause:       convergence on N tasks
-effect:      probability of using each skill becomes a fixed distribution | 789067, 789069
+effect:      probability of using each skill becomes a fixed distribution
 carrier:     Synth: BUT the probability of using each skill, in each situation, then becomes fixed
 context:
    ... 3 messages ...
@@ -61919,11 +62061,11 @@ context:
    ... 80 messages ...
 
 -- CAUSAL entry 003128 --
-message_key: 789063-260307 (words 3)
+message_key: 789063-260307 (id)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-entry:       each task causes interference -> the model never converges | 789063, 789064
+entry:       each task causes interference -> the model never converges
 cause:       each task causes interference
-effect:      the model never converges | 789063, 789064
+effect:      the model never converges
 carrier:     Synth: so it turns out; each task should cause interference
 context:
    789059-260307 Synth: —-
@@ -62049,11 +62191,11 @@ context:
    ... 80 messages ...
 
 -- CAUSAL entry 003134 --
-message_key: 789070-260307 (words 5)
+message_key: 789070-260307 (id)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-entry:       supervised training and RL -> mode/diversity collapse | 789070, 789071
+entry:       supervised training and RL -> mode/diversity collapse
 cause:       supervised training and RL
-effect:      mode/diversity collapse | 789070, 789071
+effect:      mode/diversity collapse
 carrier:     Synth: and training tends, to cause mode /diversity collapse for supervised training
 context:
    ... 6 messages ...
@@ -62093,14 +62235,27 @@ context:
    ... 31 messages ...
 
 -- CAUSAL entry 003136 --
-message_key: 789328-260307 (words 6)
+message_key: 789065-260307 (id)
+message_key: 789328-260307 (words 6) carries "transformer as fast weight programmer -> can converge on N tasks with only some inference"
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-entry:       transformer as fast weight programmer -> can converge on N tasks with only some inference | 789065, 789066
+entry:       transformer as fast weight programmer -> can converge on N tasks with only some inference
 cause:       transformer as fast weight programmer
-effect:      can converge on N tasks with only some inference | 789065, 789066
+effect:      can converge on N tasks with only some inference
+carrier:     Synth: but if the transformer is a "fast weight programmer" than can converge
 carrier:     Synth: Our research program 1. One to five tasks - see if groking interferes - task type, must be strongly telegraphed. Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no. Or even generalization? -- confirm/repute: generalization vs interference Build up task set 2. Repeat grok testing for mingru / minlstm - non-transformer - non-KV - only working memory - do they Grok also 3. Build up - library of skills - quanta theory - skillmix, etc - math, reading, referant determinism, ambuiguity determination, linguistic 4. We can train MinGru or Diffusion model to output sparse weights ...
 context:
-   ... 12 messages ...
+   ... 1 messages ...
+   789060-260307 Synth: 1. look at N tasks and inference 2. the weight matrix/self learning/meta learning <— if it wroks 3. if groking occurs faster in mingru/lstm than nanogpt <— very important
+   789061-260307 Synth: and look at - quanta theory - skillsmix paper, - etc
+   789062-260307 Synth: —-
+   789063-260307 Synth: so it turns out; each task should cause interference
+   789064-260307 Synth: so it should never actually converge, at all
+   789065-260307 Synth: but if the transformer is a "fast weight programmer" than can converge
+   789066-260307 Synth: on N tasks, with only some inference
+   789067-260307 Synth: BUT the probability of using each skill, in each situation, then becomes fixed
+   789068-260307 Synth: —-
+   789069-260307 Synth: fixed distribution for using skill X
+   789070-260307 Synth: and training tends, to cause mode /diversity collapse for supervised training
    789071-260307 Synth: and even RL
    789282-260307 Vlad [russia][ml]: The 8th is a national holiday in Russia, Women's Day, so Monday the 9th is a day off for family, and I won't be here. You should have given a heads-up.
    789292-260307 Vlad [russia][ml]: You say that a collapse in diversity is a bad thing, but that's exactly what generalization is. When a 70-million-parameter neural network collapses to 90K parameters, it achieves the best results on the validation set because it has generalized. I think it's useful to study the final, grokked state of a neural network to understand that some states aren't a hindrance to training, but rather the d ...
@@ -62514,14 +62669,17 @@ context:
    ... 7 messages ...
 
 -- CAUSAL entry 003155 --
-message_key: 798226-260311 (words 6)
+message_key: 798225-260311 (id)
+message_key: 798226-260311 (words 6) carries "skill choice not telegraphed -> interference between skill matrices and matrices not sparse"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-entry:       skill choice not telegraphed -> interference between skill matrices and matrices not sparse | 798225, 798226
+entry:       skill choice not telegraphed -> interference between skill matrices and matrices not sparse
 cause:       skill choice not telegraphed
-effect:      interference between skill matrices and matrices not sparse | 798225, 798226
+effect:      interference between skill matrices and matrices not sparse
+carrier:     Synth: From what I can see from the research, all training on multiple tasks interferes. There is some crossover or generalizability, but mostly interference. And what I'm seeing is that you have to run a bunch of tasks, thousands of them, thousands of problems, not tasks, problems. And then you have to look at the execution trace and you have to extract skills from those problems. And then you have to trade off the skills. And you can grok on the skill. And then you have to make sure that there is a trigger for that skill. So the LLM isn't randomly choosing the skill. If the LLM is invoking the skill, the skill has to be named. It has to be triggered. It's a decision that the LLM made and then it  ...
 carrier:     Synth: 1. problem/situation 2. execution trace of llm on problem 3. skills (extracted from execution trace) 4. name the skills. force explicit telegraph, which named, skill was used. explicitly telegraphed 5. make skill choice/ telegraphed and explicit 6. choosing next skill to invoke to solve problem, is also skill 7. problems/situations - should be named/telegraphed - subgoals/objectives must be telegraphed (todo list) -- Otherwise - there will be interence - between skill matrix - the matrices will not be sparse
 context:
-   ... 35 messages ...
+   ... 34 messages ...
+   798115-260311 Synth: Fast Weight Programmer Papers — Schlag et al. & Related Core Fast Weight Lineage 1. Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks" Neural Computation 4(1):131-139 DOI: 10.1162/neco.1992.4.1.131 — Original fast/slow weight concept. Slow network learns to program fast weight matrix. 2. Ba, Hinton, Mnih, Leibo, Ionescu (2016) "Using Fas ...
    798207-260311 Vlad [russia][ml]: In the Russian community, it's common to poke fun at Schmidhuber, but he's truly fundamental. :))) The fact that a state is identical to further training is clearly visible in the human brain, by the way, just by comparing reaction times to expected and unexpected actions. Both bypass higher reasoning, but the reaction to an expected action is about twice as fast. Moreover, if you consider the tim ...
    798213-260311 Vlad [russia][ml]: I once experimented with a different way of separating weights into slow and fast ones - where weights in an adaptive, sparsified connectome can store information about their age, and the degree of smoothing (betas) isn't applied uniformly across the entire network, but is calculated for each weight individually based on its age. The result is that the older a weight is, the less susceptible it is ...
    798214-260311 Synth: what is mechanism. priming it looks like, there is delta encoder that fires on movement or unexpected event and there is potentiated or primed events
@@ -62602,14 +62760,17 @@ context:
    ... 8 messages ...
 
 -- CAUSAL entry 003159 --
-message_key: 799967-260312 (words 3)
+message_key: 799966-260312 (id)
+message_key: 799967-260312 (words 3) carries "KV cache permutation invariance -> can shove a paragraph or 50-100 words into one vector"
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-entry:       KV cache permutation invariance -> can shove a paragraph or 50-100 words into one vector | 799966, 799967
+entry:       KV cache permutation invariance -> can shove a paragraph or 50-100 words into one vector
 cause:       KV cache permutation invariance
-effect:      can shove a paragraph or 50-100 words into one vector | 799966, 799967
+effect:      can shove a paragraph or 50-100 words into one vector
+carrier:     Synth: the KV cache is bullshit; but its permutation invarient
 carrier:     Synth: so you should shove paragraph or 50 to 100 letters or words in there
 context:
-   ... 74 messages ...
+   ... 73 messages ...
+   799957-260312 Synth: so we can in theory, brute force it or forward sample, for problems where LLM will have no gradient, no dataset
    799958-260312 Synth: ---
    799959-260312 Synth: some of hardest, most important LLM areas are 1. closed universe/limited domain 2. non-differentiable 3. no data, no training set 4. no objective function only subjective
    799964-260312 Synth: ---
@@ -62687,11 +62848,11 @@ context:
    799999-260312 Synth: qwen3.5 pushes 120 tokens/second on RTX3090
 
 -- CAUSAL entry 003163 --
-message_key: 799907-260312 (words 5)
+message_key: 799907-260312 (id)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-entry:       long tail -> many bad slow models score equally -> loss cannot show architecture improvement | 799907, 799908
+entry:       long tail -> many bad slow models score equally -> loss cannot show architecture improvement
 cause:       long tail
-effect:      many bad slow models score equally -> loss cannot show architecture improvement | 799907, 799908
+effect:      many bad slow models score equally -> loss cannot show architecture improvement
 carrier:     Synth: what I am saying is - closed world - controlled language is simple/easier than - open world - human language so if new model, fails the 'easy' thing. we can skip the hard one --- this is important for 'data efficiency reseaech' - how many samples it takes to learn if we use wikipedia as set to train, the answer is meaningless as the long tail, imposes problems. making it impossible to say if Model A is better than B the long tails makes many very bad, slow to learn models, all have equal scores!
 context:
    ... 33 messages ...
@@ -62731,14 +62892,20 @@ context:
    ... 57 messages ...
 
 -- CAUSAL entry 003165 --
-message_key: 799957-260312 (words 6)
+message_key: 799952-260312 (id)
+message_key: 799957-260312 (words 6) carries "no gradient for some problems -> brute force or forward sample over small LORA dimensionality"
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-entry:       no gradient for some problems -> brute force or forward sample over small LORA dimensionality | 799952, 799956, 799957
+entry:       no gradient for some problems -> brute force or forward sample over small LORA dimensionality
 cause:       no gradient for some problems
-effect:      brute force or forward sample over small LORA dimensionality | 799952, 799956, 799957
+effect:      brute force or forward sample over small LORA dimensionality
+carrier:     Synth: it turns out, there wont be a gradient for some of the problems we need to test LLM on; so we wont have a gradient
 carrier:     Synth: so we can in theory, brute force it or forward sample, for problems where LLM will have no gradient, no dataset
 context:
-   ... 68 messages ...
+   ... 64 messages ...
+   799947-260312 Synth: ---
+   799948-260312 Synth: ohhhhh
+   799949-260312 Synth: "why tasks"
+   799950-260312 Synth: why focus on taskss
    799951-260312 Synth: and these "tiny units"
    799952-260312 Synth: it turns out, there wont be a gradient for some of the problems we need to test LLM on; so we wont have a gradient
    799953-260312 Synth: --
@@ -62837,14 +63004,17 @@ context:
    ... 46 messages ...
 
 -- CAUSAL entry 003170 --
-message_key: 799968-260312 (words 5)
+message_key: 799967-260312 (id)
+message_key: 799968-260312 (words 5) carries "shoving more into each vector -> lose ability to lossily copy from history"
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-entry:       shoving more into each vector -> lose ability to lossily copy from history | 799967, 799968
+entry:       shoving more into each vector -> lose ability to lossily copy from history
 cause:       shoving more into each vector
-effect:      lose ability to lossily copy from history | 799967, 799968
+effect:      lose ability to lossily copy from history
+carrier:     Synth: so you should shove paragraph or 50 to 100 letters or words in there
 carrier:     Synth: BUT - then you lose ability to lossly copy from history
 context:
-   ... 75 messages ...
+   ... 74 messages ...
+   799958-260312 Synth: ---
    799959-260312 Synth: some of hardest, most important LLM areas are 1. closed universe/limited domain 2. non-differentiable 3. no data, no training set 4. no objective function only subjective
    799964-260312 Synth: ---
    799965-260312 Synth: the LLM is using a WHOLE VECTOR for 1 character
@@ -62947,12 +63117,12 @@ context:
    ... 5 messages ...
 
 -- CAUSAL entry 003175 --
-message_key: 800017-260312 (words 5)
+message_key: 800017-260312 (id)
 message_key: 800018-260312 (words 4) carries "fewer tokens updated each pass"
 window_id:   summary-window-of-100-messages-00058 (2026-03)
-entry:       eliminating tokenizer and doing more passes -> more MoEs in ensemble, fewer tokens updated each pass | 800017, 800018
+entry:       eliminating tokenizer and doing more passes -> more MoEs in ensemble, fewer tokens updated each pass
 cause:       eliminating tokenizer and doing more passes
-effect:      more MoEs in ensemble, fewer tokens updated each pass | 800017, 800018
+effect:      more MoEs in ensemble, fewer tokens updated each pass
 carrier:     Synth: eliminate tokenizer; and do more passes; so we get more MoEs in ensemble
 carrier:     Synth: and update fewer tokens each pass
 context:
@@ -63016,11 +63186,11 @@ context:
    ... 3 messages ...
 
 -- CAUSAL entry 003178 --
-message_key: 801187-260313 (words 8)
+message_key: 801187-260313 (id)
 window_id:   summary-window-of-100-messages-00058 (2026-03)
-entry:       k is random and n more than 3 to 5 times larger than k -> modulo arithmetic becomes division and remainder and is harder than division | 801187, 801188
+entry:       k is random and n more than 3 to 5 times larger than k -> modulo arithmetic becomes division and remainder and is harder than division
 cause:       k is random and n more than 3 to 5 times larger than k
-effect:      modulo arithmetic becomes division and remainder and is harder than division | 801187, 801188
+effect:      modulo arithmetic becomes division and remainder and is harder than division
 carrier:     Synth: if k is random number (like 7) ; and if n is more than 3 to 5 times larger than k the modulo arithmeaic is harder than division
 context:
    ... 28 messages ...
@@ -63038,14 +63208,28 @@ context:
    ... 61 messages ...
 
 -- CAUSAL entry 003179 --
-message_key: 801855-260313 (words 6)
+message_key: 801205-260313 (id)
+message_key: 801855-260313 (words 6) carries "mod having 3 or 5 levels of branching -> needs more layers than OR function"
 window_id:   summary-window-of-100-messages-00058 (2026-03)
-entry:       mod having 3 or 5 levels of branching -> needs more layers than OR function | 801205, 801855
+entry:       mod having 3 or 5 levels of branching -> needs more layers than OR function
 cause:       mod having 3 or 5 levels of branching
-effect:      needs more layers than OR function | 801205, 801855
+effect:      needs more layers than OR function
+carrier:     Synth: some operations like mod; can have 3 or 5 levels of branching
 carrier:     Synth: !!! your result; shows 1. the depth of network <-- is log2 N; in number of tasks - adding more tasks, means we need to "Switch between tasks" so it has front layer to "choose task" being worked on 2. The depth of network - is bounded, by number of "Branches" the hardest task type costs -- branches are "if/then" /conditionals, related to "Circuit Depth" of the operation -- if all operations are "small circuit depth", then you dont need so many layers 3. No interference effects - training network of K layers if its enough for all tasks (we remove hard, branching tasks) - the training time for K tasks = same as 1 task, for groking --- Means: - adding "Hard" compound task; like x mod n <-- needs ...
 context:
-   ... 84 messages ...
+   ... 45 messages ...
+   801200-260313 Synth: it should do more steps, but do atomic steps
+   801201-260313 Synth: instead its memorizing or skipping steps
+   801202-260313 Synth: --
+   801203-260313 Synth: if you have 2*k digits, two k digits and are doing column arithematic, you cant complete it in less htan 2*k operations; you need on operation per pair but the transformer, if you let it; will just spit out answer!!
+   801204-260313 Synth: --
+   801205-260313 Synth: some operations like mod; can have 3 or 5 levels of branching
+   801206-260313 Synth: addition of two k digital letters can be done in k steps, one per output, technically, because branch add only has one branch
+   801207-260313 Synth: but for other operators; there is no way to do it in k steps; and it has to be done sequentially, at each level; but transformer, does not form "atomic operations" that in general, would generalize; and you can probably construct proof that you will get wrong answer or it wont generalize, if you try to do something in k steps, if minimum is 3*k because of branching, etc
+   801208-260313 Synth: you can review execution trace and force; "show your work!" and do not require to "explain why you did this", but make it break steps down imperatively (WHAT IT DID), not why it did it; like "Compared two integers, in column, added, carry; last column was carrry so add one, etc"
+   801210-260313 Synth: ---
+   801211-260313 Synth: you fixed mod 97?
+   ... 28 messages ...
    801841-260313 Synth: selective copy tasks 1. selective_copy.nth_item - given string x, position y (select nth character) - x= 23542432432 - y= 2 - output = 3 2. selective_copy.position_list - given character x, and string y x= 3 y= 262626235 print list 2,5,3 - of all positions x appears at 3. selective_copy.first_position - given character x, string y - give first position x appears at x = 3 y = 2342332432 output: pos ...
    801842-260313 Synth: this seems simple but actually this is BASE atomic, cognitive operation But its missing something
    801843-260313 Synth: if you have set of these you can set "Do this task; but you have to do THESE operators at each step" <-- atomic operators Then you have input: thinking: output: but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
@@ -63414,11 +63598,11 @@ context:
    ... 57 messages ...
 
 -- CAUSAL entry 003196 --
-message_key: 802836-260313 (words 6)
+message_key: 802836-260313 (id)
 window_id:   summary-window-of-100-messages-00060 (2026-03)
-entry:       class ratio shifts during training -> class imbalance slows training by a power law | 802836, 802848
+entry:       class ratio shifts during training -> class imbalance slows training by a power law
 cause:       class ratio shifts during training
-effect:      class imbalance slows training by a power law | 802836, 802848
+effect:      class imbalance slows training by a power law
 carrier:     Synth: you have "class imbalance problem" if LLM is 80% right; its 4 to 1 Your class ratio shifts during training!
 context:
    ... 24 messages ...
@@ -64973,11 +65157,11 @@ context:
    ... 63 messages ...
 
 -- CAUSAL entry 003267 --
-message_key: 810494-260318 (words 6)
+message_key: 810494-260318 (id)
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-entry:       sign descent is immune to class imbalance -> it converges where gradient descent does not | 810494, 810723
+entry:       sign descent is immune to class imbalance -> it converges where gradient descent does not
 cause:       sign descent is immune to class imbalance
-effect:      it converges where gradient descent does not | 810494, 810723
+effect:      it converges where gradient descent does not
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
    ... 13 messages ...
@@ -65299,12 +65483,14 @@ context:
    ... 62 messages ...
 
 -- CAUSAL entry 003280 --
-message_key: 814773-260321 (words 2)
+message_key: 817565-260324 (id)
+message_key: 814773-260321 (words 2) carries "SGD and AdamW -> collapse of the manifold structure"
 message_key: 817566-260324 (words 2) carries "even if training starts on a perfect manifold"
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-entry:       SGD and AdamW -> collapse of the manifold structure, even if training starts on a perfect manifold | 817565, 817567
+entry:       SGD and AdamW -> collapse of the manifold structure, even if training starts on a perfect manifold
 cause:       SGD and AdamW
-effect:      collapse of the manifold structure, even if training starts on a perfect manifold | 817565, 817567
+effect:      collapse of the manifold structure, even if training starts on a perfect manifold
+carrier:     Synth: SGD and AdamW collapses the manifold
 carrier:     Synth: it destroys the manifold structure
 carrier:     Synth: if you start on manifold, with perfect structure
 context:
@@ -65320,7 +65506,8 @@ context:
    814973-260322 Synth: bibis wife
    814974-260322 Synth: showed up to court hearing
    814975-260322 Synth: drugged out of her mind, lol
-   ... 38 messages ...
+   ... 37 messages ...
+   816767-260324 Synth: we have qwen3.5 and need to fine tune, get execution traces, figure out where it fails
    817196-260324 Synth: https://arxiv.org/abs/2002.11887
    817394-260324 Synth: https://x.com/_avichawla/status/2036005875832549825
    817563-260324 Synth: —-
@@ -65670,14 +65857,21 @@ context:
    821236-260326 Vlad [russia][ml]: Оказывается чтобы получить гроккинг на нашем бейзалйне достаточно применить weight_decay не ко всей сети, а только к обеим K+V+Q матрицам. Остальное лишь помогает и стабилизирует результат, а без этих матриц ничего не получает ...
 
 -- CAUSAL entry 003296 --
-message_key: 822357-260327 (words 3)
+message_key: 822351-260327 (id)
+message_key: 822357-260327 (words 3) carries "all-reduce -> blocks and sync overhead"
 window_id:   summary-window-of-100-messages-00069 (2026-03)
-entry:       all-reduce -> blocks and sync overhead, performance may drop 30-50% | 822351, 822357
+entry:       all-reduce -> blocks and sync overhead, performance may drop 30-50%
 cause:       all-reduce
-effect:      blocks and sync overhead, performance may drop 30-50% | 822351, 822357
+effect:      blocks and sync overhead, performance may drop 30-50%
+carrier:     Synth: because all reduce blocks
 carrier:     Synth: so we have rack, empty; not used two racks 3x gpu per server; 8 servers per rack 24 gpus per rack two racks —- It is fastest, to avoid locking from all reduce; so 1 gpu is always fastest; to avoid the NaCl sync overhead and avoid all reduce overhead performance may drop 30% or more or even 50% from all reduce; not clear; because causing sync issues
 context:
-   ... 13 messages ...
+   ... 8 messages ...
+   822175-260327 Synth: Yes. Before. Remember 1. take weights 2. add noise to weights (on sphere) 3. use to fit lora/ low rank approximation To get low rank approximation of hessian, etc etc. millions of ways to do it —- Their one step estimate is OK but its blaaaa
+   822342-260327 Synth: Created in project.kcg-ml-llm/: Task 1324 — Research: Hessian Curvature Along Gradient Direction (HIGH priority) Core problem: Existing curvature measurements during grokking are fundamentally wrong. The loss landscape is a narrow ravine with monotonic exponential slope along the floor. The optimizer zigzags wall-to-wall. Consecutive-point curvature approximations capture transverse (wall-to-wal ...
+   822348-260327 Synth: if you need more dev boxes Why didnt you ask???
+   822349-260327 Synth: ask them
+   822350-260327 Synth: generally its better to do 1 gpu; avoid "All reduce" operations and eliminate NaCl, etc so its better, if no reason; to do 1x gpu or to avoid all reduce operations
    822351-260327 Synth: because all reduce blocks
    822353-260327 Synth: >Well, I hope that's not entirely the case after all, and the fact that slingshots can improve the network's state suggests that some small generalization is still happening. THe question is how to make it big. Same situation with grokking ensembling helps; and continues improvement when single network stops
    822354-260327 Synth: >It turns out that to achieve grokking on our baseline, it's enough to apply weight_decay not to the entire network, but only to both the K+V+Q matrices. Everything else just helps and stabilizes the result, but without these matrices, nothing works. And the slinging only happens in this matrix; the others, apparently, are unaffected. LOL
@@ -67577,14 +67771,17 @@ context:
    ... 50 messages ...
 
 -- CAUSAL entry 003379 --
-message_key: 860592-260414 (words 3)
+message_key: 860591-260414 (id)
+message_key: 860592-260414 (words 3) carries "DMA and PCIe memory scheduler -> inaccurate GPU timing"
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-entry:       DMA and PCIe memory scheduler -> inaccurate GPU timing | 860591, 860592
+entry:       DMA and PCIe memory scheduler -> inaccurate GPU timing
 cause:       DMA and PCIe memory scheduler
-effect:      inaccurate GPU timing | 860591, 860592
+effect:      inaccurate GPU timing
+carrier:     Synth: but the GPU also, the time is not accurate
 carrier:     Synth: it uses DMA and the PCIe memory scheduler matters, etc too
 context:
-   ... 25 messages ...
+   ... 24 messages ...
+   860586-260414 Synth: as it depends upon vector size, the allocations
    860587-260414 Synth: you can calculate the time per cycle, wall clock
    860588-260414 Synth: and also metrics like load; multiply add, etc
    860589-260414 Synth: and can do distribution over cycle times
@@ -67599,11 +67796,13 @@ context:
    ... 64 messages ...
 
 -- CAUSAL entry 003380 --
-message_key: 860678-260414 (weak 1)
+message_key: 860734-260414 (id)
+message_key: 860678-260414 (weak 1) carries "GPU shortage -> low z.ai usage limits"
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-entry:       GPU shortage -> low z.ai usage limits | 860734, 860735
+entry:       GPU shortage -> low z.ai usage limits
 cause:       GPU shortage
-effect:      low z.ai usage limits | 860734, 860735
+effect:      low z.ai usage limits
+carrier:     Synth: zai will hve increaed usage limit later
 carrier:     Vlad [russia][ml]: No such luck, trying to write the report according to our standards maxed out the limits, and the model said to try again in an hour. :\ Today is definitely not my day....
 context:
    ... 31 messages ...
@@ -67618,14 +67817,26 @@ context:
    860715-260414 Synth: and I cannot really tell them, because I am busy
    860719-260414 Vlad [russia][ml]: Mert, Kenje? Кому отправлять?
    860721-260414 Synth: we have another endpoint for qwen 3.5 27 B
-   ... 58 messages ...
+   ... 5 messages ...
+   860728-260414 Synth: 
+   860729-260414 Synth: I am collecting 1 hour of data, 256 points/second
+   860731-260414 Synth: and then trying to reconstruct the manifold dimension
+   860732-260414 Synth: its about 6 dimensional, I think
+   860733-260414 Synth: --
+   860734-260414 Synth: zai will hve increaed usage limit later
+   860735-260414 Synth: gpu shortage; will be fixed soon
+   860736-260414 Synth: server is very 50/50 right now
+   860737-260414 Vlad [russia][ml]: Yes, I've already run into that. So who should I send the research plan to?
+   860738-260414 Synth: idk; everyone
+   862163-260415 Synth: 
+   ... 42 messages ...
 
 -- CAUSAL entry 003381 --
-message_key: 862313-260415 (words 3)
+message_key: 862313-260415 (id)
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-entry:       bad communication and nobody using each other's code -> people get fired and the work is reimplemented | 862313, 862314
+entry:       bad communication and nobody using each other's code -> people get fired and the work is reimplemented
 cause:       bad communication and nobody using each other's code
-effect:      people get fired and the work is reimplemented | 862313, 862314
+effect:      people get fired and the work is reimplemented
 carrier:     Synth: if communication is this bad its not worth it; and if no one is using the code; it means, what is point
 context:
    ... 74 messages ...
@@ -67643,11 +67854,11 @@ context:
    ... 15 messages ...
 
 -- CAUSAL entry 003382 --
-message_key: 860725-260414 (words 4)
+message_key: 860725-260414 (id)
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-entry:       layer-wise split of Qwen 3.5 27B across 3 GPUs -> triple throughput | 860725, 860726
+entry:       layer-wise split of Qwen 3.5 27B across 3 GPUs -> triple throughput
 cause:       layer-wise split of Qwen 3.5 27B across 3 GPUs
-effect:      triple throughput | 860725, 860726
+effect:      triple throughput
 carrier:     Synth: you can split the model across 3 gpus or 2 gpus; by layer
 context:
    ... 39 messages ...
@@ -67665,14 +67876,18 @@ context:
    ... 50 messages ...
 
 -- CAUSAL entry 003383 --
-message_key: 860586-260414 (words 3)
+message_key: 860584-260414 (id)
+message_key: 860586-260414 (words 3) carries "memory load and vector size and allocations -> non-deterministic mapping to tiles"
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-entry:       memory load and vector size and allocations -> non-deterministic mapping to tiles | 860584, 860585, 860586
+entry:       memory load and vector size and allocations -> non-deterministic mapping to tiles
 cause:       memory load and vector size and allocations
-effect:      non-deterministic mapping to tiles | 860584, 860585, 860586
+effect:      non-deterministic mapping to tiles
+carrier:     Synth: depending on memory load
 carrier:     Synth: as it depends upon vector size, the allocations
 context:
-   ... 19 messages ...
+   ... 17 messages ...
+   859768-260414 Synth: ++
+   859769-260414 Synth: I prefer repo and txt files
    859770-260414 Synth: Idk
    860582-260414 Synth: —
    860583-260414 Synth: when you run
@@ -69052,11 +69267,11 @@ context:
    ... 17 messages ...
 
 -- CAUSAL entry 003441 --
-message_key: 1069564-260827 (words 2)
+message_key: 1069564-260827 (id)
 window_id:   summary-window-of-100-messages-00086 (2026-07)
-entry:       encoder size of 32,000 -> stops convergence | 1069564-260827, 1069565-260827
+entry:       encoder size of 32,000 -> stops convergence
 cause:       encoder size of 32,000
-effect:      stops convergence | 1069564-260827, 1069565-260827
+effect:      stops convergence
 carrier:     Synth: the encoder size of 32,000 is bad
 context:
    ... 84 messages ...
@@ -69114,11 +69329,11 @@ context:
    ... 10 messages ...
 
 -- CAUSAL entry 003444 --
-message_key: 1069548-260827 (words 3)
+message_key: 1069548-260827 (id)
 window_id:   summary-window-of-100-messages-00086 (2026-07)
-entry:       letting the network choose -> it uses long path length 7 instead of 3 | 1069548-260827, 1069549-260827
+entry:       letting the network choose -> it uses long path length 7 instead of 3
 cause:       letting the network choose
-effect:      it uses long path length 7 instead of 3 | 1069548-260827, 1069549-260827
+effect:      it uses long path length 7 instead of 3
 carrier:     Synth: then try to 'push down' network so it does path length 3 and not 7
 context:
    ... 70 messages ...
@@ -69583,11 +69798,11 @@ context:
    ... 73 messages ...
 
 -- CAUSAL entry 003465 --
-message_key: 1082952-260904 (exact)
+message_key: 1082952-260904 (id)
 window_id:   summary-window-of-100-messages-00090 (2026-08)
-entry:       kerimov underwrote billions in loans for feldsberg and cerubus capital -> feldsberg used the loans to buy assets -> he is a billionaire | 1082952, 1082953, 1082954
+entry:       kerimov underwrote billions in loans for feldsberg and cerubus capital -> feldsberg used the loans to buy assets -> he is a billionaire
 cause:       kerimov underwrote billions in loans for feldsberg and cerubus capital
-effect:      feldsberg used the loans to buy assets -> he is a billionaire | 1082952, 1082953, 1082954
+effect:      feldsberg used the loans to buy assets -> he is a billionaire
 carrier:     Synth: kerimov underwrote billions in loans for feldsberg and cerubus capital
 context:
    ... 79 messages ...
@@ -69779,12 +69994,14 @@ context:
    ... 69 messages ...
 
 -- CAUSAL entry 003473 --
-message_key: 1104972-260921 (weak 1)
+message_key: 1104853-260921 (id)
+message_key: 1104972-260921 (weak 1) carries "start of the SVO -> wave of deaths"
 message_key: 1095922-260915 (words 2) carries "pro-Western owners lost assets to those with FSO connections"
 window_id:   summary-window-of-100-messages-00091 (2026-09)
-entry:       start of the SVO -> wave of deaths, flights, and ruinations; pro-Western owners lost assets to those with FSO connections | 1104853, 1104854
+entry:       start of the SVO -> wave of deaths, flights, and ruinations; pro-Western owners lost assets to those with FSO connections
 cause:       start of the SVO
-effect:      wave of deaths, flights, and ruinations; pro-Western owners lost assets to those with FSO connections | 1104853, 1104854
+effect:      wave of deaths, flights, and ruinations; pro-Western owners lost assets to those with FSO connections
+carrier:     Vlad [russia][ml]: Я бы не относился полностью серъёзно к тому, что всю аферу с АВИЗО он приписывал себе, Там действовало много людей, и с молчаливого согласию ещё некоторого количества. Разворовывали страну лопаясь от счастья... С началом СВО покатилась волна разнообразных смертей бегств и раззорений.
 carrier:     Synth: There is thing called ASE AST english And you translate so there is single lexical meaning per word. Into a controlled vocabualry. And have per document glossaey. Transagent, ultra long literary work is good start.
 carrier:     Synth: Sakana AI proposes an alternative method for training neural networks, inspired by how the brain learns. Modern neural networks, which we use today, are trained using backpropagation. This algorithm is quite old, dating back to the 1970s, but it is still widely used. However, there are some criticisms of backpropagation. Primarily, it's the structure. Backprop works in three sequential phases: first, the signal passes forward through the network, producing an output; then, the error signal travels backward from the output to the input; and finally, the weights are updated. Biologically, this is highly improbable: there is no mechanism that would cause our neurons to wait for an error signal  ...
 context:
@@ -69800,7 +70017,16 @@ context:
    1097662-260915 Synth: You see this one
    1097663-260915 Synth: ---
    1097664-260915 Synth: I have feeling
-   ... 55 messages ...
+   ... 46 messages ...
+   1104660-260920 Synth: Ahhhhhh
+   1104661-260920 Synth: I am going insane
+   1104662-260920 Synth: I bought 8x spark dgx and I feel scammed
+   1104672-260920 Synth: --
+   1104852-260921 Vlad [russia][ml]: С началом сво очень многие, кто
+   1104853-260921 Vlad [russia][ml]: Я бы не относился полностью серъёзно к тому, что всю аферу с АВИЗО он приписывал себе, Там действовало много людей, и с молчаливого согласию ещё некоторого количества. Разворовывали страну лопаясь от счастья... С началом ...
+   1104854-260921 Vlad [russia][ml]: Многие, кто были откровенно прозападными элементами, начали терять всё, и естественно это передавалось под управление других, менее прозападных, которым можно доверять больше. Некоторые отползли сами, как руководител� ...
+   1104855-260921 Vlad [russia][ml]: Ну, согласитесь, было бы странно говорить, "а вы знаете, что когда меня уволили из вашей компании, то отключили и доступы к её инфраструктуре?". Это чертовски логично и как бы подразумевается.
+   1104856-260921 Vlad [russia][ml]: Ну, конечно, доступ к картам сильно ускорил бы меня и увеличил мои возможности, но только если у вас есть реально простаивающие мощности. Не хотелось бы вас стеснять и становиться серьезно обязанным. Тем более, что подел ...
    1104859-260921 Vlad [russia][ml]: А ну, и ещё научился заcтавлять агентов делать неплохие conceptual literature review, примерно вот такие: https://github.com/kraidiky/grokking-conceptual-review_en Хотя это не так волшебно как хотелось бы, в процессе создания такого обзора требуется человек к� ...
    1104968-260921 Synth: Ahaha ya
    1104969-260921 Synth: But was excuse to rob him. He wasnt commited against war. Or even did anything.
@@ -70090,11 +70316,11 @@ context:
    ... 29 messages ...
 
 -- CAUSAL entry 003486 --
-message_key: 1123255-261004 (words 4)
+message_key: 1123255-261004 (id)
 window_id:   summary-window-of-100-messages-00093 (2026-09)
-entry:       DC lawyer told Synth he had to sue -> Synth sued -> they tried to kill him | 1123255, 1123256
+entry:       DC lawyer told Synth he had to sue -> Synth sued -> they tried to kill him
 cause:       DC lawyer told Synth he had to sue
-effect:      Synth sued -> they tried to kill him | 1123255, 1123256
+effect:      Synth sued -> they tried to kill him
 carrier:     Synth: I sued them because DC lawyer close to administation, told me, that I had to sue them and suponea documents or they would throw me in prison.
 context:
    ... 87 messages ...
@@ -72581,11 +72807,11 @@ context:
    ... 560 messages ...
 
 -- CAUSAL entry 003583 --
-message_key: 629346-251207 (words 4)
+message_key: 629346-251207 (id)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       ReLU -> zero Hessian and flat space | 629346, 632234, 632235
+entry:       ReLU -> zero Hessian and flat space
 cause:       ReLU
-effect:      zero Hessian and flat space | 629346, 632234, 632235
+effect:      zero Hessian and flat space
 carrier:     Synth: because the gradient and the second derivative/curvature is zero, because ReLu and space is flat, because soft max
 context:
    ... 118 messages ...
@@ -72603,13 +72829,15 @@ context:
    ... 470 messages ...
 
 -- CAUSAL entry 003584 --
-message_key: 630531-251208 (exact)
+message_key: 639375-251211 (id)
+message_key: 630531-251208 (exact) carries "correlated"
 message_key: 639376-251211 (exact) carries "duplicated"
 message_key: 639368-251211 (words 3) carries "or colinear features -> increased gradient noise"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       correlated, duplicated, or colinear features -> increased gradient noise | 639375, 639376
+entry:       correlated, duplicated, or colinear features -> increased gradient noise
 cause:       correlated, duplicated, or colinear features
-effect:      increased gradient noise | 639375, 639376
+effect:      increased gradient noise
+carrier:     Synth: Correlated features increase gradient noise
 carrier:     Synth: "Correlated gradient" AHAHAHA
 carrier:     Synth: And duplicated or colinear features increase it
 carrier:     Synth: Is because the need, to stop growth of 'gradient noise' as width of network is increased
@@ -72649,11 +72877,11 @@ context:
    ... 274 messages ...
 
 -- CAUSAL entry 003585 --
-message_key: 632251-251209 (words 9)
+message_key: 632251-251209 (id)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       flat Hessian under natural gradient -> infinite optimal step size, keep going straight until you hit the wall | 632251, 632252, 632256
+entry:       flat Hessian under natural gradient -> infinite optimal step size, keep going straight until you hit the wall
 cause:       flat Hessian under natural gradient
-effect:      infinite optimal step size, keep going straight until you hit the wall | 632251, 632252, 632256
+effect:      infinite optimal step size, keep going straight until you hit the wall
 carrier:     Synth: notice; that optimal step size is smaller for higher curvature larger for flat Under "natural gradient" optimal steps size Flat hessian is infinite/maximum step size! It means "keep going in straight line until you hit something!" (aka the wall) lol
 context:
    ... 234 messages ...
@@ -72671,13 +72899,13 @@ context:
    ... 354 messages ...
 
 -- CAUSAL entry 003586 --
-message_key: 639390-251211 (words 3)
+message_key: 639390-251211 (id)
 message_key: 639387-251211 (exact) carries "colinearity"
 message_key: 639392-251211 (exact) carries "high gradient noise"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       gaussian unit distribution -> autocorrelation, colinearity, high gradient noise | 639390, 639392
+entry:       gaussian unit distribution -> autocorrelation, colinearity, high gradient noise
 cause:       gaussian unit distribution
-effect:      autocorrelation, colinearity, high gradient noise | 639390, 639392
+effect:      autocorrelation, colinearity, high gradient noise
 carrier:     Synth: They use gaussian unit distribution!
 carrier:     Synth: and you want normalization To avoid colinearity and to prevent correlation or autocorrelation between elements And you want very wide vector, so everything is linearly seperable -- If data is 64 dimensions, use 4096 And you have a hyper planes for clean seperation on any attribute
 carrier:     Synth: It means auto correlation And it means colinearity And it means high gradient noise
@@ -72746,14 +72974,28 @@ context:
    ... 332 messages ...
 
 -- CAUSAL entry 003589 --
-message_key: 632271-251209 (words 5)
+message_key: 629354-251207 (id)
+message_key: 632271-251209 (words 5) carries "non positive semi-definite Hessian -> SGD does not converge"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       non positive semi-definite Hessian -> SGD does not converge | 629354, 632276
+entry:       non positive semi-definite Hessian -> SGD does not converge
 cause:       non positive semi-definite Hessian
-effect:      SGD does not converge | 629354, 632276
+effect:      SGD does not converge
+carrier:     Synth: and eulers method or SGD does not converge for non semidefinite hessians! lolol
 carrier:     Synth: hessian with negative component = not positive semi-definite - adam wont converge well (not locally convex)
 context:
-   ... 250 messages ...
+   ... 123 messages ...
+   629346-251207 Synth: because the gradient and the second derivative/curvature is zero, because ReLu and space is flat, because soft max
+   629347-251207 Synth: is it too funny?
+   629351-251207 Synth: --
+   629352-251207 Synth: convex means
+   629353-251207 Synth: that the hessian matrix, second derivative or curvature is positive semi definite!
+   629354-251207 Synth: and eulers method or SGD does not converge for non semidefinite hessians! lolol
+   629355-251207 Synth: but relu also has no derivative
+   629356-251207 Synth: --
+   629357-251207 Synth: and there is very funny trick
+   629358-251207 Synth: optimizing a resnet f(x) = x + delta(x) converges but non resnet f(x) wont converge lol
+   629359-251207 Synth: have you seen
+   ... 116 messages ...
    632265-251209 Synth: so is not positive semidefinite
    632266-251209 Synth: so stable sin wave training; the values are all near zero (automaticly sparse) because around 0, approximates tanh for stability!
    632268-251209 Synth: - hessian of GELU is -0.169 to 0.585 - hessian of Relu is min/max 0.00 - hessian of Tanh is -0.385 to 0.385
@@ -72768,11 +73010,11 @@ context:
    ... 338 messages ...
 
 -- CAUSAL entry 003590 --
-message_key: 639340-251211 (words 8)
+message_key: 639340-251211 (id)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       sin activation unstable -> values converge near zero where sin approximates tanh | 639340, 632266
+entry:       sin activation unstable -> values converge near zero where sin approximates tanh
 cause:       sin activation unstable
-effect:      values converge near zero where sin approximates tanh | 639340, 632266
+effect:      values converge near zero where sin approximates tanh
 carrier:     Synth: Sin activation is unstable in training and it converges, by setting all values close to zero And sin near zero approximates tanh and sin has hessian -1 to +1, --- why do the values/weights all go to 0 (near the tanh approximation regime; where sin approximates tanh)
 context:
    ... 282 messages ...
@@ -72790,11 +73032,11 @@ context:
    ... 306 messages ...
 
 -- CAUSAL entry 003591 --
-message_key: 625511-251205 (words 3)
+message_key: 625511-251205 (id)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       softmax -> flat fitness and no second derivative | 625511, 625512, 625513
+entry:       softmax -> flat fitness and no second derivative
 cause:       softmax
-effect:      flat fitness and no second derivative | 625511, 625512, 625513
+effect:      flat fitness and no second derivative
 carrier:     Synth: the softmax will always make the fitness flat!
 context:
    ... 65 messages ...
@@ -72812,11 +73054,11 @@ context:
    ... 523 messages ...
 
 -- CAUSAL entry 003592 --
-message_key: 625516-251205 (words 4)
+message_key: 625516-251205 (id)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       softmax -> steep walls the optimizer hits | 625516, 625517
+entry:       softmax -> steep walls the optimizer hits
 cause:       softmax
-effect:      steep walls the optimizer hits | 625516, 625517
+effect:      steep walls the optimizer hits
 carrier:     Synth: the steep walls your optimizer hits
 context:
    ... 69 messages ...
@@ -72878,14 +73120,14 @@ context:
    ... 249 messages ...
 
 -- CAUSAL entry 003595 --
-message_key: 639411-251211 (words 3)
-message_key: 639378-251211 (words 4) carries "almost anything becomes linearly separable"
+message_key: 639378-251211 (id)
+message_key: 639411-251211 (words 3) carries "wider network -> more linearly separating hyperplanes"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-entry:       wider network -> more linearly separating hyperplanes, almost anything becomes linearly separable | 639378, 639379
+entry:       wider network -> more linearly separating hyperplanes, almost anything becomes linearly separable
 cause:       wider network
-effect:      more linearly separating hyperplanes, almost anything becomes linearly separable | 639378, 639379
-carrier:     Synth: I think, that the wider the network The more R-convex the network is The radius of sphere that is locally convex increases But gradient noise also increases for full rank matrix
+effect:      more linearly separating hyperplanes, almost anything becomes linearly separable
 carrier:     Synth: And increasing width of network,.increases gradient noise BUT Increases number of linearly seperating hyper planes, dividing data Almost anything becomes linearly seperable if embedded in high enough dimension
+carrier:     Synth: I think, that the wider the network The more R-convex the network is The radius of sphere that is locally convex increases But gradient noise also increases for full rank matrix
 context:
    ... 316 messages ...
    639373-251211 Synth: Gradient noise is constant (unless removed by normalization) And signal of gradient decreases (of course it does, you are minimizing it)
@@ -74778,12 +75020,12 @@ context:
    ... 19 messages ...
 
 -- CAUSAL entry 003674 --
-message_key: 996555-260712 (words 6)
+message_key: 996555-260712 (id)
 message_key: 996556-260712 (exact) carries "known for 30 years"
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
-entry:       zeroing one eigenvector at a time by residuals in succession with a batch of data -> a closed-form expression exists, known for 30 years | 996555, 996556
+entry:       zeroing one eigenvector at a time by residuals in succession with a batch of data -> a closed-form expression exists, known for 30 years
 cause:       zeroing one eigenvector at a time by residuals in succession with a batch of data
-effect:      a closed-form expression exists, known for 30 years | 996555, 996556
+effect:      a closed-form expression exists, known for 30 years
 carrier:     Synth: If you are only zeroing one vector at a time, by residuals, in succession and you have batch of data
 carrier:     Synth: Then there is a closed form expression And its known for 30 years
 context:
@@ -112868,9 +113110,9 @@ context:
    1069578-260827 Synth: the llms are massively overtrained
 
 -- REASONS entry 002132 --
-message_key: 1069579-260827 (words 2)
+message_key: 1069579-260827 (id)
 window_id:   summary-window-of-10-messages-00870 (2026-08)
-entry:       excessive accuracy makes models unnecessarily large | 1069579-260827, 1069580-260827
+entry:       excessive accuracy makes models unnecessarily large
 carrier:     Synth: to level of excessive accuracy
 context:
    1069579-260827 Synth: to level of excessive accuracy
@@ -112885,9 +113127,9 @@ context:
    1069588-260827 Synth: --
 
 -- REASONS entry 002133 --
-message_key: 1069579-260827 (words 2)
+message_key: 1069579-260827 (id)
 window_id:   summary-window-of-10-messages-00870 (2026-08)
-entry:       models are large and slow because of excessive accuracy | 1069579-260827, 1069581-260827
+entry:       models are large and slow because of excessive accuracy
 carrier:     Synth: to level of excessive accuracy
 context:
    1069579-260827 Synth: to level of excessive accuracy

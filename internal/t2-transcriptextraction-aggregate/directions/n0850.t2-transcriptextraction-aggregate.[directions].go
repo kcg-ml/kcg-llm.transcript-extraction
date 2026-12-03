@@ -87,6 +87,15 @@ var paperNegationSuffixPattern = regexp.MustCompile(
 	`(?i)\b(?:hard|difficult|painful|impossible|never|cannot|can't|don't|doesn't|` +
 		`didn't|no need|not worth|pointless|useless|worthless)\b.{0,20}$`)
 
+// paperAskReportPattern matches a sentence that reports what somebody read or
+// tried, as in `40 people read it, lol`. A report is not a directive.
+var paperAskReportPattern = regexp.MustCompile(
+	`(?i)\b(?:people|they|he|she|i|nobody|everyone|someone)\s+` +
+		`(?:read|tried|replicated|reproduced)\b`)
+
+// paperTryToPattern matches `try to <verb>`, which names an attempt.
+var paperTryToPattern = regexp.MustCompile(`(?i)^try to [a-z]+`)
+
 // firstPhraseMatchOf returns the first phrase of the list that matches the text
 // as a whole word.
 func firstPhraseMatchOf(phrasePatternRecordList []PhrasePatternRecord,
@@ -108,6 +117,12 @@ func matchedPaperAskPhraseOf(entryText string) string {
 	for _, phrasePatternRecord := range paperAskPhrasePatternRecordList {
 		for _, matchIndexList := range phrasePatternRecord.PhrasePattern.
 			FindAllStringIndex(entryText, -1) {
+			// `try to understand` and `try to do` name an attempt, not a paper
+			// to try, so the phrase must not run into `to` and a verb.
+			if phrasePatternRecord.PhraseText == "try" &&
+				paperTryToPattern.MatchString(entryText[matchIndexList[0]:]) {
+				continue
+			}
 			beforeStart := matchIndexList[0] - 25
 			if beforeStart < 0 {
 				beforeStart = 0
@@ -122,13 +137,34 @@ func matchedPaperAskPhraseOf(entryText string) string {
 	return ""
 }
 
-// paperHeaderNoteText states how a reader reads the papers report, including
-// the 2 gaps the chat itself leaves.
-const paperHeaderNoteText = `A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce; the rest are papers the chat mentions and
-asks no action on. A paper whose window names no title, or no arXiv id and no
-DOI, states that, because the chat names none: data/papers.csv holds no title
-for 187 of its 350 rows.`
+// paperHeaderNoteTextOf states how a reader reads the papers report, including
+// the gaps the chat itself leaves, counted over the rows the report holds.
+func paperHeaderNoteTextOf(entryRecordList []ReportEntryRecord) string {
+	tryCount := 0
+	noIdentifierCount := 0
+	noTitleCount := 0
+	for _, entryRecord := range entryRecordList {
+		if strings.HasPrefix(entryRecord.KindText, "try") {
+			tryCount++
+		}
+		if strings.HasPrefix(entryRecord.IdentifierText, "(the chat names no arXiv id") {
+			noIdentifierCount++
+		}
+		if strings.HasPrefix(entryRecord.TitleText, "(the chat names this paper") {
+			noTitleCount++
+		}
+	}
+	return fmt.Sprintf(`A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
+reader to read, try, or reproduce: %d of the %d rows below. The rest are papers
+the chat mentions and asks no action on. Every try row states the sentence that
+asks for it and the message key of that sentence, and a paper no message asks
+for is never marked try.
+
+The chat names no arXiv id and no DOI for %d of the %d rows, and no title for
+%d of them, so those rows state the gap instead of borrowing another paper's
+identifier: data/papers.csv holds no title for 187 of its 350 rows.`,
+		tryCount, len(entryRecordList), noIdentifierCount, len(entryRecordList), noTitleCount)
+}
 
 // ReportInputTables holds the tables the stage reads.
 type ReportInputTables struct {
@@ -285,7 +321,7 @@ func Run(projectFolderPath string) error {
 		messageIndexByKey, messageWordSetByKey, entryRecordListByFieldName["papers"])
 	writeError = writeReportFile(projectFolderPath, ReportPaperFileName,
 		"every paper the chat names, marked with whether it asks a reader to try it",
-		paperHeaderNoteText,
+		paperHeaderNoteTextOf(paperRecordList),
 		[]ReportSectionRecord{
 			{SectionTitle: "PAPERS", FieldName: "papers", EntryRecordList: paperRecordList,
 				SourceCount: summaryFieldCount["papers"]},
@@ -571,6 +607,15 @@ func carrierRecordOfMessageRow(messageRow map[string]string, noteText string,
 		PartText: partText}
 }
 
+// carrierKeySetOf returns the message keys of the carriers of 1 entry.
+func carrierKeySetOf(carrierRecordList []CarrierRecord) map[string]bool {
+	carrierKeySet := make(map[string]bool, len(carrierRecordList))
+	for _, carrierRecord := range carrierRecordList {
+		carrierKeySet[carrierRecord.MessageKey] = true
+	}
+	return carrierKeySet
+}
+
 // carrierNoteCountTextOf counts the carriers by the note that found them.
 func carrierNoteCountTextOf(
 	entryRecordListByFieldName map[string][]ReportEntryRecord) string {
@@ -683,12 +728,17 @@ func contextLineTextOf(messageRow map[string]string) string {
 // entryMessageIdPattern matches the message key a model answer appends to an
 // entry, as in `cross correlation -> slow down | 1000160-260714`.
 var entryMessageIdPattern = regexp.MustCompile(
-	`\|\s*([0-9]{4,8}(?:-[0-9]{6})?)\s*$`)
+	`\|\s*([0-9]{4,8}(?:-[0-9]{6})?)(?:\s*,\s*[0-9]{4,8}(?:-[0-9]{6})?)*\s*$`)
 
-// stripAppendedKeyOf removes the message key a model answer appends, so the
-// key never becomes part of the entry text.
+// appendedKeyRunPattern matches a `| <id>, <id>, ...` run anywhere in an entry,
+// because a model answer appends the run to every part of a multi-part entry.
+var appendedKeyRunPattern = regexp.MustCompile(
+	`\s*\|\s*[0-9]{4,8}(?:-[0-9]{6})?(?:\s*,\s*[0-9]{4,8}(?:-[0-9]{6})?)*`)
+
+// stripAppendedKeyOf removes every message key a model answer appends, so a key
+// never becomes part of the entry text, the cause, or the effect.
 func stripAppendedKeyOf(entryText string) string {
-	return strings.TrimSpace(entryMessageIdPattern.ReplaceAllString(entryText, ""))
+	return strings.TrimSpace(appendedKeyRunPattern.ReplaceAllString(entryText, ""))
 }
 
 // messageRowOfMessageId returns the message of the window with that Telegram id.
@@ -715,29 +765,117 @@ func causalSplitOf(entryText string) (string, string) {
 	return causeText, effectText
 }
 
-// artifactTextOf returns the artifact the entry changes.
+// artifactBeforePhraseSet holds the phrases whose artifact sits before the
+// phrase, because the phrase names the alternative: `use 8 heads instead of 12`.
+var artifactBeforePhraseSet = map[string]bool{"instead of": true, "replace": true,
+	"swap": true, "switch to": true}
+
+// artifactStopWordSet holds the words that name no artifact.
+var artifactStopWordSet = map[string]bool{"a": true, "an": true, "the": true,
+	"it": true, "this": true, "that": true, "them": true, "these": true,
+	"those": true, "lot": true, "bit": true, "much": true, "more": true,
+	"less": true, "few": true, "little": true, "something": true,
+	"anything": true, "everything": true, "none": true, "etc": true,
+	"and": true, "or": true, "but": true, "so": true, "also": true,
+	"then": true, "just": true, "only": true, "very": true, "really": true,
+	"quite": true, "too": true, "as": true, "at": true, "in": true,
+	"on": true, "of": true, "to": true, "for": true, "with": true}
+
+// artifactVerbSet holds the verbs that open the clause a change names, so the
+// artifact of `use 8 heads instead of 12` is `8 heads` and not `use 8 heads`.
+var artifactVerbSet = map[string]bool{"use": true, "add": true, "set": true,
+	"make": true, "keep": true, "train": true, "run": true, "apply": true,
+	"put": true, "give": true, "choose": true, "let": true, "have": true,
+	"take": true, "get": true, "reduce": true, "increase": true, "raise": true,
+	"lower": true, "cut": true, "scale": true, "test": true, "try": true}
+
+// artifactQuestionWordSet holds the words that open a question, which names no
+// artifact: `why X instead of Y` asks about X, it does not change X.
+var artifactQuestionWordSet = map[string]bool{"why": true, "how": true,
+	"what": true, "when": true, "which": true, "who": true, "whether": true,
+	"should": true, "could": true, "would": true, "can": true, "is": true,
+	"does": true, "do": true, "did": true}
+
+// artifactTextOf returns the artifact the entry changes, or the text that
+// states the entry names none.
 //
 // The matched phrase is a whole word, so `change` never matches inside
-// `changed` and the artifact is never a tail of another word.
+// `changed`. The artifact sits before `instead of` and after `modify`, and a
+// word that names no artifact, as in `give it a try`, gives the empty text.
 func artifactTextOf(entryText string, matchedPhrase string) string {
 	phrasePattern := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(matchedPhrase) + `\b`)
 	matchIndexList := phrasePattern.FindStringIndex(entryText)
 	if matchIndexList == nil {
-		return ""
+		return noArtifactText
 	}
-	afterText := strings.TrimSpace(entryText[matchIndexList[1]:])
-	afterText = strings.TrimLeft(afterText, ":, ")
-	beforeText := strings.TrimSpace(entryText[:matchIndexList[0]])
-	cutText := cutArtifactText(afterText)
-	if len(afterText) < 3 {
-		cutText = cutArtifactText(beforeText)
+	var candidateText string
+	if artifactBeforePhraseSet[matchedPhrase] {
+		candidateText = strings.TrimSpace(entryText[:matchIndexList[0]])
+		candidateText = strings.TrimRight(candidateText, ":, ")
+		candidateText = lastClauseOf(candidateText)
+	} else {
+		candidateText = strings.TrimSpace(entryText[matchIndexList[1]:])
+		candidateText = strings.TrimLeft(candidateText, ":,| ")
 	}
-	for _, pronounText := range []string{"it", "this", "that", "them", "these", "those"} {
-		if strings.EqualFold(cutText, pronounText) {
-			return "(the entry names no artifact)"
+	candidateText = cutArtifactText(candidateText)
+	candidateText = trimArtifactFillerOf(candidateText)
+	if !artifactTextIsRealOf(candidateText) {
+		return noArtifactText
+	}
+	return candidateText
+}
+
+// noArtifactText states that the entry names no artifact.
+const noArtifactText = "(the entry names no artifact)"
+
+// lastClauseOf returns the clause after the last `,` or `|`, so the artifact of
+// `use 8 heads instead of 12` is `8 heads` and not the whole sentence.
+func lastClauseOf(candidateText string) string {
+	for _, separator := range []string{"|", ", "} {
+		if separatorIndex := strings.LastIndex(candidateText, separator); separatorIndex >= 0 {
+			candidateText = strings.TrimSpace(candidateText[separatorIndex+len(separator):])
 		}
 	}
-	return cutText
+	return candidateText
+}
+
+// trimArtifactFillerOf drops a leading question or filler word and a trailing
+// `etc`, so `why X` and `none etc` never stand as an artifact.
+func trimArtifactFillerOf(candidateText string) string {
+	wordList := strings.Fields(candidateText)
+	for len(wordList) > 1 && artifactQuestionWordSet[strings.ToLower(wordList[0])] {
+		wordList = wordList[1:]
+	}
+	for len(wordList) > 1 && strings.EqualFold(wordList[len(wordList)-1], "etc") {
+		wordList = wordList[:len(wordList)-1]
+	}
+	if len(wordList) > 1 && artifactVerbSet[strings.ToLower(wordList[0])] {
+		wordList = wordList[1:]
+	}
+	return strings.Join(wordList, " ")
+}
+
+// artifactTextIsRealOf reports whether the text names an artifact.
+func artifactTextIsRealOf(candidateText string) bool {
+	letterCount := 0
+	for _, runeValue := range candidateText {
+		if (runeValue >= 'a' && runeValue <= 'z') || (runeValue >= 'A' && runeValue <= 'Z') {
+			letterCount++
+		}
+	}
+	if letterCount < 3 {
+		return false
+	}
+	wordList := strings.Fields(strings.ToLower(candidateText))
+	if len(wordList) == 0 {
+		return false
+	}
+	for _, wordText := range wordList {
+		if !artifactStopWordSet[wordText] {
+			return true
+		}
+	}
+	return false
 }
 
 // cutArtifactText cuts an artifact at its first separator or at 90 characters.
@@ -796,14 +934,16 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = "(the chat names this paper by its identifier only)"
 		}
-		// The window may name the paper without a link, so the stage searches
-		// the whole chat for the message that holds the link.
 		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
-			identifierText = arxivIdTextOfWholeChat(titleText, fieldRecord.EntryText,
-				inputTables.MessageRowList, messageWordSetByKey)
+			carrierKeySet := make(map[string]bool, len(fieldRecord.CarrierRecordList))
+			for _, carrierRecord := range fieldRecord.CarrierRecordList {
+				carrierKeySet[carrierRecord.MessageKey] = true
+			}
+			identifierText = arxivIdTextOfCarrier(windowMessageRowList, titleText,
+				carrierKeySet, messageWordSetByKey)
 		}
-		askedByText, askedByKey := askedByTextOf(windowMessageRowList, fieldRecord.EntryText,
-			titleText, noteText)
+		askedByText, askedByKey := askedByTextOf(windowMessageRowList, carrierKeySetOf(
+			fieldRecord.CarrierRecordList), fieldRecord.EntryText, titleText)
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		entryRecord := fieldRecord
@@ -815,8 +955,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		entryRecord.CarrierRecordList = carrierRecordList
 		entryRecord.ContextText = contextTextOfWindow(windowMessageRowList,
 			carrierRecordList)
-		if askPhrase != "" {
+		// A paper is a paper to try only when a message of the chat asks for it,
+		// so every `try` row states the sentence and the key it came from.
+		if askPhrase != "" && askedByKey != "" {
 			entryRecord.KindText = "try (matched: " + askPhrase + ")"
+		} else if askPhrase != "" {
+			entryRecord.KindText = "mention only (the summary states an ask, the chat states no sentence)"
 		} else {
 			entryRecord.KindText = "mention only (the chat asks for no action)"
 		}
@@ -830,14 +974,25 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 	return entryRecordList
 }
 
-// arxivIdTextOfWholeChat returns the arXiv id of a message of the whole chat
-// that shares 2 content words with the paper, so a paper the chat names without
-// a link in its window still carries the id the chat states elsewhere.
-func arxivIdTextOfWholeChat(titleText string, entryText string,
-	messageRowList []map[string]string,
-	messageWordSetByKey map[string]map[string]bool) string {
-	entryWordSet := contentWordSetOf(titleText + " " + entryText)
-	for _, messageRow := range messageRowList {
+// arxivIdTextOfCarrier returns the arXiv id of the 1 message that both carries
+// the entry and names the paper, or the text that states the chat names none.
+//
+// A wrong id is a false claim a reader acts on, so the stage takes an id only
+// when a carrier message holds it, 3 content words of the title sit in that
+// message, and no other carrier names a different id.
+func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText string,
+	carrierKeySet map[string]bool, messageWordSetByKey map[string]map[string]bool) string {
+	titleWordSet := contentWordSetOf(titleText)
+	if len(titleWordSet) < 3 || len(carrierKeySet) == 0 {
+		return noIdentifierText
+	}
+	foundIdText := ""
+	foundKeyText := ""
+	candidateCount := 0
+	for _, messageRow := range windowMessageRowList {
+		if !carrierKeySet[messageRow["message_key"]] {
+			continue
+		}
 		messageArxivId := paperArxivIdPattern.FindString(messageRow["text"])
 		if messageArxivId == "" {
 			continue
@@ -846,14 +1001,21 @@ func arxivIdTextOfWholeChat(titleText string, entryText string,
 		if !wordSetFound {
 			messageWordSet = contentWordSetOf(messageRow["text"])
 		}
-		if sharedWordCountOf(entryWordSet, messageWordSet) < 2 {
+		if sharedWordCountOf(titleWordSet, messageWordSet) < 3 {
 			continue
 		}
-		return fmt.Sprintf("arXiv:%s (named in message %s)", messageArxivId,
-			messageRow["message_key"])
+		candidateCount++
+		foundIdText = messageArxivId
+		foundKeyText = messageRow["message_key"]
 	}
-	return "(the chat names no arXiv id and no DOI for this paper)"
+	if candidateCount != 1 {
+		return noIdentifierText
+	}
+	return fmt.Sprintf("arXiv:%s (named in message %s)", foundIdText, foundKeyText)
 }
+
+// noIdentifierText states that the chat names no identifier for 1 paper.
+const noIdentifierText = "(the chat names no arXiv id and no DOI for this paper)"
 
 // paperKeyOfEntryRecord returns the key 2 rows of the same paper share.
 func paperKeyOfEntryRecord(entryRecord ReportEntryRecord) string {
@@ -1006,7 +1168,7 @@ func paperIdentifierOf(entryText string, titleText string,
 	if entryArxivId != "" {
 		return "arXiv:" + entryArxivId, ""
 	}
-	return "(the chat names no arXiv id and no DOI for this paper)", ""
+	return noIdentifierText, ""
 }
 
 // paperIdentifierTextOf states the identifier of 1 paper table row.
@@ -1023,21 +1185,50 @@ func paperIdentifierTextOf(paperRow map[string]string) string {
 // askedByTextOf returns the chat sentence that asks a reader to read, try, or
 // reproduce 1 paper, and the message key it came from.
 //
-// A sentence qualifies when it holds an ask phrase and shares a content word
-// with the paper title or the entry text. When the chat holds no such sentence,
-// the function returns the note the summary states.
-func askedByTextOf(windowMessageRowList []map[string]string, entryText string,
-	titleText string, noteText string) (string, string) {
-	entryWordSet := contentWordSetOf(titleText + " " + entryText)
+// The sentence comes from the window that produced the entry, because that
+// window holds the exchange the summary describes, and it must share a content
+// word with the paper title. The stage never borrows a sentence from another
+// window and never writes one: a paper no message asks for returns no text and
+// no key, so it is never marked as a paper to try.
+func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[string]bool,
+	entryText string, titleText string) (string, string) {
+	// The carrier messages come first, because the summary was written from
+	// them, so an ask sentence there is the sentence the entry describes.
+	carrierMessageRowList := make([]map[string]string, 0, len(carrierKeySet))
+	for _, messageRow := range windowMessageRowList {
+		if carrierKeySet[messageRow["message_key"]] {
+			carrierMessageRowList = append(carrierMessageRowList, messageRow)
+		}
+	}
+	if sentenceText, messageKey := askSentenceOfMessageListOf(carrierMessageRowList,
+		entryText, titleText, 1); messageKey != "" {
+		return cutAskedByText(sentenceText), messageKey
+	}
+	return askSentenceOfMessageListOf(windowMessageRowList, entryText, titleText, 0)
+}
+
+// askSentenceOfMessageListOf returns the 1 sentence of the message list that
+// holds an ask phrase and shares the most content words with the paper title.
+//
+// wantedWordCount of 0 means `2 words for a long title, 1 word otherwise`.
+func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText string,
+	titleText string, wantedWordCount int) (string, string) {
+	titleWordSet := contentWordSetOf(titleText)
+	if len(titleWordSet) == 0 || strings.HasPrefix(titleText, "(") {
+		// The chat names no title, so the entry text is the only reference the
+		// ask sentence can share a word with.
+		titleWordSet = contentWordSetOf(entryText)
+	}
 	bestSentenceText := ""
 	bestMessageKey := ""
 	bestWordMatchCount := 0
-	for _, messageRow := range windowMessageRowList {
+	for _, messageRow := range messageRowList {
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
-			if matchedPaperAskPhraseOf(sentenceText) == "" {
+			if matchedPaperAskPhraseOf(sentenceText) == "" ||
+				paperAskReportPattern.MatchString(sentenceText) {
 				continue
 			}
-			wordMatchCount := sharedWordCountOf(entryWordSet, contentWordSetOf(sentenceText))
+			wordMatchCount := sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText))
 			if wordMatchCount > bestWordMatchCount {
 				bestSentenceText = strings.Join(strings.Fields(sentenceText), " ")
 				bestMessageKey = messageRow["message_key"]
@@ -1045,13 +1236,19 @@ func askedByTextOf(windowMessageRowList []map[string]string, entryText string,
 			}
 		}
 	}
-	if bestWordMatchCount >= 1 {
-		return cutAskedByText(bestSentenceText), bestMessageKey
+	// A long title needs 2 shared words, so `look at your results` never asks
+	// for a paper whose title holds `your`. A title of 2 words is already
+	// specific, so 1 word is enough.
+	if wantedWordCount == 0 {
+		wantedWordCount = 1
+		if len(titleWordSet) >= 3 {
+			wantedWordCount = 2
+		}
 	}
-	if noteText != "" {
-		return cutAskedByText(noteText), ""
+	if bestWordMatchCount < wantedWordCount {
+		return "", ""
 	}
-	return "", ""
+	return cutAskedByText(bestSentenceText), bestMessageKey
 }
 
 // splitSentenceListOf splits 1 message into its sentences.

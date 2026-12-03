@@ -114,10 +114,10 @@ research-items`, and `transcriptextraction check-reports`.
 
     A paper entry prints 6 more lines: `identifier` (the arXiv id or the DOI of
     data/papers.csv, or the text that states the chat names none), `title` (the
-    title the entry text, the summary note, or the paper table states),
-    `asked by` (the chat sentence that asks for the paper), `ask_key` (the
-    message that sentence came from), `also named` (the count of other windows
-    that name the same paper), and `kind` (`try (matched: <phrase>)` or
+    title the entry text, the summary note, a quoted phrase, or the paper table
+    states), `asked by` (the chat sentence that asks for the paper), `ask_key`
+    (the message that sentence came from), `also named` (the count of other
+    windows that name the same paper), and `kind` (`try (matched: <phrase>)` or
     `mention only`).
 
 
@@ -137,6 +137,12 @@ research-items`, and `transcriptextraction check-reports`.
         artifact: 8 heads
         entry:    use 8 heads instead of 12 in the second block
 
+    The artifact sits before `instead of`, `replace`, `swap`, and `switch to`,
+    because the phrase names the alternative, and after the other phrases. An
+    artifact that is a pronoun, a filler word (`a lot`, `none`, `etc`), or a
+    question (`why X`) names nothing, so the block states
+    `(the entry names no artifact)` instead.
+
     The stage scans 14 fields in this order: suggestions, methods, experiments,
     causal, reasons, claims, code, results, open, topics, papers, models, talks,
     quotes. It writes 1 section per field, and the section holds every row of
@@ -153,21 +159,36 @@ research-items`, and `transcriptextraction check-reports`.
 
 6. THE PAPER RULE
 
-    The stage lists every row of the `papers` field and marks the rows whose
-    text holds 1 of these phrases: read, try, reproduce, replicate, implement,
-    check out, look at, worth reading. A marked row is a paper to try, and an
-    unmarked row keeps `kind: mention only`, so the section still holds all 799
-    rows of the field.
+    The stage lists every row of the `papers` field, so the section holds all
+    799 rows. A row is a paper to try only when 2 things hold: the row text
+    holds an ask phrase, and a message of the chat states the sentence that
+    asks for the paper. The ask phrases are: read, try, reproduce, replicate,
+    implement, check out, look at, worth reading.
 
     A phrase the chat negates asks for no action, so the stage drops it. The
     words that negate are: hard, difficult, painful, impossible, never, cannot,
     can't, don't, doesn't, didn't, no need, not worth, pointless, useless,
     worthless. `hard to read` is a complaint, not a paper to try.
 
+    A sentence that reports what somebody read is no directive, so the stage
+    drops it too: `40 people read it, lol` is a remark about popularity.
+    `try to understand` names an attempt, not a paper, so the stage drops that
+    phrase as well.
+
+    The ask sentence comes from a message that carries the entry first, then
+    from the rest of the window. A long title needs 2 content words in the
+    sentence, so `look at your results` never asks for a paper whose title
+    holds `your`. A row with no ask phrase, or with no sentence the stage can
+    attribute, keeps `kind: mention only` and states which of the 2 it is, so a
+    reader never sees a `try` row without the sentence and the key behind it.
+
     The identifier comes from data/papers.csv, matched on the arXiv id of the
-    entry text or on the normalized title. When the window names no id, the
-    stage searches the whole chat for a message that holds an arXiv id and
-    shares 2 content words with the paper, and states the message it used.
+    entry text or on the normalized title, and otherwise from the 1 message
+    that both carries the entry and holds an arXiv id with 3 content words of
+    the title. A wrong id is a false claim a reader acts on, so the stage never
+    borrows an id from another window and never guesses: when no carrier
+    message qualifies, or when 2 carriers name 2 different ids, the row states
+    `(the chat names no arXiv id and no DOI for this paper)`.
 
     The stage lists 1 block per row of the field, because a section that
     dropped the repeats would hold fewer rows than the field, and states in

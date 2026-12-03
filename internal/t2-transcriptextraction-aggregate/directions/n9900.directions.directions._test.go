@@ -146,6 +146,70 @@ func TestMessageRowOfMessageId(t *testing.T) {
 	}
 }
 
+// TestArtifactTextOf checks the artifact of a change phrase: the text before
+// `instead of`, the text after `modify`, and the stated gap for a pronoun.
+func TestArtifactTextOf(t *testing.T) {
+	caseRecordList := []struct {
+		entryText   string
+		matchedText string
+		wantedText  string
+	}{
+		{"use 8 heads instead of 12 in the second block", "instead of", "8 heads"},
+		{"modify the tokenizer vocabulary to 32k", "modify", "the tokenizer vocabulary to 32k"},
+		{"give it a try | none", "try", noArtifactText},
+		{"tokenizer choice -> result can change a lot", "change", noArtifactText},
+		{"why X instead of Y", "instead of", noArtifactText},
+	}
+	for _, caseRecord := range caseRecordList {
+		gotText := artifactTextOf(caseRecord.entryText, caseRecord.matchedText)
+		if gotText != caseRecord.wantedText {
+			t.Fatalf("artifactTextOf(%q, %q) = %q, wanted %q", caseRecord.entryText,
+				caseRecord.matchedText, gotText, caseRecord.wantedText)
+		}
+	}
+}
+
+// TestMatchedPaperAskPhraseOf checks that a negated ask, an attempt, and a
+// report about other readers name no paper to try.
+func TestMatchedPaperAskPhraseOf(t *testing.T) {
+	caseRecordList := []struct {
+		sentenceText string
+		wantedText   string
+	}{
+		{"we should read the titans paper", "read"},
+		{"this paper is hard to read", ""},
+		{"we will try to understand the loss", ""},
+		{"40 people read it, lol", "read"},
+	}
+	for _, caseRecord := range caseRecordList {
+		gotText := matchedPaperAskPhraseOf(caseRecord.sentenceText)
+		if gotText != caseRecord.wantedText {
+			t.Fatalf("matchedPaperAskPhraseOf(%q) = %q, wanted %q", caseRecord.sentenceText,
+				gotText, caseRecord.wantedText)
+		}
+	}
+}
+
+// TestStripAppendedKeyOf checks that every id run leaves the entry text, so a
+// cause or an effect never carries one.
+func TestStripAppendedKeyOf(t *testing.T) {
+	caseRecordList := []struct {
+		entryText  string
+		wantedText string
+	}{
+		{"training slows down a lot | 593122, 593123", "training slows down a lot"},
+		{"a | 593122, 593123; b -> c | 593124", "a; b -> c"},
+		{"no key here", "no key here"},
+	}
+	for _, caseRecord := range caseRecordList {
+		gotText := stripAppendedKeyOf(caseRecord.entryText)
+		if gotText != caseRecord.wantedText {
+			t.Fatalf("stripAppendedKeyOf(%q) = %q, wanted %q", caseRecord.entryText,
+				gotText, caseRecord.wantedText)
+		}
+	}
+}
+
 // containsText reports whether the text holds the wanted fragment.
 func containsText(text string, wantedText string) bool {
 	for index := 0; index+len(wantedText) <= len(text); index++ {

@@ -39466,9 +39466,9 @@ context:
    761887-260220 Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall m ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000523 --
-message_key: 762115-260221 (words 2)
+message_key: 762115-260221 (id)
 window_id:   summary-window-of-10-messages-00396 (2026-02)
-entry:       How many hours were spent so far | 762115-260221, 762116-260221
+entry:       How many hours were spent so far
 carrier:     Synth: report how many hours
 context:
    761888-260220 Vlad [russia][ml]: 
@@ -54172,9 +54172,9 @@ context:
    978765-260701 Synth: —-
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001383 --
-message_key: 979316-260701 (weak 1)
+message_key: 979316-260701 (id)
 window_id:   summary-window-of-10-messages-00847 (2026-07)
-entry:       whether Vlad is alive or responsive | 979316-260701, 979317-260701
+entry:       whether Vlad is alive or responsive
 carrier:     Synth: You alive?
 context:
    979316-260701 Synth: You alive?
@@ -72108,9 +72108,11 @@ context:
    ... 94 messages ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002296 --
-message_key: 896567-260502 (weak 1)
+message_key: 896568-260502 (id)
+message_key: 896567-260502 (weak 1) carries "did Vlad see the Kagi link and the result"
 window_id:   summary-window-of-one-month-2026-05 (2026-05)
-entry:       did Vlad see the Kagi link and the result | 896568, 902452
+entry:       did Vlad see the Kagi link and the result
+carrier:     Synth: have you seen this
 carrier:     Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
 context:
    896567-260502 Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
@@ -72119,7 +72121,8 @@ context:
    902450-260506 Synth: --
    902451-260506 Synth: you alive?
    902452-260506 Synth: did you see result
-   ... 115 messages ...
+   902453-260506 Synth: the optimal size of transformer model is below 7B
+   ... 114 messages ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002297 --
 message_key: 905228-260509 (id)

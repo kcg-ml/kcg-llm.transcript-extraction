@@ -12,7 +12,7 @@ searchable index, then into reports a reader acts on.
 | `reports/research-topics.txt` | the topics and the open directions, each with its message key and the messages of its window |
 | `reports/research-tasks.txt` | the planned experiments and the proposed tasks, with the same context |
 | `reports/llm-variants.txt` | every row of 14 fields, marked with whether it names a change to an existing artifact, and the phrase it matched |
-| `reports/papers-to-try.txt` | every paper the chat names, marked with whether the chat asks a reader to read, try, or reproduce it |
+| `reports/papers-to-try.txt` | every paper the chat names, marked with whether the chat asks a reader to read, try, or reproduce it, with the asking sentence and its message key |
 | `reports/causal-reasons.txt` | the `<cause> -> <effect>` pairs and the reasons a speaker gives |
 | `reports/research-items.txt` | 1 self-contained block per research item: what it is, its reason, its causal pair, what should be tested, the verbatim message that carries it, and the 2 messages around it |
 
@@ -40,6 +40,13 @@ variant stays in the section of its own field and is marked there.
 `transcriptextraction check-reports` recomputes every count line and prints
 `0 count mismatches over N count lines`, then prints
 `0 unknown message keys over 6 reports (N keys checked)`.
+
+A paper row states `try (matched: <phrase>)` only when a chat message states
+the sentence that asks for the paper, so every `try` row carries `asked by` and
+`ask_key`. The identifier comes from the entry text, the paper table, or the 1
+carrier message that holds an arXiv id with 3 content words of the title; the
+stage never borrows an id from another window, so a paper the chat names without
+an id states the gap.
 
 The itemized report grounds each block: it counts the content words of 4
 letters or more that the item shares with its carrier message, prints `yes` for

@@ -38,16 +38,28 @@ const (
 // already exists. Each phrase matches as a whole word, so `change` does not
 // match inside `changed`.
 var variantPhraseList = []string{
-	"instead of", "you need to try", "you should try", "what if we",
-	"modify", "change", "replace", "swap", "switch to", "remove", "drop",
-	"try",
+	"instead of", "rather than", "in place of", "you need to try",
+	"you should try", "what if we", "modify", "change", "replace", "swap",
+	"switch to", "remove", "drop", "try",
 }
+
+// variantObjectPhraseSet holds the phrases that name a change only when a real
+// artifact follows them, because `give it a try` changes nothing.
+var variantObjectPhraseSet = map[string]bool{"modify": true, "change": true,
+	"replace": true, "swap": true, "switch to": true, "remove": true,
+	"drop": true, "try": true}
+
+// variantQuestionWordPattern matches a sentence that asks a question, which
+// names no change: `why X instead of Y` asks about X.
+var variantQuestionWordPattern = regexp.MustCompile(
+	`(?i)^\s*(?:why|how|what|when|which|who|whether|should|could|would|can|` +
+		`is|does|do|did)\b`)
 
 // paperAskPhraseList holds the phrases that ask a reader to read, try, or
 // reproduce a paper.
 var paperAskPhraseList = []string{
 	"read", "try", "reproduce", "replicate", "implement", "check out",
-	"look at", "worth reading",
+	"check", "look at", "worth reading",
 }
 
 // PhrasePatternRecord is 1 phrase with the word-boundary pattern that finds it.
@@ -74,9 +86,22 @@ var paperAskPhrasePatternRecordList = buildPhrasePatternRecordList(paperAskPhras
 // matchedVariantPhraseOf returns the change phrase the entry text carries, or
 // the empty text when the entry names no change.
 func matchedVariantPhraseOf(entryText string) string {
-	if phraseText, matchFound := firstPhraseMatchOf(variantPhrasePatternRecordList,
-		entryText); matchFound {
-		return phraseText
+	// A causal pair states what follows from what, and a question asks about an
+	// artifact, so neither names a change a reader can make.
+	if strings.Contains(entryText, "->") || variantQuestionWordPattern.MatchString(entryText) {
+		return ""
+	}
+	for _, phrasePatternRecord := range variantPhrasePatternRecordList {
+		if !phrasePatternRecord.PhrasePattern.MatchString(entryText) {
+			continue
+		}
+		// A phrase whose artifact the stage cannot name, as in `give it a try`,
+		// marks no variant, because a block that states no artifact would
+		// contradict the label it carries.
+		if artifactTextOf(entryText, phrasePatternRecord.PhraseText) == noArtifactText {
+			continue
+		}
+		return phrasePatternRecord.PhraseText
 	}
 	return ""
 }
@@ -95,6 +120,43 @@ var paperAskReportPattern = regexp.MustCompile(
 
 // paperTryToPattern matches `try to <verb>`, which names an attempt.
 var paperTryToPattern = regexp.MustCompile(`(?i)^try to [a-z]+`)
+
+// paperAskQuestionPattern matches a sentence that asks a question.
+// `did you read papers on X` asks whether Vlad read X, so it is no directive to
+// a reader, and the stage never marks a paper to try from it.
+var paperAskQuestionPattern = regexp.MustCompile(
+	`(?i)^\s*(?:did|do|does|have|has|had|can|could|would|should|will|are|is|` +
+		`was|were|why|how|what|when|which|who|where)\b`)
+
+// paperAskPastReportPattern matches a sentence that reports what the speaker
+// already did, as in `I also ran the first simple experiment to reproduce a
+// well-known paper`. The report states a result, not a paper to try.
+var paperAskPastReportPattern = regexp.MustCompile(
+	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+)?(?:ran|tried|` +
+		`replicated|reproduced|read|did|made|built|implemented|started|` +
+		`finished|completed)\b`)
+
+// paperNounPattern matches a word that names a written work or a code base, so
+// a sentence that names no such word names no paper to try.
+var paperNounPattern = regexp.MustCompile(
+	`(?i)\b(?:paper|papers|article|preprint|arxiv|work|study|blog|post|thread|` +
+		`writeup|write-up|talk|video|repo|repository|codebase)\b`)
+
+// paperAskPastePattern matches a sentence that is a tool call or a pasted
+// block, which states no directive a reader can follow.
+var paperAskPastePattern = regexp.MustCompile(
+	`(?i)<tool_call>|<arg_key>|^\s*reasoning:`)
+
+// paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
+// runes. A directive puts its verb near the start, while a pasted description
+// buries it, so `demonstrating how to program ... to implement` asks for
+// nothing.
+const paperAskPhraseCharCap = 150
+
+// paperTryPronounPattern matches `try it`, `try that`, `try this`, which name a
+// method or a result, not a paper.
+var paperTryPronounPattern = regexp.MustCompile(
+	`(?i)\btry\s+(?:it|that|this|them|these|those)\b`)
 
 // firstPhraseMatchOf returns the first phrase of the list that matches the text
 // as a whole word.
@@ -566,10 +628,7 @@ func carrierRecordOfPartText(partText string,
 			return carrierRecordOfMessageRow(messageRow, "exact", partText), true
 		}
 	}
-	probeText := lowerPartText
-	if len(probeText) > 40 {
-		probeText = probeText[:40]
-	}
+	probeText, _ := cutRuneSafeOf(lowerPartText, 40)
 	for _, messageRow := range windowMessageRowList {
 		if strings.Contains(strings.ToLower(messageRow["text"]), probeText) {
 			return carrierRecordOfMessageRow(messageRow, "exact", partText), true
@@ -718,8 +777,8 @@ func contextTextOfWindow(windowMessageRowList []map[string]string,
 // contextLineTextOf renders 1 message as `<message_key> <from>: <text>`.
 func contextLineTextOf(messageRow map[string]string) string {
 	messageText := strings.Join(strings.Fields(messageRow["text"]), " ")
-	if len(messageText) > 400 {
-		messageText = messageText[:400] + " ..."
+	if cutText, cutFound := cutRuneSafeOf(messageText, 400); cutFound {
+		messageText = cutText + " ..."
 	}
 	return fmt.Sprintf("   %s %s: %s\n", messageRow["message_key"], messageRow["from"],
 		messageText)
@@ -767,8 +826,17 @@ func causalSplitOf(entryText string) (string, string) {
 
 // artifactBeforePhraseSet holds the phrases whose artifact sits before the
 // phrase, because the phrase names the alternative: `use 8 heads instead of 12`.
-var artifactBeforePhraseSet = map[string]bool{"instead of": true, "replace": true,
-	"swap": true, "switch to": true}
+var artifactBeforePhraseSet = map[string]bool{"instead of": true,
+	"rather than": true, "in place of": true}
+
+// artifactObjectPhraseSet holds the phrases that name the artifact they change
+// right after themselves: `replace ReLU with ELU` changes ReLU.
+var artifactObjectPhraseSet = map[string]bool{"replace": true, "swap": true,
+	"switch to": true}
+
+// artifactWithSeparatorList holds the words that close the artifact of
+// `replace X with Y`, so the artifact is X.
+var artifactWithSeparatorList = []string{" with ", " for ", " by ", " to "}
 
 // artifactStopWordSet holds the words that name no artifact.
 var artifactStopWordSet = map[string]bool{"a": true, "an": true, "the": true,
@@ -808,21 +876,30 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if matchIndexList == nil {
 		return noArtifactText
 	}
-	var candidateText string
+	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
+	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
+	if artifactObjectPhraseSet[matchedPhrase] {
+		for _, separatorText := range artifactWithSeparatorList {
+			if separatorIndex := strings.Index(strings.ToLower(afterText), separatorText); separatorIndex > 0 {
+				afterText = afterText[:separatorIndex]
+			}
+		}
+	}
+	// The artifact sits on 1 side of the phrase, and the other side is the
+	// alternative or the consequence, so the stage takes the side that names an
+	// artifact and never gives up while the other side still holds one.
+	firstSideText, secondSideText := afterText, lastClauseOf(beforeText)
 	if artifactBeforePhraseSet[matchedPhrase] {
-		candidateText = strings.TrimSpace(entryText[:matchIndexList[0]])
-		candidateText = strings.TrimRight(candidateText, ":, ")
-		candidateText = lastClauseOf(candidateText)
-	} else {
-		candidateText = strings.TrimSpace(entryText[matchIndexList[1]:])
-		candidateText = strings.TrimLeft(candidateText, ":,| ")
+		firstSideText, secondSideText = secondSideText, afterText
 	}
-	candidateText = cutArtifactText(candidateText)
-	candidateText = trimArtifactFillerOf(candidateText)
-	if !artifactTextIsRealOf(candidateText) {
-		return noArtifactText
+	for _, candidateText := range []string{firstSideText, secondSideText} {
+		candidateText = cutArtifactText(candidateText)
+		candidateText = trimArtifactFillerOf(candidateText)
+		if artifactTextIsRealOf(candidateText) {
+			return candidateText
+		}
 	}
-	return candidateText
+	return noArtifactText
 }
 
 // noArtifactText states that the entry names no artifact.
@@ -878,6 +955,19 @@ func artifactTextIsRealOf(candidateText string) bool {
 	return false
 }
 
+// cutRuneSafeOf cuts a text to at most charCap runes, so a Cyrillic message is
+// never cut inside a rune and the report holds valid UTF-8.
+func cutRuneSafeOf(text string, charCap int) (string, bool) {
+	if len(text) <= charCap {
+		return text, false
+	}
+	runeList := []rune(text)
+	if len(runeList) <= charCap {
+		return text, false
+	}
+	return string(runeList[:charCap]), true
+}
+
 // cutArtifactText cuts an artifact at its first separator or at 90 characters.
 func cutArtifactText(artifactText string) string {
 	for _, separator := range []string{" | ", ", ", "; ", ". "} {
@@ -885,8 +975,8 @@ func cutArtifactText(artifactText string) string {
 			artifactText = artifactText[:separatorIndex]
 		}
 	}
-	if len(artifactText) > 90 {
-		artifactText = artifactText[:90] + " ..."
+	if cutText, cutFound := cutRuneSafeOf(artifactText, 90); cutFound {
+		artifactText = cutText + " ..."
 	}
 	return strings.TrimSpace(artifactText)
 }
@@ -942,10 +1032,10 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			identifierText = arxivIdTextOfCarrier(windowMessageRowList, titleText,
 				carrierKeySet, messageWordSetByKey)
 		}
-		askedByText, askedByKey := askedByTextOf(windowMessageRowList, carrierKeySetOf(
-			fieldRecord.CarrierRecordList), fieldRecord.EntryText, titleText)
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
+		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
+			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText)
 		entryRecord := fieldRecord
 		entryRecord.TitleText = titleText
 		entryRecord.NoteText = noteText
@@ -1208,22 +1298,33 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 		}
 	}
 	if sentenceText, messageKey := askSentenceOfMessageListOf(carrierMessageRowList,
-		entryText, titleText, 1); messageKey != "" {
+		entryText, titleText); messageKey != "" {
 		return cutAskedByText(sentenceText), messageKey
 	}
-	return askSentenceOfMessageListOf(windowMessageRowList, entryText, titleText, 0)
+	return askSentenceOfMessageListOf(windowMessageRowList, entryText, titleText)
 }
 
 // askSentenceOfMessageListOf returns the 1 sentence of the message list that
-// holds an ask phrase and shares the most content words with the paper title.
+// asks a reader to act on the paper, and the message key it came from.
 //
-// wantedWordCount of 0 means `2 words for a long title, 1 word otherwise`.
+// The sentence must name the paper, so a sentence about something else never
+// asks for it: a known title needs 2 of its content words, or all of them when
+// the title holds 2, and an unknown title needs a word that names a paper. A
+// question and a report of a past action ask for nothing, so both are dropped.
 func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText string,
-	titleText string, wantedWordCount int) (string, string) {
+	titleText string) (string, string) {
 	titleWordSet := contentWordSetOf(titleText)
-	if len(titleWordSet) == 0 || strings.HasPrefix(titleText, "(") {
+	titleKnown := len(titleWordSet) > 0 && !strings.HasPrefix(titleText, "(")
+	wantedWordCount := 1
+	if titleKnown {
+		wantedWordCount = 2
+		if len(titleWordSet) <= 2 {
+			wantedWordCount = len(titleWordSet)
+		}
+	} else {
 		// The chat names no title, so the entry text is the only reference the
-		// ask sentence can share a word with.
+		// ask sentence can share a word with, and the sentence must also name a
+		// written work or a code base.
 		titleWordSet = contentWordSetOf(entryText)
 	}
 	bestSentenceText := ""
@@ -1231,8 +1332,19 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText st
 	bestWordMatchCount := 0
 	for _, messageRow := range messageRowList {
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
-			if matchedPaperAskPhraseOf(sentenceText) == "" ||
-				paperAskReportPattern.MatchString(sentenceText) {
+			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
+			askPhraseIndex := paperAskPhraseIndexCharOf(sentenceText, askPhraseText)
+			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
+				paperAskQuestionPattern.MatchString(sentenceText) ||
+				paperAskPastReportPattern.MatchString(sentenceText) ||
+				paperAskPastePattern.MatchString(sentenceText) ||
+				askPhraseIndex > paperAskPhraseCharCap {
+				continue
+			}
+			if askPhraseText == "try" && paperTryPronounPattern.MatchString(sentenceText) {
+				continue
+			}
+			if !titleKnown && !paperNounPattern.MatchString(sentenceText) {
 				continue
 			}
 			wordMatchCount := sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText))
@@ -1243,27 +1355,40 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText st
 			}
 		}
 	}
-	// A long title needs 2 shared words, so `look at your results` never asks
-	// for a paper whose title holds `your`. A title of 2 words is already
-	// specific, so 1 word is enough.
-	if wantedWordCount == 0 {
-		wantedWordCount = 1
-		if len(titleWordSet) >= 3 {
-			wantedWordCount = 2
-		}
-	}
 	if bestWordMatchCount < wantedWordCount {
 		return "", ""
 	}
 	return cutAskedByText(bestSentenceText), bestMessageKey
 }
 
+// paperAskPhraseIndexCharOf returns the rune position of the ask phrase, or a
+// position past every cap when the sentence holds none.
+func paperAskPhraseIndexCharOf(sentenceText string, askPhraseText string) int {
+	if askPhraseText == "" {
+		return paperAskPhraseCharCap + 1
+	}
+	phraseIndex := strings.Index(strings.ToLower(sentenceText),
+		strings.ToLower(askPhraseText))
+	if phraseIndex < 0 {
+		return paperAskPhraseCharCap + 1
+	}
+	return len([]rune(sentenceText[:phraseIndex]))
+}
+
 // splitSentenceListOf splits 1 message into its sentences.
+//
+// A newline joins the line to the sentence before it, because a message that
+// writes a list writes 1 statement: `and look at` and `- skillsmix paper` are
+// halves of the same ask. Only `.`, `!`, and `?` end a sentence.
 func splitSentenceListOf(messageText string) []string {
 	sentenceList := make([]string, 0, 8)
 	textBuilder := &strings.Builder{}
 	for _, runeValue := range messageText {
-		if runeValue == '.' || runeValue == '!' || runeValue == '?' || runeValue == '\n' {
+		if runeValue == '\n' {
+			textBuilder.WriteRune(' ')
+			continue
+		}
+		if runeValue == '.' || runeValue == '!' || runeValue == '?' {
 			sentenceText := strings.TrimSpace(textBuilder.String())
 			if len(sentenceText) >= 8 {
 				sentenceList = append(sentenceList, sentenceText)
@@ -1281,8 +1406,8 @@ func splitSentenceListOf(messageText string) []string {
 
 // cutAskedByText cuts an ask sentence to 500 characters.
 func cutAskedByText(askedByText string) string {
-	if len(askedByText) > 500 {
-		return askedByText[:500] + " ..."
+	if cutText, cutFound := cutRuneSafeOf(askedByText, 500); cutFound {
+		return cutText + " ..."
 	}
 	return askedByText
 }
@@ -1370,8 +1495,8 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 func writeCompactEntryLine(textBuilder *strings.Builder, entryIndex int,
 	entryRecord ReportEntryRecord) {
 	entryText := strings.Join(strings.Fields(entryRecord.EntryText), " ")
-	if len(entryText) > CompactEntryCharCap {
-		entryText = entryText[:CompactEntryCharCap] + " ..."
+	if cutText, cutFound := cutRuneSafeOf(entryText, CompactEntryCharCap); cutFound {
+		entryText = cutText + " ..."
 	}
 	fmt.Fprintf(textBuilder, "\n   %s variant: no  %s\n", carrierKeyTextOf(entryRecord),
 		entryText)

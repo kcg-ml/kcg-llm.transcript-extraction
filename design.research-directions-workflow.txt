@@ -1,9 +1,14 @@
-RESEARCH DIRECTIONS WORKFLOW -- how research-directions.txt is built
+RESEARCH DIRECTIONS WORKFLOW -- how the 5 reports under reports/ are built
 
-INTENT: The chat carries research topics, directions, methods, planned
-experiments, and variants ("modify this", "you need to try that"). A reader
-needs each one with the conversation that produced it, so this file states the
-5 steps that turn the answered windows into that report.
+INTENT: The chat carries research topics, directions, planned experiments,
+papers a reader should try, and variants ("modify this", "you need to try
+that"). A reader needs each one beside the conversation that produced it, so
+this file states the 5 reports, the carrier rule that finds the message behind
+an entry, the count rule, and the check that fails on a mismatch.
+
+The stage is the Go group `internal/t2-transcriptextraction-aggregate/directions`,
+reached as `transcriptextraction directions`, `transcriptextraction
+research-items`, and `transcriptextraction check-reports`.
 
 
 1. WHAT THE STAGE READS
@@ -14,100 +19,187 @@ needs each one with the conversation that produced it, so this file states the
                                    item_index, item, item_head
     data/windows.csv               window_id, first_message_key,
                                    last_message_key, message_count
-    data/messages.csv              message_key, date, from, text
+    data/messages.csv              message_key, message_id, date, from, text
+    data/papers.csv                paper_key, arxiv_id, doi, title, said,
+                                   message_key, window_id
 
     summary_items.csv holds 1 row per entry of 1 field of 1 answered window.
-    The field names the kind: TOPICS, METHODS, EXPERIMENTS, RESULTS, REASONS,
-    CAUSAL, CLAIMS, OPEN, SUGGESTIONS, QUOTES, PAPERS, TALKS, CODE, MODELS.
+    The field names the kind: topics, papers, talks, code, methods, models,
+    experiments, results, reasons, causal, claims, open, suggestions, quotes.
 
     The row carries the entry text but no message text, so the context of an
     entry is reachable only through its window. That join is step 3.
 
 
-2. THE 5 STEPS
+2. THE 5 REPORTS
 
-    step  the stage does                                    writes
-    ----  -------------------------------------------------  ----------------
-    1     read summary_items.csv, windows.csv, messages.csv  (nothing)
-    2     keep the rows of the 6 kinds the report lists      (nothing)
-    3     join a row to its window, then to the messages of   (nothing)
-          that window, and render the message text
-    4     classify each entry as VARIANTS or as its own       (nothing)
-          field, by the change verb its text carries
-    5     write the file, then the count table of step 5a     research-
-                                                             directions.txt
+    file                     section                  field        form
+    -----------------------  -----------------------  -----------  ------
+    reports/research-topics.txt
+                             TOPICS                   topics       equal
+                             DIRECTIONS               open         equal
+    reports/research-tasks.txt
+                             EXPERIMENTS              experiments  equal
+                             TASKS                    suggestions  part
+    reports/llm-variants.txt
+                             1 section per field      suggestions,
+                             that holds a variant     methods, ...
+    reports/papers-to-try.txt
+                             PAPERS TO TRY            papers       part
+    reports/causal-reasons.txt
+                             CAUSAL                   causal       equal
+                             REASONS                  reasons      equal
 
-    5a    the count table states, for each kind, the count the file holds and
-          the count summary_items.csv holds. The 2 numbers must be equal; the
-          stage fails when they differ, so a dropped or invented entry cannot
-          reach the file.
+    `equal` means the section holds every row of its field, so the 2 numbers of
+    the count table are the same. `part` means the section holds a part of its
+    field and the rest sits in another section of the same report or in another
+    report, so the count table states the 3 numbers of that split.
 
 
-3. WHAT 1 ENTRY LOOKS LIKE
+3. THE CARRIER RULE
 
-    -- METHODS  entry 000412 --
-    message_key: 812345-260301
-    window_id:   summary-window-of-10-messages-00876
-    entry:       muon at 0.02 with a warmup of 100 steps
+    An entry names the message that carries it. The stage finds that message
+    inside the entry's window, in this order, and writes the kind it used:
+
+    note        how the carrier was found
+    ----------  --------------------------------------------------------
+    id          the message id the model answer appends to the entry
+    exact       a message the entry starts with or quotes for 40 characters
+    words N     the message that shares N content words with the entry
+    weak 1      the message that shares 1 content word
+    window      the first message of the window, when no message shares a word
+
+    A content word is a run of 4 or more lowercase letters or digits, so `the`
+    and `and` never make a match.
+
+
+4. WHAT 1 ENTRY LOOKS LIKE
+
+    -- TOPICS entry 000005 --
+    message_key: 1015842-260723 (words 3)
+    window_id:   summary-window-of-10-messages-00860 (2026-07)
+    entry:       AI research reliability, Claude, LLM as text compressor,
+                 noopept, Soviet Union collapse, court case
+    carrier:     Synth: I think soviet union may have a second collapse, very soon
     context:
-      812343-260301 Synth: what learning rate did you use for muon
-      812344-260301 Vlad [russia][ml]: 0.02, warmup 100
-      812345-260301 Vlad [russia][ml]: muon at 0.02 with a warmup of 100 steps
+       1015840-260723 Synth: What I am seeing in this court case, is disturbing.
+       1015841-260723 Synth: You should take noopept and learn english fast
+       ...
 
     The context block prints the messages of the window in chat order, each as
-    <message_key> <from>: <text>. The window holds 10 messages, so the reader
-    reads the sentence and the exchange around it in one place.
+    <message_key> <from>: <text>.
 
-    A window of 100 messages prints its first and last 10 messages and the
-    count between them, because 100 messages do not fit beside 1 entry.
+    A window that holds more than 20 messages prints the 5 messages before the
+    carrier, the 5 after it, and the count on each side, because 100 messages
+    do not fit beside 1 entry. A window of 10 messages prints every message.
+
+    A causal entry prints its 2 halves on 2 lines:
+
+        cause:  cross correlation
+        effect: slow down
+
+    A paper entry prints 5 more lines: `identifier` (the arXiv id or the DOI
+    of data/papers.csv, or the text that states the table holds none),
+    `asked by` (the chat sentence that asks for the paper), `note` (the model's
+    description of the entry), `entry` (the title), and `also named` (the count
+    of other windows that name the same paper).
 
 
-4. THE VARIANT RULE
+5. THE VARIANT RULE
 
     An entry is a variant when its text names a change to an artifact that
-    already exists. The stage tests the entry text against 1 list of change
-    verbs and phrases, in lower case:
+    already exists. The stage tests the entry text against 1 list of phrases
+    with a word boundary on each side:
 
-        modify, change, replace, instead of, try, swap, switch to,
-        remove, drop, add, use ... instead, you need to try,
-        you should try, what if we
+        instead of, you need to try, you should try, what if we, modify,
+        change, replace, swap, switch to, remove, drop, try
 
-    The entry keeps the phrase it matched, so a reader sees why the stage
-    called it a variant:
+    The entry keeps the phrase it matched and the artifact it names, so a
+    reader sees why the stage called it a variant:
 
-        matched: instead of
-        entry:   use 8 heads instead of 12 in the second block
+        matched:  instead of
+        artifact: 8 heads
+        entry:    use 8 heads instead of 12 in the second block
 
-    A variant is listed under VARIANTS and not under SUGGESTIONS, so the 2
-    counts of step 5a are: SUGGESTIONS holds the suggestions the variant rule
-    did not match, and VARIANTS holds the ones it did. The file states both
-    counts, and their sum equals the SUGGESTIONS count of summary_items.csv.
+    The stage scans 13 fields in this order: suggestions, methods, experiments,
+    causal, reasons, claims, code, results, open, topics, papers, models, talks.
+    It writes 1 section per field that holds a variant, and each section is a
+    part of its own field, so the count table states <section> + <rest> = <field>.
+
+    The suggestions field splits into TASKS and VARIANTS OF THE SUGGESTIONS
+    FIELD. The stage fails when the 2 counts do not add up to the suggestions
+    count of data/summary_items.csv.
 
 
-5. WHAT THE STAGE NEVER DOES
+6. THE PAPER RULE
+
+    The stage reads the `papers` field and keeps an entry whose text holds 1 of
+    these phrases: read, try, reproduce, replicate, implement, check out, look
+    at, worth reading.
+
+    A phrase the chat negates asks for no action, so the stage drops it. The
+    words that negate are: hard, difficult, painful, impossible, never, cannot,
+    can't, don't, doesn't, didn't, no need, not worth, pointless, useless,
+    worthless. `hard to read` is a complaint, not a paper to try.
+
+    The identifier comes from data/papers.csv, matched on the arXiv id of the
+    entry text or on the normalized title. The stage keeps 1 block per paper and
+    states how many other windows name it, because a paper is 1 paper however
+    many windows name it.
+
+
+7. THE COUNT RULE
+
+    Each report opens with a count table:
+
+       section                                         in file in source  form
+       TASKS (suggestions that name no change)            2329     2673  part (suggestions): 2329 + 344 = 2673
+       PAPERS TO TRY                                        30      799  part (papers): 30 + 769 = 799
+       TOPICS                                             1109     1109  equal (topics)
+
+    `in source` is always the count data/summary_items.csv holds for the field
+    the line names. The stage returns an error, and writes no file, when a line
+    does not hold:
+
+        equal:  in file == in source
+        part:   in file + the count of the other part == in source
+
+    `transcriptextraction check-reports` re-reads every count line of the 5
+    reports, recomputes the field count, and prints
+    `<n> count mismatches over <m> count lines`. The same command checks that
+    every message key a report prints exists in data/messages.csv, and prints
+    `<n> unknown message keys over <m> reports (<k> keys checked)`.
+
+
+8. WHAT THE STAGE NEVER DOES
 
     It makes no model call. Every entry comes from an answered window, so a
     second run over the same data writes the same file.
-    It invents no entry: an entry text is copied from summary_items.csv and a
-    message text is copied from messages.csv.
-    It drops no entry: a row whose window has no row in windows.csv is written
-    with the reason, and the stage fails on it, because a silent drop is the
-    defect this stage exists to prevent.
+    It invents no entry: an entry text is copied from summary_items.csv, a
+    message text is copied from messages.csv, and a title is copied from
+    papers.csv.
+    It drops no entry: a row whose window has no row in windows.csv fails the
+    stage, because a silent drop is the defect this stage exists to prevent.
 
-## 6. The itemized report
 
-`reports/research-items.txt` holds 1 block per item of the 4 direction fields:
-`topics`, `open`, `experiments`, and `suggestions`. A block holds `WHAT`, the
-entries of the same window that share a word with the item (`REASONS`,
-`CAUSAL`, `EXPERIMENTS`, `SUGGESTIONS`, `OPEN`), `GROUNDED`, `WINDOW`,
-`MESSAGE`, `QUOTE`, `BEFORE`, and `AFTER`.
+9. THE ITEMIZED REPORT
 
-- A companion entry is chosen by word overlap with the item and capped at 4,
-  so the block holds the reason of this item and not a reason of another item
-  of the same window.
-- A companion prints its own message key, read from the id its text appends or
-  from the message of the window that shares its words.
-- `GROUNDED` states the count of content words of 4 letters or more that the
-  carrier message shares with the item: `yes` for 2 or more, `weak` for 1,
-  `none` for 0. The stage prints the 3 counts and writes no block it cannot
-  quote.
+    reports/research-items.txt holds 1 block per entry of the 4 direction
+    fields: topics, open, experiments, and suggestions. A block holds WHAT, the
+    entries of the same window that share a word with the item (REASONS,
+    CAUSAL, EXPERIMENTS, SUGGESTIONS, OPEN), GROUNDED, WINDOW, MESSAGE, QUOTE,
+    BEFORE, and AFTER.
+
+    A companion entry is chosen by word overlap with the item and capped at 4,
+    so the block holds the reason of this item and not a reason of another item
+    of the same window. A companion prints its own message key, read from the id
+    its text appends or from the message of the window that shares its words.
+
+    GROUNDED states the count of content words of 4 letters or more that the
+    carrier message shares with the item: `yes` for 2 or more, `weak` for 1,
+    `none` for 0. The stage prints the 3 counts and writes no block it cannot
+    quote.
+
+    The itemized report carries no field count table, because it counts blocks
+    and grounding rather than field rows; `check-reports` checks its message
+    keys and skips its counts.

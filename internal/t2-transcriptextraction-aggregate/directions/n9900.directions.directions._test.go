@@ -24,24 +24,28 @@ func TestMatchedVariantPhraseOf(t *testing.T) {
 	}
 }
 
-// TestMessageKeyOfEntryText checks that an entry finds the message that carries
-// it, and that a rephrased entry falls back to the window key with its note.
+// TestCarrierMessageRowOfEntry checks that an entry finds the message that
+// carries it, and that an entry no message shares a word with falls back to the
+// window with its note.
 func TestMessageKeyOfEntryText(t *testing.T) {
 	messageRowList := []map[string]string{
 		{"message_key": "1000015-260714", "text": "--"},
 		{"message_key": "1000016-260714", "text": "Try identity matrix init"},
 	}
 	windowRow := map[string]string{"first_message_key": "1000015-260714"}
-	gotKey, gotNote := messageKeyOfEntryText("try identity matrix init and see if it works",
-		messageRowList, windowRow)
+	carrierMessageRow, gotNote := carrierMessageRowOfEntry(
+		"try identity matrix init and see if it works", messageRowList)
+	gotKey := carrierMessageRow["message_key"]
 	if gotKey != "1000016-260714" || gotNote != "exact" {
 		t.Fatalf("exact match gave %q (%s), wanted 1000016-260714 (exact)", gotKey, gotNote)
 	}
-	gotKey, gotNote = messageKeyOfEntryText("a sentence no message carries at all",
-		messageRowList, windowRow)
+	carrierMessageRow, gotNote = carrierMessageRowOfEntry(
+		"zzz qqq", messageRowList)
+	gotKey = carrierMessageRow["message_key"]
 	if gotKey != "1000015-260714" || gotNote != "window" {
 		t.Fatalf("fallback gave %q (%s), wanted 1000015-260714 (window)", gotKey, gotNote)
 	}
+	_ = windowRow
 }
 
 // TestContextTextOfWindow checks the head, the count line, and the tail of a

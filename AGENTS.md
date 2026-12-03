@@ -14,9 +14,16 @@ searchable index, then into reports a reader acts on.
 | `reports/llm-variants.txt` | every suggestion that names a change to an existing artifact, with the phrase it matched |
 | `reports/papers-to-try.txt` | the papers the chat asks a reader to read, try, or reproduce |
 | `reports/causal-reasons.txt` | the `<cause> -> <effect>` pairs and the reasons a speaker gives |
+| `reports/research-items.txt` | 1 self-contained block per research item: what it is, its reason, its causal pair, what should be tested, the verbatim message that carries it, and the 2 messages around it |
 
-The 5 reports are written by `transcriptextraction directions` from tables that
-already exist. That stage makes no model call.
+The 5 reports are written by `transcriptextraction directions` and the itemized
+one by `transcriptextraction research-items`, from tables that already exist.
+Both stages make no model call.
+
+The itemized report grounds each block: it counts the content words of 4
+letters or more that the item shares with its carrier message, prints `yes` for
+2 or more, `weak` for 1, and `none` for 0, so a reader judges the quote and
+never trusts a label.
 
 ## The 2 exports
 
@@ -59,7 +66,8 @@ sub-folder and its own package. There is no Python in this repository.
 `split`, `references`, `translate`, `windows`, `relevance-windows`,
 `relevance-solo`, `relevance-consensus`, `photos`, `photo-index`,
 `idea-windows`, `idea-index`, `idea-paper`, `idea-concept`, `aggregate`,
-`ml-list`, `directions`, `job`, and `pipeline`. `cmd/csvcheck` checks the
+`ml-list`, `directions`, `research-items`, `check-reports`, `job`, and
+`pipeline`. `cmd/csvcheck` checks the
 column count of every CSV.
 
 Run the rule stages with `./build.sh --rules`, then a model stage with

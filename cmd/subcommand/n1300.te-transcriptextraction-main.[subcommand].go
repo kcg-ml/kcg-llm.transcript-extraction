@@ -207,6 +207,13 @@ func RunDirections(projectFolderPath string, argumentList []string) error {
 	return directions.Run(projectFolderPath)
 }
 
+// RunResearchItems writes reports/research-items.txt, the itemized report.
+func RunResearchItems(projectFolderPath string, argumentList []string) error {
+	flagSet := flag.NewFlagSet("research-items", flag.ExitOnError)
+	flagSet.Parse(argumentList)
+	return directions.RunResearchItems(projectFolderPath)
+}
+
 // RunCheckReports checks that every message key a report prints exists in
 // data/messages.csv.
 func RunCheckReports(projectFolderPath string, argumentList []string) error {

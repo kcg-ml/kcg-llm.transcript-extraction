@@ -710,7 +710,8 @@ func CheckMessageKeys(projectFolderPath string) error {
 		knownKeySet[messageRow["message_key"]] = true
 	}
 	reportFileNameList := []string{ReportTopicFileName, ReportTaskFileName,
-		ReportVariantFileName, ReportPaperFileName, ReportCausalFileName}
+		ReportVariantFileName, ReportPaperFileName, ReportCausalFileName,
+		ResearchItemFileName}
 	checkedKeyCount := 0
 	unknownKeyCount := 0
 	exampleList := make([]string, 0, 5)

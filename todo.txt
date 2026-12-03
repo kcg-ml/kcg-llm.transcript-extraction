@@ -17,3 +17,6 @@
 - `summary_items.csv` carries no message key, so an entry's key is the message of its window whose text contains the entry text. The note `exact`, `partial`, or `window` states how the key was found.
 - The whole-chat tree holds 153 units and all of them are answered. The earlier 156 was an estimate made before the split. Do not re-split it.
 - `ml-list.txt` is the earlier deliverable. The 5 reports under `reports/` are the deliverable of the current goal.
+
+## 261203 ITEMIZED REPORT
+- DONE 261203 09 M  itemized report `reports/research-items.txt`: 7720 blocks, 7205 grounded, 515 weak, 0 ungrounded   evidence: `.build/transcriptextraction research-items` prints that line; each block holds WHAT, REASONS, CAUSAL, SUGGESTIONS, OPEN, GROUNDED, WINDOW, MESSAGE, QUOTE, BEFORE, AFTER

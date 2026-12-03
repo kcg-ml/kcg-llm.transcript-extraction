@@ -4,6 +4,10 @@
 # the evidence. Open lines sit above closed lines.
 
 ## OPEN
+- DONE 261202 13 S  whole-chat tree verified complete: 153 rows in windows.csv, 153 answers, 0 rows without an answer, failed/ empty   evidence: the per-row loop over `data/windows.csv` prints no id; `ls model-answer/job/summary-window-of-whole-chat/done/*.txt | wc -l` prints 153
+- DONE 261202 14 S  summary_rollup.csv holds 153 rows and 0 of them points at a missing answer   evidence: the per-row loop over `data/summary_rollup.csv` prints 0 missing ids
+- DONE 261202 15 S  every arXiv id of data/papers.csv appears in ml-list.txt   evidence: `comm -23 <papers ids> <ml-list ids> | wc -l` prints 0
+- DONE 261202 16 S  the 3 group ids hold an answer and a prompt   evidence: `done/<id>.txt` and `prompts/<id>.txt` exist for `-00000`, `-from-months-2026-02`, `-from-months-2026-03`
 - DONE 261202 01 M  whole-chat rollup split: 153/153 units answered, 0 fail   evidence: `.build/transcriptextraction job --job summary-window-of-whole-chat --status` prints `153/153 100.0% ok=153 fail=0 pending=0`, `failed/` empty
 - DONE 261202 02 M  index rebuilt from the 153 answers   evidence: `data/index.csv` 38245, `index_messages.csv` 10411, `index_terms.csv` 32458, `summary_rollup.csv` 153
 - DONE 261202 03 S  readable ML list   evidence: `ml-list.txt` 8343 lines, PAPERS 359, TALKS 178, CODE 632, METHODS 2612, MODELS 535, CONCEPTS 3659

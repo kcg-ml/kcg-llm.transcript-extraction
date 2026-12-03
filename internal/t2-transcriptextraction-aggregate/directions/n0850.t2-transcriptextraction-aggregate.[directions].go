@@ -25,16 +25,18 @@ const (
 	ReportCausalFileName  = "causal-reasons.txt"
 )
 
-// The caps of the context and of the quotes of the 5 reports.
+// The caps of the context, of the quotes, and of a compact line.
 const (
-	ContextHeadCount   = 10
-	ContextTailCount   = 10
-	ContextAroundCount = 5
-	QuoteCharCap       = 700
+	ContextHeadCount    = 10
+	ContextTailCount    = 10
+	ContextAroundCount  = 5
+	QuoteCharCap        = 700
+	CompactEntryCharCap = 200
 )
 
 // variantPhraseList holds the phrases that mark a change to an artifact that
-// already exists.
+// already exists. Each phrase matches as a whole word, so `change` does not
+// match inside `changed`.
 var variantPhraseList = []string{
 	"instead of", "you need to try", "you should try", "what if we",
 	"modify", "change", "replace", "swap", "switch to", "remove", "drop",
@@ -72,10 +74,9 @@ var paperAskPhrasePatternRecordList = buildPhrasePatternRecordList(paperAskPhras
 // matchedVariantPhraseOf returns the change phrase the entry text carries, or
 // the empty text when the entry names no change.
 func matchedVariantPhraseOf(entryText string) string {
-	for _, phrasePatternRecord := range variantPhrasePatternRecordList {
-		if phrasePatternRecord.PhrasePattern.MatchString(entryText) {
-			return phrasePatternRecord.PhraseText
-		}
+	if phraseText, matchFound := firstPhraseMatchOf(variantPhrasePatternRecordList,
+		entryText); matchFound {
+		return phraseText
 	}
 	return ""
 }
@@ -85,6 +86,18 @@ func matchedVariantPhraseOf(entryText string) string {
 var paperNegationSuffixPattern = regexp.MustCompile(
 	`(?i)\b(?:hard|difficult|painful|impossible|never|cannot|can't|don't|doesn't|` +
 		`didn't|no need|not worth|pointless|useless|worthless)\b.{0,20}$`)
+
+// firstPhraseMatchOf returns the first phrase of the list that matches the text
+// as a whole word.
+func firstPhraseMatchOf(phrasePatternRecordList []PhrasePatternRecord,
+	entryText string) (string, bool) {
+	for _, phrasePatternRecord := range phrasePatternRecordList {
+		if phrasePatternRecord.PhrasePattern.MatchString(entryText) {
+			return phrasePatternRecord.PhraseText, true
+		}
+	}
+	return "", false
+}
 
 // matchedPaperAskPhraseOf returns the phrase that asks a reader to act on the
 // paper, or the empty text.
@@ -99,8 +112,8 @@ func matchedPaperAskPhraseOf(entryText string) string {
 			if beforeStart < 0 {
 				beforeStart = 0
 			}
-			beforeText := strings.ToLower(entryText[beforeStart:matchIndexList[0]])
-			if paperNegationSuffixPattern.MatchString(beforeText) {
+			if paperNegationSuffixPattern.MatchString(
+				strings.ToLower(entryText[beforeStart:matchIndexList[0]])) {
 				continue
 			}
 			return phrasePatternRecord.PhraseText
@@ -117,50 +130,51 @@ type ReportInputTables struct {
 	PaperRowList       []map[string]string
 }
 
+// CarrierRecord is 1 message that carries an entry, with the note that states
+// how the stage found it.
+type CarrierRecord struct {
+	MessageKey string
+	From       string
+	Text       string
+	Note       string
+	PartText   string
+}
+
 // ReportEntryRecord is 1 entry of 1 report.
 //
-// Every text is copied from a table. CarrierText is the message text that
-// carries the entry, and CarrierNote states how the carrier was found.
+// Every text is copied from a table. CarrierRecordList holds the message that
+// carries the entry, and 1 message per part of a multi-part entry.
 type ReportEntryRecord struct {
-	EntryText      string
-	NoteText       string
-	WindowId       string
-	Month          string
-	FieldName      string
-	CarrierKey     string
-	CarrierNote    string
-	CarrierFrom    string
-	CarrierText    string
-	MatchedPhrase  string
-	ArtifactText   string
-	IdentifierText string
-	AlsoNamedCount int
-	AskedByText    string
-	CauseText      string
-	EffectText     string
-	ContextText    string
+	EntryText         string
+	NoteText          string
+	WindowId          string
+	Month             string
+	FieldName         string
+	KindText          string
+	CarrierRecordList []CarrierRecord
+	MatchedPhrase     string
+	ArtifactText      string
+	IdentifierText    string
+	TitleText         string
+	AskedByText       string
+	AskedByKey        string
+	AlsoNamedCount    int
+	CauseText         string
+	EffectText        string
+	ContextText       string
+	VariantYes        bool
 }
 
 // ReportSectionRecord is 1 section of 1 report, with its count row.
 //
-// SourceCount is the count data/summary_items.csv holds for FieldName.
-// PartitionComplementCount is the count of the entries of the same field that
-// this section leaves to another section; it is -1 when the section holds the
-// whole field.
+// SourceCount is the count data/summary_items.csv holds for FieldName, and the
+// section holds every row of that field, so the 2 numbers are equal.
 type ReportSectionRecord struct {
-	SectionTitle             string
-	FieldName                string
-	EntryRecordList          []ReportEntryRecord
-	SourceCount              int
-	PartitionComplementCount int
-}
-
-// CountFormOf returns `equal` or `part` for a section.
-func CountFormOf(sectionRecord ReportSectionRecord) string {
-	if sectionRecord.PartitionComplementCount < 0 {
-		return "equal"
-	}
-	return "part"
+	SectionTitle    string
+	FieldName       string
+	EntryRecordList []ReportEntryRecord
+	SourceCount     int
+	Compact         bool
 }
 
 // Run writes the 5 reports under reports/ at the project root.
@@ -187,159 +201,154 @@ func Run(projectFolderPath string) error {
 		}
 	}
 	summaryFieldCount := countFieldOfSummaryItemRowList(inputTables.SummaryItemRowList)
+	messageWordSetByKey := make(map[string]map[string]bool, len(inputTables.MessageRowList))
+	for _, messageRow := range inputTables.MessageRowList {
+		messageWordSetByKey[messageRow["message_key"]] = contentWordSetOf(messageRow["text"])
+	}
+	entryRecordListByFieldName := make(map[string][]ReportEntryRecord, 16)
+	for fieldName := range summaryFieldCount {
+		entryRecordListByFieldName[fieldName] = entryRecordListOfField(inputTables,
+			windowRowByWindowId, messageIndexByKey, messageWordSetByKey, fieldName)
+	}
 
 	reportFolderPath := filepath.Join(projectFolderPath, ReportFolderName)
 	if mkdirError := os.MkdirAll(reportFolderPath, 0o755); mkdirError != nil {
 		return fmt.Errorf("cannot create %s: %w", reportFolderPath, mkdirError)
 	}
 
-	topicRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "topics")
-	openRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "open")
-	experimentRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "experiments")
-	suggestionRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "suggestions")
-	causalRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "causal")
-	reasonRecordList := entryRecordListOfField(inputTables, windowRowByWindowId,
-		messageIndexByKey, "reasons")
-
-	// The suggestions field splits into the tasks and the variants, so the 2
-	// counts add up to the field count.
-	taskRecordList := make([]ReportEntryRecord, 0, len(suggestionRecordList))
-	suggestionVariantRecordList := make([]ReportEntryRecord, 0, 512)
-	for _, suggestionRecord := range suggestionRecordList {
-		if matchedPhrase := matchedVariantPhraseOf(suggestionRecord.EntryText); matchedPhrase != "" {
-			suggestionRecord.MatchedPhrase = matchedPhrase
-			suggestionRecord.ArtifactText = artifactTextOf(suggestionRecord.EntryText,
-				matchedPhrase)
-			suggestionVariantRecordList = append(suggestionVariantRecordList,
-				suggestionRecord)
-			continue
-		}
-		taskRecordList = append(taskRecordList, suggestionRecord)
-	}
-	if len(taskRecordList)+len(suggestionVariantRecordList) != summaryFieldCount["suggestions"] {
-		return fmt.Errorf("suggestions split: %d tasks + %d variants != %d suggestions",
-			len(taskRecordList), len(suggestionVariantRecordList),
-			summaryFieldCount["suggestions"])
-	}
-
-	paperRecordList := buildPaperFieldRecordList(inputTables, windowRowByWindowId,
-		messageIndexByKey, summaryFieldCount["papers"])
-
 	writeError := writeReportFile(projectFolderPath, ReportTopicFileName,
 		"the research topics and the directions the chat leaves open",
 		[]ReportSectionRecord{
-			{SectionTitle: "TOPICS", FieldName: "topics", EntryRecordList: topicRecordList,
-				SourceCount: summaryFieldCount["topics"], PartitionComplementCount: -1},
+			{SectionTitle: "TOPICS", FieldName: "topics",
+				EntryRecordList: entryRecordListByFieldName["topics"],
+				SourceCount:     summaryFieldCount["topics"]},
 			{SectionTitle: "DIRECTIONS (the questions the chat leaves open)", FieldName: "open",
-				EntryRecordList: openRecordList, SourceCount: summaryFieldCount["open"],
-				PartitionComplementCount: -1},
+				EntryRecordList: entryRecordListByFieldName["open"],
+				SourceCount:     summaryFieldCount["open"]},
 		})
 	if writeError != nil {
 		return writeError
 	}
+
+	// Every suggestion is listed, and the block states whether it names a
+	// change, so a task that reads as a variant is still 1 row of this report.
+	suggestionRecordList := make([]ReportEntryRecord, 0,
+		len(entryRecordListByFieldName["suggestions"]))
+	for _, entryRecord := range entryRecordListByFieldName["suggestions"] {
+		matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
+		entryRecord.VariantYes = matchedPhrase != ""
+		entryRecord.MatchedPhrase = matchedPhrase
+		if matchedPhrase != "" {
+			entryRecord.ArtifactText = artifactTextOf(entryRecord.EntryText, matchedPhrase)
+			entryRecord.KindText = "variant (matched: " + matchedPhrase + ")"
+		} else {
+			entryRecord.KindText = "task"
+		}
+		suggestionRecordList = append(suggestionRecordList, entryRecord)
+	}
+	experimentRecordList := make([]ReportEntryRecord, 0,
+		len(entryRecordListByFieldName["experiments"]))
+	for _, entryRecord := range entryRecordListByFieldName["experiments"] {
+		entryRecord.KindText = "experiment"
+		experimentRecordList = append(experimentRecordList, entryRecord)
+	}
 	writeError = writeReportFile(projectFolderPath, ReportTaskFileName,
-		"the planned experiments and the proposed tasks",
+		"every planned experiment and every proposed task, with its window",
 		[]ReportSectionRecord{
 			{SectionTitle: "EXPERIMENTS", FieldName: "experiments",
 				EntryRecordList: experimentRecordList,
-				SourceCount:     summaryFieldCount["experiments"], PartitionComplementCount: -1},
-			{SectionTitle: "TASKS (suggestions that name no change)", FieldName: "suggestions",
-				EntryRecordList: taskRecordList, SourceCount: summaryFieldCount["suggestions"],
-				PartitionComplementCount: len(suggestionVariantRecordList)},
+				SourceCount:     summaryFieldCount["experiments"]},
+			{SectionTitle: "TASKS AND VARIANTS (every suggestion)", FieldName: "suggestions",
+				EntryRecordList: suggestionRecordList,
+				SourceCount:     summaryFieldCount["suggestions"]},
 		})
 	if writeError != nil {
 		return writeError
 	}
-	variantSectionRecordList := buildVariantSectionRecordList(inputTables,
-		windowRowByWindowId, messageIndexByKey, summaryFieldCount,
-		suggestionVariantRecordList)
+
 	writeError = writeReportFile(projectFolderPath, ReportVariantFileName,
-		"every entry that names a change to an artifact that already exists",
-		variantSectionRecordList)
+		"every entry of every field, marked with whether it names a change",
+		buildVariantSectionRecordList(entryRecordListByFieldName, summaryFieldCount))
 	if writeError != nil {
 		return writeError
 	}
+
+	paperRecordList := buildPaperFieldRecordList(inputTables, windowRowByWindowId,
+		messageIndexByKey, messageWordSetByKey, entryRecordListByFieldName["papers"])
 	writeError = writeReportFile(projectFolderPath, ReportPaperFileName,
-		"the papers the chat tells a reader to read, try, or reproduce",
+		"every paper the chat names, marked with whether it asks a reader to try it",
 		[]ReportSectionRecord{
-			{SectionTitle: "PAPERS TO TRY", FieldName: "papers",
-				EntryRecordList: paperRecordList, SourceCount: summaryFieldCount["papers"],
-				PartitionComplementCount: summaryFieldCount["papers"] - len(paperRecordList)},
+			{SectionTitle: "PAPERS", FieldName: "papers", EntryRecordList: paperRecordList,
+				SourceCount: summaryFieldCount["papers"]},
 		})
 	if writeError != nil {
 		return writeError
 	}
+
+	causalRecordList := entryRecordListByFieldName["causal"]
 	writeError = writeReportFile(projectFolderPath, ReportCausalFileName,
 		"the causal pairs and the reasons a speaker gives",
 		[]ReportSectionRecord{
 			{SectionTitle: "CAUSAL", FieldName: "causal", EntryRecordList: causalRecordList,
-				SourceCount: summaryFieldCount["causal"], PartitionComplementCount: -1},
-			{SectionTitle: "REASONS", FieldName: "reasons", EntryRecordList: reasonRecordList,
-				SourceCount: summaryFieldCount["reasons"], PartitionComplementCount: -1},
+				SourceCount: summaryFieldCount["causal"]},
+			{SectionTitle: "REASONS", FieldName: "reasons",
+				EntryRecordList: entryRecordListByFieldName["reasons"],
+				SourceCount:     summaryFieldCount["reasons"]},
 		})
 	if writeError != nil {
 		return writeError
 	}
 
-	carrierNoteCount := countCarrierNoteOfEntryRecordList(topicRecordList, openRecordList,
-		experimentRecordList, taskRecordList, suggestionVariantRecordList, paperRecordList,
-		causalRecordList, reasonRecordList)
-	variantCount := 0
-	for _, sectionRecord := range variantSectionRecordList {
-		variantCount += len(sectionRecord.EntryRecordList)
+	variantYesCount := 0
+	for _, entryRecord := range suggestionRecordList {
+		if entryRecord.VariantYes {
+			variantYesCount++
+		}
 	}
-	fmt.Printf("wrote 5 reports  %s/  topics %d, tasks %d, variants %d, papers %d, causal %d\n",
-		ReportFolderName, len(topicRecordList), len(taskRecordList), variantCount,
-		len(paperRecordList), len(causalRecordList))
-	fmt.Printf("carrier notes: %s\n", carrierNoteCount)
+	fmt.Printf("wrote 5 reports  %s/  topics %d, open %d, experiments %d, suggestions %d (%d variants), papers %d, causal %d, reasons %d\n",
+		ReportFolderName, len(entryRecordListByFieldName["topics"]),
+		len(entryRecordListByFieldName["open"]), len(experimentRecordList),
+		len(suggestionRecordList), variantYesCount, len(paperRecordList),
+		len(causalRecordList), len(entryRecordListByFieldName["reasons"]))
+	fmt.Printf("carrier notes: %s\n", carrierNoteCountTextOf(entryRecordListByFieldName))
 	return nil
 }
 
-// variantScanFieldNameList holds the fields the variant report scans, in the
-// order it lists them.
-var variantScanFieldNameList = []string{"suggestions", "methods", "experiments",
-	"causal", "reasons", "claims", "code", "results", "open", "topics", "papers",
-	"models", "talks"}
-
-// buildVariantSectionRecordList returns 1 section per field that holds variants.
-func buildVariantSectionRecordList(inputTables ReportInputTables,
-	windowRowByWindowId map[string]map[string]string, messageIndexByKey map[string]int,
-	summaryFieldCount map[string]int,
-	suggestionVariantRecordList []ReportEntryRecord) []ReportSectionRecord {
+// buildVariantSectionRecordList returns 1 section per field, holding every row
+// of that field, because a variant outside the suggestions field is still a
+// variant.
+func buildVariantSectionRecordList(
+	entryRecordListByFieldName map[string][]ReportEntryRecord,
+	summaryFieldCount map[string]int) []ReportSectionRecord {
 	sectionRecordList := make([]ReportSectionRecord, 0, len(variantScanFieldNameList))
 	for _, fieldName := range variantScanFieldNameList {
-		var variantRecordList []ReportEntryRecord
-		if fieldName == "suggestions" {
-			variantRecordList = suggestionVariantRecordList
-		} else {
-			variantRecordList = make([]ReportEntryRecord, 0, 128)
-			for _, entryRecord := range entryRecordListOfField(inputTables, windowRowByWindowId,
-				messageIndexByKey, fieldName) {
-				matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
-				if matchedPhrase == "" {
-					continue
-				}
-				entryRecord.MatchedPhrase = matchedPhrase
-				entryRecord.ArtifactText = artifactTextOf(entryRecord.EntryText, matchedPhrase)
-				variantRecordList = append(variantRecordList, entryRecord)
-			}
-		}
-		if len(variantRecordList) == 0 {
+		fieldEntryRecordList := entryRecordListByFieldName[fieldName]
+		if len(fieldEntryRecordList) == 0 {
 			continue
 		}
+		markedRecordList := make([]ReportEntryRecord, 0, len(fieldEntryRecordList))
+		for _, entryRecord := range fieldEntryRecordList {
+			matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
+			entryRecord.VariantYes = matchedPhrase != ""
+			entryRecord.MatchedPhrase = matchedPhrase
+			if matchedPhrase != "" {
+				entryRecord.ArtifactText = artifactTextOf(entryRecord.EntryText, matchedPhrase)
+			}
+			markedRecordList = append(markedRecordList, entryRecord)
+		}
 		sectionRecordList = append(sectionRecordList, ReportSectionRecord{
-			SectionTitle:    fmt.Sprintf("VARIANTS OF THE %s FIELD", strings.ToUpper(fieldName)),
-			FieldName:       fieldName,
-			EntryRecordList: variantRecordList, SourceCount: summaryFieldCount[fieldName],
-			PartitionComplementCount: summaryFieldCount[fieldName] - len(variantRecordList)})
+			SectionTitle: fmt.Sprintf("%s FIELD", strings.ToUpper(fieldName)),
+			FieldName:    fieldName, EntryRecordList: markedRecordList,
+			SourceCount: summaryFieldCount[fieldName], Compact: true})
 	}
 	return sectionRecordList
 }
+
+// variantScanFieldNameList holds the fields the variant report lists, in the
+// order it lists them.
+var variantScanFieldNameList = []string{"suggestions", "methods", "experiments",
+	"causal", "reasons", "claims", "code", "results", "open", "topics", "papers",
+	"models", "talks", "quotes"}
 
 // readReportInputTables reads the 4 tables the stage needs.
 func readReportInputTables(projectFolderPath string) (ReportInputTables, error) {
@@ -378,104 +387,211 @@ func countFieldOfSummaryItemRowList(summaryItemRowList []map[string]string) map[
 	return fieldCount
 }
 
-// entryRecordListOfField turns the rows of 1 field into report entries.
+// entryRecordListOfField turns every row of 1 field into a report entry.
 func entryRecordListOfField(inputTables ReportInputTables,
 	windowRowByWindowId map[string]map[string]string, messageIndexByKey map[string]int,
+	messageWordSetByKey map[string]map[string]bool,
 	fieldName string) []ReportEntryRecord {
-	entryRecordList := make([]ReportEntryRecord, 0, 2048)
+	entryRecordList := make([]ReportEntryRecord, 0, 4096)
 	for _, summaryItemRow := range inputTables.SummaryItemRowList {
 		if summaryItemRow["field"] != fieldName {
 			continue
 		}
-		entryText := strings.TrimSpace(summaryItemRow["item"])
-		if entryText == "" {
+		rawText := strings.TrimSpace(summaryItemRow["item"])
+		if rawText == "" {
 			continue
 		}
 		windowId := summaryItemRow["window_id"]
 		windowRow := windowRowByWindowId[windowId]
 		windowMessageRowList := messageRowListOfWindow(inputTables.MessageRowList,
 			messageIndexByKey, windowRow)
-		carrierMessageRow, carrierNote := carrierMessageRowOfEntry(entryText,
-			windowMessageRowList)
+		entryText := stripAppendedKeyOf(rawText)
 		causeText, effectText := "", ""
 		if fieldName == "causal" {
 			causeText, effectText = causalSplitOf(entryText)
 		}
+		carrierRecordList := carrierRecordListOfEntry(rawText, windowMessageRowList,
+			messageWordSetByKey)
 		entryRecordList = append(entryRecordList, ReportEntryRecord{
-			EntryText:   entryText,
-			WindowId:    windowId,
-			Month:       summaryItemRow["month"],
-			FieldName:   fieldName,
-			CarrierKey:  carrierMessageRow["message_key"],
-			CarrierNote: carrierNote,
-			CarrierFrom: carrierMessageRow["from"],
-			CarrierText: quoteTextOf(carrierMessageRow["text"], QuoteCharCap),
-			CauseText:   causeText,
-			EffectText:  effectText,
-			ContextText: contextTextOfWindow(windowMessageRowList,
-				carrierMessageRow["message_key"]),
+			EntryText:         entryText,
+			WindowId:          windowId,
+			Month:             summaryItemRow["month"],
+			FieldName:         fieldName,
+			CarrierRecordList: carrierRecordList,
+			CauseText:         causeText,
+			EffectText:        effectText,
+			ContextText:       contextTextOfWindow(windowMessageRowList, carrierRecordList),
 		})
 	}
 	sort.SliceStable(entryRecordList, func(leftIndex, rightIndex int) bool {
-		if entryRecordList[leftIndex].CarrierKey != entryRecordList[rightIndex].CarrierKey {
-			return entryRecordList[leftIndex].CarrierKey < entryRecordList[rightIndex].CarrierKey
+		if entryRecordList[leftIndex].WindowId != entryRecordList[rightIndex].WindowId {
+			return entryRecordList[leftIndex].WindowId < entryRecordList[rightIndex].WindowId
 		}
 		return entryRecordList[leftIndex].EntryText < entryRecordList[rightIndex].EntryText
 	})
 	return entryRecordList
 }
 
-// carrierMessageRowOfEntry returns the message of the window that carries the
-// entry, with the note that states how it was found.
+// entryPartListOf splits an entry into the parts that each name 1 thing, so a
+// list of 6 topics prints the 6 messages that carry them.
+func entryPartListOf(entryText string) []string {
+	partList := make([]string, 0, 4)
+	for _, separator := range []string{" | ", "; ", ", "} {
+		entryText = strings.ReplaceAll(entryText, separator, "\n")
+	}
+	for _, partText := range strings.Split(entryText, "\n") {
+		partText = strings.TrimSpace(partText)
+		if len(partText) >= 4 {
+			partList = append(partList, partText)
+		}
+	}
+	if len(partList) == 0 {
+		return []string{strings.TrimSpace(entryText)}
+	}
+	return partList
+}
+
+// CarrierCountCap is the number of carriers 1 entry prints.
+const CarrierCountCap = 8
+
+// carrierRecordListOfEntry returns 1 carrier per part of the entry, deduped by
+// message key, so a multi-topic entry prints the message of every topic.
 //
-// The order is: the message id the entry appends, the message the entry starts
-// with, the message that holds the entry's first 40 characters, the message
-// that shares the most content words, then the first message of the window.
-func carrierMessageRowOfEntry(entryText string,
-	windowMessageRowList []map[string]string) (map[string]string, string) {
+// A part no message matches adds no carrier, because the first message of the
+// window would mislead the reader. Only an entry whose parts all fail falls
+// back to the first message of the window.
+func carrierRecordListOfEntry(entryText string,
+	windowMessageRowList []map[string]string,
+	messageWordSetByKey map[string]map[string]bool) []CarrierRecord {
+	carrierRecordList := make([]CarrierRecord, 0, 4)
+	keySet := make(map[string]bool, 4)
+	addCarrierRecord := func(carrierRecord CarrierRecord) {
+		if carrierRecord.MessageKey == "" || keySet[carrierRecord.MessageKey] ||
+			len(carrierRecordList) >= CarrierCountCap {
+			return
+		}
+		keySet[carrierRecord.MessageKey] = true
+		carrierRecordList = append(carrierRecordList, carrierRecord)
+	}
 	if idMatch := entryMessageIdPattern.FindStringSubmatch(entryText); idMatch != nil {
 		if messageRow, messageFound := messageRowOfMessageId(idMatch[1],
 			windowMessageRowList); messageFound {
-			return messageRow, "id"
+			addCarrierRecord(carrierRecordOfMessageRow(messageRow, "id", entryText))
 		}
 	}
-	lowerEntryText := strings.ToLower(entryText)
+	for _, partText := range entryPartListOf(entryText) {
+		carrierRecord, carrierFound := carrierRecordOfPartText(partText,
+			windowMessageRowList, messageWordSetByKey)
+		if !carrierFound {
+			continue
+		}
+		addCarrierRecord(carrierRecord)
+	}
+	if len(carrierRecordList) == 0 {
+		return carrierRecordListOfEmptyEntry(windowMessageRowList)
+	}
+	return carrierRecordList
+}
+
+// carrierRecordListOfEmptyEntry returns the first message of the window.
+func carrierRecordListOfEmptyEntry(
+	windowMessageRowList []map[string]string) []CarrierRecord {
+	if len(windowMessageRowList) == 0 {
+		return nil
+	}
+	messageRow := windowMessageRowList[0]
+	return []CarrierRecord{{
+		MessageKey: messageRow["message_key"], From: messageRow["from"],
+		Text: quoteTextOf(messageRow["text"], QuoteCharCap), Note: "window",
+	}}
+}
+
+// carrierRecordOfPartText returns the message that carries 1 part of an entry,
+// and false when no message shares a word with the part.
+//
+// The order is: the message the part starts with or sits in, the message that
+// shares the most content words, then the message that shares 1 word.
+func carrierRecordOfPartText(partText string,
+	windowMessageRowList []map[string]string,
+	messageWordSetByKey map[string]map[string]bool) (CarrierRecord, bool) {
+	lowerPartText := strings.ToLower(partText)
 	for _, messageRow := range windowMessageRowList {
 		lowerMessageText := strings.ToLower(strings.TrimSpace(messageRow["text"]))
-		if len(lowerMessageText) >= 12 && strings.HasPrefix(lowerEntryText, lowerMessageText) {
-			return messageRow, "exact"
+		if len(lowerMessageText) >= 12 && strings.HasPrefix(lowerPartText, lowerMessageText) {
+			return carrierRecordOfMessageRow(messageRow, "exact", partText), true
 		}
 	}
-	probeText := lowerEntryText
+	probeText := lowerPartText
 	if len(probeText) > 40 {
 		probeText = probeText[:40]
 	}
 	for _, messageRow := range windowMessageRowList {
 		if strings.Contains(strings.ToLower(messageRow["text"]), probeText) {
-			return messageRow, "exact"
+			return carrierRecordOfMessageRow(messageRow, "exact", partText), true
 		}
 	}
-	entryWordSet := contentWordSetOf(entryText)
+	partWordSet := contentWordSetOf(partText)
 	bestMessageRow := map[string]string{}
 	bestWordMatchCount := 0
 	for _, messageRow := range windowMessageRowList {
-		wordMatchCount := sharedWordCountOf(entryWordSet,
-			contentWordSetOf(messageRow["text"]))
+		messageWordSet, wordSetFound := messageWordSetByKey[messageRow["message_key"]]
+		if !wordSetFound {
+			messageWordSet = contentWordSetOf(messageRow["text"])
+		}
+		wordMatchCount := sharedWordCountOf(partWordSet, messageWordSet)
 		if wordMatchCount > bestWordMatchCount {
 			bestMessageRow = messageRow
 			bestWordMatchCount = wordMatchCount
 		}
 	}
 	if bestWordMatchCount >= 2 {
-		return bestMessageRow, fmt.Sprintf("words %d", bestWordMatchCount)
+		return carrierRecordOfMessageRow(bestMessageRow,
+			fmt.Sprintf("words %d", bestWordMatchCount), partText), true
 	}
 	if bestWordMatchCount == 1 {
-		return bestMessageRow, "weak 1"
+		return carrierRecordOfMessageRow(bestMessageRow, "weak 1", partText), true
 	}
-	if len(windowMessageRowList) > 0 {
-		return windowMessageRowList[0], "window"
+	return CarrierRecord{}, false
+}
+
+// carrierRecordOfMessageRow builds the carrier record of 1 message.
+func carrierRecordOfMessageRow(messageRow map[string]string, noteText string,
+	partText string) CarrierRecord {
+	return CarrierRecord{MessageKey: messageRow["message_key"], From: messageRow["from"],
+		Text: quoteTextOf(messageRow["text"], QuoteCharCap), Note: noteText,
+		PartText: partText}
+}
+
+// carrierNoteCountTextOf counts the carriers by the note that found them.
+func carrierNoteCountTextOf(
+	entryRecordListByFieldName map[string][]ReportEntryRecord) string {
+	noteCount := make(map[string]int, 8)
+	for _, entryRecordList := range entryRecordListByFieldName {
+		for _, entryRecord := range entryRecordList {
+			for _, carrierRecord := range entryRecord.CarrierRecordList {
+				noteCount[carrierNoteKeyOf(carrierRecord.Note)]++
+			}
+		}
 	}
-	return map[string]string{}, "none"
+	noteKeyList := make([]string, 0, len(noteCount))
+	for noteKey := range noteCount {
+		noteKeyList = append(noteKeyList, noteKey)
+	}
+	sort.Strings(noteKeyList)
+	partList := make([]string, 0, len(noteKeyList))
+	for _, noteKey := range noteKeyList {
+		partList = append(partList, fmt.Sprintf("%s %d", noteKey, noteCount[noteKey]))
+	}
+	return strings.Join(partList, ", ")
+}
+
+// carrierNoteKeyOf reduces a carrier note to its kind, so `words 4` and
+// `words 7` count together.
+func carrierNoteKeyOf(carrierNote string) string {
+	if strings.HasPrefix(carrierNote, "words") {
+		return "words"
+	}
+	return carrierNote
 }
 
 // messageRowListOfWindow returns the messages of 1 window in chat order.
@@ -489,58 +605,58 @@ func messageRowListOfWindow(messageRowList []map[string]string, messageIndexByKe
 	return messageRowList[firstIndex : lastIndex+1]
 }
 
-// contextTextOfWindow renders the messages of 1 window around 1 carrier message.
+// contextTextOfWindow renders the messages of 1 window around every carrier.
 //
-// The 5 messages before the carrier and the 5 after it come first, because the
-// entry needs the exchange that produced it. The first 10 and the last 10 of the
-// window follow, so a reader sees where in the window the exchange sits.
+// The 5 messages before a carrier and the 5 after it come first, because the
+// entry needs the exchange that produced it. A window of 20 messages or fewer
+// prints every message.
 func contextTextOfWindow(windowMessageRowList []map[string]string,
-	carrierMessageKey string) string {
+	carrierRecordList []CarrierRecord) string {
 	if len(windowMessageRowList) == 0 {
-		return "   (the window has no message in data/messages.csv)"
+		return "   (the window has no message in data/messages.csv)\n"
 	}
 	textBuilder := &strings.Builder{}
-	carrierIndex := -1
+	printIndexSet := make(map[int]bool, len(windowMessageRowList))
+	if len(windowMessageRowList) <= ContextHeadCount+ContextTailCount {
+		for messageIndex := range windowMessageRowList {
+			printIndexSet[messageIndex] = true
+		}
+	} else {
+		carrierKeySet := make(map[string]bool, len(carrierRecordList))
+		for _, carrierRecord := range carrierRecordList {
+			carrierKeySet[carrierRecord.MessageKey] = true
+		}
+		for messageIndex, messageRow := range windowMessageRowList {
+			if !carrierKeySet[messageRow["message_key"]] {
+				continue
+			}
+			firstIndex := messageIndex - ContextAroundCount
+			if firstIndex < 0 {
+				firstIndex = 0
+			}
+			lastIndex := messageIndex + ContextAroundCount
+			if lastIndex > len(windowMessageRowList)-1 {
+				lastIndex = len(windowMessageRowList) - 1
+			}
+			for printIndex := firstIndex; printIndex <= lastIndex; printIndex++ {
+				printIndexSet[printIndex] = true
+			}
+		}
+	}
+	skippedCount := 0
 	for messageIndex, messageRow := range windowMessageRowList {
-		if messageRow["message_key"] == carrierMessageKey {
-			carrierIndex = messageIndex
-			break
+		if !printIndexSet[messageIndex] {
+			skippedCount++
+			continue
 		}
-	}
-	if carrierIndex >= 0 && len(windowMessageRowList) > ContextHeadCount+ContextTailCount {
-		firstIndex := carrierIndex - ContextAroundCount
-		if firstIndex < 0 {
-			firstIndex = 0
+		if skippedCount > 0 {
+			fmt.Fprintf(textBuilder, "   ... %d messages ...\n", skippedCount)
+			skippedCount = 0
 		}
-		lastIndex := carrierIndex + ContextAroundCount
-		if lastIndex > len(windowMessageRowList)-1 {
-			lastIndex = len(windowMessageRowList) - 1
-		}
-		if firstIndex > 0 {
-			fmt.Fprintf(textBuilder, "   ... %d messages before ...\n", firstIndex)
-		}
-		for _, messageRow := range windowMessageRowList[firstIndex : lastIndex+1] {
-			textBuilder.WriteString(contextLineTextOf(messageRow))
-		}
-		if lastIndex < len(windowMessageRowList)-1 {
-			fmt.Fprintf(textBuilder, "   ... %d messages after ...\n",
-				len(windowMessageRowList)-1-lastIndex)
-		}
-		return textBuilder.String()
-	}
-	headCount := len(windowMessageRowList)
-	if headCount > ContextHeadCount {
-		headCount = ContextHeadCount
-	}
-	for _, messageRow := range windowMessageRowList[:headCount] {
 		textBuilder.WriteString(contextLineTextOf(messageRow))
 	}
-	if len(windowMessageRowList) > ContextHeadCount+ContextTailCount {
-		fmt.Fprintf(textBuilder, "   ... %d messages between ...\n",
-			len(windowMessageRowList)-ContextHeadCount-ContextTailCount)
-		for _, messageRow := range windowMessageRowList[len(windowMessageRowList)-ContextTailCount:] {
-			textBuilder.WriteString(contextLineTextOf(messageRow))
-		}
+	if skippedCount > 0 {
+		fmt.Fprintf(textBuilder, "   ... %d messages ...\n", skippedCount)
 	}
 	return textBuilder.String()
 }
@@ -555,59 +671,64 @@ func contextLineTextOf(messageRow map[string]string) string {
 		messageText)
 }
 
-// carrierTextOf returns the text of the message the entry names.
-func carrierTextOf(messageKey string, windowMessageRowList []map[string]string) string {
-	for _, messageRow := range windowMessageRowList {
-		if messageRow["message_key"] != messageKey {
-			continue
-		}
-		return fmt.Sprintf("%s: %s", messageRow["from"],
-			quoteTextOf(messageRow["text"], QuoteCharCap))
-	}
-	return ""
-}
+// entryMessageIdPattern matches the message key a model answer appends to an
+// entry, as in `cross correlation -> slow down | 1000160-260714`.
+var entryMessageIdPattern = regexp.MustCompile(
+	`\|\s*([0-9]{4,8}(?:-[0-9]{6})?)\s*$`)
 
-// entryMessageIdPattern matches the message id a model answer appends to an
-// entry, as in `cross correlation -> slow down | 593115`.
-var entryMessageIdPattern = regexp.MustCompile(`\|\s*([0-9]{4,8})\s*$`)
+// stripAppendedKeyOf removes the message key a model answer appends, so the
+// key never becomes part of the entry text.
+func stripAppendedKeyOf(entryText string) string {
+	return strings.TrimSpace(entryMessageIdPattern.ReplaceAllString(entryText, ""))
+}
 
 // messageRowOfMessageId returns the message of the window with that Telegram id.
 func messageRowOfMessageId(messageId string,
 	windowMessageRowList []map[string]string) (map[string]string, bool) {
 	for _, messageRow := range windowMessageRowList {
-		if messageRow["message_id"] == messageId {
+		if messageRow["message_id"] == messageId ||
+			messageRow["message_key"] == messageId {
 			return messageRow, true
 		}
 	}
 	return nil, false
 }
 
-// causalSplitOf splits `<cause> -> <effect>` into its 2 halves.
+// causalSplitOf splits `<cause> -> <effect>` into its 2 halves, with the
+// appended message key removed.
 func causalSplitOf(entryText string) (string, string) {
 	arrowIndex := strings.Index(entryText, "->")
 	if arrowIndex < 0 {
 		return "", ""
 	}
-	causeText := strings.TrimSpace(entryText[:arrowIndex])
-	effectText := strings.TrimSpace(entryText[arrowIndex+2:])
-	effectText = strings.TrimSpace(entryMessageIdPattern.ReplaceAllString(effectText, ""))
+	causeText := stripAppendedKeyOf(strings.TrimSpace(entryText[:arrowIndex]))
+	effectText := stripAppendedKeyOf(strings.TrimSpace(entryText[arrowIndex+2:]))
 	return causeText, effectText
 }
 
 // artifactTextOf returns the artifact the entry changes.
+//
+// The matched phrase is a whole word, so `change` never matches inside
+// `changed` and the artifact is never a tail of another word.
 func artifactTextOf(entryText string, matchedPhrase string) string {
-	lowerEntryText := strings.ToLower(entryText)
-	phraseIndex := strings.Index(lowerEntryText, matchedPhrase)
-	if phraseIndex < 0 {
+	phrasePattern := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(matchedPhrase) + `\b`)
+	matchIndexList := phrasePattern.FindStringIndex(entryText)
+	if matchIndexList == nil {
 		return ""
 	}
-	afterText := strings.TrimSpace(entryText[phraseIndex+len(matchedPhrase):])
+	afterText := strings.TrimSpace(entryText[matchIndexList[1]:])
 	afterText = strings.TrimLeft(afterText, ":, ")
-	beforeText := strings.TrimSpace(entryText[:phraseIndex])
-	if len(afterText) >= 3 {
-		return cutArtifactText(afterText)
+	beforeText := strings.TrimSpace(entryText[:matchIndexList[0]])
+	cutText := cutArtifactText(afterText)
+	if len(afterText) < 3 {
+		cutText = cutArtifactText(beforeText)
 	}
-	return cutArtifactText(beforeText)
+	for _, pronounText := range []string{"it", "this", "that", "them", "these", "those"} {
+		if strings.EqualFold(cutText, pronounText) {
+			return "(the entry names no artifact)"
+		}
+	}
+	return cutText
 }
 
 // cutArtifactText cuts an artifact at its first separator or at 90 characters.
@@ -626,115 +747,251 @@ func cutArtifactText(artifactText string) string {
 // paperArxivIdPattern matches an arXiv id inside a text.
 var paperArxivIdPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}\b`)
 
-// buildPaperFieldRecordList returns the entries of the `papers` field that the
-// chat asks a reader to read, try, or reproduce.
+// buildPaperFieldRecordList returns every row of the `papers` field, marked
+// with whether the chat asks a reader to read, try, or reproduce it.
 //
-// The title is the part of the entry before ` | `, the identifier comes from
-// data/papers.csv, and `asked by` is the chat sentence of the carrier message.
+// The identifier comes from data/papers.csv, from the arXiv id of the entry
+// text, or from a message of the window that names the paper. The title comes
+// from the entry, from the note the summary states, or from the paper table.
+// `asked by` is the chat sentence that asks for the paper, with its key.
 func buildPaperFieldRecordList(inputTables ReportInputTables,
 	windowRowByWindowId map[string]map[string]string, messageIndexByKey map[string]int,
-	paperFieldCount int) []ReportEntryRecord {
-	entryRecordList := make([]ReportEntryRecord, 0, 128)
-	for _, summaryItemRow := range inputTables.SummaryItemRowList {
-		if summaryItemRow["field"] != "papers" {
-			continue
+	messageWordSetByKey map[string]map[string]bool,
+	paperFieldRecordList []ReportEntryRecord) []ReportEntryRecord {
+	entryRecordList := make([]ReportEntryRecord, 0, len(paperFieldRecordList))
+	windowMessageRowListByWindowId := make(map[string][]map[string]string,
+		len(paperFieldRecordList))
+	paperKeyCount := make(map[string]int, len(paperFieldRecordList))
+	for _, fieldRecord := range paperFieldRecordList {
+		windowId := fieldRecord.WindowId
+		windowMessageRowList, windowFound := windowMessageRowListByWindowId[windowId]
+		if !windowFound {
+			windowMessageRowList = messageRowListOfWindow(inputTables.MessageRowList,
+				messageIndexByKey, windowRowByWindowId[windowId])
+			windowMessageRowListByWindowId[windowId] = windowMessageRowList
 		}
-		rawText := strings.TrimSpace(summaryItemRow["item"])
-		if rawText == "" {
-			continue
-		}
-		titleText, noteText := splitTitleAndNoteOf(rawText)
-		if matchedPaperAskPhraseOf(rawText) == "" {
-			continue
-		}
-		windowId := summaryItemRow["window_id"]
-		windowRow := windowRowByWindowId[windowId]
-		windowMessageRowList := messageRowListOfWindow(inputTables.MessageRowList,
-			messageIndexByKey, windowRow)
-		carrierMessageRow, carrierNote := carrierMessageRowOfEntry(rawText,
-			windowMessageRowList)
-		identifierText, tableTitleText := paperIdentifierOf(rawText, titleText,
+		entryText := fieldRecord.EntryText
+		titleText, noteText := splitTitleAndNoteOf(entryText)
+		askPhrase := matchedPaperAskPhraseOf(entryText)
+		identifierText, tableTitleText := paperIdentifierOf(entryText, titleText,
 			inputTables.PaperRowList)
+		if paperTitleIsEmptyOf(titleText) {
+			titleText = paperTitleFromNoteOf(noteText)
+		}
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = tableTitleText
 		}
 		if paperTitleIsEmptyOf(titleText) {
-			titleText = "(the table holds no title)"
+			titleText = "(the chat names this paper by its identifier only)"
 		}
-		entryRecordList = append(entryRecordList, ReportEntryRecord{
-			EntryText:      titleText,
-			NoteText:       noteText,
-			WindowId:       windowId,
-			Month:          summaryItemRow["month"],
-			FieldName:      "papers",
-			CarrierKey:     carrierMessageRow["message_key"],
-			CarrierNote:    carrierNote,
-			CarrierFrom:    carrierMessageRow["from"],
-			CarrierText:    quoteTextOf(carrierMessageRow["text"], QuoteCharCap),
-			IdentifierText: identifierText,
-			AskedByText: askedByTextOf(windowMessageRowList, carrierMessageRow,
-				titleText, rawText, noteText),
-			MatchedPhrase: matchedPaperAskPhraseOf(rawText),
-			ContextText: contextTextOfWindow(windowMessageRowList,
-				carrierMessageRow["message_key"]),
-		})
+		// The window may name the paper without a link, so the stage searches
+		// the whole chat for the message that holds the link.
+		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
+			identifierText = arxivIdTextOfWholeChat(titleText, fieldRecord.EntryText,
+				inputTables.MessageRowList, messageWordSetByKey)
+		}
+		askedByText, askedByKey := askedByTextOf(windowMessageRowList, fieldRecord.EntryText,
+			titleText, noteText)
+		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
+			identifierText, fieldRecord.CarrierRecordList)
+		entryRecord := fieldRecord
+		entryRecord.TitleText = titleText
+		entryRecord.NoteText = noteText
+		entryRecord.IdentifierText = identifierText
+		entryRecord.AskedByText = askedByText
+		entryRecord.AskedByKey = askedByKey
+		entryRecord.CarrierRecordList = carrierRecordList
+		entryRecord.ContextText = contextTextOfWindow(windowMessageRowList,
+			carrierRecordList)
+		if askPhrase != "" {
+			entryRecord.KindText = "try (matched: " + askPhrase + ")"
+		} else {
+			entryRecord.KindText = "mention only (the chat asks for no action)"
+		}
+		entryRecordList = append(entryRecordList, entryRecord)
+		paperKeyCount[paperKeyOfEntryRecord(entryRecord)]++
 	}
-	sort.SliceStable(entryRecordList, func(leftIndex, rightIndex int) bool {
-		if entryRecordList[leftIndex].CarrierKey != entryRecordList[rightIndex].CarrierKey {
-			return entryRecordList[leftIndex].CarrierKey < entryRecordList[rightIndex].CarrierKey
+	for entryIndex := range entryRecordList {
+		entryRecordList[entryIndex].AlsoNamedCount =
+			paperKeyCount[paperKeyOfEntryRecord(entryRecordList[entryIndex])] - 1
+	}
+	return entryRecordList
+}
+
+// arxivIdTextOfWholeChat returns the arXiv id of a message of the whole chat
+// that shares 2 content words with the paper, so a paper the chat names without
+// a link in its window still carries the id the chat states elsewhere.
+func arxivIdTextOfWholeChat(titleText string, entryText string,
+	messageRowList []map[string]string,
+	messageWordSetByKey map[string]map[string]bool) string {
+	entryWordSet := contentWordSetOf(titleText + " " + entryText)
+	for _, messageRow := range messageRowList {
+		messageArxivId := paperArxivIdPattern.FindString(messageRow["text"])
+		if messageArxivId == "" {
+			continue
 		}
-		return entryRecordList[leftIndex].EntryText < entryRecordList[rightIndex].EntryText
-	})
-	return dedupePaperEntryRecordList(entryRecordList)
+		messageWordSet, wordSetFound := messageWordSetByKey[messageRow["message_key"]]
+		if !wordSetFound {
+			messageWordSet = contentWordSetOf(messageRow["text"])
+		}
+		if sharedWordCountOf(entryWordSet, messageWordSet) < 2 {
+			continue
+		}
+		return fmt.Sprintf("arXiv:%s (named in message %s)", messageArxivId,
+			messageRow["message_key"])
+	}
+	return "(the chat names no arXiv id and no DOI for this paper)"
+}
+
+// paperKeyOfEntryRecord returns the key 2 rows of the same paper share.
+func paperKeyOfEntryRecord(entryRecord ReportEntryRecord) string {
+	if strings.HasPrefix(entryRecord.IdentifierText, "arXiv:") ||
+		strings.HasPrefix(entryRecord.IdentifierText, "doi:") {
+		return strings.Fields(entryRecord.IdentifierText)[0]
+	}
+	return normalizeTitleTextOf(entryRecord.TitleText)
+}
+
+// paperTitleFromNoteOf returns the leading phrase of a note, which is the
+// title when the entry text holds only an identifier.
+func paperTitleFromNoteOf(noteText string) string {
+	if noteText == "" {
+		return ""
+	}
+	titleText := noteText
+	for _, separator := range []string{", ", "; ", " - ", ": "} {
+		if separatorIndex := strings.Index(titleText, separator); separatorIndex > 0 {
+			titleText = titleText[:separatorIndex]
+		}
+	}
+	titleText = strings.TrimSpace(titleText)
+	if paperTitleIsEmptyOf(titleText) || len(strings.Fields(titleText)) < 2 {
+		return ""
+	}
+	// A note that starts with a speaker or a pronoun describes the paper; it
+	// does not name it.
+	for _, startWord := range []string{"synth", "vlad", "he ", "she ", "it ", "they ",
+		"this ", "that ", "the chat", "the summary", "a ", "an ", "the "} {
+		if strings.HasPrefix(strings.ToLower(titleText), startWord) {
+			return ""
+		}
+	}
+	return titleText
 }
 
 // paperTitleIsEmptyOf reports whether a title text holds no letter, which means
 // the summary states an identifier and no title.
 func paperTitleIsEmptyOf(titleText string) bool {
-	for _, runeValue := range strings.ToLower(titleText) {
+	lowerTitleText := strings.ToLower(strings.TrimSpace(titleText))
+	lowerTitleText = strings.TrimPrefix(lowerTitleText, "arxiv:")
+	letterCount := 0
+	for _, runeValue := range lowerTitleText {
 		if runeValue >= 'a' && runeValue <= 'z' {
-			return false
+			letterCount++
 		}
 	}
-	return true
+	// An arXiv id, a DOI, or a bare number names no title.
+	if letterCount == 0 {
+		return true
+	}
+	if paperArxivIdPattern.MatchString(lowerTitleText) && letterCount <= 6 {
+		return true
+	}
+	return false
 }
 
-// dedupePaperEntryRecordList keeps 1 block per paper and states how many other
-// windows name it.
-//
-// A paper a reader should try is 1 paper, even when the chat names it in
-// several windows, so a repeated block would read as a second paper.
-func dedupePaperEntryRecordList(entryRecordList []ReportEntryRecord) []ReportEntryRecord {
-	keptRecordList := make([]ReportEntryRecord, 0, len(entryRecordList))
-	indexByPaperKey := make(map[string]int, len(entryRecordList))
-	for _, entryRecord := range entryRecordList {
-		paperKey := entryRecord.IdentifierText
-		if strings.HasPrefix(paperKey, "(") {
-			paperKey = normalizeTitleTextOf(entryRecord.EntryText)
+// paperCarrierRecordListOf returns the carriers of 1 paper: the message that
+// holds the identifier, the message that asks for the paper, then the carriers
+// of the entry itself.
+func paperCarrierRecordListOf(windowMessageRowList []map[string]string,
+	identifierText string, entryCarrierRecordList []CarrierRecord) []CarrierRecord {
+	carrierRecordList := make([]CarrierRecord, 0, 3)
+	keySet := make(map[string]bool, 3)
+	addCarrierRecord := func(carrierRecord CarrierRecord) {
+		if carrierRecord.MessageKey == "" || keySet[carrierRecord.MessageKey] {
+			return
 		}
-		keptIndex, keptFound := indexByPaperKey[paperKey]
-		if !keptFound {
-			indexByPaperKey[paperKey] = len(keptRecordList)
-			keptRecordList = append(keptRecordList, entryRecord)
+		keySet[carrierRecord.MessageKey] = true
+		carrierRecordList = append(carrierRecordList, carrierRecord)
+	}
+	if identifierCarrierRecord, identifierFound := carrierRecordOfIdentifierOf(
+		windowMessageRowList, identifierText); identifierFound {
+		addCarrierRecord(identifierCarrierRecord)
+	}
+	for _, carrierRecord := range entryCarrierRecordList {
+		addCarrierRecord(carrierRecord)
+	}
+	return carrierRecordList
+}
+
+// carrierRecordOfIdentifierOf returns the message that names the identifier of
+// 1 paper.
+func carrierRecordOfIdentifierOf(windowMessageRowList []map[string]string,
+	identifierText string) (CarrierRecord, bool) {
+	identifierBody := strings.TrimPrefix(strings.TrimPrefix(identifierText, "arXiv:"), "doi:")
+	identifierBody = strings.TrimSpace(identifierBody)
+	if len(identifierBody) < 4 {
+		return CarrierRecord{}, false
+	}
+	for _, messageRow := range windowMessageRowList {
+		if !strings.Contains(messageRow["text"], identifierBody) {
 			continue
 		}
-		keptRecordList[keptIndex].AlsoNamedCount++
+		return carrierRecordOfMessageRow(messageRow, "identifier", identifierText), true
 	}
-	return keptRecordList
+	return CarrierRecord{}, false
+}
+
+// paperIdentifierOf returns the identifier of 1 paper and the title the paper
+// table holds.
+//
+// The identifier is the arXiv id or the DOI the paper table holds for the entry,
+// matched on the arXiv id of the entry text or on the normalized title.
+func paperIdentifierOf(entryText string, titleText string,
+	paperRowList []map[string]string) (string, string) {
+	entryArxivId := paperArxivIdPattern.FindString(entryText)
+	normalizedTitle := normalizeTitleTextOf(titleText)
+	for _, paperRow := range paperRowList {
+		rowArxivId := strings.TrimSpace(paperRow["arxiv_id"])
+		if entryArxivId != "" && rowArxivId == entryArxivId {
+			return paperIdentifierTextOf(paperRow), paperRow["title"]
+		}
+		if entryArxivId != "" && strings.Contains(paperRow["doi"], entryArxivId) {
+			return paperIdentifierTextOf(paperRow), paperRow["title"]
+		}
+		if len(normalizedTitle) >= 12 &&
+			normalizeTitleTextOf(paperRow["title"]) == normalizedTitle {
+			return paperIdentifierTextOf(paperRow), paperRow["title"]
+		}
+	}
+	if entryArxivId != "" {
+		return "arXiv:" + entryArxivId, ""
+	}
+	return "(the chat names no arXiv id and no DOI for this paper)", ""
+}
+
+// paperIdentifierTextOf states the identifier of 1 paper table row.
+func paperIdentifierTextOf(paperRow map[string]string) string {
+	if strings.TrimSpace(paperRow["arxiv_id"]) != "" {
+		return "arXiv:" + paperRow["arxiv_id"]
+	}
+	if strings.TrimSpace(paperRow["doi"]) != "" {
+		return "doi:" + paperRow["doi"]
+	}
+	return "(the chat names no arXiv id and no DOI for this paper)"
 }
 
 // askedByTextOf returns the chat sentence that asks a reader to read, try, or
-// reproduce 1 paper.
+// reproduce 1 paper, and the message key it came from.
 //
 // A sentence qualifies when it holds an ask phrase and shares a content word
 // with the paper title or the entry text. When the chat holds no such sentence,
-// the function returns the message that holds the identifier, and the note the
-// summary states, so the reader still sees where the paper came from.
-func askedByTextOf(windowMessageRowList []map[string]string,
-	carrierMessageRow map[string]string, titleText string, entryText string,
-	noteText string) string {
+// the function returns the note the summary states.
+func askedByTextOf(windowMessageRowList []map[string]string, entryText string,
+	titleText string, noteText string) (string, string) {
 	entryWordSet := contentWordSetOf(titleText + " " + entryText)
 	bestSentenceText := ""
+	bestMessageKey := ""
 	bestWordMatchCount := 0
 	for _, messageRow := range windowMessageRowList {
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
@@ -744,19 +1001,18 @@ func askedByTextOf(windowMessageRowList []map[string]string,
 			wordMatchCount := sharedWordCountOf(entryWordSet, contentWordSetOf(sentenceText))
 			if wordMatchCount > bestWordMatchCount {
 				bestSentenceText = strings.Join(strings.Fields(sentenceText), " ")
+				bestMessageKey = messageRow["message_key"]
 				bestWordMatchCount = wordMatchCount
 			}
 		}
 	}
 	if bestWordMatchCount >= 1 {
-		return cutAskedByText(bestSentenceText)
+		return cutAskedByText(bestSentenceText), bestMessageKey
 	}
-	carrierText := strings.Join(strings.Fields(carrierMessageRow["text"]), " ")
 	if noteText != "" {
-		return fmt.Sprintf("%s (the chat states no ask sentence; the summary note says: %s)",
-			cutAskedByText(carrierText), noteText)
+		return cutAskedByText(noteText), ""
 	}
-	return cutAskedByText(carrierText)
+	return "", ""
 }
 
 // splitSentenceListOf splits 1 message into its sentences.
@@ -798,49 +1054,6 @@ func splitTitleAndNoteOf(entryText string) (string, string) {
 		strings.TrimSpace(entryText[separatorIndex+3:])
 }
 
-// paperIdentifierOf returns the identifier of 1 paper and the title the paper
-// table holds.
-//
-// The identifier is the arXiv id or the DOI the paper table holds for the entry,
-// matched on the arXiv id of the entry text or on the first 40 characters of its
-// title.
-func paperIdentifierOf(entryText string, titleText string,
-	paperRowList []map[string]string) (string, string) {
-	entryArxivId := ""
-	if idMatch := paperArxivIdPattern.FindString(entryText); idMatch != "" {
-		entryArxivId = idMatch
-	}
-	normalizedTitle := normalizeTitleTextOf(titleText)
-	for _, paperRow := range paperRowList {
-		rowArxivId := strings.TrimSpace(paperRow["arxiv_id"])
-		if entryArxivId != "" && rowArxivId == entryArxivId {
-			return paperIdentifierTextOf(paperRow), paperRow["title"]
-		}
-		if entryArxivId != "" && strings.Contains(paperRow["doi"], entryArxivId) {
-			return paperIdentifierTextOf(paperRow), paperRow["title"]
-		}
-		if len(normalizedTitle) >= 12 &&
-			normalizeTitleTextOf(paperRow["title"]) == normalizedTitle {
-			return paperIdentifierTextOf(paperRow), paperRow["title"]
-		}
-	}
-	if entryArxivId != "" {
-		return "arXiv:" + entryArxivId, ""
-	}
-	return "(the table holds no arXiv id and no DOI)", ""
-}
-
-// paperIdentifierTextOf states the identifier of 1 paper table row.
-func paperIdentifierTextOf(paperRow map[string]string) string {
-	if strings.TrimSpace(paperRow["arxiv_id"]) != "" {
-		return "arXiv:" + paperRow["arxiv_id"]
-	}
-	if strings.TrimSpace(paperRow["doi"]) != "" {
-		return "doi:" + paperRow["doi"]
-	}
-	return "(the table holds no arXiv id and no DOI)"
-}
-
 // normalizeTitleTextOf lowercases a title and keeps its letters and digits.
 func normalizeTitleTextOf(titleText string) string {
 	textBuilder := &strings.Builder{}
@@ -852,87 +1065,48 @@ func normalizeTitleTextOf(titleText string) string {
 	return textBuilder.String()
 }
 
-// countCarrierNoteOfEntryRecordList counts the entries by the note that states
-// how their carrier message was found.
-func countCarrierNoteOfEntryRecordList(entryRecordListList ...[]ReportEntryRecord) string {
-	noteCount := make(map[string]int, 8)
-	for _, entryRecordList := range entryRecordListList {
-		for _, entryRecord := range entryRecordList {
-			noteCount[carrierNoteKeyOf(entryRecord.CarrierNote)]++
-		}
-	}
-	noteKeyList := make([]string, 0, len(noteCount))
-	for noteKey := range noteCount {
-		noteKeyList = append(noteKeyList, noteKey)
-	}
-	sort.Strings(noteKeyList)
-	partList := make([]string, 0, len(noteKeyList))
-	for _, noteKey := range noteKeyList {
-		partList = append(partList, fmt.Sprintf("%s %d", noteKey, noteCount[noteKey]))
-	}
-	return strings.Join(partList, ", ")
-}
-
-// carrierNoteKeyOf reduces a carrier note to its kind, so `words 4` and
-// `words 7` count together.
-func carrierNoteKeyOf(carrierNote string) string {
-	if strings.HasPrefix(carrierNote, "words") {
-		return "words"
-	}
-	return carrierNote
-}
-
 // writeReportFile writes 1 report with its count table.
 //
-// The count table states the count the report holds beside the count
-// data/summary_items.csv holds for the same field, in 1 of 2 forms: `equal`
-// when the section holds the whole field, and `part` when the section holds a
-// part of it and the complement sits in another section. The stage returns an
-// error when either form does not hold.
+// Every count line states the count the report holds beside the count
+// data/summary_items.csv holds for the same field, and the 2 numbers are equal;
+// the stage returns an error, and writes no file, when they differ.
 func writeReportFile(projectFolderPath string, reportFileName string, reportSubject string,
 	sectionRecordList []ReportSectionRecord) error {
 	textBuilder := &strings.Builder{}
 	fmt.Fprintf(textBuilder, "%s -- %s\n", reportFileName, reportSubject)
 	fmt.Fprintf(textBuilder, "source: data/summary_items.csv, data/windows.csv, data/messages.csv, data/papers.csv\n")
 	fmt.Fprintf(textBuilder, "written by: transcriptextraction directions\n")
-	fmt.Fprintf(textBuilder, "\nA block holds the entry, the message that carries it, and the messages of\n")
-	fmt.Fprintf(textBuilder, "its window around that message. Every text is copied from a table.\n")
-	fmt.Fprintf(textBuilder, "The carrier note states how the carrier was found: `id` is the message id\n")
-	fmt.Fprintf(textBuilder, "the entry appends, `exact` is a message the entry quotes, `words N` is the\n")
-	fmt.Fprintf(textBuilder, "message that shares N content words, `weak 1` is 1 word, and `window` is\n")
-	fmt.Fprintf(textBuilder, "the first message of the window when no message shares a word.\n")
+	fmt.Fprintf(textBuilder, "\nEvery row of every field of data/summary_items.csv is listed, so the count\n")
+	fmt.Fprintf(textBuilder, "of each section equals the count of the field it names.\n")
+	fmt.Fprintf(textBuilder, "A block states the message that carries the entry, with the note that says\n")
+	fmt.Fprintf(textBuilder, "how the stage found it: `id` is the message key the entry appends, `exact`\n")
+	fmt.Fprintf(textBuilder, "is a message the entry quotes, `words N` is the message that shares N\n")
+	fmt.Fprintf(textBuilder, "content words, `weak 1` is 1 word, and `window` is the first message of the\n")
+	fmt.Fprintf(textBuilder, "window when no message shares a word. A multi-part entry prints 1 carrier\n")
+	fmt.Fprintf(textBuilder, "per part, so a list of 6 topics prints the 6 messages that carry them.\n")
 
 	fmt.Fprintf(textBuilder, "\n== COUNTS ==\n")
-	fmt.Fprintf(textBuilder, "   %-46s %8s %8s  %s\n", "section", "in file", "in source", "form")
+	fmt.Fprintf(textBuilder, "   %-52s %8s %8s  %s\n", "section", "in file", "in source",
+		"field counted")
 	for _, sectionRecord := range sectionRecordList {
 		entryCount := len(sectionRecord.EntryRecordList)
-		formText := ""
-		if CountFormOf(sectionRecord) == "equal" {
-			if entryCount != sectionRecord.SourceCount {
-				return fmt.Errorf("%s: section %s holds %d entries and %s holds %d",
-					reportFileName, sectionRecord.SectionTitle, entryCount,
-					sectionRecord.FieldName, sectionRecord.SourceCount)
-			}
-			formText = fmt.Sprintf("equal (%s)", sectionRecord.FieldName)
-		} else {
-			if entryCount+sectionRecord.PartitionComplementCount != sectionRecord.SourceCount {
-				return fmt.Errorf("%s: section %s holds %d entries and %d in another section, and %s holds %d",
-					reportFileName, sectionRecord.SectionTitle, entryCount,
-					sectionRecord.PartitionComplementCount, sectionRecord.FieldName,
-					sectionRecord.SourceCount)
-			}
-			formText = fmt.Sprintf("part (%s): %d + %d = %d", sectionRecord.FieldName,
-				entryCount, sectionRecord.PartitionComplementCount,
-				sectionRecord.SourceCount)
+		if entryCount != sectionRecord.SourceCount {
+			return fmt.Errorf("%s: section %s holds %d entries and field %s holds %d",
+				reportFileName, sectionRecord.SectionTitle, entryCount,
+				sectionRecord.FieldName, sectionRecord.SourceCount)
 		}
-		fmt.Fprintf(textBuilder, "   %-46s %8d %8d  %s\n", sectionRecord.SectionTitle,
-			entryCount, sectionRecord.SourceCount, formText)
+		fmt.Fprintf(textBuilder, "   %-52s %8d %8d  %s (equal)\n", sectionRecord.SectionTitle,
+			entryCount, sectionRecord.SourceCount, sectionRecord.FieldName)
 	}
 
 	for _, sectionRecord := range sectionRecordList {
 		fmt.Fprintf(textBuilder, "\n== %s (%d of %d) ==\n", sectionRecord.SectionTitle,
 			len(sectionRecord.EntryRecordList), sectionRecord.SourceCount)
 		for entryIndex, entryRecord := range sectionRecord.EntryRecordList {
+			if sectionRecord.Compact && !entryRecord.VariantYes {
+				writeCompactEntryLine(textBuilder, entryIndex, entryRecord)
+				continue
+			}
 			writeEntryBlock(textBuilder, sectionRecord.SectionTitle, entryIndex, entryRecord)
 		}
 	}
@@ -944,15 +1118,49 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 	return nil
 }
 
+// writeCompactEntryLine writes 1 entry that names no change, so the report
+// still holds every row of its field.
+func writeCompactEntryLine(textBuilder *strings.Builder, entryIndex int,
+	entryRecord ReportEntryRecord) {
+	entryText := strings.Join(strings.Fields(entryRecord.EntryText), " ")
+	if len(entryText) > CompactEntryCharCap {
+		entryText = entryText[:CompactEntryCharCap] + " ..."
+	}
+	fmt.Fprintf(textBuilder, "\n   %s variant: no  %s\n", carrierKeyTextOf(entryRecord),
+		entryText)
+}
+
+// carrierKeyTextOf returns the message key of the first carrier of an entry.
+func carrierKeyTextOf(entryRecord ReportEntryRecord) string {
+	if len(entryRecord.CarrierRecordList) == 0 {
+		return "(no message)"
+	}
+	return entryRecord.CarrierRecordList[0].MessageKey
+}
+
 // writeEntryBlock writes 1 entry of 1 report.
 func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryIndex int,
 	entryRecord ReportEntryRecord) {
 	fmt.Fprintf(textBuilder, "\n-- %s entry %06d --\n", sectionTitle, entryIndex+1)
-	if entryRecord.CarrierKey != "" {
-		fmt.Fprintf(textBuilder, "message_key: %s (%s)\n", entryRecord.CarrierKey,
-			entryRecord.CarrierNote)
+	if len(entryRecord.CarrierRecordList) == 0 {
+		fmt.Fprintf(textBuilder, "message_key: (the window has no message)\n")
+	}
+	for carrierIndex, carrierRecord := range entryRecord.CarrierRecordList {
+		if carrierIndex == 0 {
+			fmt.Fprintf(textBuilder, "message_key: %s (%s)\n", carrierRecord.MessageKey,
+				carrierRecord.Note)
+			continue
+		}
+		fmt.Fprintf(textBuilder, "message_key: %s (%s) carries %q\n", carrierRecord.MessageKey,
+			carrierRecord.Note, carrierRecord.PartText)
 	}
 	fmt.Fprintf(textBuilder, "window_id:   %s (%s)\n", entryRecord.WindowId, entryRecord.Month)
+	if entryRecord.KindText != "" {
+		fmt.Fprintf(textBuilder, "kind:        %s\n", entryRecord.KindText)
+	}
+	if entryRecord.VariantYes {
+		fmt.Fprintf(textBuilder, "variant:     yes\n")
+	}
 	if entryRecord.MatchedPhrase != "" {
 		fmt.Fprintf(textBuilder, "matched:     %s\n", entryRecord.MatchedPhrase)
 	}
@@ -962,6 +1170,9 @@ func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryInd
 	if entryRecord.IdentifierText != "" {
 		fmt.Fprintf(textBuilder, "identifier:  %s\n", entryRecord.IdentifierText)
 	}
+	if entryRecord.TitleText != "" {
+		fmt.Fprintf(textBuilder, "title:       %s\n", entryRecord.TitleText)
+	}
 	if entryRecord.AlsoNamedCount > 0 {
 		fmt.Fprintf(textBuilder, "also named:  %d other window(s) name this paper\n",
 			entryRecord.AlsoNamedCount)
@@ -969,7 +1180,10 @@ func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryInd
 	if entryRecord.AskedByText != "" {
 		fmt.Fprintf(textBuilder, "asked by:    %s\n", entryRecord.AskedByText)
 	}
-	if entryRecord.NoteText != "" {
+	if entryRecord.AskedByKey != "" {
+		fmt.Fprintf(textBuilder, "ask_key:     %s\n", entryRecord.AskedByKey)
+	}
+	if entryRecord.NoteText != "" && entryRecord.NoteText != entryRecord.AskedByText {
 		fmt.Fprintf(textBuilder, "note:        %s\n", entryRecord.NoteText)
 	}
 	fmt.Fprintf(textBuilder, "entry:       %s\n", entryRecord.EntryText)
@@ -977,9 +1191,9 @@ func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryInd
 		fmt.Fprintf(textBuilder, "cause:       %s\n", entryRecord.CauseText)
 		fmt.Fprintf(textBuilder, "effect:      %s\n", entryRecord.EffectText)
 	}
-	if entryRecord.CarrierKey != "" {
-		fmt.Fprintf(textBuilder, "carrier:     %s: %s\n", entryRecord.CarrierFrom,
-			entryRecord.CarrierText)
+	for _, carrierRecord := range entryRecord.CarrierRecordList {
+		fmt.Fprintf(textBuilder, "carrier:     %s: %s\n", carrierRecord.From,
+			carrierRecord.Text)
 	}
 	fmt.Fprintf(textBuilder, "context:\n%s", entryRecord.ContextText)
 }
@@ -1025,6 +1239,9 @@ func checkMessageKey(projectFolderPath string) error {
 		for _, keyMatch := range reportMessageKeyPattern.FindAllStringSubmatch(
 			string(reportText), -1) {
 			messageKey := keyMatch[1]
+			if messageKey == "" {
+				messageKey = keyMatch[2]
+			}
 			checkedKeyCount++
 			if knownKeySet[messageKey] {
 				continue
@@ -1045,14 +1262,12 @@ func checkMessageKey(projectFolderPath string) error {
 }
 
 // reportMessageKeyPattern matches a message key where a report prints one.
-var reportMessageKeyPattern = regexp.MustCompile(`(?m)^(?:message_key: |   |carrier: *)([0-9]{6,7}-[0-9]{6})\b`)
+var reportMessageKeyPattern = regexp.MustCompile(
+	`(?m)(?:message_key: |ask_key: |carrier: *)([0-9]{6,7}-[0-9]{6})\b|^   ([0-9]{6,7}-[0-9]{6}) `)
 
 // countTableLinePattern matches 1 line of a count table.
 var countTableLinePattern = regexp.MustCompile(
-	`^\s{3}(\S.*?)\s{2,}([0-9]+)\s+([0-9]+)\s+(equal|part) \(([a-z]+)\)(.*)$`)
-
-// partitionLinePattern matches the 3 numbers of a `part` count line.
-var partitionLinePattern = regexp.MustCompile(`([0-9]+) \+ ([0-9]+) = ([0-9]+)`)
+	`^\s{3}(\S.*?)\s{2,}([0-9]+)\s+([0-9]+)\s+([a-z]+) \(equal\)$`)
 
 // checkCountTable re-reads every count table line of the 5 reports and compares
 // it with data/summary_items.csv.
@@ -1085,33 +1300,15 @@ func checkCountTable(projectFolderPath string) error {
 			sectionTitle := strings.TrimSpace(lineMatch[1])
 			entryCount, _ := strconv.Atoi(lineMatch[2])
 			sourceCount, _ := strconv.Atoi(lineMatch[3])
-			countForm := lineMatch[4]
-			fieldName := lineMatch[5]
-			tailText := lineMatch[6]
+			fieldName := lineMatch[4]
 			lineErrorText := ""
 			if fieldCount[fieldName] != sourceCount {
 				lineErrorText = fmt.Sprintf("%s: %s states %d for field %s and the table holds %d",
 					reportFileName, sectionTitle, sourceCount, fieldName,
 					fieldCount[fieldName])
-			} else if countForm == "equal" && entryCount != sourceCount {
-				lineErrorText = fmt.Sprintf("%s: %s holds %d entries and the field holds %d",
-					reportFileName, sectionTitle, entryCount, sourceCount)
-			} else if countForm == "part" {
-				partitionMatch := partitionLinePattern.FindStringSubmatch(tailText)
-				if partitionMatch == nil {
-					lineErrorText = fmt.Sprintf("%s: %s states no partition",
-						reportFileName, sectionTitle)
-				} else {
-					firstCount, _ := strconv.Atoi(partitionMatch[1])
-					secondCount, _ := strconv.Atoi(partitionMatch[2])
-					sumCount, _ := strconv.Atoi(partitionMatch[3])
-					if firstCount != entryCount || firstCount+secondCount != sumCount ||
-						sumCount != sourceCount {
-						lineErrorText = fmt.Sprintf("%s: %s states %d + %d = %d with %d in the file",
-							reportFileName, sectionTitle, firstCount, secondCount, sumCount,
-							entryCount)
-					}
-				}
+			} else if entryCount != sourceCount {
+				lineErrorText = fmt.Sprintf("%s: %s holds %d entries and field %s holds %d",
+					reportFileName, sectionTitle, entryCount, fieldName, sourceCount)
 			}
 			if lineErrorText == "" {
 				continue

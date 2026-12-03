@@ -293,7 +293,7 @@ message_key: 611789-251128 (words 3)
 window_id:   summary-window-of-10-messages-00029 (2025-11)
 variant:     yes
 matched:     instead of
-artifact:    train an ensemble of N models
+artifact:    an ensemble of N models
 entry:       train an ensemble of N models instead of a single model | none
 carrier:     Synth: And dont train single model
 context:
@@ -563,7 +563,7 @@ message_key: 640271-251212 (words 5)
 window_id:   summary-window-of-10-messages-00073 (2025-12)
 variant:     yes
 matched:     instead of
-artifact:    use a matrix that guarantees output distribution
+artifact:    a matrix that guarantees output distribution
 entry:       use a matrix that guarantees output distribution instead of clipping your matrix weights | none
 carrier:     Synth: instead of clipping your matrix weights
 context:
@@ -717,7 +717,7 @@ message_key: 715864-260128 (words 4)
 window_id:   summary-window-of-10-messages-00141 (2026-01)
 variant:     yes
 matched:     instead of
-artifact:    set up a pipeline and get interns
+artifact:    up a pipeline and get interns
 entry:       set up a pipeline and get interns instead of doing it by hand | none
 carrier:     Synth: So, what, you're doing this by hand right now. We need to set up a pipeline and get some interns. And we need to set up 60 or 80 metrics. And we need to automate this. No one's doing this by hand anymore. Like the way you're doing it, they're not doing it that way. You know, it's literally like automated. we just pull out papers and say this paper, this paper, this paper, replicate this paper, replicate this paper. You could replicate about 60% of the papers and we test on a small model 300 million, okay? And then we test on a 1 billion and then a 7 billion, right? But we want to get all of these metrics. There's 60 metrics and and not all the metrics matter, but some of the things like the  ...
 context:
@@ -924,7 +924,7 @@ message_key: 732631-260205 (words 3) carries "if 60 tokens/second in lm studio i
 window_id:   summary-window-of-10-messages-00170 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    run sglang
+artifact:    sglang
 entry:       run sglang instead of lm studio | if 60 tokens/second in lm studio is too slow
 carrier:     Synth: only 60 toks/second in lm studio; maybe I need to run sglang, lmao
 carrier:     Synth: 80 GB or 40 GB; at fp8 or fp4; and +200 tokens/second; and can run on $2000 AMD ai 398+ pro or Mac 4 pro studio 128 gb; ($5000)
@@ -1071,7 +1071,7 @@ message_key: 747184-260212 (exact)
 window_id:   summary-window-of-10-messages-00213 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    make zip files that work in all 8 operating systems and zip extractors
+artifact:    zip files that work in all 8 operating systems and zip extractors
 entry:       make zip files that work in all 8 operating systems and zip extractors instead of failing | none
 carrier:     Synth: I tried to teach them, how to fix their torrent files, so companies can download onto NAS and S3 and do serial lookup in files without unzipping; but they dont listen. And how to make zip files that work in all 8 operating systems and zip extractors, instead of failing. And how to put manifest/meta data to detect torrent block corruption But they dont listen and want to copy shit around with windows and winrar/ftp like noobs
 context:
@@ -2045,7 +2045,7 @@ message_key: 760323-260219 (words 4)
 window_id:   summary-window-of-10-messages-00382 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    use modded-nanogpt
+artifact:    modded-nanogpt
 entry:       use modded-nanogpt instead of nanochat as the harness base | none
 carrier:     Synth: add new task in kcg-ml-llm project >I think modded-nanogpt will be better because it already includes a lot of different optimizations. This will allow us to estimate how much we can get done using the best optimizations currently available. Nanochat, on the other hand, is still somewhat vanilla. The RL stage can be evaluated separately later. Same as nanochat, nanogpt, but using modded-nanogpt repo 1. find all modded nanogpt varients 2. and make list and try to create code for them; 3. nanogpt-mod-[code]. (yymmdd??? something else? sequential?) 4. and adapt to harness; - one mod nano gpt folder per each - each one must have at top of source, code links to reference/commit, hash, etc for ver ...
 context:
@@ -2701,7 +2701,7 @@ message_key: 778068-260301 (words 2)
 window_id:   summary-window-of-10-messages-00502 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    use podman/docker directly
+artifact:    podman/docker directly
 entry:       use podman/docker directly instead of compose | when the task just needs podman/docker
 carrier:     Synth: When just needs podman/docker
 context:
@@ -2874,7 +2874,7 @@ message_key: 786489-260306 (weak 1) carries "when latency does not matter"
 window_id:   summary-window-of-10-messages-00533 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    use synchronous batching
+artifact:    synchronous batching
 entry:       use synchronous batching instead of continuous batching | when latency does not matter
 carrier:     Synth: add task: kcg-ml-llm-research --- All reports; explanations; benchmarks for LLM optimization For LLM - synchronous batching - larger batch size (load weights once; execute all) (weight load to input is 20,000 to 1) - higher concurrency - turning off multi-head prediction - ex. for sparse MoE and not - splitting MoE by layer across N gpu and syncrious batching (instead of continuous batching) <-- what are best optimizations for "throughput" for highest token/second throughput (bulk) without regard to latency
 carrier:     Synth: When it got hurt, I gave it some bread and it ate it.
@@ -3457,7 +3457,7 @@ message_key: 801885-260313 (words 5)
 window_id:   summary-window-of-10-messages-00590 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    use k independent weak estimators
+artifact:    k independent weak estimators
 entry:       use k independent weak estimators instead of one perfect estimator | when the source is noisy
 carrier:     Synth: if sourcve is noisy; it better to use k, independent weak estimators; than one "perfect" estimator; doesnt exist, data is noisy; percision doesnt matter really
 context:
@@ -3543,7 +3543,7 @@ message_key: 802820-260313 (words 3)
 window_id:   summary-window-of-10-messages-00601 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    try 1/(1+n) softmax
+artifact:    1/(1+n) softmax
 entry:       try 1/(1+n) softmax instead of 1/n and see if it matters at all | none
 carrier:     Synth: Your groking research is not valid Because SAMPLER The training distribution is X, but training doesnt use the sampler which is external I dont know if anyone solved this problem yet, But its very bad The train/sample distribution have a very bad mismatch --- also you should add 4 no-op tokens or nop heads ; for the attention sink problem --- and try 1 / (1+n) softmax, instead of 1/n and see if it matters at all
 context:
@@ -3717,7 +3717,7 @@ message_key: 804359-260314 (words 7)
 window_id:   summary-window-of-10-messages-00612 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    run the phased priority sweep of 76 configs
+artifact:    the phased priority sweep of 76 configs
 entry:       run the phased priority sweep of 76 configs instead of the full cross-product | when the full cross-product is impractical
 carrier:     Synth: Here is the full enumeration across all grokking experiment tasks: ─── GROKKING EXPERIMENT — ALL TOGGLES / VARIANTS ══════════════════════════════════════════════════════════════ AXIS VALUES COUNT ══════════════════════════════════════════════════════════════ FROM TASK #1031 (1/(1+x) softmax): ─────────────────────────────────────────────────� ...
 context:
@@ -3822,7 +3822,7 @@ message_key: 805327-260315 (words 2) carries "for a unitary matrix"
 window_id:   summary-window-of-10-messages-00618 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    use 2x or 3x of the layers
+artifact:    2x or 3x of the layers
 entry:       use 2x or 3x of the layers instead of 16x layer / 4x transformer block | for a unitary matrix
 carrier:     Synth: to use "sparse" 1. the matrix will be weaker 2. we still have 4 transformer layers (16x layerers; transformer block is 4 transformer/ delta, etc with 1 KV) 3. we just loop more - and keep operations simpler, so they can "grok" the simple examples; with the restricted matrices
 carrier:     Synth: for unitary matrix - 16x layer / 4 x transformer "block" may not work - but 2x of them or 3x will work; get same result
@@ -4161,7 +4161,7 @@ message_key: 808982-260317 (words 2) carries "if the models are ResNets"
 window_id:   summary-window-of-10-messages-00646 (2026-03)
 variant:     yes
 matched:     swap
-artifact:    take the "Block" in the middle
+artifact:    the "Block" in the middle
 entry:       take the "Block" in the middle, swap out/wipe, train | if the models are ResNets
 carrier:     Synth: so you can take the "Block" in middle
 carrier:     Synth: and swap out/wipe, train
@@ -4787,7 +4787,7 @@ message_key: 836458-260403 (weak 1)
 window_id:   summary-window-of-10-messages-00718 (2026-04)
 variant:     yes
 matched:     try
-artifact:    scale 1 2 4 8 up to 256
+artifact:    1 2 4 8 up to 256
 entry:       try scale 1 2 4 8 up to 256 | none
 carrier:     Synth: Both scale=1 and scale=10 achieved 100% train accuracy but did NOT grok (val_acc << 99.9% threshold). Scale=1: train_acc=100%, val_acc=0.57%, val_loss=19.5 Scale=10: train_acc=100%, val_acc=28.3%, val_loss=7.1 The 49x improvement in val_acc for scale=10 suggests that higher embedding rank provides a better representation for generalization, even though full grokking was not achieved.
 context:
@@ -5245,7 +5245,7 @@ message_key: 858025-260413 (words 8)
 window_id:   summary-window-of-10-messages-00767 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    use rough binary gate metrics first
+artifact:    rough binary gate metrics first
 entry:       use rough binary gate metrics first instead of fine-grained graphs | none
 carrier:     Synth: Your graphs are too subjective Too fine grained We need rough, binary gate metrics first. For 10 million AST run
 context:
@@ -5303,7 +5303,7 @@ message_key: 862354-260415 (words 3)
 window_id:   summary-window-of-10-messages-00779 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    use something else
+artifact:    something else
 entry:       use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
 carrier:     Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в  ...
 context:
@@ -5461,7 +5461,7 @@ message_key: 864329-260415 (exact)
 window_id:   summary-window-of-10-messages-00797 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    make a proper tool for his autoresearch runs
+artifact:    a proper tool for his autoresearch runs
 entry:       make a proper tool for his autoresearch runs instead of hard coding the autoresearcher prompt per branch | none
 carrier:     Synth: he might be good in research but not really in creating tools and pipelines. i told him again and again to make a proper tool for his autoresearch runs because right now he is hard coding, for each branch he is changing the autoresearcher prompt in program.md for each specific task he is testing. Then he is telling me he wants to live view and check first before creating automation for autoresearcher
 context:
@@ -6001,7 +6001,7 @@ message_key: 1083805-260905 (words 3)
 window_id:   summary-window-of-10-messages-00911 (2026-09)
 variant:     yes
 matched:     instead of
-artifact:    use the closed formula
+artifact:    the closed formula
 entry:       use the closed formula instead of AdamW | none
 carrier:     Synth: you dont need adamw there is closed formula you dont even actually need a gradient either
 context:
@@ -6361,7 +6361,7 @@ message_key: 1130779-261010 (exact)
 window_id:   summary-window-of-10-messages-00974 (2026-10)
 variant:     yes
 matched:     instead of
-artifact:    Try evolutionary strategies
+artifact:    evolutionary strategies
 entry:       Try evolutionary strategies instead of PPO or gradient descent | none
 carrier:     Synth: Try evolutionary strategies instead of PPO or gradient descent
 context:
@@ -6469,7 +6469,7 @@ message_key: 1161819-261030 (weak 1)
 window_id:   summary-window-of-10-messages-01011 (2026-10)
 variant:     yes
 matched:     instead of
-artifact:    get 4x *4 AMD AI Pro cards
+artifact:    4x *4 AMD AI Pro cards
 entry:       get 4x *4 AMD AI Pro cards instead of sparks | none
 carrier:     Synth: 4x sparks are 20k bit its worth it
 context:
@@ -6698,7 +6698,7 @@ message_key: 594385-251116 (words 8)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
 variant:     yes
 matched:     replace
-artifact:    take one layer and one mat mult and
+artifact:    one layer and one mat mult and
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -7318,7 +7318,7 @@ message_key: 716729-260128 (words 3)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 variant:     yes
 matched:     instead of
-artifact:    use adversarial loss
+artifact:    adversarial loss
 entry:       use adversarial loss instead of L2 | none
 carrier:     Synth: you have to use adversarial loss; instead of l2
 context:
@@ -7341,7 +7341,7 @@ message_key: 715865-260128 (words 3)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 variant:     yes
 matched:     instead of
-artifact:    use stacked architecture
+artifact:    stacked architecture
 entry:       use stacked architecture instead of the current way of building networks | none
 carrier:     Synth: And another thing I can tell you is when we go and we do these metrics, the way that they're doing these networks right now, it's wrong. They should be doing stacked architecture. They should not -- when you actually start looking at the bath, you start looking, like, what is this thing doing? There's a very
 context:
@@ -7422,7 +7422,7 @@ message_key: 732631-260205 (words 3) carries "only 60 tokens/second in lm studio
 window_id:   summary-window-of-100-messages-00017 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    run sglang
+artifact:    sglang
 entry:       run sglang instead of lm studio | only 60 tokens/second in lm studio
 carrier:     Synth: only 60 toks/second in lm studio; maybe I need to run sglang, lmao
 carrier:     Synth: 80 GB or 40 GB; at fp8 or fp4; and +200 tokens/second; and can run on $2000 AMD ai 398+ pro or Mac 4 pro studio 128 gb; ($5000)
@@ -8904,7 +8904,7 @@ message_key: 799893-260312 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00057 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    make a tool that allows lossy copy from history and make the LLM use the tool
+artifact:    a tool that allows lossy copy from history and make the LLM use the tool
 entry:       make a tool that allows lossy copy from history and make the LLM use the tool instead of copying from KV cache | none
 carrier:     Synth: SO you need to - make tool to allow lossly copy from history - make the LLM use the tool - not COPY form KV cache (which is actually very retarded, actually); to make llm copy from KV cache, you know how much wasted resource/bandwidth this is, its really crazy
 carrier:     Vlad [russia][ml]: I've already grasped your point that modern networks aren't good enough to handle tasks in a general form, but they can manage if they're forced to recombine pre-written chains of formal steps. But creating this complex set of skills is a separate and difficult task. The biological analogy with animal reflexes is interesting here. At the core of their behavior, animals have a wealth of hardcoded reflexive actions or chains of actions, and a certain amount of freedom to choose which chain to initiate. And not always. For some fish, scientists were able to make a fish repeat the entire chain of rituals associated with laying eggs by using a rubber model instead of a partner. At each stage, the ...
@@ -9078,7 +9078,7 @@ message_key: 803791-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00060 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    try 1/(1+n) softmax
+artifact:    1/(1+n) softmax
 entry:       try 1/(1+n) softmax instead of 1/n and see if it matters | none
 carrier:     Synth: Your groking research is not valid Because SAMPLER The training distribution is X, but training doesnt use the sampler which is external I dont know if anyone solved this problem yet, But its very bad The train/sample distribution have a very bad mismatch --- also you should add 4 no-op tokens or nop heads ; for the attention sink problem --- and try 1 / (1+n) softmax, instead of 1/n and see if it matters at all
 carrier:     Synth: and then none were ever fixed
@@ -9509,7 +9509,7 @@ message_key: 808984-260317 (words 3) carries "swap out or wipe it and train"
 window_id:   summary-window-of-100-messages-00064 (2026-03)
 variant:     yes
 matched:     swap
-artifact:    take the middle block of a resnet
+artifact:    the middle block of a resnet
 entry:       take the middle block of a resnet, swap out or wipe it and train | none
 carrier:     Synth: so you can take the "Block" in middle
 carrier:     Synth: and swap out/wipe, train
@@ -10287,7 +10287,7 @@ message_key: 858025-260413 (words 9)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    use rough binary gate metrics first
+artifact:    rough binary gate metrics first
 entry:       use rough binary gate metrics first instead of fine-grained subjective graphs | none
 carrier:     Synth: Your graphs are too subjective Too fine grained We need rough, binary gate metrics first. For 10 million AST run
 context:
@@ -10904,7 +10904,7 @@ message_key: 1120188-260930 (words 3)
 window_id:   summary-window-of-100-messages-00093 (2026-09)
 variant:     yes
 matched:     instead of
-artifact:    train only on generation
+artifact:    only on generation
 entry:       train only on generation instead of on embedding | none
 carrier:     Synth: and train only on generation
 context:
@@ -11171,7 +11171,7 @@ message_key: 1130779-261010 (exact)
 window_id:   summary-window-of-100-messages-00097 (2026-10)
 variant:     yes
 matched:     instead of
-artifact:    try evolutionary strategies
+artifact:    evolutionary strategies
 entry:       try evolutionary strategies instead of PPO or gradient descent | none
 carrier:     Synth: Try evolutionary strategies instead of PPO or gradient descent
 context:
@@ -11202,7 +11202,7 @@ message_key: 1133779-261012 (words 3)
 window_id:   summary-window-of-100-messages-00098 (2026-10)
 variant:     yes
 matched:     swap
-artifact:    train 16 models and
+artifact:    16 models and
 entry:       when ensembling, train 16 models and swap them, order weights at each layer, and weight merge | none
 carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
 context:
@@ -11731,7 +11731,7 @@ message_key: 632209-251209 (exact) carries "sin and tanh are similar"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 variant:     yes
 matched:     instead of
-artifact:    try tanh
+artifact:    tanh
 entry:       try tanh instead of sin | sin and tanh are similar
 carrier:     Synth: and diffusion, text models also have smooth loss, instead of discrete
 carrier:     Synth: sin and tanh are similar
@@ -11770,7 +11770,7 @@ message_key: 640359-251212 (exact) carries "none"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 variant:     yes
 matched:     instead of
-artifact:    use a matrix that guarantees the output distribution
+artifact:    a matrix that guarantees the output distribution
 entry:       use a matrix that guarantees the output distribution instead of clipping matrix weights | none
 carrier:     Synth: instead of clipping your matrix weights
 carrier:     Synth: and NONE of them ever get implemented or applied; because no time/people and LOL
@@ -12925,7 +12925,7 @@ message_key: 593109-251115 (exact)
 window_id:   summary-window-of-10-messages-00000 (2025-11)
 variant:     yes
 matched:     replace
-artifact:    take N layers
+artifact:    N layers
 entry:       sparsification block | Synth wants to test it: take an LLM, take N layers, replace them with the block, and train in place
 carrier:     Synth: I want to test, out a "sparsification block" to take LLM and then take N layers and replace with block and train in place
 context:
@@ -13346,7 +13346,7 @@ message_key: 611802-251128 (words 2) carries "models are produced by merging wei
 window_id:   summary-window-of-10-messages-00029 (2025-11)
 variant:     yes
 matched:     instead of
-artifact:    train an ensemble
+artifact:    an ensemble
 entry:       ensemble of N models | train an ensemble instead of a single model; weight merge | models are produced by merging weights rather than training from scratch
 carrier:     Synth: Train ensemble
 carrier:     Synth: And dont train single model
@@ -14557,7 +14557,7 @@ message_key: 744053-260211 (weak 1)
 window_id:   summary-window-of-10-messages-00202 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    choose model randomly
+artifact:    model randomly
 entry:       random expert selection | choose model randomly instead of by router
 carrier:     Synth: instead of router 1. make a "planner" 2. planner looks at vector and predicts ERROR - planner predicts "error" over region (of vector or an image) 3. then says "Fix this error" - for image, the planner will mask region; or have function; wavelet/gaussian - and we multiply the "Error" by the mask from planner; for loss -- only gets credit for fixing area designted 4. then we choose model randomly - and model takes in vector X and it takes in the "error prediction" mask from planner - and model outputs a diff - f(x) = x + g(x) - f(x) = y - resnet; g is the "correction" 5. each of the "models" in MoE is resnet/denoiser 6. Objective function is F - F(f(x)) = F(x + g(x)) = F(y) - so g(x) nudges x ...
 context:
@@ -16245,7 +16245,7 @@ message_key: 772190-260226 (words 5)
 window_id:   summary-window-of-10-messages-00448 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    train on named N-skills and typed named M-task instances
+artifact:    on named N-skills and typed named M-task instances
 entry:       semi-supervised skill-task training | train on named N-skills and typed named M-task instances instead of raw text
 carrier:     Synth: that transformer can be reduced 2.5x in weights with no loss decrease, by lora at each layer - but they still use dense network - expert loras; that are all sparse, can reduce further BUT even more important is the DATA No the network optimization There are TWO modes to train LLM; they are training the WRONG MODE - they are training as TEXT COMPRESSOR - meaning weights are used for memorizing <-- we dont want We want: - GOAL, SKILL, TASK - semi-supervised - 1. N-skills, named - 2. M-task, typed named - 3. "Which skill {i} are required or COULD be used for task instance {j} Because power law comes from power law in DATA We need to "Defeat Power Law Scaling"
 context:
@@ -16861,7 +16861,7 @@ message_key: 786733-260306 (exact)
 window_id:   summary-window-of-10-messages-00533 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    run all requests in one batch
+artifact:    all requests in one batch
 entry:       synchronous batching | run all requests in one batch instead of continuous batching, to raise throughput
 carrier:     Synth: add task: kcg-ml-llm-research --- All reports; explanations; benchmarks for LLM optimization For LLM - synchronous batching - larger batch size (load weights once; execute all) (weight load to input is 20,000 to 1) - higher concurrency - turning off multi-head prediction - ex. for sparse MoE and not - splitting MoE by layer across N gpu and syncrious batching (instead of continuous batching) <-- what are best optimizations for "throughput" for highest token/second throughput (bulk) without regard to latency
 context:
@@ -17695,7 +17695,7 @@ message_key: 801860-260313 (exact)
 window_id:   summary-window-of-10-messages-00589 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    run the same network over and over
+artifact:    the same network over and over
 entry:       loop the transformer | run the same network over and over instead of adding depth
 carrier:     Synth: DO THIS 1. "Loop the transformer" 2. Add a "Wait Token" <-- wait token is No opt, does nothing <-- lets transformer run N times 3. Do 1. output token, - 1 wait token - 2 wait token - 4 wait token - 8 wait token <-- this lets it do the "mod" branching; by running SAME network; over and over again; so it means, it does not have to use additional depth --- TASK: - verify if -- output , repeat <--1. loop -- output, wait token, repeat <-- 2 loop - output , wait token, wait token, repeat <-- 3 loops, etc So if this reduces minimum network depth for groking on "hard" problem - division, x mod y --- Right now , we "Force the wait token" - but I think, its its "not atomic" like x mod y, with lots of  ...
 context:
@@ -18537,7 +18537,7 @@ message_key: 808602-260317 (words 5)
 window_id:   summary-window-of-10-messages-00641 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    get stuck bouncing between narrow walls of a ravine
+artifact:    stuck bouncing between narrow walls of a ravine
 entry:       adaptive learning rate optimizers (Adam) | get stuck bouncing between narrow walls of a ravine instead of in local minima
 carrier:     Vlad [russia][ml]: I interpret this somewhat differently. According to my spring 2025 report, the characteristic loss function landscape for this task is a very narrow ravine with steep walls. I've studied the behavior of adaptive learning rate optimizers like Adam on similar landscapes, including extremely simplified two-dimensional models, and found that they get stuck not in local minima—which don't actually exist for this task—but in places where the walls narrow, and the algorithm starts bouncing between the two walls, hitting them one after the other. It seems to me that what we're seeing in the angular metric—values well above 90 degrees, which are almost completely improbable for random noise in  ...
 context:
@@ -19802,7 +19802,7 @@ message_key: 848473-260408 (weak 1) carries "run on CPU or similar instead of th
 window_id:   summary-window-of-10-messages-00741 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    run on CPU or similar
+artifact:    on CPU or similar
 entry:       smaller test runs | run on CPU or similar instead of the full setup
 carrier:     Synth: and run smaller test
 carrier:     Synth: Full nanogpt might be excessive
@@ -21143,7 +21143,7 @@ message_key: 1133779-261012 (words 3)
 window_id:   summary-window-of-10-messages-00983 (2026-10)
 variant:     yes
 matched:     swap
-artifact:    train 16 models and
+artifact:    16 models and
 entry:       ensembling 16 models | train 16 models and swap them
 carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
 context:
@@ -21586,7 +21586,7 @@ message_key: 625702-251205 (words 3)
 window_id:   summary-window-of-100-messages-00003 (2025-11)
 variant:     yes
 matched:     instead of
-artifact:    give smooth loss
+artifact:    smooth loss
 entry:       diffusion text models | give smooth loss instead of discrete
 carrier:     Synth: and diffusion, text models also have smooth loss, instead of discrete
 context:
@@ -23580,7 +23580,7 @@ message_key: 801005-260313 (words 4) carries "run the same network repeatedly in
 window_id:   summary-window-of-100-messages-00058 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    run the same network repeatedly
+artifact:    the same network repeatedly
 entry:       loop the transformer | run the same network repeatedly instead of adding depth
 carrier:     Synth: DO THIS 1. "Loop the transformer" 2. Add a "Wait Token" <-- wait token is No opt, does nothing <-- lets transformer run N times 3. Do 1. output token, - 1 wait token - 2 wait token - 4 wait token - 8 wait token <-- this lets it do the "mod" branching; by running SAME network; over and over again; so it means, it does not have to use additional depth --- TASK: - verify if -- output , repeat <--1. loop -- output, wait token, repeat <-- 2 loop - output , wait token, wait token, repeat <-- 3 loops, etc So if this reduces minimum network depth for groking on "hard" problem - division, x mod y --- Right now , we "Force the wait token" - but I think, its its "not atomic" like x mod y, with lots of  ...
 carrier:     Vlad [russia][ml]: A test on 4 operations, and some brief conclusions: The minimum size for a network that can demonstrate grokking on a single operation is very small. From 20K to 100K. For some reason, modular subtraction is the hardest to learn. At this threshold, networks teeter between success and failure. For 4 operations with the same modulus, grokking starts even faster, if you count in epochs, but it requires a much larger network size—a minimum of 330K. And adding depth to the network seems to hinder more than it helps. In general, mixing several operations in the dataset is not a problem, contrary to expectations, but the network size required for it is.
@@ -23927,7 +23927,7 @@ message_key: 810494-260318 (words 3)
 window_id:   summary-window-of-100-messages-00065 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    use only the sign of the gradient
+artifact:    only the sign of the gradient
 entry:       directional descent / sign descent | use only the sign of the gradient instead of the gradient
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
@@ -24593,7 +24593,7 @@ message_key: 1120188-260930 (exact)
 window_id:   summary-window-of-100-messages-00093 (2026-09)
 variant:     yes
 matched:     instead of
-artifact:    train on the generation output
+artifact:    on the generation output
 entry:       train only on generation | train on the generation output instead of the embedding
 carrier:     Synth: and train only on generation
 context:
@@ -24891,7 +24891,7 @@ message_key: 1133779-261012 (words 4)
 window_id:   summary-window-of-100-messages-00098 (2026-10)
 variant:     yes
 matched:     swap
-artifact:    train 16 models
+artifact:    16 models
 entry:       model ensemble with weight merge | train 16 models, swap them, order weights at each layer, weight merge, group performance keeps going up
 carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
 context:
@@ -25041,7 +25041,7 @@ message_key: 593109-251115 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
 variant:     yes
 matched:     replace
-artifact:    take N layers
+artifact:    N layers
 entry:       sparsification block | Synth's idea to take an LLM, take N layers, replace them with a block, and train in place
 carrier:     Synth: I want to test, out a "sparsification block" to take LLM and then take N layers and replace with block and train in place
 context:
@@ -25128,7 +25128,7 @@ message_key: 731436-260204 (words 3)
 window_id:   summary-window-of-one-month-2026-02 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    train adapter matrices
+artifact:    adapter matrices
 entry:       low-rank adapter training | train adapter matrices instead of full matrix, limited by basis bottleneck
 carrier:     Vlad [russia][ml]: There's a hidden assumption in your experiments, but we first need to verify that it's even true. This idea was prompted by the results of the experiment with low-rank learning. More specifically, by the fact that low-rank learning hit the limit of loss improvement much earlier. I sent you the results. The rapidly decreasing eigenvalues ​​indicate that the matrix has selected directions along which most of the changes are concentrated. And these directions are few. When I trained the adapter, by transferring weights from the adapter to the larger direct matrix, I reset, or rather reduced by x0.9, only the weights of the second adapter matrix. So the first matrix continued learning, and i ...
 context:
@@ -26580,7 +26580,7 @@ message_key: 797048-260311 (words 2)
 window_id:   summary-window-of-10-messages-00557 (2026-03)
 variant:     yes
 matched:     replace
-artifact:    take gpt-2/nanogpt
+artifact:    gpt-2/nanogpt
 entry:       take gpt-2/nanogpt, replace backprop by BLAS, confirm accuracy, measure speed, optimize layer by layer | task added to kcg-ml-llm-research
 carrier:     Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fast ...
 context:
@@ -27032,7 +27032,7 @@ message_key: 808670-260317 (words 2)
 window_id:   summary-window-of-10-messages-00642 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    have taken 6 hours
+artifact:    taken 6 hours
 entry:       experiment run time on devbox | would have taken 6 hours instead of 14 minutes without manual oversight
 carrier:     Vlad [russia][ml]: Same with the experiment setup. I had to correct him once when he was creating the virtual environment on the devbox, suggest that different experiments could be run on different cards, and that several experiments could easily be run in parallel, considering they use very little memory. If it weren't for my manual oversight, the experiment would have taken 6 hours to run, not 14 minutes. Then I corrected one incorrect thesis in the report; he didn't know where the initial division into "successful" and "unsuccessful" came from and assumed that experiment was done with default parameters, which wasn't the case. One 15-minute experiment and two defect reports...
 context:
@@ -28822,7 +28822,7 @@ message_key: 808670-260317 (words 3)
 window_id:   summary-window-of-100-messages-00064 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    have taken 6 hours
+artifact:    taken 6 hours
 entry:       Claude's experiment setup on devbox | would have taken 6 hours instead of 14 minutes without manual oversight
 carrier:     Vlad [russia][ml]: Same with the experiment setup. I had to correct him once when he was creating the virtual environment on the devbox, suggest that different experiments could be run on different cards, and that several experiments could easily be run in parallel, considering they use very little memory. If it weren't for my manual oversight, the experiment would have taken 6 hours to run, not 14 minutes. Then I corrected one incorrect thesis in the report; he didn't know where the initial division into "successful" and "unsuccessful" came from and assumed that experiment was done with default parameters, which wasn't the case. One 15-minute experiment and two defect reports...
 context:
@@ -29193,7 +29193,7 @@ message_key: 1105368-260921 (words 2) carries "run Qwen and step by step replace
 window_id:   summary-window-of-100-messages-00092 (2026-09)
 variant:     yes
 matched:     replace
-artifact:    run Qwen and step by step
+artifact:    Qwen and step by step
 entry:       Vlad's big-model plan | run Qwen and step by step replace matrices with low-rank SVD plus heavily sparsified remainder
 carrier:     Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token-ceiling-distilling Code: N/A Model: N/A ЧТО сделали: Авторы провели масштабное теоретическое и эмпирическое исследование овертрейнинга dense-трансформеров с архитектурой decoder-only на с ...
 carrier:     Synth: Like replace thermal pads with space/satilite grade
@@ -30738,7 +30738,7 @@ message_key: 716729-260128 (id)
 window_id:   summary-window-of-10-messages-00148 (2026-01)
 variant:     yes
 matched:     instead of
-artifact:    use adversarial loss
+artifact:    adversarial loss
 entry:       use adversarial loss instead of L2 -> avoids the L2 problems
 cause:       use adversarial loss instead of L2
 effect:      avoids the L2 problems
@@ -56985,7 +56985,7 @@ message_key: 1133779-261012 (weak 1)
 window_id:   summary-window-of-10-messages-00983 (2026-10)
 variant:     yes
 matched:     swap
-artifact:    train 16 and
+artifact:    16 and
 entry:       if you ensemble 16 models, train 16 and swap them, order weights at each layer, and weight merge, the group's performance keeps going up while the individual has stopped
 carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
 context:
@@ -86047,7 +86047,7 @@ message_key: 594385-251116 (words 8)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
 variant:     yes
 matched:     replace
-artifact:    take one layer
+artifact:    one layer
 entry:       594385 | take one layer . one mat mult - replace with best sparse representation
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -96037,7 +96037,7 @@ message_key: 1130779-261010 (exact)
 window_id:   summary-window-of-10-messages-00974 (2026-10)
 variant:     yes
 matched:     instead of
-artifact:    Try evolutionary strategies
+artifact:    evolutionary strategies
 entry:       1130779-261010 | Try evolutionary strategies instead of PPO or gradient descent
 carrier:     Synth: Try evolutionary strategies instead of PPO or gradient descent
 context:

@@ -1,6 +1,9 @@
 package directions
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 // TestMatchedVariantPhraseOf checks the 2 cases the variant rule must separate.
 func TestMatchedVariantPhraseOf(t *testing.T) {
@@ -52,7 +55,7 @@ func TestContextTextOfWindow(t *testing.T) {
 			"text":        "message text",
 		})
 	}
-	contextText := contextTextOfWindow(messageRowList)
+	contextText := contextTextOfWindow(messageRowList, "")
 	if len(contextText) == 0 {
 		t.Fatal("contextTextOfWindow returned no text")
 	}
@@ -61,6 +64,29 @@ func TestContextTextOfWindow(t *testing.T) {
 		if !containsText(contextText, wantedLine) {
 			t.Fatalf("context text lacks %q", wantedLine)
 		}
+	}
+}
+
+// TestContextTextAroundCarrier checks that a carrier message in the middle of a
+// large window brings its 5 neighbours, not the head of the window.
+func TestContextTextAroundCarrier(t *testing.T) {
+	messageRowList := make([]map[string]string, 0, 40)
+	for index := 0; index < 40; index++ {
+		messageRowList = append(messageRowList, map[string]string{
+			"message_key": fmt.Sprintf("1000%02d-260714", index),
+			"from":        "Synth",
+			"text":        fmt.Sprintf("message %02d", index),
+		})
+	}
+	contextText := contextTextOfWindow(messageRowList, "100020-260714")
+	wantedLineList := []string{"... 15 messages before ...", "message 20", "... 14 messages after ..."}
+	for _, wantedLine := range wantedLineList {
+		if !containsText(contextText, wantedLine) {
+			t.Fatalf("context text lacks %q; it holds:\n%s", wantedLine, contextText)
+		}
+	}
+	if containsText(contextText, "message 00") {
+		t.Fatalf("context text holds the head of the window, wanted only the carrier neighbourhood:\n%s", contextText)
 	}
 }
 

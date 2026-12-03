@@ -93,3 +93,21 @@ needs each one with the conversation that produced it, so this file states the
     It drops no entry: a row whose window has no row in windows.csv is written
     with the reason, and the stage fails on it, because a silent drop is the
     defect this stage exists to prevent.
+
+## 6. The itemized report
+
+`reports/research-items.txt` holds 1 block per item of the 4 direction fields:
+`topics`, `open`, `experiments`, and `suggestions`. A block holds `WHAT`, the
+entries of the same window that share a word with the item (`REASONS`,
+`CAUSAL`, `EXPERIMENTS`, `SUGGESTIONS`, `OPEN`), `GROUNDED`, `WINDOW`,
+`MESSAGE`, `QUOTE`, `BEFORE`, and `AFTER`.
+
+- A companion entry is chosen by word overlap with the item and capped at 4,
+  so the block holds the reason of this item and not a reason of another item
+  of the same window.
+- A companion prints its own message key, read from the id its text appends or
+  from the message of the window that shares its words.
+- `GROUNDED` states the count of content words of 4 letters or more that the
+  carrier message shares with the item: `yes` for 2 or more, `weak` for 1,
+  `none` for 0. The stage prints the 3 counts and writes no block it cannot
+  quote.

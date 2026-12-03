@@ -40,6 +40,7 @@ func main() {
 		"aggregate":           subcommand.RunAggregate,
 		"ml-list":             subcommand.RunMlList,
 		"directions":          subcommand.RunDirections,
+		"research-items":      subcommand.RunResearchItems,
 		"check-reports":       subcommand.RunCheckReports,
 		"job":                 subcommand.RunJob,
 		"pipeline":            subcommand.RunPipeline,

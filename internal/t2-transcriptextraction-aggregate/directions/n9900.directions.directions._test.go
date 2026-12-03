@@ -128,3 +128,66 @@ func containsText(text string, wantedText string) bool {
 	}
 	return false
 }
+
+// TestBestMessageRowOf checks that the carrier is the message that shares the
+// most content words with the item, and that a window with no shared word
+// falls back to its first message with a count of 0.
+func TestBestMessageRowOf(t *testing.T) {
+	messageRowList := []map[string]string{
+		{"message_key": "1-260101", "text": "the weather is nice today"},
+		{"message_key": "2-260101", "text": "identity matrix init keeps the weights positive semi definite"},
+		{"message_key": "3-260101", "text": "identity matrix init on the ffn layer"},
+	}
+	itemWordSet := contentWordSetOf("try identity matrix init on the FFN layer")
+	messageRow, wordMatchCount := bestMessageRowOf(itemWordSet, messageRowList)
+	if messageRow["message_key"] != "3-260101" {
+		t.Fatalf("carrier = %s, wanted 3-260101", messageRow["message_key"])
+	}
+	// `ffn` is 3 letters, so the pattern drops it and 4 words remain.
+	if wordMatchCount != 4 {
+		t.Fatalf("shared word count = %d, wanted 4", wordMatchCount)
+	}
+	messageRow, wordMatchCount = bestMessageRowOf(contentWordSetOf("zzz qqq"), messageRowList)
+	if messageRow["message_key"] != "1-260101" || wordMatchCount != 0 {
+		t.Fatalf("no-share fallback gave %s with count %d", messageRow["message_key"],
+			wordMatchCount)
+	}
+}
+
+// TestBuildItemCompanionRecordList checks that a companion shares a word with
+// the item, that the list is capped, and that a companion carries its own key.
+func TestBuildItemCompanionRecordList(t *testing.T) {
+	windowMessageRowList := []map[string]string{
+		{"message_key": "836465-260403", "message_id": "836465", "text": "a fixed rank-30 subspace"},
+	}
+	companionRowListByField := map[string][]map[string]string{
+		"reasons": {
+			{"item": "gradient descent in a fixed rank-30 subspace cannot find the modes | 836465"},
+			{"item": "an unrelated sentence about the weather"},
+		},
+		"causal": {
+			{"item": "fixed rank subspace -> no generalization"},
+		},
+	}
+	companionRecordList := buildItemCompanionRecordList("experiments",
+		contentWordSetOf("embedding rank scale on modular arithmetic in a fixed subspace"),
+		companionRowListByField, windowMessageRowList)
+	if len(companionRecordList) == 0 {
+		t.Fatal("no companion shares a word with the item")
+	}
+	reasonFound := false
+	for _, companionRecord := range companionRecordList {
+		if companionRecord.FieldName == "reasons" &&
+			companionRecord.MessageKey == "836465-260403" {
+			reasonFound = true
+		}
+	}
+	if !reasonFound {
+		t.Fatalf("no reasons companion carries the key 836465-260403: %v", companionRecordList)
+	}
+	for _, companionRecord := range companionRecordList {
+		if containsText(companionRecord.EntryText, "weather") {
+			t.Fatal("a companion that shares no word with the item was kept")
+		}
+	}
+}

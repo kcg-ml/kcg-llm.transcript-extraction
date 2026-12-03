@@ -77,6 +77,7 @@ type ReportEntryRecord struct {
 	MessageKeyNote  string
 	MatchedPhrase   string
 	ArtifactText    string
+	IdentifierText  string
 	AskSentenceText string
 	CarrierText     string
 	CauseText       string
@@ -579,10 +580,11 @@ func buildPaperRecordList(inputTables ReportInputTables,
 		if entryText == "" {
 			entryText = strings.TrimSpace(paperRow["said"])
 		}
+		identifierText := "(the table holds no arXiv id and no DOI)"
 		if paperRow["arxiv_id"] != "" {
-			entryText = fmt.Sprintf("%s  arXiv:%s", entryText, paperRow["arxiv_id"])
+			identifierText = "arXiv:" + paperRow["arxiv_id"]
 		} else if paperRow["doi"] != "" {
-			entryText = fmt.Sprintf("%s  doi:%s", entryText, paperRow["doi"])
+			identifierText = "doi:" + paperRow["doi"]
 		}
 		windowRow, windowFound := windowRowByWindowId[paperRow["window_id"]]
 		contextText := "   (the window has no row in data/windows.csv)"
@@ -597,6 +599,7 @@ func buildPaperRecordList(inputTables ReportInputTables,
 			MessageKeyNote:  "table",
 			MatchedPhrase:   matchedPhrase,
 			AskSentenceText: strings.TrimSpace(paperRow["said"]),
+			IdentifierText:  identifierText,
 			CarrierText: carrierTextOf(paperRow["message_key"], messageRowListOfWindow(
 				inputTables.MessageRowList, messageIndexByKey, windowRow)),
 			ContextText: contextText,
@@ -658,6 +661,9 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 			}
 			if entryRecord.ArtifactText != "" {
 				fmt.Fprintf(textBuilder, "artifact:    %s\n", entryRecord.ArtifactText)
+			}
+			if entryRecord.IdentifierText != "" {
+				fmt.Fprintf(textBuilder, "identifier:  %s\n", entryRecord.IdentifierText)
 			}
 			if entryRecord.AskSentenceText != "" {
 				fmt.Fprintf(textBuilder, "asked by:    %s\n", entryRecord.AskSentenceText)

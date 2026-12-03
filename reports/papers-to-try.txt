@@ -15,6 +15,7 @@ messages of its window. A message key is <telegram message id>-<yymmdd>.
 message_key: 640182-251212 (table)
 window_id:   summary-window-of-10-messages-00069
 matched:     read
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear
 carrier:     Synth: "Your transformer is secretly linear"
@@ -34,6 +35,7 @@ context:
 message_key: 747479-260212 (table)
 window_id:   summary-window-of-10-messages-00224
 matched:     replicate
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth wants to replicate the "from zero" paper
 entry:       from zero
 carrier:     Synth: I want to replicate the from zero; paper
@@ -53,6 +55,7 @@ context:
 message_key: 748747-260212 (table)
 window_id:   summary-window-of-10-messages-00252
 matched:     reproduce
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 entry:       Lee's grokking article
 carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: -  ...
@@ -72,8 +75,9 @@ context:
 message_key: 751876-260214 (table)
 window_id:   summary-window-of-10-messages-00272
 matched:     replicate
+identifier:  arXiv:2012.13255
 asked by:    Synth says this paper may be very important to replicate, for nano gpt; it reports RoBERTa-Large reaching 90% of full fine-tuning performance with ~200 parameters for MRPC and ~800 parameters for QQP despite hundreds of millions of total parameters
-entry:       Synth says this paper may be very important to replicate, for nano gpt; it reports RoBERTa-Large reaching 90% of full fine-tuning performance with ~200 parameters for MRPC and ~800 parameters for QQP despite hundreds of millions of total parameters  arXiv:2012.13255
+entry:       Synth says this paper may be very important to replicate, for nano gpt; it reports RoBERTa-Large reaching 90% of full fine-tuning performance with ~200 parameters for MRPC and ~800 parameters for QQP despite hundreds of millions of total parameters
 carrier:     Synth: https://arxiv.org/abs/2012.13255#:~:text=Model%20MRPC%20QQP,and%20DID%20methods.
 context:
    751393-260213 Synth: screenshot astrill
@@ -91,6 +95,7 @@ context:
 message_key: 762169-260221 (table)
 window_id:   summary-window-of-10-messages-00398
 matched:     reproduce
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
 entry:       grokking example paper
 carrier:     Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. I haven't started porting modded-nanogpt to the devbox or switching to Docker yet. I also didn't ge ...
@@ -110,6 +115,7 @@ context:
 message_key: 773745-260226 (table)
 window_id:   summary-window-of-10-messages-00468
 matched:     read
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth asks whether Vlad read papers on it; Vlad says he cannot read all important papers even theoretically
 entry:       Beating the Power Law Scaling
 carrier:     Synth: did you read papers on "Beating the Power Law Scaling"
@@ -129,8 +135,9 @@ context:
 message_key: 776079-260227 (table)
 window_id:   summary-window-of-10-messages-00492
 matched:     read
+identifier:  arXiv:2205.13147
 asked by:    Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
-entry:       Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level  arXiv:2205.13147
+entry:       Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 carrier:     Synth: add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being. Matryoshka Representation Learning (MRL) - all concepts - all methods - replication --- Note: 1. at "Block" or module level 2. at "layer" level
 context:
    775984-260227 Synth: and then there is "multi-scale" meaning that truncations at any level, 256, 512, 1024, etc; dont change error that much; activations are same upto some error bound for "low frequency" truncation
@@ -148,8 +155,9 @@ context:
 message_key: 786985-260306 (table)
 window_id:   summary-window-of-10-messages-00535
 matched:     try
+identifier:  arXiv:2312.00276
 asked by:    Synth shares the link and says "we may want to try" it
-entry:       Synth shares the link and says "we may want to try" it  arXiv:2312.00276
+entry:       Synth shares the link and says "we may want to try" it
 carrier:     Synth: https://arxiv.org/abs/2312.00276
 context:
    786774-260306 Synth: I have guy going to nvidia head quarters
@@ -167,6 +175,7 @@ context:
 message_key: 788485-260307 (table)
 window_id:   summary-window-of-10-messages-00539
 matched:     read
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth asks whether the paper works or can do that; Vlad says he will have to read the article carefully
 entry:       skill transfer matrices
 carrier:     Synth: on skill transfer matrices
@@ -186,6 +195,7 @@ context:
 message_key: 789061-260307 (table)
 window_id:   summary-window-of-10-messages-00540
 matched:     look at
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth says to look at the skillsmix paper
 entry:       skillsmix paper
 carrier:     Synth: and look at - quanta theory - skillsmix paper, - etc
@@ -205,6 +215,7 @@ context:
 message_key: 789339-260307 (table)
 window_id:   summary-window-of-10-messages-00542
 matched:     replicate
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 entry:       rate encoding limit for sparse autoencoder of activations
 carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit  ...
@@ -224,8 +235,9 @@ context:
 message_key: 791673-260309 (table)
 window_id:   summary-window-of-10-messages-00550
 matched:     implement
+identifier:  arXiv:2306.12929
 asked by:    cited as an alternative to the no-op token/CLR token, to implement and compare
-entry:       cited as an alternative to the no-op token/CLR token, to implement and compare  arXiv:2306.12929
+entry:       cited as an alternative to the no-op token/CLR token, to implement and compare
 carrier:     Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
 context:
    791673-260309 Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
@@ -243,6 +255,7 @@ context:
 message_key: 799834-260312 (table)
 window_id:   summary-window-of-10-messages-00572
 matched:     replicate
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth asks to confirm/replicate it, referencing an earlier mention
 entry:       slow gradients paper
 carrier:     Synth: make task confirm/replicate the slow gradients paper
@@ -262,6 +275,7 @@ context:
 message_key: 803000-260313 (table)
 window_id:   summary-window-of-10-messages-00605
 matched:     implement
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    a book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
 entry:       The Art of Transformer Programming (Yaniv Leviathan, Google)
 carrier:     Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
@@ -281,6 +295,7 @@ context:
 message_key: 808505-260317 (table)
 window_id:   summary-window-of-10-messages-00640
 matched:     read
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    claims "Slingshot is essential for groking"; says slingshots could lead to generalization because they prevent full SC; cites Nanda et al. (2023) on SC causing slingshots; Synth calls it hard to read, complicated, muddy, needing grounding
 entry:       slingshot paper (title not given)
 carrier:     Synth: add task kcg-ml-llm research 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking Add tasks, growing research/sub-tasks --- > In light of the results in this paper, we believe that slingshots could lead to generalization because they prevent full SC. Nanda et al. (2023) pointed out that something like SC could be responsible for these slingshots. <-- bal bla bla bla bla --- > Add ...
@@ -300,8 +315,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:1810.10180
 asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given  arXiv:1810.10180
+entry:       listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -319,8 +335,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:2002.11887
 asked by:    listed as a task to read and as the reference for mass hyper parameter search methods
-entry:       listed as a task to read and as the reference for mass hyper parameter search methods  arXiv:2002.11887
+entry:       listed as a task to read and as the reference for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -338,8 +355,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:2009.11243
 asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given  arXiv:2009.11243
+entry:       listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -357,8 +375,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:2101.07367
 asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given  arXiv:2101.07367
+entry:       listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -376,8 +395,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:2111.05803
 asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given  arXiv:2111.05803
+entry:       listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -395,8 +415,9 @@ context:
 message_key: 809621-260318 (table)
 window_id:   summary-window-of-10-messages-00650
 matched:     read
+identifier:  arXiv:2203.11860
 asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given  arXiv:2203.11860
+entry:       listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -414,8 +435,9 @@ context:
 message_key: 817780-260324 (table)
 window_id:   summary-window-of-10-messages-00678
 matched:     replicate
+identifier:  arXiv:2001.04878
 asked by:    "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; the task is to replicate its gradient formula and graphs for layer width scaling
-entry:       "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; the task is to replicate its gradient formula and graphs for layer width scaling  arXiv:2001.04878
+entry:       "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; the task is to replicate its gradient formula and graphs for layer width scaling
 carrier:     Synth: On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width • Authors: Etai Littwin, Lior Wolf • arXiv: https://arxiv.org/abs/2001.04878 • PDF: https://arxiv.org/pdf/2001.04878 • DOI: https://doi.org/10.48550/arXiv.2001.04878 • OpenReview: https://openreview.net/forum?id=rJgzwVH2nE
 context:
    817717-260324 Synth: but certainly test and verify
@@ -433,8 +455,9 @@ context:
 message_key: 838502-260404 (table)
 window_id:   summary-window-of-10-messages-00723
 matched:     try
+identifier:  arXiv:2603.15953
 asked by:    hierarchical autoregressive transformer (HAT) architecture, offered as something to try
-entry:       hierarchical autoregressive transformer (HAT) architecture, offered as something to try  arXiv:2603.15953
+entry:       hierarchical autoregressive transformer (HAT) architecture, offered as something to try
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 context:
    838392-260404 Vlad [russia][ml]: There are no messages in the group because I've been continuing the experiments I started even before someone suddenly woke up in the group this week. I've finished two of them, and the reports have been pushed to the repository. You have one of the reports (the Claude one); I haven't finished the manual one with detailed explanations yet. The third one—autoresearch for sparse matrices—I'm sta ...
@@ -452,6 +475,7 @@ context:
 message_key: 855440-260411 (table)
 window_id:   summary-window-of-10-messages-00760
 matched:     paper to
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth names it as the paper to consult for evolutionary strategies for grok
 entry:       evolutionary strategies at scale paper
 carrier:     Synth: evolutionary strategies at scale paper
@@ -471,6 +495,7 @@ context:
 message_key: 958254-260613 (table)
 window_id:   summary-window-of-10-messages-00833
 matched:     replicate
+identifier:  (the table holds no arXiv id and no DOI)
 asked by:    Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes
 entry:       compression paper
 carrier:     Synth: replicafte the compression paper

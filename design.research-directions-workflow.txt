@@ -40,26 +40,30 @@ research-items`, and `transcriptextraction check-reports`.
                              DIRECTIONS               open         equal
     reports/research-tasks.txt
                              EXPERIMENTS              experiments  equal
-                             TASKS                    suggestions  part
+                             TASKS AND VARIANTS       suggestions  equal
     reports/llm-variants.txt
                              1 section per field      suggestions,
-                             that holds a variant     methods, ...
+                             of 14 fields             methods, ...
     reports/papers-to-try.txt
-                             PAPERS TO TRY            papers       part
+                             PAPERS                   papers       equal
     reports/causal-reasons.txt
                              CAUSAL                   causal       equal
                              REASONS                  reasons      equal
 
-    `equal` means the section holds every row of its field, so the 2 numbers of
-    the count table are the same. `part` means the section holds a part of its
-    field and the rest sits in another section of the same report or in another
-    report, so the count table states the 3 numbers of that split.
+    Every section holds every row of the field its line names, so the 2 numbers
+    of every count line are the same. A section that holds a part of a field
+    would make the 2 numbers differ, so the stage has no part form: a row that
+    is a variant stays in the section of its own field and is marked there, and
+    a paper the chat asks for no action on stays in the papers section with the
+    marker `mention only`.
 
 
 3. THE CARRIER RULE
 
-    An entry names the message that carries it. The stage finds that message
-    inside the entry's window, in this order, and writes the kind it used:
+    An entry names the message that carries it. The stage splits the entry at
+    ` | `, `; `, and `, `, because a list of 6 topics comes from 6 messages, and
+    finds the message of each part inside the entry's window, in this order,
+    and writes the kind it used:
 
     note        how the carrier was found
     ----------  --------------------------------------------------------
@@ -72,11 +76,21 @@ research-items`, and `transcriptextraction check-reports`.
     A content word is a run of 4 or more lowercase letters or digits, so `the`
     and `and` never make a match.
 
+    A part no message matches adds no carrier, because the first message of the
+    window would point a reader at the wrong exchange. Only an entry whose parts
+    all fail falls back to the first message of the window. An entry prints at
+    most 8 carriers.
+
+    `id` is tested once for the whole entry, before the parts, so an entry the
+    model answer keys still prints the message of every part.
+
 
 4. WHAT 1 ENTRY LOOKS LIKE
 
     -- TOPICS entry 000005 --
-    message_key: 1015842-260723 (words 3)
+    message_key: 1015842-260723 (weak 1)
+    message_key: 1015843-260723 (words 3) carries "LLM as text compressor"
+    message_key: 1015844-260723 (words 3) carries "Soviet Union collapse"
     window_id:   summary-window-of-10-messages-00860 (2026-07)
     entry:       AI research reliability, Claude, LLM as text compressor,
                  noopept, Soviet Union collapse, court case
@@ -98,11 +112,13 @@ research-items`, and `transcriptextraction check-reports`.
         cause:  cross correlation
         effect: slow down
 
-    A paper entry prints 5 more lines: `identifier` (the arXiv id or the DOI
-    of data/papers.csv, or the text that states the table holds none),
-    `asked by` (the chat sentence that asks for the paper), `note` (the model's
-    description of the entry), `entry` (the title), and `also named` (the count
-    of other windows that name the same paper).
+    A paper entry prints 6 more lines: `identifier` (the arXiv id or the DOI of
+    data/papers.csv, or the text that states the chat names none), `title` (the
+    title the entry text, the summary note, or the paper table states),
+    `asked by` (the chat sentence that asks for the paper), `ask_key` (the
+    message that sentence came from), `also named` (the count of other windows
+    that name the same paper), and `kind` (`try (matched: <phrase>)` or
+    `mention only`).
 
 
 5. THE VARIANT RULE
@@ -121,21 +137,27 @@ research-items`, and `transcriptextraction check-reports`.
         artifact: 8 heads
         entry:    use 8 heads instead of 12 in the second block
 
-    The stage scans 13 fields in this order: suggestions, methods, experiments,
-    causal, reasons, claims, code, results, open, topics, papers, models, talks.
-    It writes 1 section per field that holds a variant, and each section is a
-    part of its own field, so the count table states <section> + <rest> = <field>.
+    The stage scans 14 fields in this order: suggestions, methods, experiments,
+    causal, reasons, claims, code, results, open, topics, papers, models, talks,
+    quotes. It writes 1 section per field, and the section holds every row of
+    that field, so the count line of the section equals the field count.
 
-    The suggestions field splits into TASKS and VARIANTS OF THE SUGGESTIONS
-    FIELD. The stage fails when the 2 counts do not add up to the suggestions
-    count of data/summary_items.csv.
+    A row that names no change is 1 line, so a field of 3828 methods stays
+    readable:
+
+       1015842-260723 variant: no  the model writes the plan and then calls a tool
+
+    `research-tasks.txt` lists every suggestion and states in `kind` whether it
+    names a change, so a task that reads as a variant is still a task there.
 
 
 6. THE PAPER RULE
 
-    The stage reads the `papers` field and keeps an entry whose text holds 1 of
-    these phrases: read, try, reproduce, replicate, implement, check out, look
-    at, worth reading.
+    The stage lists every row of the `papers` field and marks the rows whose
+    text holds 1 of these phrases: read, try, reproduce, replicate, implement,
+    check out, look at, worth reading. A marked row is a paper to try, and an
+    unmarked row keeps `kind: mention only`, so the section still holds all 799
+    rows of the field.
 
     A phrase the chat negates asks for no action, so the stage drops it. The
     words that negate are: hard, difficult, painful, impossible, never, cannot,
@@ -143,26 +165,28 @@ research-items`, and `transcriptextraction check-reports`.
     worthless. `hard to read` is a complaint, not a paper to try.
 
     The identifier comes from data/papers.csv, matched on the arXiv id of the
-    entry text or on the normalized title. The stage keeps 1 block per paper and
-    states how many other windows name it, because a paper is 1 paper however
-    many windows name it.
+    entry text or on the normalized title. When the window names no id, the
+    stage searches the whole chat for a message that holds an arXiv id and
+    shares 2 content words with the paper, and states the message it used.
+
+    The stage lists 1 block per row of the field, because a section that
+    dropped the repeats would hold fewer rows than the field, and states in
+    `also named` how many other windows name the same paper.
 
 
 7. THE COUNT RULE
 
     Each report opens with a count table:
 
-       section                                         in file in source  form
-       TASKS (suggestions that name no change)            2329     2673  part (suggestions): 2329 + 344 = 2673
-       PAPERS TO TRY                                        30      799  part (papers): 30 + 769 = 799
-       TOPICS                                             1109     1109  equal (topics)
+       section                                         in file in source  field counted
+       TOPICS                                             1109     1109  topics (equal)
+       TASKS AND VARIANTS (every suggestion)              2673     2673  suggestions (equal)
+       PAPERS                                              799      799  papers (equal)
 
     `in source` is always the count data/summary_items.csv holds for the field
-    the line names. The stage returns an error, and writes no file, when a line
-    does not hold:
-
-        equal:  in file == in source
-        part:   in file + the count of the other part == in source
+    the line names. The stage returns an error, and writes no file, when the 2
+    numbers differ, so a reader never sees a section that holds a part of the
+    field its line names.
 
     `transcriptextraction check-reports` re-reads every count line of the 5
     reports, recomputes the field count, and prints

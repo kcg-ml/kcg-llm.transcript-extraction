@@ -11,8 +11,8 @@ searchable index, then into reports a reader acts on.
 | `ml-list.txt` | every paper, talk, repository, method, model, and concept the chat names, with a count and its message keys |
 | `reports/research-topics.txt` | the topics and the open directions, each with its message key and the messages of its window |
 | `reports/research-tasks.txt` | the planned experiments and the proposed tasks, with the same context |
-| `reports/llm-variants.txt` | every suggestion that names a change to an existing artifact, with the phrase it matched |
-| `reports/papers-to-try.txt` | the papers the chat asks a reader to read, try, or reproduce |
+| `reports/llm-variants.txt` | every row of 14 fields, marked with whether it names a change to an existing artifact, and the phrase it matched |
+| `reports/papers-to-try.txt` | every paper the chat names, marked with whether the chat asks a reader to read, try, or reproduce it |
 | `reports/causal-reasons.txt` | the `<cause> -> <effect>` pairs and the reasons a speaker gives |
 | `reports/research-items.txt` | 1 self-contained block per research item: what it is, its reason, its causal pair, what should be tested, the verbatim message that carries it, and the 2 messages around it |
 
@@ -27,11 +27,16 @@ word, and `window` for the first message of the window when no message shares a
 word. A window of more than 20 messages prints the 5 messages before the
 carrier and the 5 after it; a window of 10 messages prints all of them.
 
+The stage splits an entry at ` | `, `; `, and `, ` and resolves each part, so a
+list of 6 topics prints the 6 messages that carry them. A part no message
+matches adds no carrier; only an entry whose parts all fail falls back to
+`window`.
+
 Each count table states the count the file holds beside the count
-`data/summary_items.csv` holds for the same field, in 2 forms: `equal` when the
-section holds the whole field, and `part` when the section holds a part of it
-and the other part sits in another section. The stage returns an error and
-writes no file when either form does not hold.
+`data/summary_items.csv` holds for the same field, and the 2 numbers are equal
+because every section holds every row of the field its line names. The stage
+returns an error and writes no file when a line holds a part of a field: a
+variant stays in the section of its own field and is marked there.
 `transcriptextraction check-reports` recomputes every count line and prints
 `0 count mismatches over N count lines`, then prints
 `0 unknown message keys over 6 reports (N keys checked)`.

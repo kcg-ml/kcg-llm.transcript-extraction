@@ -24,49 +24,71 @@ func TestMatchedVariantPhraseOf(t *testing.T) {
 	}
 }
 
-// TestCarrierMessageRowOfEntry checks that an entry finds the message that
-// carries it, and that an entry no message shares a word with falls back to the
+// TestMessageKeyOfEntryText checks that an entry finds the message that
+// carries it, that a part no message shares a word with adds no carrier, and
+// that an entry whose parts all fail falls back to the first message of the
 // window with its note.
 func TestMessageKeyOfEntryText(t *testing.T) {
 	messageRowList := []map[string]string{
 		{"message_key": "1000015-260714", "text": "--"},
 		{"message_key": "1000016-260714", "text": "Try identity matrix init"},
 	}
-	windowRow := map[string]string{"first_message_key": "1000015-260714"}
-	carrierMessageRow, gotNote := carrierMessageRowOfEntry(
-		"try identity matrix init and see if it works", messageRowList)
-	gotKey := carrierMessageRow["message_key"]
-	if gotKey != "1000016-260714" || gotNote != "exact" {
-		t.Fatalf("exact match gave %q (%s), wanted 1000016-260714 (exact)", gotKey, gotNote)
+	carrierRecordList := carrierRecordListOfEntry(
+		"try identity matrix init and see if it works", messageRowList, nil)
+	if len(carrierRecordList) != 1 ||
+		carrierRecordList[0].MessageKey != "1000016-260714" ||
+		carrierRecordList[0].Note != "exact" {
+		t.Fatalf("exact match gave %v, wanted 1000016-260714 (exact)", carrierRecordList)
 	}
-	carrierMessageRow, gotNote = carrierMessageRowOfEntry(
-		"zzz qqq", messageRowList)
-	gotKey = carrierMessageRow["message_key"]
-	if gotKey != "1000015-260714" || gotNote != "window" {
-		t.Fatalf("fallback gave %q (%s), wanted 1000015-260714 (window)", gotKey, gotNote)
+	carrierRecordList = carrierRecordListOfEntry("zzz qqq", messageRowList, nil)
+	if len(carrierRecordList) != 1 ||
+		carrierRecordList[0].MessageKey != "1000015-260714" ||
+		carrierRecordList[0].Note != "window" {
+		t.Fatalf("fallback gave %v, wanted 1000015-260714 (window)", carrierRecordList)
 	}
-	_ = windowRow
 }
 
-// TestContextTextOfWindow checks the head, the count line, and the tail of a
-// window larger than the 2 caps.
+// TestCarrierRecordListOfEntry checks that a multi-part entry prints 1 carrier
+// per part, so a list of 3 topics prints the 3 messages that carry them.
+func TestCarrierRecordListOfEntry(t *testing.T) {
+	messageRowList := []map[string]string{
+		{"message_key": "1-260714", "text": "the weather is nice today"},
+		{"message_key": "2-260714", "text": "weight pruning and dropout on the ffn"},
+		{"message_key": "3-260714", "text": "digit addition transformer with 4 layers"},
+	}
+	carrierRecordList := carrierRecordListOfEntry(
+		"weight pruning and dropout, digit addition transformer, the weather", messageRowList, nil)
+	if len(carrierRecordList) != 3 {
+		t.Fatalf("a 3-part entry gave %d carriers: %v", len(carrierRecordList),
+			carrierRecordList)
+	}
+	wantedKeyList := []string{"2-260714", "3-260714", "1-260714"}
+	for carrierIndex, carrierRecord := range carrierRecordList {
+		if carrierRecord.MessageKey != wantedKeyList[carrierIndex] {
+			t.Fatalf("carrier %d = %s, wanted %s", carrierIndex, carrierRecord.MessageKey,
+				wantedKeyList[carrierIndex])
+		}
+	}
+}
+
+// TestContextTextOfWindow checks the span around the carrier and the count line
+// that stands for the messages the report leaves out.
 func TestContextTextOfWindow(t *testing.T) {
 	messageRowList := make([]map[string]string, 0, 30)
 	for index := 0; index < 30; index++ {
 		messageRowList = append(messageRowList, map[string]string{
-			"message_key": "10000" + string(rune('0'+index%10)) + "-260714",
+			"message_key": fmt.Sprintf("1000%02d-260714", index),
 			"from":        "Synth",
-			"text":        "message text",
+			"text":        fmt.Sprintf("message %02d", index),
 		})
 	}
-	contextText := contextTextOfWindow(messageRowList, "")
-	if len(contextText) == 0 {
-		t.Fatal("contextTextOfWindow returned no text")
-	}
-	wantedLineList := []string{"Synth: message text", "... 10 messages between ..."}
+	contextText := contextTextOfWindow(messageRowList, []CarrierRecord{
+		{MessageKey: "100000-260714"}})
+	wantedLineList := []string{"Synth: message 00", "Synth: message 05",
+		"... 24 messages ..."}
 	for _, wantedLine := range wantedLineList {
 		if !containsText(contextText, wantedLine) {
-			t.Fatalf("context text lacks %q", wantedLine)
+			t.Fatalf("context text lacks %q; it holds:\n%s", wantedLine, contextText)
 		}
 	}
 }
@@ -82,8 +104,9 @@ func TestContextTextAroundCarrier(t *testing.T) {
 			"text":        fmt.Sprintf("message %02d", index),
 		})
 	}
-	contextText := contextTextOfWindow(messageRowList, "100020-260714")
-	wantedLineList := []string{"... 15 messages before ...", "message 20", "... 14 messages after ..."}
+	contextText := contextTextOfWindow(messageRowList, []CarrierRecord{
+		{MessageKey: "100020-260714"}})
+	wantedLineList := []string{"... 15 messages ...", "message 20", "... 14 messages ..."}
 	for _, wantedLine := range wantedLineList {
 		if !containsText(contextText, wantedLine) {
 			t.Fatalf("context text lacks %q; it holds:\n%s", wantedLine, contextText)

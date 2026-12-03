@@ -1,24 +1,55 @@
-papers-to-try.txt -- papers the chat asks a reader to read, try, or reproduce
-source: data/summary_items.csv, data/windows.csv, data/messages.csv
+papers-to-try.txt -- the papers the chat tells a reader to read, try, or reproduce
+source: data/summary_items.csv, data/windows.csv, data/messages.csv, data/papers.csv
 written by: transcriptextraction directions
 
-An entry shows the message key, the window id, the entry text, and the
-messages of its window. A message key is <telegram message id>-<yymmdd>.
+A block holds the entry, the message that carries it, and the messages of
+its window around that message. Every text is copied from a table.
+The carrier note states how the carrier was found: `id` is the message id
+the entry appends, `exact` is a message the entry quotes, `words N` is the
+message that shares N content words, `weak 1` is 1 word, and `window` is
+the first message of the window when no message shares a word.
 
 == COUNTS ==
-   section                                     in file  in source
-   PAPERS TO TRY                                    25        350  (papers.csv, this section holds a part of it)
+   section                                         in file in source  form
+   PAPERS TO TRY                                        30      799  part (papers): 30 + 769 = 799
 
-== PAPERS TO TRY (25) ==
+== PAPERS TO TRY (30 of 799) ==
 
 -- PAPERS TO TRY entry 000001 --
-message_key: 640182-251212 (table)
-window_id:   summary-window-of-10-messages-00069
+message_key: 1104989-260921 (exact)
+window_id:   summary-window-of-one-month-2026-09 (2026-09)
+matched:     try
+identifier:  arXiv:2609.12303
+also named:  1 other window(s) name this paper
+asked by:    Remember I said to try lol byte model
+note:        forwarded from gonzo-обзоры ML статей; Synth says to try the byte model for the grok test
+entry:       Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models (2609.12303)
+carrier:     Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token-ceiling-distilling Code: N/A Model: N/A ЧТО сделали: Авторы провели масштабное теоретическое и эмпирическое исследование овертрейнинга dense-трансформеров с архитектурой decoder-only на с ...
+context:
+   ... 178 messages before ...
+   1104968-260921 Synth: Ahaha ya
+   1104969-260921 Synth: But was excuse to rob him. He wasnt commited against war. Or even did anything.
+   1104970-260921 Synth: Yes. His Russian assets But most of his assets were in Santa Barbara. Managed by by this guy in Panama. He didnt live in Russia for 20 years.
+   1104971-260921 Synth: No, one uses the GPUs. Its impossible for me to get employees to use them.
+   1104972-260921 Synth: There is thing called ASE AST english And you translate so there is single lexical meaning per word. Into a controlled vocabualry. And have per document glossaey. Transagent, ultra long literary work is good start.
+   1104989-260921 Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token- ...
+   1104990-260921 Synth: Remember I said to try lol byte model
+   1104991-260921 Synth: For grok test
+   1105020-260921 Synth: 
+   1105021-260921 Synth: We have 8x servers setup for llm end point and they only... one guy used it
+   1105022-260921 Synth: And only 300 million tokens... in week...
+   ... 131 messages after ...
+
+-- PAPERS TO TRY entry 000002 --
+message_key: 640184-251212 (words 8)
+window_id:   summary-window-of-10-messages-00069 (2025-12)
 matched:     read
-identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth calls it the most important paper in the field that year and says only 40 people read it
+identifier:  arXiv:2405.12250
+also named:  2 other window(s) name this paper
+asked by:    it was the most important paper in field that year and 40 people read it, lol
+note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear
-carrier:     Synth: "Your transformer is secretly linear"
+carrier:     Synth: it was the most important paper in field that year and 40 people read it, lol
 context:
    640166-251212 Synth: Ya. This is semi-convex subset. Its not convex but is flat/stable.
    640167-251212 Synth: Ignore popularity. The sparse training works Is for hardware chips. ASICs For cameras, security systems, low power AI and VR. Get result. Make chips. Stock market. Sell company. Screw popularity contest. The people who know math will never be listened to and will never ve popular on twitter. Lol
@@ -31,12 +62,38 @@ context:
    640183-251212 Synth: did even 40 people read it?
    640184-251212 Synth: it was the most important paper in field that year and 40 people read it, lol
 
--- PAPERS TO TRY entry 000002 --
-message_key: 747479-260212 (table)
-window_id:   summary-window-of-10-messages-00224
+-- PAPERS TO TRY entry 000003 --
+message_key: 743969-260211 (exact)
+window_id:   summary-window-of-100-messages-00020 (2026-02)
+matched:     implement
+identifier:  (the table holds no arXiv id and no DOI)
+asked by:    All that remains is to learn how to implement it effectively on modern hardware
+note:        https://habr.com/ru/articles/249031/ — Synth notes Vlad has been doing this since 2015; Vlad says he is still convinced it was the right idea and it allows unusual results, all that remains is to implement it effectively on modern hardware
+entry:       Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015)
+carrier:     Synth: Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015): https://habr.com/ru/articles/249031/
+context:
+   ... 2 messages before ...
+   743937-260211 Synth: will apply for $30 USD/hour
+   743957-260211 Synth: —-
+   743958-260211 Synth: how to use GPU cluster? tailscale? singularity or k8 or docker? what is easiest
+   743959-260211 Synth: for jobs/orchestration
+   743968-260211 Synth: —-
+   743969-260211 Synth: Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015): https://habr.com/ru/articles/249031/
+   743971-260211 Synth: <— 2015, you have been doing forever, lol
+   743981-260211 Vlad [russia][ml]: I've only had real-world experience with the wireguard-ssh-screen+docker setup. I've only heard about the rest, but never had to use them, probably because I've never had a cluster at hand. :)) I think it's best to quickly master the toolset you're accustomed to. Now, with chat.AI, you can quickly start using any tool.
+   743984-260211 Vlad [russia][ml]: And I'm still convinced it was the right idea then and remains so today. Because it allows for some unusual results. All that remains is to learn how to implement it effectively on modern hardware. :)
+   744004-260211 Synth: i did minichat
+   744005-260211 Synth: doesnt work with mlx on osx
+   ... 87 messages after ...
+
+-- PAPERS TO TRY entry 000004 --
+message_key: 747479-260212 (words 4)
+window_id:   summary-window-of-10-messages-00224 (2026-02)
 matched:     replicate
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth wants to replicate the "from zero" paper
+also named:  2 other window(s) name this paper
+asked by:    I want to replicate the from zero; paper
+note:        Synth wants to replicate the "from zero" paper
 entry:       from zero
 carrier:     Synth: I want to replicate the from zero; paper
 context:
@@ -51,14 +108,16 @@ context:
    747487-260212 Synth: ---
    747488-260212 Synth: some of the people
 
--- PAPERS TO TRY entry 000003 --
-message_key: 748747-260212 (table)
-window_id:   summary-window-of-10-messages-00252
+-- PAPERS TO TRY entry 000005 --
+message_key: 748747-260212 (words 13)
+window_id:   summary-window-of-10-messages-00252 (2026-02)
 matched:     reproduce
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
+also named:  1 other window(s) name this paper
+asked by:    - Reproduce Lee's experimental conditions
+note:        an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 entry:       Lee's grokking article
-carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: -  ...
+carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: - 1st layer only: Train with first layer trainable, rest frozen - 1st and 2nd layers: Train both, compare importance - Power law spectrum: alpha=3 random eigenvalues - Full network: Train complete netwo ...
 context:
    748713-260212 Synth: we should try stacked autoencoder
    748716-260212 Vlad [russia][ml]: Well, yes, something like that, but when the layers are more linear, you can always find a fault, say that you didn't take into account the nuances, and so on. However, when you have 60 non-zero weights out of 16K, it's impossible to argue that there's any work involved. :)))
@@ -71,17 +130,18 @@ context:
    748753-260212 Synth: --
    748754-260212 Synth: for sensitive research, we will use local llm
 
--- PAPERS TO TRY entry 000004 --
-message_key: 751876-260214 (table)
-window_id:   summary-window-of-10-messages-00272
+-- PAPERS TO TRY entry 000006 --
+message_key: 751881-260214 (words 16)
+window_id:   summary-window-of-100-messages-00027 (2026-02)
 matched:     replicate
 identifier:  arXiv:2012.13255
-asked by:    Synth says this paper may be very important to replicate, for nano gpt; it reports RoBERTa-Large reaching 90% of full fine-tuning performance with ~200 parameters for MRPC and ~800 parameters for QQP despite hundreds of millions of total parameters
-entry:       Synth says this paper may be very important to replicate, for nano gpt; it reports RoBERTa-Large reaching 90% of full fine-tuning performance with ~200 parameters for MRPC and ~800 parameters for QQP despite hundreds of millions of total parameters
-carrier:     Synth: https://arxiv.org/abs/2012.13255#:~:text=Model%20MRPC%20QQP,and%20DID%20methods.
+also named:  1 other window(s) name this paper
+asked by:    this paper may be very important to replicate, for nano gpt
+note:        Synth says this paper may be very important to replicate for nano gpt; quote: RoBERTa-Large can reach 90% of full fine-tuning performance using only ~200 parameters for MRPC and ~800 parameters for QQP—despite having hundreds of millions of total parameters
+entry:       (the table holds no title)
+carrier:     Synth: >RoBERTa-Large can reach 90% of full fine-tuning performance using only ~200 parameters for MRPC and ~800 parameters for QQP—despite having hundreds of millions of total parameters 2
 context:
-   751393-260213 Synth: screenshot astrill
-   751395-260213 Synth: in top right; make sure "StealthVPN" is selected, for russia
+   ... 22 messages before ...
    751396-260213 Synth: 
    751398-260213 Synth: there are 3 options; select stealth vpn, not default
    751399-260213 Synth: and try
@@ -90,15 +150,44 @@ context:
    751881-260214 Synth: >RoBERTa-Large can reach 90% of full fine-tuning performance using only ~200 parameters for MRPC and ~800 parameters for QQP—despite having hundreds of millions of total parameters 2
    751883-260214 Synth: 
    751905-260214 Synth: 
+   751925-260214 Synth: --
+   751926-260214 Synth: did you know that the americand and israelis are responsible for the russian vpn ban lol before russia turned on this equipment, to block ips at border and isp, it only works for foreign traffic. they cant block operators on Russian isp, with russian servers so they paid security firm to download all vpns with servers and infrastructure in russia. and then ban them from the google app store and go ...
+   751931-260214 Synth: they said they spent over 800 million on the blocking equipment, but made the isps pay for it all of the chips for those routers, they are special, they have CALEA backdoor. they used Israeli Silicom Ltd byapss switches i wonder if they ever open the box up and look who made the microchip
+   ... 67 messages after ...
 
--- PAPERS TO TRY entry 000005 --
-message_key: 762169-260221 (table)
-window_id:   summary-window-of-10-messages-00398
+-- PAPERS TO TRY entry 000007 --
+message_key: 757551-260217 (words 16)
+window_id:   summary-window-of-100-messages-00034 (2026-02)
+matched:     try
+identifier:  (the table holds no arXiv id and no DOI)
+asked by:    For instance, I understand why I want to check the Chinese paper: to see if transferring embeddings actually helps in situations where other methods fail to approach grokking, so I can then try it on baselines where grokking doesn't occur naturally
+note:        Vlad wants to check whether transferring embeddings helps where other methods fail to approach grokking, so he can try it on baselines where grokking does not occur naturally
+entry:       Chinese paper
+carrier:     Vlad [russia][ml]: To be honest, I don't see how this will get us any closer to an answer. For instance, I understand why I want to check the Chinese paper: to see if transferring embeddings actually helps in situations where other methods fail to approach grokking, so I can then try it on baselines where grokking doesn't occur naturally. I also understand why, for example, one would intercept and visualize the activations of a single class in a layer: to determine if the activations of all layers except the first one converge during grokking and how important weight decay is in this process. But I don't know how an experiment where we see whether grokking happens or not with 8-bit training could be useful for ...
+context:
+   ... 3 messages before ...
+   757543-260217 Synth: ---
+   757544-260217 Synth: less than 16 or 24 months; we will have MX350 or some 8x GPU server; each GPU is 200 tokens/second on very large model. 3 million tokens/hour per gpu ~20 million tokens/hour per server We need to keep the computers busy
+   757545-260217 Synth: ---
+   757546-260217 Synth: we need enough experiments to train "one armed bandit" model
+   757548-260217 Synth: for "Is setting X better than Y" on Z, etc
+   757551-260217 Vlad [russia][ml]: To be honest, I don't see how this will get us any closer to an answer. For instance, I understand why I want to check the Chinese paper: to see if transferring embeddings actually helps in situations where other methods fail to approach grokking, so I can then try it on baselines where grokking doesn't occur naturally. I also understand why, for example, one would intercept and visualize the acti ...
+   757552-260217 Synth: > I don't see how this will get us any closer to an answer. We are going to automate, automate, automate So we test the automation on something simple.
+   757554-260217 Synth: Sakana AI; was about to achieve, replication and confirmation of research paper about 40 to 60% of time; using LLM reading paper, writing code, testing it
+   757556-260217 Vlad [russia][ml]: Hyperparameters can be automated. Geometric intuition in a highly multidimensional space - I'm not so sure. But of course, I'd be happy to give it a try, because what if neural networks can do something I don't know about.
+   757560-260217 Synth: The major labs, built highly automated , pipelines; for testing
+   757561-260217 Synth: when we do MoE; we have router stability problem; we cant fix by hand; let it try 600 different things; rank them
+   ... 86 messages after ...
+
+-- PAPERS TO TRY entry 000008 --
+message_key: 762169-260221 (words 12)
+window_id:   summary-window-of-10-messages-00398 (2026-02)
 matched:     reproduce
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
+asked by:    I also ran the first simple experiment to reproduce a well-known paper
+note:        Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
 entry:       grokking example paper
-carrier:     Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. I haven't started porting modded-nanogpt to the devbox or switching to Docker yet. I also didn't ge ...
+carrier:     Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. I haven't started porting modded-nanogpt to the devbox or switching to Docker yet. I also didn't get a chance to start reproducing the paper on embedding transfer. On top of that, I got the hang of working with Claude Code, managing up to two agents simultaneously, which I had never used before.
 context:
    762169-260221 Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. ...
    762170-260221 Synth: did "make task" work well?
@@ -111,12 +200,14 @@ context:
    762185-260221 Vlad [russia][ml]: So far, I haven't reported any bugs because I haven't figured out which specific errors I should be reporting yet. For every one of its plans, I find 2-4 necessary corrections. If I were to count all of them as bugs and report them, I'd drown in reports, and some of the errors are a result of me giving Claude the wrong commands. For example, my long and complex sentences. At this early stage, it's ...
    762186-260221 Synth: 64 gb of ram. 4 tb storagen 2.5 gb I bought 6. I will setup nixox Auto install And then do one per project team
 
--- PAPERS TO TRY entry 000006 --
-message_key: 773745-260226 (table)
-window_id:   summary-window-of-10-messages-00468
+-- PAPERS TO TRY entry 000009 --
+message_key: 773745-260226 (words 5)
+window_id:   summary-window-of-10-messages-00468 (2026-02)
 matched:     read
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth asks whether Vlad read papers on it; Vlad says he cannot read all important papers even theoretically
+also named:  1 other window(s) name this paper
+asked by:    did you read papers on "Beating the Power Law Scaling"
+note:        Synth asks whether Vlad read papers on it; Vlad says he cannot read all important papers
 entry:       Beating the Power Law Scaling
 carrier:     Synth: did you read papers on "Beating the Power Law Scaling"
 context:
@@ -131,13 +222,14 @@ context:
    773753-260226 Vlad [russia][ml]: Unfortunately, I don't have the opportunity, even theoretically, to read all the important papers, and before I started working with you, I didn't even have the theoretical possibility of running experiments on truly large networks. But I hope that the laws governing generalization, which I don't quite understand yet, work roughly the same on 124M, 30M, and 30B networks.
    773755-260226 Synth: if the LLM doesnt work for 2000 neurons; it wont worth for 2 billions
 
--- PAPERS TO TRY entry 000007 --
-message_key: 776079-260227 (table)
-window_id:   summary-window-of-10-messages-00492
+-- PAPERS TO TRY entry 000010 --
+message_key: 776079-260227 (words 13)
+window_id:   summary-window-of-10-messages-00492 (2026-02)
 matched:     read
 identifier:  arXiv:2205.13147
-asked by:    Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
-entry:       Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
+asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being. Matryoshka Representation Learning (MRL) - all concepts - all methods - replication --- Note: 1. at "Block" or module level 2. at "layer" level (the chat states no ask sentence; the summary note says: Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level)
+note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
+entry:       arxiv:2205.13147
 carrier:     Synth: add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being. Matryoshka Representation Learning (MRL) - all concepts - all methods - replication --- Note: 1. at "Block" or module level 2. at "layer" level
 context:
    775984-260227 Synth: and then there is "multi-scale" meaning that truncations at any level, 256, 512, 1024, etc; dont change error that much; activations are same upto some error bound for "low frequency" truncation
@@ -151,34 +243,40 @@ context:
    776082-260227 Synth: so this is optimal for matrix, and input/output BUT not optimal for TASK loss
    776281-260228 Synth: https://github.com/qlabs-eng/slowrun
 
--- PAPERS TO TRY entry 000008 --
-message_key: 786985-260306 (table)
-window_id:   summary-window-of-10-messages-00535
+-- PAPERS TO TRY entry 000011 --
+message_key: 783458-260304 (words 2)
+window_id:   summary-window-of-one-month-2026-03 (2026-03)
 matched:     try
 identifier:  arXiv:2312.00276
-asked by:    Synth shares the link and says "we may want to try" it
-entry:       Synth shares the link and says "we may want to try" it
-carrier:     Synth: https://arxiv.org/abs/2312.00276
+also named:  1 other window(s) name this paper
+asked by:    then after implement, even review
+note:        linked by Synth to try after checking whether tasks 1,2,3 interfere
+entry:       (the table holds no title)
+carrier:     Vlad [russia][ml]: Some time ago, Yandex stopped training its own models and switched to fine-tuning Qwen. It's very strange, because from what I could tell, Qwen was the best of the freely available networks for serious tasks. Right now I'm making a new CLAUDE.md by compiling several existing ones into it and making it much shorter, because after a detailed review I found a lot of irrelevant junk in there. I'm pushing this in a separate branch and will suggest it in the group chat soon. The second agent is adding the angular measure we talked about to the grokking baseline. The third agent is supposed to adapt modded-nanoGPT for the 3090, but I don't have enough attention for it. :( I also tweaked the contain ...
 context:
-   786774-260306 Synth: I have guy going to nvidia head quarters
-   786775-260306 Synth: to get us two DGX Rubin dev kits; hmm maybe will get lucky
-   786810-260306 Synth: https://kagi.com/assistant/a49e659a-79fd-4268-81dd-ba095833431a
-   786985-260306 Synth: https://arxiv.org/abs/2312.00276
-   787009-260306 Synth: https://arxiv.org/pdf/2112.15545
-   787010-260306 Synth: we may want to try
-   787011-260306 Synth: first see if task 1,2,3 interfere and then see if this fixes it
-   787012-260306 Synth: 
-   787013-260306 Synth: use lstm, or mingru; to generates weights; 1 or 2 or 3 models; etc; and so can compress weights; etc or here just compressed with fourier transform
-   787262-260306 Synth: ---
+   ... 179 messages before ...
+   782480-260304 Synth: i feel like someone has died
+   783450-260304 Synth: --
+   783451-260304 Synth: send me more updates
+   783452-260304 Synth: how does pipeline look
+   783453-260304 Synth: what do you need
+   783458-260304 Vlad [russia][ml]: Some time ago, Yandex stopped training its own models and switched to fine-tuning Qwen. It's very strange, because from what I could tell, Qwen was the best of the freely available networks for serious tasks. Right now I'm making a new CLAUDE.md by compiling several existing ones into it and making it much shorter, because after a detailed review I found a lot of irrelevant junk in there. I'm push ...
+   783465-260304 Synth: serving command for qwen3.5 35B a3b q4_k_xl ./build/bin/llama-server \ --model /root/.cache/modelscope/hub/models/unsloth/Qwen3.5-35B-A3B-GGUF/Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf \ --host 0.0.0.0 \ --port 11434 \ --api-key "7a47b9cea98162ed9685eeb4b546f8d31d474911ca31af71aa0f145f43a72007" \ --n-gpu-layers 999 \ --tensor-split 1,1,1 \ --ctx-size 262144 \ --cache-type-k q8_0 \ --cache-type-v q8_0 \ --fl ...
+   783499-260304 Synth: the CEO of company, fired qwen team to put in his friend (Some guy who worked at google) qwen was top chinese AI team, definately
+   783500-260304 Synth: >I also tweaked the containers a bit, and now I've completely switched to working in containers without constant confirmations for every single action. Yes
+   783501-260304 Synth: >If only the agents didn't deviate from the workflow, it would be absolutely perfect. Do "language review", make a "grounding skill" - to "Do only what you are told", and "do it how you are told" - "reject all ambiguity" - "all verbs must have an actor and a defined subject" - "no implicit subjects" etc - ENGLISH PRIME <-- but stricter - no undefined referants And RUN THE SKILL - and - do scoping/ ...
+   783502-260304 Synth: VERY VERY VERY IMPORTANT
+   ... 1954 messages after ...
 
--- PAPERS TO TRY entry 000009 --
-message_key: 788485-260307 (table)
-window_id:   summary-window-of-10-messages-00539
+-- PAPERS TO TRY entry 000012 --
+message_key: 788523-260307 (words 6)
+window_id:   summary-window-of-10-messages-00539 (2026-03)
 matched:     read
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth asks whether the paper works or can do that; Vlad says he will have to read the article carefully
-entry:       skill transfer matrices
-carrier:     Synth: on skill transfer matrices
+asked by:    I'll have to read the article carefully
+note:        Synth asks whether it works or can do that; Vlad says he will have to read the article carefully
+entry:       skill transfer matrices paper
+carrier:     Vlad [russia][ml]: As I understand it, the point of the benchmark is to see if agents can reproduce the results of the best speedrunners if they know what to do. The idea is definitely interesting and productive, and it's an obvious one (I've thought about it too), but of course, it will leak into the training data in a flash. I also had an idea for a similar benchmark to compare different CLI code models: take our repository, set a task in the most general form without details, and give it to another agent, not Claude, to reproduce the result. This would show the comparative effectiveness of different agents and could, in principle, be automated, at least for tasks that strictly followed a workflow in their s ...
 context:
    788484-260307 Synth: if that paper
    788485-260307 Synth: on skill transfer matrices
@@ -191,12 +289,14 @@ context:
    789055-260307 Synth: it doesnt have kv like tranformer; we need to compare time to grok for mingru/minlstm, vr nanogpu
    789058-260307 Synth: its not that useful
 
--- PAPERS TO TRY entry 000010 --
-message_key: 789061-260307 (table)
-window_id:   summary-window-of-10-messages-00540
+-- PAPERS TO TRY entry 000013 --
+message_key: 789061-260307 (words 3)
+window_id:   summary-window-of-10-messages-00540 (2026-03)
 matched:     look at
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth says to look at the skillsmix paper
+also named:  1 other window(s) name this paper
+asked by:    look at N tasks and inference
+note:        Synth says to look at the skillsmix paper
 entry:       skillsmix paper
 carrier:     Synth: and look at - quanta theory - skillsmix paper, - etc
 context:
@@ -211,14 +311,15 @@ context:
    789067-260307 Synth: BUT the probability of using each skill, in each situation, then becomes fixed
    789068-260307 Synth: —-
 
--- PAPERS TO TRY entry 000011 --
-message_key: 789339-260307 (table)
-window_id:   summary-window-of-10-messages-00542
+-- PAPERS TO TRY entry 000014 --
+message_key: 789339-260307 (exact)
+window_id:   summary-window-of-10-messages-00542 (2026-03)
 matched:     replicate
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
+asked by:    Replicate paper
+note:        Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 entry:       rate encoding limit for sparse autoencoder of activations
-carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit  ...
+carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit for sparse autoencoder of activations
 context:
    789334-260307 Synth: 
    789336-260307 Synth: 1. We have 20,000 weight load memory operations from ram. - per input/output memory operation - its highly unbalanced 2. we will reduce to 1:64 or 1:25 3. Then will do syncronious batching at each layer of 16,32,64 etc, inputs/outputs to achieve 1 to 1 ratio for pipelining
@@ -231,13 +332,15 @@ context:
    789357-260307 Synth: I could try to tell you; you may not believe me or my fingers will fall off typing this but transformers and llms and all of this; all of these papers; its ALL BULLSHIT. They dont know ANYTHING. They dont know how they work, they dont care. They raise 1 billion dollars on "World Models" and making up buzz words. all of the founders and people promoted, by Deep Mind's PR people are frauds; the math ...
    789389-260307 Synth: 
 
--- PAPERS TO TRY entry 000012 --
-message_key: 791673-260309 (table)
-window_id:   summary-window-of-10-messages-00550
+-- PAPERS TO TRY entry 000015 --
+message_key: 791673-260309 (words 6)
+window_id:   summary-window-of-10-messages-00550 (2026-03)
 matched:     implement
 identifier:  arXiv:2306.12929
-asked by:    cited as an alternative to the no-op token/CLR token, to implement and compare
-entry:       cited as an alternative to the no-op token/CLR token, to implement and compare
+also named:  1 other window(s) name this paper
+asked by:    implement/compare
+note:        cited as an alternative to the no-op token/CLR token, to implement and compare
+entry:       (the table holds no title)
 carrier:     Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
 context:
    791673-260309 Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
@@ -251,12 +354,13 @@ context:
    794533-260310 Synth: ---
    794534-260310 Synth: any updates
 
--- PAPERS TO TRY entry 000013 --
-message_key: 799834-260312 (table)
-window_id:   summary-window-of-10-messages-00572
+-- PAPERS TO TRY entry 000016 --
+message_key: 799834-260312 (words 5)
+window_id:   summary-window-of-10-messages-00572 (2026-03)
 matched:     replicate
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth asks to confirm/replicate it, referencing an earlier mention
+asked by:    confirm/replicate the slow gradients paper
+note:        Synth asks to confirm/replicate it; no title or id given
 entry:       slow gradients paper
 carrier:     Synth: make task confirm/replicate the slow gradients paper
 context:
@@ -271,12 +375,37 @@ context:
    799857-260312 Synth: i have no idea what is true. and my assumptions are guesses
    799861-260312 Synth: i think matrix collapse wont happen OR if it does. look for the prematrices. - the outer product matrix - and the two input matrices forming the outer product matrix that is where degeneracy may occur HOWEVER they will never be sparse outer product for matrix is bad, for sparsity -+- it means replacing the outer product matrix for linear attention/fast weight transformers can get us some gain no o ...
 
--- PAPERS TO TRY entry 000014 --
-message_key: 803000-260313 (table)
-window_id:   summary-window-of-10-messages-00605
+-- PAPERS TO TRY entry 000017 --
+message_key: 803000-260313 (words 16)
+window_id:   summary-window-of-100-messages-00060 (2026-03)
 matched:     implement
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    a book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
+asked by:    Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
+note:        a book/tutorial by Yaniv Leviathan (Google) on manually programming transformers by hand-setting weights to implement searching, sorting, and addition
+entry:       The Art of Transformer Programming
+carrier:     Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
+context:
+   ... 49 messages before ...
+   802943-260313 Synth: --
+   802944-260313 Synth: in arithemtic
+   802945-260313 Synth: we want 100% performance
+   802946-260313 Synth: every weight causing error, must be flipped
+   802947-260313 Synth: zero errors, for grok
+   803000-260313 Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
+   803001-260313 Synth: https://yanivle.github.io/taotp.html
+   803002-260313 Synth: https://arxiv.org/abs/2602.08857
+   803175-260313 Synth: --
+   803176-260313 Synth: updating dgx is bullshit
+   803177-260313 Synth: its three weeks
+   ... 40 messages after ...
+
+-- PAPERS TO TRY entry 000018 --
+message_key: 803000-260313 (words 19)
+window_id:   summary-window-of-10-messages-00605 (2026-03)
+matched:     implement
+identifier:  (the table holds no arXiv id and no DOI)
+asked by:    Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
+note:        a book/tutorial showing how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
 entry:       The Art of Transformer Programming (Yaniv Leviathan, Google)
 carrier:     Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
 context:
@@ -291,93 +420,14 @@ context:
    803176-260313 Synth: updating dgx is bullshit
    803177-260313 Synth: its three weeks
 
--- PAPERS TO TRY entry 000015 --
-message_key: 808505-260317 (table)
-window_id:   summary-window-of-10-messages-00640
-matched:     read
-identifier:  (the table holds no arXiv id and no DOI)
-asked by:    claims "Slingshot is essential for groking"; says slingshots could lead to generalization because they prevent full SC; cites Nanda et al. (2023) on SC causing slingshots; Synth calls it hard to read, complicated, muddy, needing grounding
-entry:       slingshot paper (title not given)
-carrier:     Synth: add task kcg-ml-llm research 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking Add tasks, growing research/sub-tasks --- > In light of the results in this paper, we believe that slingshots could lead to generalization because they prevent full SC. Nanda et al. (2023) pointed out that something like SC could be responsible for these slingshots. <-- bal bla bla bla bla --- > Add ...
-context:
-   808499-260317 Synth: some type of "Softmax instability" seems to be core problem here
-   808500-260317 Synth: 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking
-   808505-260317 Synth: add task kcg-ml-llm research 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking Add tasks, growing research/sub-tasks --- > In light of the results in this paper, we believe that slingshots could lead to generalization because they prevent full SC. Nanda et al. (2023) pointed out ...
-   808506-260317 Synth: paper needs grounding, academic, hard to read; complicated, not clear; muddy
-   808515-260317 Vlad [russia][ml]: This isn't strange - it's expected behavior during grokking. Remember that the true loss landscape is an extremely narrow canyon. Weight decay pushes the network against one of the canyon walls, and it slides along it in a direction probably orthogonal to the gradient's direction, until it ends up in a spot that's too narrow, which is where the slingshot happens. There are some reasonable hypothes ...
-   808525-260317 Synth: the current llms are shit 1. we want to generalize 2. we want to be able to find tune them based upon local user data the best "performing" models in metrics are also, very resistant to "fine tuning" or changing behavior or being trained on users data and adapting behavior they are optimized for natural language memorization; not actual generalization or problem solving,
-   808529-260317 Synth: 1. There are other criteria and things that matter more than just "minimize loss" - sample efficiency - generalization (out of distribution)
-   808538-260317 Synth: Gradient descent optimizers are extremely limited and they seem to have problems, limitations, may not be optimal or desirable in the long term; hmmm
-   808546-260317 Vlad [russia][ml]: What's more! Not only do they fail to stabilize, but matrix normalization actively prevents them from doing so. The jump upwards, above the terminal level, only happens as a result of a slingshot effect in the first few steps after it, after which normalization destroys most of the acquired knowledge, unless eigen-lr is enabled!
-   808553-260317 Synth: hmm
-
--- PAPERS TO TRY entry 000016 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
-matched:     read
-identifier:  arXiv:1810.10180
-asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given
-carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-context:
-   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
-   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
-   809595-260318 Synth: https://arxiv.org/abs/2212.01055
-   809596-260318 Synth: minGRU will be best for this
-   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
-   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
-   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
-   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
-   810485-260318 Synth: —-
-
--- PAPERS TO TRY entry 000017 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
-matched:     read
-identifier:  arXiv:2002.11887
-asked by:    listed as a task to read and as the reference for mass hyper parameter search methods
-entry:       listed as a task to read and as the reference for mass hyper parameter search methods
-carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-context:
-   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
-   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
-   809595-260318 Synth: https://arxiv.org/abs/2212.01055
-   809596-260318 Synth: minGRU will be best for this
-   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
-   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
-   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
-   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
-   810485-260318 Synth: —-
-
--- PAPERS TO TRY entry 000018 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
-matched:     read
-identifier:  arXiv:2009.11243
-asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given
-carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-context:
-   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
-   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
-   809595-260318 Synth: https://arxiv.org/abs/2212.01055
-   809596-260318 Synth: minGRU will be best for this
-   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
-   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
-   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
-   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
-   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
-   810485-260318 Synth: —-
-
 -- PAPERS TO TRY entry 000019 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
+message_key: 809621-260318 (words 3)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
 matched:     read
-identifier:  arXiv:2101.07367
-asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given
+identifier:  arXiv:2203.11860
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180 (the chat states no ask sentence; the summary note says: listed as a task to read, no content given)
+note:        listed as a task to read, no content given
+entry:       (the table holds no title)
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -392,12 +442,13 @@ context:
    810485-260318 Synth: —-
 
 -- PAPERS TO TRY entry 000020 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
+message_key: 809621-260318 (words 3)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
 matched:     read
 identifier:  arXiv:2111.05803
-asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180 (the chat states no ask sentence; the summary note says: listed as a task to read, no content given)
+note:        listed as a task to read, no content given
+entry:       (the table holds no title)
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -412,12 +463,13 @@ context:
    810485-260318 Synth: —-
 
 -- PAPERS TO TRY entry 000021 --
-message_key: 809621-260318 (table)
-window_id:   summary-window-of-10-messages-00650
+message_key: 809621-260318 (words 3)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
 matched:     read
-identifier:  arXiv:2203.11860
-asked by:    listed as a task to read, no content given
-entry:       listed as a task to read, no content given
+identifier:  arXiv:2101.07367
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180 (the chat states no ask sentence; the summary note says: listed as a task to read, no content given)
+note:        listed as a task to read, no content given
+entry:       (the table holds no title)
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
 context:
    809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
@@ -432,12 +484,77 @@ context:
    810485-260318 Synth: —-
 
 -- PAPERS TO TRY entry 000022 --
-message_key: 817780-260324 (table)
-window_id:   summary-window-of-10-messages-00678
+message_key: 809621-260318 (words 3)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
+matched:     read
+identifier:  arXiv:2009.11243
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180 (the chat states no ask sentence; the summary note says: listed as a task to read, no content given)
+note:        listed as a task to read, no content given
+entry:       (the table holds no title)
+carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
+context:
+   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
+   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
+   809595-260318 Synth: https://arxiv.org/abs/2212.01055
+   809596-260318 Synth: minGRU will be best for this
+   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
+   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
+   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
+   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
+   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
+   810485-260318 Synth: —-
+
+-- PAPERS TO TRY entry 000023 --
+message_key: 809621-260318 (words 3)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
+matched:     read
+identifier:  arXiv:1810.10180
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180 (the chat states no ask sentence; the summary note says: listed as a task to read, no content given)
+note:        listed as a task to read, no content given
+entry:       (the table holds no title)
+carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
+context:
+   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
+   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
+   809595-260318 Synth: https://arxiv.org/abs/2212.01055
+   809596-260318 Synth: minGRU will be best for this
+   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
+   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
+   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
+   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
+   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
+   810485-260318 Synth: —-
+
+-- PAPERS TO TRY entry 000024 --
+message_key: 809623-260318 (words 8)
+window_id:   summary-window-of-10-messages-00650 (2026-03)
+matched:     read
+identifier:  arXiv:2002.11887
+asked by:    add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887 (the chat states no ask sentence; the summary note says: listed as a task to read and as the reference for mass hyper parameter search methods)
+note:        listed as a task to read and as the reference for mass hyper parameter search methods
+entry:       (the table holds no title)
+carrier:     Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
+context:
+   809390-260317 Synth: Jürgen Schmidhuber He solved everything; 30 years ago and no one cared, lol
+   809421-260317 Synth: https://github.com/PicoCreator/QKV-Transformers-are-RNNs
+   809595-260318 Synth: https://arxiv.org/abs/2212.01055
+   809596-260318 Synth: minGRU will be best for this
+   809598-260318 Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
+   809619-260318 Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at  ...
+   809621-260318 Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
+   809623-260318 Synth: add task: mass hyper parameter search methods - literature search etc https://arxiv.org/abs/2002.11887
+   810422-260318 Synth: https://x.com/HochreiterSepp/status/2033791975367844285
+   810485-260318 Synth: —-
+
+-- PAPERS TO TRY entry 000025 --
+message_key: 817780-260324 (words 14)
+window_id:   summary-window-of-10-messages-00678 (2026-03)
 matched:     replicate
 identifier:  arXiv:2001.04878
-asked by:    "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; the task is to replicate its gradient formula and graphs for layer width scaling
-entry:       "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; the task is to replicate its gradient formula and graphs for layer width scaling
+also named:  1 other window(s) name this paper
+asked by:    replicate gradient formula and graphs
+note:        "On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width" by Etai Littwin, Lior Wolf; task is to replicate its gradient formula and graphs for layer width scaling
+entry:       (the table holds no title)
 carrier:     Synth: On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width • Authors: Etai Littwin, Lior Wolf • arXiv: https://arxiv.org/abs/2001.04878 • PDF: https://arxiv.org/pdf/2001.04878 • DOI: https://doi.org/10.48550/arXiv.2001.04878 • OpenReview: https://openreview.net/forum?id=rJgzwVH2nE
 context:
    817717-260324 Synth: but certainly test and verify
@@ -451,13 +568,15 @@ context:
    818231-260325 Vlad [russia][ml]: Ян Лекун резко шагнул вперед в изобретении универсальной архитектуры для world models Очень многие точно слышали про JEPA. Расшифровывается JEPA как Joint Embedding Predictive Architecture – Self-Supervised архитектура, предназначенная для понимания в ...
    818232-260325 Vlad [russia][ml]: Можно пытаться воспроизводить, но сразу очень слабый бейзлайн. Гроккинг на 100000 шагов - это кошкины слёзки, у нашего бейзлайна на это уходит максимум 400. То есть на сколько это имеет смысл на бейзлайне нормально м - покаже� ...
 
--- PAPERS TO TRY entry 000023 --
-message_key: 838502-260404 (table)
-window_id:   summary-window-of-10-messages-00723
+-- PAPERS TO TRY entry 000026 --
+message_key: 838502-260404 (words 6)
+window_id:   summary-window-of-10-messages-00723 (2026-04)
 matched:     try
 identifier:  arXiv:2603.15953
-asked by:    hierarchical autoregressive transformer (HAT) architecture, offered as something to try
-entry:       hierarchical autoregressive transformer (HAT) architecture, offered as something to try
+also named:  1 other window(s) name this paper
+asked by:    hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953 (the chat states no ask sentence; the summary note says: hierarchical autoregressive transformer (HAT) architecture, offered as something to try)
+note:        hierarchical autoregressive transformer (HAT) architecture, offered as something to try
+entry:       (the table holds no title)
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 context:
    838392-260404 Vlad [russia][ml]: There are no messages in the group because I've been continuing the experiments I started even before someone suddenly woke up in the group this week. I've finished two of them, and the reports have been pushed to the repository. You have one of the reports (the Claude one); I haven't finished the manual one with detailed explanations yet. The third one—autoresearch for sparse matrices—I'm sta ...
@@ -471,18 +590,17 @@ context:
    838509-260404 Synth: adn you will get automaticly fired
    838510-260404 Synth: just from opinion of people
 
--- PAPERS TO TRY entry 000024 --
-message_key: 855440-260411 (table)
-window_id:   summary-window-of-10-messages-00760
-matched:     paper to
-identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth names it as the paper to consult for evolutionary strategies for grok
-entry:       evolutionary strategies at scale paper
+-- PAPERS TO TRY entry 000027 --
+message_key: 855440-260411 (words 4)
+window_id:   summary-window-of-100-messages-00076 (2026-04)
+matched:     try
+identifier:  arXiv:2509.24372
+asked by:    try evolutionary strategies for grok; and find other metrics like the grok metrics
+note:        Synth names it as the "evolutionary strategies at scale paper" to try for grok
+entry:       (the table holds no title)
 carrier:     Synth: evolutionary strategies at scale paper
 context:
-   854855-260411 Synth: we have workflow
-   854856-260411 Synth: that is alot better
-   854857-260411 Synth: for finding errors or made up stuff or unsupported statements
+   ... 3 messages before ...
    854858-260411 Synth: than claude
    854962-260411 Synth: ---
    855061-260411 Synth: https://x.com/norpadon/status/2042380239234379859
@@ -490,15 +608,42 @@ context:
    855439-260411 Synth: try evolutionary strategies for grok; and find other metrics like the grok metrics
    855440-260411 Synth: evolutionary strategies at scale paper
    855441-260411 Synth: —
+   855442-260411 Synth: and do llm 1. add token for "Delete last character" (go back) - but its like block character 2. add fixed error rate like 0.1% wrong character, etc 3. try evolutionary strategies at scale
+   855443-260411 Synth: https://arxiv.org/abs/2509.24372
+   856075-260412 Synth: 
+   856076-260412 Synth: I am not clear
+   ... 86 messages after ...
 
--- PAPERS TO TRY entry 000025 --
-message_key: 958254-260613 (table)
-window_id:   summary-window-of-10-messages-00833
+-- PAPERS TO TRY entry 000028 --
+message_key: 857871-260413 (words 6)
+window_id:   summary-window-of-10-messages-00763 (2026-04)
+matched:     reproduce
+identifier:  (the table holds no arXiv id and no DOI)
+asked by:    And this work on replaceMe is definitely worth trying to reproduce
+note:        worth trying to reproduce; her advisor is Zagoruyko
+entry:       replaceMe
+carrier:     Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки воспроизводства. Забавно, что её научный руководитель - Загоруйко, мой первые доклад на ODS был посвящен изучению ошибки, допущенной в torch.opt.SGD после его решения, котор� ...
+context:
+   857869-260413 Vlad [russia][ml]: There isn't much point in running 500 experiments if you know for a fact beforehand that all the result reports will be wrong, and you don't have the time to check exactly where the error lies. In a month of using automated reports, I haven't seen the model correctly interpret experiment results a single time; instead, it always just spits out a generic consensus opinion, even when the graphs clea ...
+   857870-260413 Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only impo ...
+   857871-260413 Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки в ...
+   857929-260413 Vlad [russia][ml]: >> Synth: make report >> Synth: 1. benchmarks, the arithematic benchmarks >> Synth: 2. infrastructure <-- what we have, what we need (to run, get reports, automate, input folder; output folder) >> Synth: 3. core questions ; (ex. does attention sink effect convergence) >> Synth: 4. metrics; "if get rid of attention sink 64 width converges, with attention sink we need 128 minimum width for 50% grok) ...
+   857930-260413 Synth: ???
+   857931-260413 Synth: I need raw input And I need raw output And I need analysis --- Did you build a pipeline with a single stage? Where is each stage without the data at each stage, its useless
+   857934-260413 Synth: I already had claudes source code in october.
+   857935-260413 Vlad [russia][ml]: This is a long-known phenomenon. In Russia, there are a number of peripheral regions—usually Muslim ones or areas home to large, freedom-loving peoples—that are governed by local elites who maintain control using methods that wouldn't always be acceptable in the central regions. These local bosses love to show off high voter turnout and impressive election results, and it's because of these he ...
+   857936-260413 Synth: We have own internal tool for four months now, already running. The problem is gpu shortage. And inference limits. And ddr shortage.
+   857945-260413 Synth: 
+
+-- PAPERS TO TRY entry 000029 --
+message_key: 958259-260613 (words 3)
+window_id:   summary-window-of-10-messages-00833 (2026-06)
 matched:     replicate
 identifier:  (the table holds no arXiv id and no DOI)
-asked by:    Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes
+asked by:    the transition from generalizatoin to memorization (the chat states no ask sentence; the summary note says: Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes)
+note:        Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes
 entry:       compression paper
-carrier:     Synth: replicafte the compression paper
+carrier:     Synth: the transition from generalizatoin to memorization
 context:
    958029-260613 Synth: but the limits or bounds, ; its at theortical maximum for next token
    958030-260613 Vlad [russia][ml]: Well, I hope I can. I tried another way to achieve groking on my favorite arithmetic operations problem, which I told you about earlier. Now I'll test a couple more ideas and try to transfer these tools to a language network. First, on the tinyshakespear problem. Unlike modded-nanogpt, it's easy to create a reparameterized network there. It's not at all certain that it will work, but I'll give it  ...
@@ -510,3 +655,27 @@ context:
    958259-260613 Synth: the transition from generalizatoin to memorization
    958260-260613 Synth: and WHY it memorizes
    958261-260613 Synth: and why the LLM cannot learn anything, that is not relevent for predicting the next token
+
+-- PAPERS TO TRY entry 000030 --
+message_key: 958261-260613 (words 6)
+window_id:   summary-window-of-one-month-2026-06 (2026-06)
+matched:     replicate
+identifier:  (the table holds no arXiv id and no DOI)
+asked by:    I'm increasingly convinced that they will drive research from now on, and we'll just have to observe, guide, and try to understand what's going on
+note:        Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
+entry:       compression paper (the optimality paper)
+carrier:     Synth: and why the LLM cannot learn anything, that is not relevent for predicting the next token
+context:
+   ... 44 messages before ...
+   958256-260613 Synth: then it means architecture is only going to get efficiency/speed advantage
+   958257-260613 Synth: but no improvement on performance
+   958258-260613 Synth: they show how to compute
+   958259-260613 Synth: the transition from generalizatoin to memorization
+   958260-260613 Synth: and WHY it memorizes
+   958261-260613 Synth: and why the LLM cannot learn anything, that is not relevent for predicting the next token
+   958262-260613 Synth: meaning the LLM is in fact very very limited
+   958268-260613 Vlad [russia][ml]: This is an overly pessemistic thesis. A neural network can learn a coordinate transformation that makes predicting the next token much easier. This is true generalization. However, this is achieved not by direct loss minimization, but by other related processes. The most well-known of these is weight_decay, but it is far from the only one.
+   958302-260613 Synth: look at paper
+   958303-260613 Synth: does the optimality result have a flaw?
+   958304-260613 Synth: it means some architecture changes are needed, about what objective fucntion is, how token are computed, etc
+   ... 121 messages after ...

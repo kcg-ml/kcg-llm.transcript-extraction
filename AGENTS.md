@@ -20,6 +20,22 @@ The 5 reports are written by `transcriptextraction directions` and the itemized
 one by `transcriptextraction research-items`, from tables that already exist.
 Both stages make no model call.
 
+Every block states how the stage found the carrier message: `id` for the
+message id the entry appends, `exact` for a message the entry quotes, `words N`
+for the message that shares N content words with the entry, `weak 1` for 1
+word, and `window` for the first message of the window when no message shares a
+word. A window of more than 20 messages prints the 5 messages before the
+carrier and the 5 after it; a window of 10 messages prints all of them.
+
+Each count table states the count the file holds beside the count
+`data/summary_items.csv` holds for the same field, in 2 forms: `equal` when the
+section holds the whole field, and `part` when the section holds a part of it
+and the other part sits in another section. The stage returns an error and
+writes no file when either form does not hold.
+`transcriptextraction check-reports` recomputes every count line and prints
+`0 count mismatches over N count lines`, then prints
+`0 unknown message keys over 6 reports (N keys checked)`.
+
 The itemized report grounds each block: it counts the content words of 4
 letters or more that the item shares with its carrier message, prints `yes` for
 2 or more, `weak` for 1, and `none` for 0, so a reader judges the quote and

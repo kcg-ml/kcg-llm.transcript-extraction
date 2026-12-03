@@ -219,7 +219,7 @@ func RunResearchItems(projectFolderPath string, argumentList []string) error {
 func RunCheckReports(projectFolderPath string, argumentList []string) error {
 	flagSet := flag.NewFlagSet("check-reports", flag.ExitOnError)
 	flagSet.Parse(argumentList)
-	return directions.CheckMessageKeys(projectFolderPath)
+	return directions.CheckReports(projectFolderPath)
 }
 
 // AddJobFlags adds the flags every job shares to a flag set.

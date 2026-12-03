@@ -20588,10 +20588,10 @@ context:
    1097665-260915 Synth: that kerimov is like beria And putin is like stalin
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000129 --
-message_key: 1100693-260917 (window)
+message_key: 1100699-260917 (id)
 window_id:   summary-window-of-10-messages-00915
 entry:       does Vlad remember Sergey Grishin? | 1100699
-carrier:     Synth: intial were SG
+carrier:     Synth: do you remember him?
 context:
    1100693-260917 Synth: intial were SG
    1100694-260917 Synth: and he lived in santa monica
@@ -23727,10 +23727,10 @@ context:
    1174668-261108 Synth: This is a historic result paper: 'backprop only generalizes because of math bug' Ahahaha
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000323 --
-message_key: 1174670-261108 (window)
+message_key: 1174676-261108 (id)
 window_id:   summary-window-of-10-messages-01026
-entry:       how to train so that there is generalization, and how to maximize it | 1174689
-carrier:     Synth: Send again
+entry:       whether random jumps work better than backprop | 1174676
+carrier:     Synth: Lmao. I had huge fight with gwen about this I said the backprop wasnt even doing anything and to just train with noise and GA lol. Random jumps might work better even
 context:
    1174670-261108 Synth: Send again
    1174675-261108 Synth: Lets add only noise to activations Then lets do auto encoder to learn the noise directions adaptively
@@ -23744,10 +23744,10 @@ context:
    1174768-261108 Synth: peer review is the scam
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000324 --
-message_key: 1174670-261108 (window)
+message_key: 1174689-261108 (id)
 window_id:   summary-window-of-10-messages-01026
-entry:       whether random jumps work better than backprop | 1174676
-carrier:     Synth: Send again
+entry:       how to train so that there is generalization, and how to maximize it | 1174689
+carrier:     Vlad [russia][ml]: Ну не то чтобы прямо совсем не работает, но если шума нет - не обобщает. Как учить чтобы было обобщение, и как максимизировать обобщение это совершенно отдельный вопрос, не относящийся к вопросу как ускорить градиентный спуск на терйне. Спасает нас, я думаю, то что страшная п� ...
 context:
    1174670-261108 Synth: Send again
    1174675-261108 Synth: Lets add only noise to activations Then lets do auto encoder to learn the noise directions adaptively
@@ -28161,7 +28161,7 @@ context:
    713846-260127 Synth: —-
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000597 --
-message_key: 713857-260127 (window)
+message_key: 713857-260127 (id)
 window_id:   summary-window-of-10-messages-00115
 entry:       what the real scaling of the gain is | 713857
 carrier:     Synth: but it may only get flat as sqrt(n) we dont know the scaling really
@@ -31357,7 +31357,7 @@ context:
    747372-260212 Synth: and they forced "diffusion" model on us, to use more GPU
 
 -- DIRECTIONS (the questions the chat leaves open) entry 000791 --
-message_key: 747381-260212 (partial)
+message_key: 747381-260212 (id)
 window_id:   summary-window-of-10-messages-00219
 entry:       Is there a non-career reason to need special services? | 747381
 carrier:     Synth: >excludes people who need special services only for career reasons. Is there a non-career reason? AHAHAHA.
@@ -45424,62 +45424,26 @@ context:
    801946-260313 Synth: maybe its because of samples 1. sample scaling - how many examples - what size because you omited - 1 digit examples - 2 digit examples - etc and skipped to range
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001645 --
-message_key: 801882-260313 (window)
+message_key: 801941-260313 (id)
 window_id:   summary-window-of-100-messages-00059
 entry:       what is the minimum hidden dimension length | 801941
-carrier:     Synth: repeating network, multiple times, increases effective depth
+carrier:     Synth: minimum hidden dim length?
 context:
-   801882-260313 Synth: repeating network, multiple times, increases effective depth
-   801883-260313 Synth: "MoEs" are scam; they are "ensembles" k independent ensembles; for delta (iterative denoising)
+   ... 2 messages before ...
    801884-260313 Synth: MoEs are really form of "ensembling"
    801885-260313 Synth: if sourcve is noisy; it better to use k, independent weak estimators; than one "perfect" estimator; doesnt exist, data is noisy; percision doesnt matter really
    801886-260313 Synth: they pretend "we are selecting experts" and doing "routing"; but choosing at random; has same result. lol its just an ensemble
    801887-260313 Synth: 
-   ... 94 messages after ...
+   801888-260313 Synth: 
+   801941-260313 Synth: minimum hidden dim length?
+   801944-260313 Synth: x - y being difficult more difficult than subtraction is bizzare result lmao
+   801946-260313 Synth: maybe its because of samples 1. sample scaling - how many examples - what size because you omited - 1 digit examples - 2 digit examples - etc and skipped to range
+   802405-260313 Vlad [russia][ml]: Yes, this creates datasets of uniform density. Of course, the easiest way to make the task more complex is to take several different mods and add them to the entry. This will shift the dataset's distribution toward smaller numbers, and if the mod is not a prime number, then the modular division operation, as it's defined in this baseline, is no longer deterministic. Also, to make the task more com ...
+   802416-260313 Vlad [russia][ml]: I didn't include this in the report because I forgot that it wasn't obvious. :( One operation with a module of ~100 yields ~10,000 samples, so all 4 give ~40k samples train/val 50%
+   802544-260313 Synth: include samples and maybe 1. success 2. fail 3. total
+   ... 87 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001646 --
-message_key: 801882-260313 (window)
-window_id:   summary-window-of-100-messages-00059
-entry:       why non-prime n mod m is not deterministic | 802547
-carrier:     Synth: repeating network, multiple times, increases effective depth
-context:
-   801882-260313 Synth: repeating network, multiple times, increases effective depth
-   801883-260313 Synth: "MoEs" are scam; they are "ensembles" k independent ensembles; for delta (iterative denoising)
-   801884-260313 Synth: MoEs are really form of "ensembling"
-   801885-260313 Synth: if sourcve is noisy; it better to use k, independent weak estimators; than one "perfect" estimator; doesnt exist, data is noisy; percision doesnt matter really
-   801886-260313 Synth: they pretend "we are selecting experts" and doing "routing"; but choosing at random; has same result. lol its just an ensemble
-   801887-260313 Synth: 
-   ... 94 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 001647 --
-message_key: 801882-260313 (window)
-window_id:   summary-window-of-100-messages-00059
-entry:       whether reverse Polish notation is relevant as a model task for a recurrent transformer | 802563
-carrier:     Synth: repeating network, multiple times, increases effective depth
-context:
-   801882-260313 Synth: repeating network, multiple times, increases effective depth
-   801883-260313 Synth: "MoEs" are scam; they are "ensembles" k independent ensembles; for delta (iterative denoising)
-   801884-260313 Synth: MoEs are really form of "ensembling"
-   801885-260313 Synth: if sourcve is noisy; it better to use k, independent weak estimators; than one "perfect" estimator; doesnt exist, data is noisy; percision doesnt matter really
-   801886-260313 Synth: they pretend "we are selecting experts" and doing "routing"; but choosing at random; has same result. lol its just an ensemble
-   801887-260313 Synth: 
-   ... 94 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 001648 --
-message_key: 801882-260313 (window)
-window_id:   summary-window-of-100-messages-00059
-entry:       whether the angular metric can detect approaching slingshots and problematic landscape areas | 802641
-carrier:     Synth: repeating network, multiple times, increases effective depth
-context:
-   801882-260313 Synth: repeating network, multiple times, increases effective depth
-   801883-260313 Synth: "MoEs" are scam; they are "ensembles" k independent ensembles; for delta (iterative denoising)
-   801884-260313 Synth: MoEs are really form of "ensembling"
-   801885-260313 Synth: if sourcve is noisy; it better to use k, independent weak estimators; than one "perfect" estimator; doesnt exist, data is noisy; percision doesnt matter really
-   801886-260313 Synth: they pretend "we are selecting experts" and doing "routing"; but choosing at random; has same result. lol its just an ensemble
-   801887-260313 Synth: 
-   ... 94 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 001649 --
 message_key: 802405-260313 (window)
 window_id:   summary-window-of-10-messages-00591
 entry:       why are non-prime n mod m not deterministic
@@ -45496,7 +45460,7 @@ context:
    802552-260313 Synth: and we have - perception - action as part of llm
    802553-260313 Synth: i will help you with repo someday. maybe soon lmao
 
--- DIRECTIONS (the questions the chat leaves open) entry 001650 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001647 --
 message_key: 802405-260313 (window)
 window_id:   summary-window-of-10-messages-00591
 entry:       whether Synth will help with the repo
@@ -45513,7 +45477,27 @@ context:
    802552-260313 Synth: and we have - perception - action as part of llm
    802553-260313 Synth: i will help you with repo someday. maybe soon lmao
 
--- DIRECTIONS (the questions the chat leaves open) entry 001651 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001648 --
+message_key: 802547-260313 (id)
+window_id:   summary-window-of-100-messages-00059
+entry:       why non-prime n mod m is not deterministic | 802547
+carrier:     Synth: why are non prime n mod m, not deterministic
+context:
+   ... 9 messages before ...
+   801946-260313 Synth: maybe its because of samples 1. sample scaling - how many examples - what size because you omited - 1 digit examples - 2 digit examples - etc and skipped to range
+   802405-260313 Vlad [russia][ml]: Yes, this creates datasets of uniform density. Of course, the easiest way to make the task more complex is to take several different mods and add them to the entry. This will shift the dataset's distribution toward smaller numbers, and if the mod is not a prime number, then the modular division operation, as it's defined in this baseline, is no longer deterministic. Also, to make the task more com ...
+   802416-260313 Vlad [russia][ml]: I didn't include this in the report because I forgot that it wasn't obvious. :( One operation with a module of ~100 yields ~10,000 samples, so all 4 give ~40k samples train/val 50%
+   802544-260313 Synth: include samples and maybe 1. success 2. fail 3. total
+   802546-260313 Synth: ah
+   802547-260313 Synth: why are non prime n mod m, not deterministic
+   802549-260313 Synth: I made document at home. for some interesting selective copy tasks related to attention
+   802550-260313 Synth: and masked copy task
+   802551-260313 Synth: we do XXXCXXX - we mask input - llm has to move 'eye ball' to get data
+   802552-260313 Synth: and we have - perception - action as part of llm
+   802553-260313 Synth: i will help you with repo someday. maybe soon lmao
+   ... 80 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 001649 --
 message_key: 802554-260313 (window)
 window_id:   summary-window-of-10-messages-00592
 entry:       how relevant the tiny column-addition network is
@@ -45530,7 +45514,7 @@ context:
    802568-260313 Vlad [russia][ml]: So far, it's taking me not much less time to clearly formulate tasks than it takes Claude to execute them. The actual speed on a small dataset like grokking, where the experiments are very short, doesn't work out to more than two threads. Running 8 processes will become relevant for tasks that need to train for at least half an hour. tinyshakespeare, modded-nanogpt, etc.
    802569-260313 Synth: we need to teach position binding we dont want to make transformers life too easy if it can accept one grammar, but not another, it is useful to know
 
--- DIRECTIONS (the questions the chat leaves open) entry 001652 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001650 --
 message_key: 802554-260313 (window)
 window_id:   summary-window-of-10-messages-00592
 entry:       whether a recurrent transformer can use RPN as a model task
@@ -45547,7 +45531,7 @@ context:
    802568-260313 Vlad [russia][ml]: So far, it's taking me not much less time to clearly formulate tasks than it takes Claude to execute them. The actual speed on a small dataset like grokking, where the experiments are very short, doesn't work out to more than two threads. Running 8 processes will become relevant for tasks that need to train for at least half an hour. tinyshakespeare, modded-nanogpt, etc.
    802569-260313 Synth: we need to teach position binding we dont want to make transformers life too easy if it can accept one grammar, but not another, it is useful to know
 
--- DIRECTIONS (the questions the chat leaves open) entry 001653 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001651 --
 message_key: 802554-260313 (window)
 window_id:   summary-window-of-10-messages-00592
 entry:       whether the transformer can accept one grammar but not another
@@ -45564,7 +45548,27 @@ context:
    802568-260313 Vlad [russia][ml]: So far, it's taking me not much less time to clearly formulate tasks than it takes Claude to execute them. The actual speed on a small dataset like grokking, where the experiments are very short, doesn't work out to more than two threads. Running 8 processes will become relevant for tasks that need to train for at least half an hour. tinyshakespeare, modded-nanogpt, etc.
    802569-260313 Synth: we need to teach position binding we dont want to make transformers life too easy if it can accept one grammar, but not another, it is useful to know
 
--- DIRECTIONS (the questions the chat leaves open) entry 001654 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001652 --
+message_key: 802563-260313 (id)
+window_id:   summary-window-of-100-messages-00059
+entry:       whether reverse Polish notation is relevant as a model task for a recurrent transformer | 802563
+carrier:     Vlad [russia][ml]: I'm sure that using reverse Polish notation will allow the transformer to solve fairly large problems. You could try using it as a model task for a recurrent transformer. There was an article recently where they taught some extremely small neural network to add numbers in columns. It's an interesting model task, although it's unclear how relevant it is.
+context:
+   ... 19 messages before ...
+   802553-260313 Synth: i will help you with repo someday. maybe soon lmao
+   802554-260313 Vlad [russia][ml]: The expression is written directly, 4 tokens: (5, add, 8, equals). I think the Google guys themselves worked backwards; they tried to teach a transformer to solve complex equations, stumbled upon the grokking phenomenon, and started simplifying until only a single operation remained on which the phenomenon still reproduced.
+   802559-260313 Synth: do grok without tokenizer use byte tokenizer
+   802560-260313 Synth: the tokenizer is a problem
+   802561-260313 Synth: 5 add 8 equals
+   802563-260313 Vlad [russia][ml]: I'm sure that using reverse Polish notation will allow the transformer to solve fairly large problems. You could try using it as a model task for a recurrent transformer. There was an article recently where they taught some extremely small neural network to add numbers in columns. It's an interesting model task, although it's unclear how relevant it is.
+   802564-260313 Synth: 
+   802566-260313 Synth: reverse polish notation is the forth stack machine
+   802567-260313 Synth: StyleExpressionInfix (C) ((1 + 2) * 3) - (4 / 2) Prefix S-expr (Lisp) (- (* (+ 1 2) 3) (/ 4 2)) Postfix S-expr (RPN) (((1 2 +) 3 *) (4 2 /) -) Flat RPN (no parens) 1 2 + 3 * 4 2 / -
+   802568-260313 Vlad [russia][ml]: So far, it's taking me not much less time to clearly formulate tasks than it takes Claude to execute them. The actual speed on a small dataset like grokking, where the experiments are very short, doesn't work out to more than two threads. Running 8 processes will become relevant for tasks that need to train for at least half an hour. tinyshakespeare, modded-nanogpt, etc.
+   802569-260313 Synth: we need to teach position binding we dont want to make transformers life too easy if it can accept one grammar, but not another, it is useful to know
+   ... 70 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 001653 --
 message_key: 802570-260313 (window)
 window_id:   summary-window-of-10-messages-00593
 entry:       how to resolve Penrose's paradox if not by quantum effects
@@ -45581,7 +45585,7 @@ context:
    802580-260313 Vlad [russia][ml]: Have you heard of Penrose's theory about the existence of a non-algorithmic component in a mathematician's work? In this part of his reasoning, he is mathematically provably correct. He himself suggested (he doesn't assert) that this paradox is resolved by introducing quantum effects. But I have a different opinion. I believe that a mathematician's work consists of two parts—the non-algorithmic  ...
    802581-260313 Synth: and hyper parameters
 
--- DIRECTIONS (the questions the chat leaves open) entry 001655 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001654 --
 message_key: 802570-260313 (window)
 window_id:   summary-window-of-10-messages-00593
 entry:       which axiomatic system or version of mathematics to test
@@ -45598,7 +45602,7 @@ context:
    802580-260313 Vlad [russia][ml]: Have you heard of Penrose's theory about the existence of a non-algorithmic component in a mathematician's work? In this part of his reasoning, he is mathematically provably correct. He himself suggested (he doesn't assert) that this paradox is resolved by introducing quantum effects. But I have a different opinion. I believe that a mathematician's work consists of two parts—the non-algorithmic  ...
    802581-260313 Synth: and hyper parameters
 
--- DIRECTIONS (the questions the chat leaves open) entry 001656 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001655 --
 message_key: 802592-260313 (window)
 window_id:   summary-window-of-10-messages-00595
 entry:       whether Penrose's first part survives Gödel's incompleteness theorems
@@ -45615,7 +45619,7 @@ context:
    802601-260313 Synth: godel claims there are statements about integers, that can never be proved true nor false! but go further for such a statement X it implies that neither X nor Not X can be any statement which logically entails anything that matters so only statements with no implications, are in fact subject to godels theorem
    802602-260313 Synth: we may not care about grokking as much as we care about the limits of what a transformer can do in one step -- if we add internal state and we add 'wait token' then the transformer can compute anything that can be computed within the memory limit
 
--- DIRECTIONS (the questions the chat leaves open) entry 001657 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001656 --
 message_key: 802599-260313 (exact)
 window_id:   summary-window-of-10-messages-00595
 entry:       what exactly is happening in a grokking neural network that goes beyond gradient descent and leads to generalization
@@ -45632,7 +45636,7 @@ context:
    802601-260313 Synth: godel claims there are statements about integers, that can never be proved true nor false! but go further for such a statement X it implies that neither X nor Not X can be any statement which logically entails anything that matters so only statements with no implications, are in fact subject to godels theorem
    802602-260313 Synth: we may not care about grokking as much as we care about the limits of what a transformer can do in one step -- if we add internal state and we add 'wait token' then the transformer can compute anything that can be computed within the memory limit
 
--- DIRECTIONS (the questions the chat leaves open) entry 001658 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001657 --
 message_key: 802614-260313 (window)
 window_id:   summary-window-of-10-messages-00597
 entry:       how the atomic operations work
@@ -45649,7 +45653,7 @@ context:
    802622-260313 Synth: so there are about 120 atomic operations minimum 40 and almost everything can be done with them you dont need transformer it is base it is easy to train we dont know how it works
    802623-260313 Synth: but if you wanted to replace, one operation (the transformer) and force, 'solve this problem, but only use these 40 operations' then you get ... same thing... but it looks like a program instead of transformer
 
--- DIRECTIONS (the questions the chat leaves open) entry 001659 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001658 --
 message_key: 802624-260313 (window)
 window_id:   summary-window-of-10-messages-00598
 entry:       what is a machine with a state and only 40 or 120 defined operators that can do nothing else outside this set?
@@ -45666,7 +45670,7 @@ context:
    802633-260313 Synth: 'its doing something with vectors' 'we put vector in and it gives us another vector out' lmao
    802634-260313 Synth: the mystery of the grokking is so much more interesting as a religion and a fad than what is actually going on here 'it takes in vector, outputs a vector minimizing some function' <-- dont tell them the secret. they might get bored
 
--- DIRECTIONS (the questions the chat leaves open) entry 001660 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001659 --
 message_key: 802634-260313 (partial)
 window_id:   summary-window-of-10-messages-00598
 entry:       what is actually going on with grokking
@@ -45683,7 +45687,7 @@ context:
    802633-260313 Synth: 'its doing something with vectors' 'we put vector in and it gives us another vector out' lmao
    802634-260313 Synth: the mystery of the grokking is so much more interesting as a religion and a fad than what is actually going on here 'it takes in vector, outputs a vector minimizing some function' <-- dont tell them the secret. they might get bored
 
--- DIRECTIONS (the questions the chat leaves open) entry 001661 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001660 --
 message_key: 802635-260313 (window)
 window_id:   summary-window-of-10-messages-00599
 entry:       what the slingshots are, whether they are the 'bend' and direction change in the projection, the J curve or J turn
@@ -45700,7 +45704,7 @@ context:
    802658-260313 Vlad [russia][ml]: Поручу Каги поискать для меня его работы....
    802734-260313 Vlad [russia][ml]: The idea is based on the ALBERT architecture, but where ALBERT repeated a single layer a fixed number of times, recursion with a controlled endpoint implies that we loop through the same group of layers until a separate head decides it's time to stop. This also radically reduces computational costs, as there's no need to run through 64 layers just to put a period at the end of a sentence.
 
--- DIRECTIONS (the questions the chat leaves open) entry 001662 --
+-- DIRECTIONS (the questions the chat leaves open) entry 001661 --
 message_key: 802635-260313 (window)
 window_id:   summary-window-of-10-messages-00599
 entry:       whether Voss's works can be found
@@ -45716,6 +45720,26 @@ context:
    802654-260313 Vlad [russia][ml]: These are the very raindrops on the grokking graphs that help the network internally reorganize itself. I plan to try to induce them artificially. In many cases, they improve generalization, although they temporarily hurt the loss.
    802658-260313 Vlad [russia][ml]: Поручу Каги поискать для меня его работы....
    802734-260313 Vlad [russia][ml]: The idea is based on the ALBERT architecture, but where ALBERT repeated a single layer a fixed number of times, recursion with a controlled endpoint implies that we loop through the same group of layers until a separate head decides it's time to stop. This also radically reduces computational costs, as there's no need to run through 64 layers just to put a period at the end of a sentence.
+
+-- DIRECTIONS (the questions the chat leaves open) entry 001662 --
+message_key: 802641-260313 (id)
+window_id:   summary-window-of-100-messages-00059
+entry:       whether the angular metric can detect approaching slingshots and problematic landscape areas | 802641
+carrier:     Vlad [russia][ml]: Speaking of the article! DataFest 2026 in Russia will be announced soon, and as usual, I'm one of the organizers. By the way, I mentioned that in my session last year there was a talk about recurrent transformers—not mine, but you get the idea. I'm thinking that for my talk this year, I'll discuss the angular metric, the one I showed you, which can be used to detect approaching slingshots and when the neural network enters areas with a problematic landscape.
+context:
+   ... 86 messages before ...
+   802631-260313 Synth: what is a machine with a state and only 40 or 120 defined operators? that can do nothing else, outside this set? its a computer, running a C program or ASM. lmao
+   802632-260313 Synth: we will find out the transformer is just a very stupid very restricted weak form, of vector systolic computer from 1980s lmao
+   802633-260313 Synth: 'its doing something with vectors' 'we put vector in and it gives us another vector out' lmao
+   802634-260313 Synth: the mystery of the grokking is so much more interesting as a religion and a fad than what is actually going on here 'it takes in vector, outputs a vector minimizing some function' <-- dont tell them the secret. they might get bored
+   802635-260313 Synth: let me write a paper 'your transformer, is secretly performing operations on vectors, using linear algebra' it will shake the foundation of the field
+   802641-260313 Vlad [russia][ml]: Speaking of the article! DataFest 2026 in Russia will be announced soon, and as usual, I'm one of the organizers. By the way, I mentioned that in my session last year there was a talk about recurrent transformers—not mine, but you get the idea. I'm thinking that for my talk this year, I'll discuss the angular metric, the one I showed you, which can be used to detect approaching slingshots and wh ...
+   802642-260313 Synth: 
+   802643-260313 Synth: kk
+   802644-260313 Synth: Yeah, I'll tell you a story. So there's this guy called Peter Voss, and he ran all the AI conferences for 20 years, and he invented AGI. He wrote a bunch of books about it. And he got mad because OpenAI came and they stole all the ideas and all the things that he came up with and used them to raise billions of dollars from their investors, but no one will invest in his company. and he ran a benchm ...
+   802645-260313 Synth: i honestly dont understand the sling shoting lol let me look up
+   802646-260313 Synth: you mean the 'bend' and direction change? in the projection? the J curve? J turn?
+   ... 3 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001663 --
 message_key: 802775-260313 (window)
@@ -48977,10 +49001,10 @@ context:
    814073-260321 Synth: make 2 color pairs One per question type
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001861 --
-message_key: 814074-260321 (window)
+message_key: 814080-260321 (id)
 window_id:   summary-window-of-10-messages-00658
 entry:       what is the x/y axis | 814080
-carrier:     Synth: Ex. 8 questions. 16 colors Or square and Triangle. Rtc Or circle and triangle
+carrier:     Synth: What is x/y axis
 context:
    814074-260321 Synth: Ex. 8 questions. 16 colors Or square and Triangle. Rtc Or circle and triangle
    814075-260321 Synth: --
@@ -48994,7 +49018,7 @@ context:
    814083-260321 Synth: Asap. Cant understand
 
 -- DIRECTIONS (the questions the chat leaves open) entry 001862 --
-message_key: 814082-260321 (partial)
+message_key: 814082-260321 (id)
 window_id:   summary-window-of-10-messages-00658
 entry:       is this a random projection | 814082
 carrier:     Synth: Is this a random projection?
@@ -55276,7 +55300,7 @@ context:
    ... 37 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002242 --
-message_key: 872118-260419 (exact)
+message_key: 872118-260419 (id)
 window_id:   summary-window-of-10-messages-00806
 entry:       what is metric | 872118
 carrier:     Synth: what is metric
@@ -55293,7 +55317,7 @@ context:
    873069-260420 Synth: I have to give presentation and this will be difficult
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002243 --
-message_key: 872119-260419 (partial)
+message_key: 872119-260419 (id)
 window_id:   summary-window-of-10-messages-00806
 entry:       ceiling performance of what | 872119
 carrier:     Synth: >The series shows a small but real step up in ceiling performance Ceiling performance of what sentence has implicit subject; violates language rules
@@ -55310,7 +55334,7 @@ context:
    873069-260420 Synth: I have to give presentation and this will be difficult
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002244 --
-message_key: 872365-260420 (exact)
+message_key: 872365-260420 (id)
 window_id:   summary-window-of-10-messages-00806
 entry:       are there defect report files from 'report defect' and skill trigger | 872365
 carrier:     Synth: Are there defect report files
@@ -55675,62 +55699,6 @@ context:
    ... 115 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002266 --
-message_key: 896567-260502 (window)
-window_id:   summary-window-of-one-month-2026-05
-entry:       did Vlad see the LayerSkip paper | 905228
-carrier:     Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-context:
-   896567-260502 Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-   896568-260502 Synth: have you seen this
-   897009-260502 Synth: poke
-   902450-260506 Synth: --
-   902451-260506 Synth: you alive?
-   902452-260506 Synth: did you see result
-   ... 115 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002267 --
-message_key: 896567-260502 (window)
-window_id:   summary-window-of-one-month-2026-05
-entry:       did Vlad see paper 2605.01172 | 905637
-carrier:     Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-context:
-   896567-260502 Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-   896568-260502 Synth: have you seen this
-   897009-260502 Synth: poke
-   902450-260506 Synth: --
-   902451-260506 Synth: you alive?
-   902452-260506 Synth: did you see result
-   ... 115 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002268 --
-message_key: 896567-260502 (window)
-window_id:   summary-window-of-one-month-2026-05
-entry:       when exactly is the Musk IPO, is it June 12th, are they pushing the date forward | 922441
-carrier:     Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-context:
-   896567-260502 Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-   896568-260502 Synth: have you seen this
-   897009-260502 Synth: poke
-   902450-260506 Synth: --
-   902451-260506 Synth: you alive?
-   902452-260506 Synth: did you see result
-   ... 115 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002269 --
-message_key: 896567-260502 (window)
-window_id:   summary-window-of-one-month-2026-05
-entry:       did Vlad do pi agent or hermes yet for auto research | 923508
-carrier:     Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-context:
-   896567-260502 Synth: https://kagi.com/assistant/91bb2991-9a23-407a-82f7-eb0bf1f743b0
-   896568-260502 Synth: have you seen this
-   897009-260502 Synth: poke
-   902450-260506 Synth: --
-   902451-260506 Synth: you alive?
-   902452-260506 Synth: did you see result
-   ... 115 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002270 --
 message_key: 896568-260502 (window)
 window_id:   summary-window-of-10-messages-00817
 entry:       did Vlad see the result
@@ -55747,7 +55715,7 @@ context:
    903649-260507 Vlad [russia][ml]: I'm alive, but I've been offline for personal reasons. As for the optimal size, a small size forces the model to generalize, since we don't do it in other ways. However, by forcing the model to grokking or using sparsification, we can make it generalize even with a larger size. At least, I'm hoping so. I'm working on it gradually.
    904095-260508 Synth: i found something very interesring
 
--- DIRECTIONS (the questions the chat leaves open) entry 002271 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002267 --
 message_key: 896568-260502 (window)
 window_id:   summary-window-of-10-messages-00817
 entry:       whether grokking or sparsification actually makes a larger model generalize
@@ -55764,7 +55732,7 @@ context:
    903649-260507 Vlad [russia][ml]: I'm alive, but I've been offline for personal reasons. As for the optimal size, a small size forces the model to generalize, since we don't do it in other ways. However, by forcing the model to grokking or using sparsification, we can make it generalize even with a larger size. At least, I'm hoping so. I'm working on it gradually.
    904095-260508 Synth: i found something very interesring
 
--- DIRECTIONS (the questions the chat leaves open) entry 002272 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002268 --
 message_key: 896568-260502 (window)
 window_id:   summary-window-of-10-messages-00817
 entry:       what the "something very interesting" Synth found is
@@ -55781,7 +55749,7 @@ context:
    903649-260507 Vlad [russia][ml]: I'm alive, but I've been offline for personal reasons. As for the optimal size, a small size forces the model to generalize, since we don't do it in other ways. However, by forcing the model to grokking or using sparsification, we can make it generalize even with a larger size. At least, I'm hoping so. I'm working on it gradually.
    904095-260508 Synth: i found something very interesring
 
--- DIRECTIONS (the questions the chat leaves open) entry 002273 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002269 --
 message_key: 904096-260508 (window)
 window_id:   summary-window-of-10-messages-00818
 entry:       whether LayerSkip improves groking
@@ -55798,7 +55766,27 @@ context:
    905635-260510 Synth: --
    905636-260510 Synth: poke
 
--- DIRECTIONS (the questions the chat leaves open) entry 002274 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002270 --
+message_key: 905228-260509 (id)
+window_id:   summary-window-of-one-month-2026-05
+entry:       did Vlad see the LayerSkip paper | 905228
+carrier:     Synth: did you see thsi paper
+context:
+   ... 11 messages before ...
+   904096-260508 Synth: are you following hayes work
+   904097-260508 Synth: watch his last four videos
+   904098-260508 Synth: very important
+   904099-260508 Synth: ---
+   905227-260509 Synth: - forcing networks to converge to earlier layers cramp down) LayerSkip (2024) LayerSkip presents an end-to-end solution for LLM inference acceleration . During training, it applies: Layer dropout with low dropout rates for earlier layers and higher dropout rates for later layers Early exit loss where all transformer layers share the same exit This training recipe increases the accuracy of early ex ...
+   905228-260509 Synth: did you see thsi paper
+   905229-260509 Synth: its worth testing to see if it improves groking
+   905230-260509 Synth: by pushing the sparse sub-networks earlier
+   905635-260510 Synth: --
+   905636-260510 Synth: poke
+   905637-260510 Synth: did you see paper
+   ... 99 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002271 --
 message_key: 905637-260510 (window)
 window_id:   summary-window-of-10-messages-00819
 entry:       how to use the variance-based distinction between well and poorly Taylor-approximated weights is a separate but important topic
@@ -55815,7 +55803,27 @@ context:
    917860-260520 Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it i ...
    917871-260520 Synth: hmmm
 
--- DIRECTIONS (the questions the chat leaves open) entry 002275 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002272 --
+message_key: 905637-260510 (id)
+window_id:   summary-window-of-one-month-2026-05
+entry:       did Vlad see paper 2605.01172 | 905637
+carrier:     Synth: did you see paper
+context:
+   ... 16 messages before ...
+   905228-260509 Synth: did you see thsi paper
+   905229-260509 Synth: its worth testing to see if it improves groking
+   905230-260509 Synth: by pushing the sparse sub-networks earlier
+   905635-260510 Synth: --
+   905636-260510 Synth: poke
+   905637-260510 Synth: did you see paper
+   905638-260510 Synth: https://arxiv.org/pdf/2605.01172v1
+   905639-260510 Synth: its unreadable
+   905640-260510 Synth: but very interesting
+   907144-260512 Synth: Интересное на поразбираться и поприменять. A Theory of Generalization in Deep Learning Elon Litman, Gabe Guo Статья: https://arxiv.org/abs/2605.01172v1 Ревью: https://arxiviq.substack.com/p/a-theory-of-generalization-in-deep # TL;DR ЧТО сделали: Исследователи из Стэнфорда представили неасимптоти ...
+   910952-260514 Vlad [russia][ml]: Давно использую такой критерий для pruning, но идея использовать его и при обучении новая даже для меня.
+   ... 94 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002273 --
 message_key: 917872-260520 (exact)
 window_id:   summary-window-of-10-messages-00820
 entry:       how is russia
@@ -55832,7 +55840,7 @@ context:
    917883-260520 Synth: https://x.com/ashwingop/status/2041117804615897162
    917884-260520 Synth: very very important work
 
--- DIRECTIONS (the questions the chat leaves open) entry 002276 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002274 --
 message_key: 917872-260520 (window)
 window_id:   summary-window-of-10-messages-00820
 entry:       are they shutting off internet now
@@ -55849,7 +55857,7 @@ context:
    917883-260520 Synth: https://x.com/ashwingop/status/2041117804615897162
    917884-260520 Synth: very very important work
 
--- DIRECTIONS (the questions the chat leaves open) entry 002277 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002275 --
 message_key: 917872-260520 (exact)
 window_id:   summary-window-of-100-messages-00082
 entry:       how is russia, are they shutting off internet now?
@@ -55863,7 +55871,7 @@ context:
    917877-260520 Synth: the PRD paper boosted for large network adamw by 15%
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002278 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002276 --
 message_key: 917872-260520 (window)
 window_id:   summary-window-of-100-messages-00082
 entry:       june 12th ipo, are they pushing the date forward, how soon?
@@ -55877,7 +55885,7 @@ context:
    917877-260520 Synth: the PRD paper boosted for large network adamw by 15%
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002279 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002277 --
 message_key: 917872-260520 (window)
 window_id:   summary-window-of-100-messages-00082
 entry:       what does the video at youtube.com/watch?v=zBlu6j5ryo0 show?
@@ -55891,7 +55899,7 @@ context:
    917877-260520 Synth: the PRD paper boosted for large network adamw by 15%
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002280 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002278 --
 message_key: 917872-260520 (window)
 window_id:   summary-window-of-100-messages-00082
 entry:       what does the kagi assistant link hold?
@@ -55905,8 +55913,8 @@ context:
    917877-260520 Synth: the PRD paper boosted for large network adamw by 15%
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002281 --
-message_key: 917872-260520 (exact)
+-- DIRECTIONS (the questions the chat leaves open) entry 002279 --
+message_key: 917872-260520 (id)
 window_id:   summary-window-of-one-month-2026-05
 entry:       how is Russia, are they shutting off internet | 917872
 carrier:     Synth: how is russia
@@ -55925,7 +55933,7 @@ context:
    917877-260520 Synth: the PRD paper boosted for large network adamw by 15%
    ... 84 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002282 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002280 --
 message_key: 917886-260520 (window)
 window_id:   summary-window-of-10-messages-00821
 entry:       which directions improve fitness/loss and which do not, and how to separate them
@@ -55942,7 +55950,7 @@ context:
    917894-260520 Synth: —
    917895-260520 Synth: your area of llm; it may be hard to find job; everyone wants like "stuff right now" lol and is in rat race "copy that other company, in 4 hours; do what they are doing, so we can raise money" the bubble is about to burst, very badly shit companies are raising 300 million dollars And soon many, very many h200 and h300 will be on market for nothing; as trash; and wont even get installed, because rub ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002283 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002281 --
 message_key: 917886-260520 (window)
 window_id:   summary-window-of-10-messages-00821
 entry:       how to measure the space and its dimensionality with an autoencoder
@@ -55959,7 +55967,7 @@ context:
    917894-260520 Synth: —
    917895-260520 Synth: your area of llm; it may be hard to find job; everyone wants like "stuff right now" lol and is in rat race "copy that other company, in 4 hours; do what they are doing, so we can raise money" the bubble is about to burst, very badly shit companies are raising 300 million dollars And soon many, very many h200 and h300 will be on market for nothing; as trash; and wont even get installed, because rub ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002284 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002282 --
 message_key: 918283-260520 (window)
 window_id:   summary-window-of-10-messages-00822
 entry:       whether the crash follows the Musk IPO
@@ -55976,7 +55984,7 @@ context:
    922329-260522 Synth: yes
    922333-260522 Synth: the will start taiwan war
 
--- DIRECTIONS (the questions the chat leaves open) entry 002285 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002283 --
 message_key: 922146-260522 (exact)
 window_id:   summary-window-of-10-messages-00822
 entry:       when Musk's IPO log closes
@@ -55993,7 +56001,7 @@ context:
    922329-260522 Synth: yes
    922333-260522 Synth: the will start taiwan war
 
--- DIRECTIONS (the questions the chat leaves open) entry 002286 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002284 --
 message_key: 922351-260522 (window)
 window_id:   summary-window-of-10-messages-00824
 entry:       Is the IPO on June 12th?
@@ -56010,7 +56018,7 @@ context:
    922443-260522 Synth: how soon?
    922444-260522 Synth: --
 
--- DIRECTIONS (the questions the chat leaves open) entry 002287 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002285 --
 message_key: 922351-260522 (window)
 window_id:   summary-window-of-10-messages-00824
 entry:       Are they pushing the date forward?
@@ -56027,7 +56035,7 @@ context:
    922443-260522 Synth: how soon?
    922444-260522 Synth: --
 
--- DIRECTIONS (the questions the chat leaves open) entry 002288 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002286 --
 message_key: 922351-260522 (window)
 window_id:   summary-window-of-10-messages-00824
 entry:       How soon is the IPO?
@@ -56044,7 +56052,27 @@ context:
    922443-260522 Synth: how soon?
    922444-260522 Synth: --
 
--- DIRECTIONS (the questions the chat leaves open) entry 002289 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002287 --
+message_key: 922441-260522 (id)
+window_id:   summary-window-of-one-month-2026-05
+entry:       when exactly is the Musk IPO, is it June 12th, are they pushing the date forward | 922441
+carrier:     Synth: june 12th ipo?
+context:
+   ... 72 messages before ...
+   922352-260522 Synth: elon musk bailed nvidia ceo out by buying 800,000 gpus and putting in warehare they have no power, no cooling. are not operative and now rubin is coming out alresdy
+   922353-260522 Synth: anthropics revenue is 20 billion a year. upto 28 billion a mobth they are paying elon musk 2 billion a month for gpu. which is 24 billion/year. but reality may pay 14 billion a year, to musk
+   922354-260522 Synth: its all very dirty
+   922355-260522 Synth: they also want to dump gpus on china
+   922440-260522 Synth: --
+   922441-260522 Synth: june 12th ipo?
+   922442-260522 Synth: they are pushing date forward?
+   922443-260522 Synth: how soon?
+   922444-260522 Synth: --
+   922445-260522 Synth: the anthropic deal
+   922446-260522 Synth: for 14 or 24 billion/year revenue is certaintly for preparing company for ipo
+   ... 38 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002288 --
 message_key: 922445-260522 (window)
 window_id:   summary-window-of-10-messages-00825
 entry:       what information Synth will send in a bit
@@ -56061,7 +56089,7 @@ context:
    922496-260522 Vlad [russia][ml]: Интересно, что выкупание видеокарт на склад это ещё и способ пережить прекращение поставок на какое-то время в случае прямого конфликта. Пока вы не сказали, я не думал, что такое возможно, поэтому даже не рассматривал та ...
    922497-260522 Synth: hmmm
 
--- DIRECTIONS (the questions the chat leaves open) entry 002290 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002289 --
 message_key: 922445-260522 (window)
 window_id:   summary-window-of-10-messages-00825
 entry:       whether Vlad will hear anything about the anthropic deal
@@ -56078,7 +56106,7 @@ context:
    922496-260522 Vlad [russia][ml]: Интересно, что выкупание видеокарт на склад это ещё и способ пережить прекращение поставок на какое-то время в случае прямого конфликта. Пока вы не сказали, я не думал, что такое возможно, поэтому даже не рассматривал та ...
    922497-260522 Synth: hmmm
 
--- DIRECTIONS (the questions the chat leaves open) entry 002291 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002290 --
 message_key: 922498-260522 (window)
 window_id:   summary-window-of-10-messages-00826
 entry:       whether Vlad has done pi agent or hermes yet for auto research
@@ -56095,7 +56123,7 @@ context:
    923624-260523 Synth: 
    923625-260523 Synth: 
 
--- DIRECTIONS (the questions the chat leaves open) entry 002292 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002291 --
 message_key: 923508-260523 (exact)
 window_id:   summary-window-of-100-messages-00082
 entry:       did you do pi agent or hermes yet for auto research?
@@ -56114,6 +56142,26 @@ context:
    923623-260523 Synth: 
    923624-260523 Synth: 
    ... 31 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002292 --
+message_key: 923508-260523 (id)
+window_id:   summary-window-of-one-month-2026-05
+entry:       did Vlad do pi agent or hermes yet for auto research | 923508
+carrier:     Synth: did you do pi agent or hermes yet
+context:
+   ... 89 messages before ...
+   922496-260522 Vlad [russia][ml]: Интересно, что выкупание видеокарт на склад это ещё и способ пережить прекращение поставок на какое-то время в случае прямого конфликта. Пока вы не сказали, я не думал, что такое возможно, поэтому даже не рассматривал та ...
+   922497-260522 Synth: hmmm
+   922498-260522 Synth: 800,000 gpus; only 120,000 online
+   923506-260523 Synth: If you want to run autoresearch on something that’s doesn’t have a clear scoring metric, you can run autoresearch to research the scoring metric for your autoresearch It just works
+   923507-260523 Synth: if you need gpu. I can ask kenji
+   923508-260523 Synth: did you do pi agent or hermes yet
+   923509-260523 Synth: for auto research
+   923621-260523 Synth: 
+   923622-260523 Synth: 
+   923623-260523 Synth: 
+   923624-260523 Synth: 
+   ... 21 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002293 --
 message_key: 923626-260523 (window)
@@ -56167,62 +56215,6 @@ context:
    938731-260603 Synth: Correction I misspoke- we want to only retrieve the portion that is orthogonal to the token's own value vector, so we learn to subtract out the portion that is aligned with the token's own value vector.
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002296 --
-message_key: 935198-260601 (window)
-window_id:   summary-window-of-one-month-2026-06
-entry:       how large does a neural network need to be for a specific problem? | 958021
-carrier:     Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своего рода творческий кризис. Я потерял мотивацию писать ра ...
-context:
-   935198-260601 Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своег� ...
-   935199-260601 Synth: Coming out You might have noticed that the format of posts and content in the channel has changed a lot lately. I want to explain why. After developing Uroboros and realizing what autonomous systems are capable of, I went through a kind of creative crisis. I lost motivation to write article reviews: it seems that ChatGPT can already do a better job of analyzing them for you. Then I lost motivation ...
-   935200-260601 Synth: Your Transformer is Secretly Linear Мою новую статью приняли на ACL 🎉. Мы обнаружили, что большинство слоёв языковых моделей линейны на 99%! Это значит, что из любого слоя LLM можно выкинуть этэншн, нормализацию и даже feed-forward с активацией, о ...
-   935201-260601 Synth: --
-   935202-260601 Synth: ai is a death march
-   935203-260601 Synth: it will be ten years
-   ... 170 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002297 --
-message_key: 935198-260601 (window)
-window_id:   summary-window-of-one-month-2026-06
-entry:       will the grokking tools transfer to a language network on tinyshakespeare? | 958030
-carrier:     Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своего рода творческий кризис. Я потерял мотивацию писать ра ...
-context:
-   935198-260601 Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своег� ...
-   935199-260601 Synth: Coming out You might have noticed that the format of posts and content in the channel has changed a lot lately. I want to explain why. After developing Uroboros and realizing what autonomous systems are capable of, I went through a kind of creative crisis. I lost motivation to write article reviews: it seems that ChatGPT can already do a better job of analyzing them for you. Then I lost motivation ...
-   935200-260601 Synth: Your Transformer is Secretly Linear Мою новую статью приняли на ACL 🎉. Мы обнаружили, что большинство слоёв языковых моделей линейны на 99%! Это значит, что из любого слоя LLM можно выкинуть этэншн, нормализацию и даже feed-forward с активацией, о ...
-   935201-260601 Synth: --
-   935202-260601 Synth: ai is a death march
-   935203-260601 Synth: it will be ten years
-   ... 170 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002298 --
-message_key: 935198-260601 (window)
-window_id:   summary-window-of-one-month-2026-06
-entry:       what did Eringer do, did he have enemies, what do they know about him? | 958454
-carrier:     Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своего рода творческий кризис. Я потерял мотивацию писать ра ...
-context:
-   935198-260601 Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своег� ...
-   935199-260601 Synth: Coming out You might have noticed that the format of posts and content in the channel has changed a lot lately. I want to explain why. After developing Uroboros and realizing what autonomous systems are capable of, I went through a kind of creative crisis. I lost motivation to write article reviews: it seems that ChatGPT can already do a better job of analyzing them for you. Then I lost motivation ...
-   935200-260601 Synth: Your Transformer is Secretly Linear Мою новую статью приняли на ACL 🎉. Мы обнаружили, что большинство слоёв языковых моделей линейны на 99%! Это значит, что из любого слоя LLM можно выкинуть этэншн, нормализацию и даже feed-forward с активацией, о ...
-   935201-260601 Synth: --
-   935202-260601 Synth: ai is a death march
-   935203-260601 Synth: it will be ten years
-   ... 170 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002299 --
-message_key: 935198-260601 (window)
-window_id:   summary-window-of-one-month-2026-06
-entry:       did Synth find out anything about Eringer? | 959466
-carrier:     Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своего рода творческий кризис. Я потерял мотивацию писать ра ...
-context:
-   935198-260601 Synth: coming out вы могли заметить, что в последнее время формат постов и контент в канале сильно изменились. Хочу объяснить почему. После разработки Уробороса и осознания того, на что способны автономные системы, я пережил своег� ...
-   935199-260601 Synth: Coming out You might have noticed that the format of posts and content in the channel has changed a lot lately. I want to explain why. After developing Uroboros and realizing what autonomous systems are capable of, I went through a kind of creative crisis. I lost motivation to write article reviews: it seems that ChatGPT can already do a better job of analyzing them for you. Then I lost motivation ...
-   935200-260601 Synth: Your Transformer is Secretly Linear Мою новую статью приняли на ACL 🎉. Мы обнаружили, что большинство слоёв языковых моделей линейны на 99%! Это значит, что из любого слоя LLM можно выкинуть этэншн, нормализацию и даже feed-forward с активацией, о ...
-   935201-260601 Synth: --
-   935202-260601 Synth: ai is a death march
-   935203-260601 Synth: it will be ten years
-   ... 170 messages after ...
-
--- DIRECTIONS (the questions the chat leaves open) entry 002300 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-10-messages-00830
 entry:       how to apply the grokking prediction to all networks on commercially important tasks
@@ -56239,7 +56231,7 @@ context:
    946313-260607 Vlad [russia][ml]: I tested the hypothesis that to speed up grokking, it is enough to sharply increase the training of the layer that is the only one critical for the manifestation of grokking, running the training without weight_dacay but giving this layer a speed of x10, and everything was confirmed - grocking occurred, although not completely.
    946314-260607 Vlad [russia][ml]: 
 
--- DIRECTIONS (the questions the chat leaves open) entry 002301 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002297 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-10-messages-00830
 entry:       what exactly the confirmed grokking hypothesis was (Synth says he still doesn't understand)
@@ -56256,7 +56248,7 @@ context:
    946313-260607 Vlad [russia][ml]: I tested the hypothesis that to speed up grokking, it is enough to sharply increase the training of the layer that is the only one critical for the manifestation of grokking, running the training without weight_dacay but giving this layer a speed of x10, and everything was confirmed - grocking occurred, although not completely.
    946314-260607 Vlad [russia][ml]: 
 
--- DIRECTIONS (the questions the chat leaves open) entry 002302 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002298 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-100-messages-00083
 entry:       will the grokking tools transfer to a language network, first on tinyshakespeare?
@@ -56270,7 +56262,7 @@ context:
    946302-260607 Vlad [russia][ml]: Я, кстати, проверил, и гипотеза подтвердилась. Видимо я всё-таки понимаю о гроккинге что-то чего не понимают другие, раз могу такие вещи предсказывать. Но, очевидно, пока понимаю недостаточно чтобы сделать это со всеми се ...
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002303 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002299 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-100-messages-00083
 entry:       what is the required size of neural networks for specific problems?
@@ -56284,7 +56276,7 @@ context:
    946302-260607 Vlad [russia][ml]: Я, кстати, проверил, и гипотеза подтвердилась. Видимо я всё-таки понимаю о гроккинге что-то чего не понимают другие, раз могу такие вещи предсказывать. Но, очевидно, пока понимаю недостаточно чтобы сделать это со всеми се ...
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002304 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002300 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-100-messages-00083
 entry:       did Eringer have enemies, what did he do, what do they know about him?
@@ -56298,7 +56290,7 @@ context:
    946302-260607 Vlad [russia][ml]: Я, кстати, проверил, и гипотеза подтвердилась. Видимо я всё-таки понимаю о гроккинге что-то чего не понимают другие, раз могу такие вещи предсказывать. Но, очевидно, пока понимаю недостаточно чтобы сделать это со всеми се ...
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002305 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002301 --
 message_key: 938732-260603 (window)
 window_id:   summary-window-of-100-messages-00083
 entry:       did anyone find out anything about Eringer?
@@ -56312,7 +56304,7 @@ context:
    946302-260607 Vlad [russia][ml]: Я, кстати, проверил, и гипотеза подтвердилась. Видимо я всё-таки понимаю о гроккинге что-то чего не понимают другие, раз могу такие вещи предсказывать. Но, очевидно, пока понимаю недостаточно чтобы сделать это со всеми се ...
    ... 94 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002306 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002302 --
 message_key: 957631-260612 (window)
 window_id:   summary-window-of-10-messages-00832
 entry:       what is the required size of neural networks based on specific problems
@@ -56329,7 +56321,27 @@ context:
    958027-260613 Synth: but you cant improvement fundamental
    958028-260613 Synth: execution performance can be improved, size, optimized, etc
 
--- DIRECTIONS (the questions the chat leaves open) entry 002307 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002303 --
+message_key: 958021-260613 (id)
+window_id:   summary-window-of-one-month-2026-06
+entry:       how large does a neural network need to be for a specific problem? | 958021
+carrier:     Vlad [russia][ml]: Well, just six months ago, I removed 98% of the weights without any loss of quality on a word processing problem. It was a small problem, admittedly – ​​tinyshakespear – but it's nonetheless a genuine generative language problem. So, I'm very skeptical of the idea that the film is optimal. Right now, I'm watching the most interesting talk on learning as forgetting or information loss: https://www.youtube.com/watch?v=XL07WEc2TRI Incidentally, it's referenced in this article, but only at t ...
+context:
+   ... 27 messages before ...
+   957628-260612 Synth: there is no more improvement in llms
+   957629-260612 Synth: just speed, reduce kv cache, etc, scale model weights, better, data, etc
+   957630-260612 Synth: but all information not needed or relevent to "next token prediction"
+   957631-260612 Synth: is lost, unneeded
+   957632-260612 Synth: its just memorizing
+   958021-260613 Vlad [russia][ml]: Well, just six months ago, I removed 98% of the weights without any loss of quality on a word processing problem. It was a small problem, admittedly – ​​tinyshakespear – but it's nonetheless a genuine generative language problem. So, I'm very skeptical of the idea that the film is optimal. Right now, I'm watching the most interesting talk on learning as forgetting or information loss: http ...
+   958022-260613 Synth: ya
+   958023-260613 Synth: there is model called CRATE and look at it
+   958024-260613 Synth: not weight optimal, not compute optimal But compression optimal, for encoding (External)
+   958025-260613 Synth: internals are something else
+   958026-260613 Synth: but it means; you cna improve performance
+   ... 138 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002304 --
 message_key: 958029-260613 (window)
 window_id:   summary-window-of-10-messages-00833
 entry:       whether the grokking tools will transfer to a language network
@@ -56346,7 +56358,7 @@ context:
    958260-260613 Synth: and WHY it memorizes
    958261-260613 Synth: and why the LLM cannot learn anything, that is not relevent for predicting the next token
 
--- DIRECTIONS (the questions the chat leaves open) entry 002308 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002305 --
 message_key: 958029-260613 (window)
 window_id:   summary-window-of-10-messages-00833
 entry:       whether the compression paper's authors are right
@@ -56363,7 +56375,27 @@ context:
    958260-260613 Synth: and WHY it memorizes
    958261-260613 Synth: and why the LLM cannot learn anything, that is not relevent for predicting the next token
 
--- DIRECTIONS (the questions the chat leaves open) entry 002309 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002306 --
+message_key: 958030-260613 (id)
+window_id:   summary-window-of-one-month-2026-06
+entry:       will the grokking tools transfer to a language network on tinyshakespeare? | 958030
+carrier:     Vlad [russia][ml]: Well, I hope I can. I tried another way to achieve groking on my favorite arithmetic operations problem, which I told you about earlier. Now I'll test a couple more ideas and try to transfer these tools to a language network. First, on the tinyshakespear problem. Unlike modded-nanogpt, it's easy to create a reparameterized network there. It's not at all certain that it will work, but I'll give it a try.
+context:
+   ... 36 messages before ...
+   958025-260613 Synth: internals are something else
+   958026-260613 Synth: but it means; you cna improve performance
+   958027-260613 Synth: but you cant improvement fundamental
+   958028-260613 Synth: execution performance can be improved, size, optimized, etc
+   958029-260613 Synth: but the limits or bounds, ; its at theortical maximum for next token
+   958030-260613 Vlad [russia][ml]: Well, I hope I can. I tried another way to achieve groking on my favorite arithmetic operations problem, which I told you about earlier. Now I'll test a couple more ideas and try to transfer these tools to a language network. First, on the tinyshakespear problem. Unlike modded-nanogpt, it's easy to create a reparameterized network there. It's not at all certain that it will work, but I'll give it  ...
+   958254-260613 Synth: replicafte the compression paper
+   958255-260613 Synth: if they are right
+   958256-260613 Synth: then it means architecture is only going to get efficiency/speed advantage
+   958257-260613 Synth: but no improvement on performance
+   958258-260613 Synth: they show how to compute
+   ... 129 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002307 --
 message_key: 958303-260613 (partial)
 window_id:   summary-window-of-10-messages-00834
 entry:       does the optimality result of the paper have a flaw?
@@ -56380,7 +56412,7 @@ context:
    958308-260613 Synth: actually tho
    958309-260613 Synth: llm for compressing text to vector and back
 
--- DIRECTIONS (the questions the chat leaves open) entry 002310 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002308 --
 message_key: 958303-260613 (exact)
 window_id:   summary-window-of-100-messages-00083
 entry:       does the optimality result have a flaw?
@@ -56400,8 +56432,8 @@ context:
    958308-260613 Synth: actually tho
    ... 51 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002311 --
-message_key: 958303-260613 (exact)
+-- DIRECTIONS (the questions the chat leaves open) entry 002309 --
+message_key: 958303-260613 (id)
 window_id:   summary-window-of-one-month-2026-06
 entry:       does the optimality result have a flaw? | 958303
 carrier:     Synth: does the optimality result have a flaw?
@@ -56420,7 +56452,7 @@ context:
    958308-260613 Synth: actually tho
    ... 117 messages after ...
 
--- DIRECTIONS (the questions the chat leaves open) entry 002312 --
+-- DIRECTIONS (the questions the chat leaves open) entry 002310 --
 message_key: 958310-260613 (window)
 window_id:   summary-window-of-10-messages-00835
 entry:       whether to change the objective function or switch to another method
@@ -56436,6 +56468,46 @@ context:
    958317-260613 Synth: if we want "predict next token" and we want optimal (predict next token; ignore any data that doesnt help predict next token); then the llm architecture has hit almost 1.0
    958318-260613 Synth: and hit theorical limit
    958319-260613 Synth: yes, weights can be reduced, etc, sparse, better xyz, but it will only get few percentage points
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002311 --
+message_key: 958454-260613 (id)
+window_id:   summary-window-of-one-month-2026-06
+entry:       what did Eringer do, did he have enemies, what do they know about him? | 958454
+carrier:     Synth: there is CIA guy, called eringer, robert santa monica. he was kicked out of cia for being a cokhead. he tried to extort putin in 1998. lol and got mad when his people wouldnt pay him money can you find out if he had enemies or what he did or what they know about him
+context:
+   ... 77 messages before ...
+   958449-260613 Synth: --
+   958450-260613 Synth: very interesting book
+   958451-260613 Synth: here
+   958452-260613 Synth: --
+   958453-260613 Synth: can you do me a favor
+   958454-260613 Synth: there is CIA guy, called eringer, robert santa monica. he was kicked out of cia for being a cokhead. he tried to extort putin in 1998. lol and got mad when his people wouldnt pay him money can you find out if he had enemies or what he did or what they know about him
+   958457-260613 Synth: 
+   958458-260613 Synth: 
+   958459-260613 Synth: 
+   958460-260613 Synth: he murdered this billionaire over economic dispute apparently. and people think he killed Don Gervirtz too. and they want me to find out more information. his boss was guy who did Iran Contra
+   959465-260614 Synth: --
+   ... 88 messages after ...
+
+-- DIRECTIONS (the questions the chat leaves open) entry 002312 --
+message_key: 959466-260614 (id)
+window_id:   summary-window-of-one-month-2026-06
+entry:       did Synth find out anything about Eringer? | 959466
+carrier:     Synth: you find out anything?
+context:
+   ... 83 messages before ...
+   958457-260613 Synth: 
+   958458-260613 Synth: 
+   958459-260613 Synth: 
+   958460-260613 Synth: he murdered this billionaire over economic dispute apparently. and people think he killed Don Gervirtz too. and they want me to find out more information. his boss was guy who did Iran Contra
+   959465-260614 Synth: --
+   959466-260614 Synth: you find out anything?
+   959467-260614 Synth: anyone know this cokehead?
+   961620-260615 Synth: poke
+   961988-260616 Synth: https://x.com/auroter
+   961989-260616 Synth: https://x.com/auroter/status/2066572345838649509
+   961990-260616 Synth: https://x.com/auroter/status/2066717334887358703
+   ... 82 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002313 --
 message_key: 961620-260615 (window)
@@ -56793,7 +56865,7 @@ context:
    ... 34 messages after ...
 
 -- DIRECTIONS (the questions the chat leaves open) entry 002333 --
-message_key: 973305-260627 (exact)
+message_key: 973305-260627 (id)
 window_id:   summary-window-of-one-month-2026-06
 entry:       did you see dream v3? | 973305
 carrier:     Synth: Did you see dream v3

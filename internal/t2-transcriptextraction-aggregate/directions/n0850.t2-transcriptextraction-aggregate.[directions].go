@@ -983,8 +983,15 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText string,
 	carrierKeySet map[string]bool, messageWordSetByKey map[string]map[string]bool) string {
 	titleWordSet := contentWordSetOf(titleText)
-	if len(titleWordSet) < 3 || len(carrierKeySet) == 0 {
+	if len(titleWordSet) < 2 || len(carrierKeySet) == 0 {
 		return noIdentifierText
+	}
+	// A title of 3 words or more needs 3 of them in the message, so a short
+	// message that shares 2 common words names no paper. A 2-word title needs
+	// both, because 1 of 2 words names nothing.
+	wantedWordCount := 3
+	if len(titleWordSet) < 3 {
+		wantedWordCount = len(titleWordSet)
 	}
 	foundIdText := ""
 	foundKeyText := ""
@@ -1001,7 +1008,7 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 		if !wordSetFound {
 			messageWordSet = contentWordSetOf(messageRow["text"])
 		}
-		if sharedWordCountOf(titleWordSet, messageWordSet) < 3 {
+		if sharedWordCountOf(titleWordSet, messageWordSet) < wantedWordCount {
 			continue
 		}
 		candidateCount++

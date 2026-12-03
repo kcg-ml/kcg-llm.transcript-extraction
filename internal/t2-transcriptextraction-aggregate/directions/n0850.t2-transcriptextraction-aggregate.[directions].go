@@ -79,6 +79,8 @@ type ReportEntryRecord struct {
 	ArtifactText    string
 	AskSentenceText string
 	CarrierText     string
+	CauseText       string
+	EffectText      string
 	ContextText     string
 	Month           string
 }
@@ -291,14 +293,30 @@ func entryRecordListOfField(inputTables ReportInputTables,
 		}
 		windowMessageRowList := messageRowListOfWindow(inputTables.MessageRowList,
 			messageIndexByKey, windowRow)
-		messageKey, messageKeyNote := messageKeyOfEntryText(entryText, windowMessageRowList,
-			windowRow)
+		// A model answer often ends an entry with `| <message id>`, which names
+		// the message exactly, so that id is tried first.
+		messageKey, messageKeyNote := "", ""
+		if idMatch := entryMessageIdPattern.FindStringSubmatch(entryText); idMatch != nil {
+			if messageRow, messageFound := messageRowOfMessageId(idMatch[1], windowMessageRowList); messageFound {
+				messageKey, messageKeyNote = messageRow["message_key"], "id"
+			}
+		}
+		if messageKeyNote == "" {
+			messageKey, messageKeyNote = messageKeyOfEntryText(entryText, windowMessageRowList,
+				windowRow)
+		}
+		causeText, effectText := "", ""
+		if fieldName == "causal" {
+			causeText, effectText = causalSplitOf(entryText)
+		}
 		entryRecordList = append(entryRecordList, ReportEntryRecord{
 			EntryText:      entryText,
 			WindowId:       windowId,
 			MessageKey:     messageKey,
 			MessageKeyNote: messageKeyNote,
 			CarrierText:    carrierTextOf(messageKey, windowMessageRowList),
+			CauseText:      causeText,
+			EffectText:     effectText,
 			ContextText:    contextTextOfWindow(windowMessageRowList, messageKey),
 			Month:          summaryItemRow["month"],
 		})
@@ -463,6 +481,35 @@ func matchedVariantPhraseOf(entryText string) string {
 	return ""
 }
 
+// entryMessageIdPattern matches the message id a model answer appends to an
+// entry, as in `cross correlation -> slow down | 593115`.
+var entryMessageIdPattern = regexp.MustCompile(`\|\s*([0-9]{4,8})\s*$`)
+
+// messageRowOfMessageId returns the message of the window with that Telegram id.
+func messageRowOfMessageId(messageId string, windowMessageRowList []map[string]string) (map[string]string, bool) {
+	for _, messageRow := range windowMessageRowList {
+		if messageRow["message_id"] == messageId {
+			return messageRow, true
+		}
+	}
+	return nil, false
+}
+
+// causalSplitOf splits `<cause> -> <effect>` into its 2 halves.
+//
+// The effect drops the message id a model answer appends, because that id is
+// the key of the entry and not part of the effect.
+func causalSplitOf(entryText string) (string, string) {
+	arrowIndex := strings.Index(entryText, "->")
+	if arrowIndex < 0 {
+		return "", ""
+	}
+	causeText := strings.TrimSpace(entryText[:arrowIndex])
+	effectText := strings.TrimSpace(entryText[arrowIndex+2:])
+	effectText = strings.TrimSpace(entryMessageIdPattern.ReplaceAllString(effectText, ""))
+	return causeText, effectText
+}
+
 // carrierTextOf returns the text of the message the entry names, so a reader
 // reads the sentence and its source side by side.
 func carrierTextOf(messageKey string, windowMessageRowList []map[string]string) string {
@@ -616,6 +663,10 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 				fmt.Fprintf(textBuilder, "asked by:    %s\n", entryRecord.AskSentenceText)
 			}
 			fmt.Fprintf(textBuilder, "entry:       %s\n", entryRecord.EntryText)
+			if entryRecord.CauseText != "" {
+				fmt.Fprintf(textBuilder, "cause:       %s\n", entryRecord.CauseText)
+				fmt.Fprintf(textBuilder, "effect:      %s\n", entryRecord.EffectText)
+			}
 			if entryRecord.CarrierText != "" {
 				fmt.Fprintf(textBuilder, "carrier:     %s\n", entryRecord.CarrierText)
 			}

@@ -90,6 +90,35 @@ func TestContextTextAroundCarrier(t *testing.T) {
 	}
 }
 
+// TestCausalSplitOf checks the split of a pair and the drop of the appended id.
+func TestCausalSplitOf(t *testing.T) {
+	causeText, effectText := causalSplitOf("cross correlation between sparse entries -> slow down | 593115")
+	if causeText != "cross correlation between sparse entries" {
+		t.Fatalf("cause = %q", causeText)
+	}
+	if effectText != "slow down" {
+		t.Fatalf("effect = %q, wanted slow down", effectText)
+	}
+	causeText, effectText = causalSplitOf("no arrow here")
+	if causeText != "" || effectText != "" {
+		t.Fatalf("a pair with no arrow gave %q and %q", causeText, effectText)
+	}
+}
+
+// TestMessageRowOfMessageId checks the exact key path.
+func TestMessageRowOfMessageId(t *testing.T) {
+	messageRowList := []map[string]string{
+		{"message_key": "593115-260219", "message_id": "593115", "text": "a"},
+	}
+	messageRow, found := messageRowOfMessageId("593115", messageRowList)
+	if !found || messageRow["message_key"] != "593115-260219" {
+		t.Fatalf("messageRowOfMessageId found=%v key=%q", found, messageRow["message_key"])
+	}
+	if _, found = messageRowOfMessageId("999999", messageRowList); found {
+		t.Fatal("messageRowOfMessageId found an id that the window lacks")
+	}
+}
+
 // containsText reports whether the text holds the wanted fragment.
 func containsText(text string, wantedText string) bool {
 	for index := 0; index+len(wantedText) <= len(text); index++ {

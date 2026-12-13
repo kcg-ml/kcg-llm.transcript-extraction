@@ -281,7 +281,7 @@ context:
 message_key: 609069-251127 (exact)
 window_id:   summary-window-of-10-messages-00019 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Goodfellows 2013 paper")
 title:       Goodfellows 2013 paper
 note:        Synth asks for it to be sent
 entry:       Goodfellows 2013 paper | Synth asks for it to be sent
@@ -950,7 +950,7 @@ context:
 message_key: 714990-260128 (words 3)
 window_id:   summary-window-of-10-messages-00134 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "model blending paper")
 title:       model blending paper
 also named:  1 other window(s) name this paper
 note:        Synth says the MoE model came out of their paper about model blending, where averaging the output of three 7B models beats a 1 trillion parameter model
@@ -973,7 +973,7 @@ message_key: 716730-260128 (exact)
 message_key: 716731-260128 (words 3) carries "which Synth says will never be fixed"
 window_id:   summary-window-of-10-messages-00148 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "byte dance paper")
 title:       byte dance paper
 also named:  1 other window(s) name this paper
 note:        proved that L2 loss has severe problems for diffusion models; one gradient student found over 11 fundamental math issues in it, which Synth says will never be fixed
@@ -997,7 +997,7 @@ message_key: 716742-260128 (exact)
 message_key: 716730-260128 (weak 1) carries "mentioned by Synth as the paper being referred to"
 window_id:   summary-window-of-10-messages-00148 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "quanta theory paper")
 title:       quanta theory paper
 also named:  1 other window(s) name this paper
 note:        mentioned by Synth as the paper being referred to
@@ -1021,7 +1021,7 @@ message_key: 716743-260128 (exact)
 message_key: 716744-260128 (words 12) carries "became the basis for \"Reasoning models\" and tiny models that perform skills rather than memorizing data"
 window_id:   summary-window-of-10-messages-00149 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
 title:       skill mix paper
 also named:  2 other window(s) name this paper
 note:        Indian at Microsoft copied the quanta theory paper; became the basis for "Reasoning models" and tiny models that perform skills rather than memorizing data
@@ -1366,7 +1366,7 @@ context:
 message_key: 738589-260209 (words 2)
 window_id:   summary-window-of-10-messages-00193 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "recurrent transformer paper")
 title:       recurrent transformer paper
 note:        Synth asks Vlad to send it, and the window carries no such paper
 entry:       recurrent transformer paper | Synth asks Vlad to send it, and the window carries no such paper
@@ -1613,7 +1613,7 @@ context:
 message_key: 748818-260212 (exact)
 window_id:   summary-window-of-10-messages-00253 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking paper")
 title:       Lee's grokking paper
 note:        Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
 entry:       Lee's grokking paper | Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
@@ -1894,7 +1894,7 @@ message_key: 755408-260216 (words 2)
 message_key: 755409-260216 (words 3) carries "and that someone claims a method is 600x better"
 window_id:   summary-window-of-10-messages-00302 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Anthropic sparse autoencoder paper")
 title:       Anthropic sparse autoencoder paper
 note:        Synth says Anthropic publishes a paper on sparse autoencoders, and that someone claims a method is 600x better
 entry:       Anthropic sparse autoencoder paper | Synth says Anthropic publishes a paper on sparse autoencoders, and that someone claims a method is 600x better
@@ -2585,7 +2585,7 @@ message_key: 761033-260220 (exact)
 message_key: 761034-260220 (words 3) carries "with their skills listed in a CSV on GitHub"
 window_id:   summary-window-of-10-messages-00394 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Skillmix paper")
 title:       Skillmix paper
 also named:  2 other window(s) name this paper
 note:        described as VERY important, with their skills listed in a CSV on GitHub
@@ -2652,7 +2652,7 @@ context:
 message_key: 762169-260221 (words 3)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "embedding transfer paper")
 title:       embedding transfer paper
 note:        Vlad did not get a chance to start reproducing the paper on embedding transfer
 entry:       embedding transfer paper | Vlad did not get a chance to start reproducing the paper on embedding transfer
@@ -2673,7 +2673,7 @@ context:
 message_key: 762169-260221 (words 3)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
 kind:        mention only (the summary states an ask, the chat states no sentence)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "grokking example paper")
 title:       grokking example paper
 note:        Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
 entry:       grokking example paper | Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
@@ -3155,7 +3155,7 @@ context:
 message_key: 777154-260228 (exact)
 window_id:   summary-window-of-10-messages-00499 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
 note:        cited as a later instance of the same idea
@@ -3287,7 +3287,7 @@ context:
 message_key: 780117-260302 (exact)
 window_id:   summary-window-of-10-messages-00516 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
 note:        named only, no detail given
@@ -3537,7 +3537,7 @@ message_key: 788486-260307 (words 2) carries "Synth asks whether it works or can
 message_key: 788523-260307 (words 5) carries "Vlad says he will have to read the article carefully"
 window_id:   summary-window-of-10-messages-00539 (2026-03)
 kind:        mention only (the summary states an ask, the chat states no sentence)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill transfer matrices paper")
 title:       skill transfer matrices paper
 note:        Synth asks whether it works or can do that; Vlad says he will have to read the article carefully
 entry:       skill transfer matrices paper | Synth asks whether it works or can do that; Vlad says he will have to read the article carefully
@@ -3560,7 +3560,7 @@ context:
 message_key: 789061-260307 (exact)
 window_id:   summary-window-of-10-messages-00540 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skillsmix paper")
 title:       skillsmix paper
 also named:  1 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -4417,7 +4417,7 @@ context:
 message_key: 799834-260312 (exact)
 window_id:   summary-window-of-10-messages-00572 (2026-03)
 kind:        try (matched: replicate)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "slow gradients paper")
 title:       slow gradients paper
 asked by:    make task confirm/replicate the slow gradients paper
 ask_key:     799834-260312
@@ -5904,7 +5904,7 @@ context:
 message_key: 809079-260317 (weak 1)
 window_id:   summary-window-of-10-messages-00647 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "untitled paper")
 title:       untitled paper
 note:        Synth says another paper claims that for power law or worse-case distribution of classes, gradient descent cannot converge, even for convex functions
 entry:       untitled paper | Synth says another paper claims that for power law or worse-case distribution of classes, gradient descent cannot converge, even for convex functions
@@ -7060,7 +7060,7 @@ context:
 message_key: 854446-260411 (exact)
 window_id:   summary-window-of-10-messages-00758 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "replaceMe" where the title belongs)
 title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
 note:        ITMO work on LLM compression: replaces a sequence of transformer blocks with a single linear operation fitted on a small calibration dataset, no retraining; removes roughly up to a quarter of layers and retains about 90% of original performance
@@ -7107,7 +7107,7 @@ message_key: 855440-260411 (exact)
 message_key: 855439-260411 (words 3) carries "Synth names it as the paper to consult for evolutionary strategies for grok"
 window_id:   summary-window-of-10-messages-00760 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "evolutionary strategies at scale paper")
 title:       evolutionary strategies at scale paper
 note:        Synth names it as the paper to consult for evolutionary strategies for grok
 entry:       evolutionary strategies at scale paper | Synth names it as the paper to consult for evolutionary strategies for grok
@@ -7151,7 +7151,7 @@ context:
 message_key: 857871-260413 (exact)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
 kind:        try (matched: reproduce)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "replaceMe" where the title belongs)
 title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
 asked by:    And this work on replaceMe is definitely worth trying to reproduce
@@ -7175,7 +7175,7 @@ context:
 message_key: 857870-260413 (words 3)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "secret linearity paper")
 title:       secret linearity paper
 note:        discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
 entry:       secret linearity paper | discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
@@ -7388,7 +7388,7 @@ message_key: 917878-260520 (exact) carries "seems to prevent manifold collapse t
 message_key: 917880-260520 (words 4) carries "almost 100% while AdamW never achieved 100%"
 window_id:   summary-window-of-10-messages-00820 (2026-05)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "PRD paper")
 title:       PRD paper
 note:        boosts large network AdamW by 15%, seems to prevent manifold collapse that AdamW has, almost 100% while AdamW never achieved 100%
 entry:       PRD paper | boosts large network AdamW by 15%, seems to prevent manifold collapse that AdamW has, almost 100% while AdamW never achieved 100%
@@ -7483,7 +7483,7 @@ message_key: 958255-260613 (weak 1) carries "if its authors are right"
 message_key: 958259-260613 (words 3) carries "it shows how to compute the transition from generalization to memorization and why a model memorizes"
 window_id:   summary-window-of-10-messages-00833 (2026-06)
 kind:        try (matched: replicate)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "compression paper")
 title:       compression paper
 asked by:    replicafte the compression paper
 ask_key:     958254-260613
@@ -8070,7 +8070,7 @@ message_key: 1128397-261008 (weak 1) carries "but they have not found a fully re
 message_key: 1128210-261008 (words 2) carries "a more complex mechanism is needed to know which activations can be ignored"
 window_id:   summary-window-of-10-messages-00963 (2026-10)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "NIPS 2027 activation sparsification paper")
 title:       NIPS 2027 activation sparsification paper
 note:        Vlad's working group paper on activation sparsification was accepted at NIPS 2027, but they have not found a fully ready good solution; a more complex mechanism is needed to know which activations can be ignored
 entry:       NIPS 2027 activation sparsification paper | Vlad's working group paper on activation sparsification was accepted at NIPS 2027, but they have not found a fully ready good solution; a more complex mechanism is needed to know which activations can be ignored
@@ -8959,7 +8959,7 @@ message_key: 610315-251127 (exact)
 message_key: 610296-251127 (words 4) carries "Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient"
 window_id:   summary-window-of-100-messages-00002 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rank 1 lora paper")
 title:       rank 1 lora paper
 note:        Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient
 entry:       rank 1 lora paper | Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient
@@ -9682,7 +9682,7 @@ message_key: 714971-260128 (words 6) carries "pumps out algorithms competitive t
 message_key: 714972-260128 (words 2) carries "CTM algorithm written by LLM"
 window_id:   summary-window-of-100-messages-00013 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Sakana AI automated research pipeline paper")
 title:       Sakana AI automated research pipeline paper
 note:        pumps out algorithms competitive to transformers that no human can understand, CTM algorithm written by LLM
 entry:       Sakana AI automated research pipeline paper | pumps out algorithms competitive to transformers that no human can understand, CTM algorithm written by LLM
@@ -9710,7 +9710,7 @@ context:
 message_key: 714990-260128 (words 3)
 window_id:   summary-window-of-100-messages-00013 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "model blending paper")
 title:       model blending paper
 also named:  1 other window(s) name this paper
 note:        averaging output of three 7B models is better than 1 trillion parameter model, MoE came out of it
@@ -9736,7 +9736,7 @@ message_key: 715864-260128 (weak 1)
 message_key: 716730-260128 (words 5) carries "proved that L2 loss has fundamental problems for diffusion models"
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "ByteDance paper")
 title:       ByteDance paper
 also named:  1 other window(s) name this paper
 note:        proved that L2 loss has fundamental problems for diffusion models, one gradient student found over 11 fundamental math issues
@@ -9775,7 +9775,7 @@ message_key: 716742-260128 (exact)
 message_key: 716744-260128 (exact) carries "basis for \"Reasoning models\" and tiny models that perform skills rather than memorizing data"
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "quanta theory paper")
 title:       quanta theory paper
 also named:  1 other window(s) name this paper
 note:        basis for "Reasoning models" and tiny models that perform skills rather than memorizing data
@@ -9803,7 +9803,7 @@ context:
 message_key: 716743-260128 (exact)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
 title:       skill mix paper
 also named:  2 other window(s) name this paper
 note:        written by an Indian at Microsoft, copied the quanta theory paper
@@ -10300,7 +10300,7 @@ message_key: 747355-260212 (words 2) carries "Synth says Google claimed (falsely
 message_key: 747356-260212 (words 5) carries "in his view) that all improvement came from more GPU and that algorithmic improvement had no impact on scaling/performance"
 window_id:   summary-window-of-100-messages-00021 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Google scaling paper")
 title:       Google scaling paper
 note:        Synth says Google claimed (falsely, in his view) that all improvement came from more GPU and that algorithmic improvement had no impact on scaling/performance
 entry:       Google scaling paper | Synth says Google claimed (falsely, in his view) that all improvement came from more GPU and that algorithmic improvement had no impact on scaling/performance
@@ -10380,7 +10380,7 @@ context:
 message_key: 748575-260212 (words 2)
 window_id:   summary-window-of-100-messages-00024 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee (Chinese author) grokking paper")
 title:       Lee (Chinese author) grokking paper
 note:        accelerates grokking by transferring information from the first embedding layers of a smaller, poorly trained network to a larger one; Vlad finds the literature review contains hallucinations about related works, suspects AI use, but considers the idea plausible since with successful grokking most knowledge concentrates in the first layer
 entry:       Lee (Chinese author) grokking paper | accelerates grokking by transferring information from the first embedding layers of a smaller, poorly trained network to a larger one; Vlad finds the literature review contains hallucinations about related works, suspects AI use, but considers the idea plausible since with successful grokking most knowledge concentrates in the first layer
@@ -10670,7 +10670,7 @@ message_key: 755408-260216 (words 3)
 message_key: 755409-260216 (words 3) carries "this way is 600x better\" and gets 60 views"
 window_id:   summary-window-of-100-messages-00030 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Anthropic sparse autoencoders paper")
 title:       Anthropic sparse autoencoders paper
 note:        Synth says Anthropic publishes a paper on sparse autoencoders and someone replies "you are doing it wrong; this way is 600x better" and gets 60 views
 entry:       Anthropic sparse autoencoders paper | Synth says Anthropic publishes a paper on sparse autoencoders and someone replies "you are doing it wrong; this way is 600x better" and gets 60 views
@@ -11034,7 +11034,7 @@ context:
 message_key: 757551-260217 (exact)
 window_id:   summary-window-of-100-messages-00034 (2026-02)
 kind:        mention only (the summary states an ask, the chat states no sentence)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Chinese paper")
 title:       Chinese paper
 note:        Vlad wants to check whether transferring embeddings helps where other methods fail to approach grokking, so he can try it on baselines where grokking does not occur naturally
 entry:       Chinese paper | Vlad wants to check whether transferring embeddings helps where other methods fail to approach grokking, so he can try it on baselines where grokking does not occur naturally
@@ -11563,7 +11563,7 @@ context:
 message_key: 761887-260220 (words 3)
 window_id:   summary-window-of-100-messages-00039 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Goldilocks hypothesis paper")
 title:       Goldilocks hypothesis paper
 note:        states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
 entry:       Goldilocks hypothesis paper | states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
@@ -12222,7 +12222,7 @@ context:
 message_key: 777154-260228 (words 3)
 window_id:   summary-window-of-100-messages-00049 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "an unnamed paper on transformer as programming language")
 title:       an unnamed paper on transformer as programming language
 note:        another earlier occurrence of the explicit-memory idea
 entry:       an unnamed paper on transformer as programming language | another earlier occurrence of the explicit-memory idea
@@ -12883,7 +12883,7 @@ context:
 message_key: 789331-260307 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -12985,7 +12985,7 @@ context:
 message_key: 789339-260307 (words 4)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        try (matched: replicate)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rate encoding limit paper")
 title:       rate encoding limit paper
 asked by:    Replicate paper
 ask_key:     789339-260307
@@ -13012,7 +13012,7 @@ message_key: 789061-260307 (exact)
 message_key: 789328-260307 (words 3) carries "cited as a paper to look at for the library of skills"
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skillsmix paper")
 title:       skillsmix paper
 also named:  1 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -13643,7 +13643,7 @@ message_key: 801860-260313 (words 4) carries "describes a \"pause token\" that m
 message_key: 800058-260312 (exact) carries "\"do more compute\""
 window_id:   summary-window-of-100-messages-00058 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "pause token paper")
 title:       pause token paper
 note:        describes a "pause token" that means "do nothing", "do more compute", and run through another time before emitting a token
 entry:       pause token paper | describes a "pause token" that means "do nothing", "do more compute", and run through another time before emitting a token
@@ -16640,7 +16640,7 @@ context:
 message_key: 857871-260413 (exact)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "replaceMe" where the title belongs)
 title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
 note:        Vlad says the work is worth reproducing, and notes its advisor is Zagoruyko
@@ -18236,7 +18236,7 @@ message_key: 1173039-261106 (weak 1) carries "under review at ICLR2027"
 message_key: 1173046-261106 (weak 1) carries "section 4.2 shows noise effects"
 window_id:   summary-window-of-100-messages-00102 (2026-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Vlad's grokking paper")
 title:       Vlad's grokking paper
 note:        under review at ICLR2027, uses artificial shakes to force faster grokking, section 4.2 shows noise effects
 entry:       Vlad's grokking paper | under review at ICLR2027, uses artificial shakes to force faster grokking, section 4.2 shows noise effects
@@ -19351,7 +19351,7 @@ message_key: 780117-260302 (exact)
 message_key: 780118-260302 (words 2) carries "said to invite radical changes"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -20648,7 +20648,7 @@ context:
 message_key: 1174677-261108 (words 4)
 window_id:   summary-window-of-one-month-2026-11 (2026-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"transformers are secretly linear\" paper")
 title:       "transformers are secretly linear" paper
 note:        Synth says it only has 60 downloads
 entry:       "transformers are secretly linear" paper | Synth says it only has 60 downloads

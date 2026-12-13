@@ -1528,6 +1528,7 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			identifierText = arxivIdTextOfCarrier(windowMessageRowList, titleText,
 				carrierKeySet, messageWordSetByKey)
 		}
+		identifierText = paperNicknameGapTextOf(titleText, identifierText)
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
@@ -1708,6 +1709,28 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 
 // noIdentifierText states that the chat names no identifier for 1 paper.
 const noIdentifierText = "(the chat names no arXiv id and no DOI for this paper)"
+
+// paperNicknameGapTextOf states the gap of 1 paper the chat names by a
+// nickname, so a reader sees which name the chat uses and why no id follows.
+func paperNicknameGapTextOf(titleText string, identifierText string) string {
+	if identifierText != noIdentifierText {
+		return identifierText
+	}
+	trimmedTitle := strings.TrimSpace(titleText)
+	lowerTitle := strings.ToLower(trimmedTitle)
+	if !strings.HasSuffix(lowerTitle, " paper") &&
+		!strings.HasPrefix(lowerTitle, "an unnamed paper") &&
+		!strings.HasPrefix(lowerTitle, "(the chat names this paper by a placeholder") {
+		return identifierText
+	}
+	if placeholderText := strings.TrimSuffix(strings.TrimPrefix(trimmedTitle,
+		"(the chat names this paper by a placeholder: "), ")"); placeholderText != trimmedTitle {
+		return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
+			"the speaker writes %q where the title belongs)", placeholderText)
+	}
+	return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
+		"it calls it %q)", trimmedTitle)
+}
 
 // paperKeyOfEntryRecord returns the key 2 rows of the same paper share.
 func paperKeyOfEntryRecord(entryRecord ReportEntryRecord) string {

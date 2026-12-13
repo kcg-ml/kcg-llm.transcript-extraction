@@ -834,3 +834,24 @@ the title word set, the shared count, and the directive test all pass.
   it receives holds 1 message, so the rejection sits in a guard this round did
   not name. The next round must print the loop index and the guard name for that
   title instead of adding another rule.
+
+## Round 31: the intention that names the paper, the object that ends in `only`, and `collect`
+
+INTENT: Three rows the auditor named still printed the wrong label, and each one
+failed a different test.
+
+- The ask guard rejected every sentence `paperAskSelfIntentionPattern` matched,
+  so `I want to replicate the from zero; paper` asked for no paper. It now
+  rejects only a self-intention that names no paper (`I want to try something`),
+  and `paperAskVerbUseOf` accepts a subject and a modal before the verb.
+- `artifactDiscourseWordSet` now holds `only`, `also`, `too`, `just`, and
+  `again`, and `literalTryObjectOf` keeps an object that ends in one of them, so
+  `try decode only, not encode` names `decode only`.
+- `collect` joins `artifactChangeVerbSet`, so
+  `collect cycle time metrics ... | instead of relying on wall clock timing`
+  names `cycle time metrics and a histogram`.
+- Measured at this round: `try` rows 141 -> 143 (`from zero` is
+  `try (matched: replicate)`), `variant: yes` 2480 -> 2487, causal report 7298
+  blocks, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports`, `research-items` 7720 items with
+  ungrounded 0.

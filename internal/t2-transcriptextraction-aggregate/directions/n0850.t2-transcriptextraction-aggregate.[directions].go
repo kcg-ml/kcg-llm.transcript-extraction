@@ -1397,8 +1397,13 @@ func literalTryObjectOf(matchedPhrase string, afterText string) string {
 		objectWordList = objectWordList[:len(objectWordList)-1]
 	}
 	objectText = strings.Join(objectWordList, " ")
-	if len(objectWordList) < 2 || artifactTextIsPronounOnlyOf(objectText) ||
-		artifactTextIsBrokenOf(objectText) {
+	if len(objectWordList) < 2 || artifactTextIsPronounOnlyOf(objectText) {
+		return ""
+	}
+	// `decode only` ends in a discourse word, so the broken test rejects it
+	// although it names the thing to try: `try decode only, not encode`.
+	if artifactTextIsBrokenOf(objectText) &&
+		!artifactDiscourseWordSet[strings.ToLower(objectWordList[len(objectWordList)-1])] {
 		return ""
 	}
 	return objectText
@@ -1584,7 +1589,7 @@ var artifactChangeVerbSet = map[string]bool{"set": true, "use": true,
 	"store": true, "compute": true, "merge": true, "split": true,
 	"load": true, "mask": true, "initialize": true, "quantize": true,
 	"prune": true, "switch": true, "encode": true, "measure": true,
-	"change": true, "modify": true,
+	"change": true, "modify": true, "collect": true,
 	"replace": true, "swap": true, "drop": true, "remove": true,
 	"reduce": true, "increase": true, "convert": true, "return": true,
 	"copy": true, "delete": true, "implement": true,
@@ -2136,7 +2141,8 @@ var artifactRemarkWordSet = map[string]bool{"sure": true, "else": true,
 // so `Of course not!!!!!` and `why` are no artifact.
 var artifactDiscourseWordSet = map[string]bool{"of": true, "course": true,
 	"not": true, "yes": true, "no": true, "ok": true, "okay": true,
-	"why": true, "what": true, "how": true, "so": true, "then": true}
+	"why": true, "what": true, "how": true, "so": true, "then": true,
+	"only": true, "also": true, "too": true, "just": true, "again": true}
 
 // artifactGenericWordSet holds the words of a remark about a framing, which
 // names no artifact: `as a specific achievable number` states a contrast of
@@ -3244,7 +3250,11 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
-				paperAskSelfIntentionPattern.MatchString(sentenceText) ||
+				// A stated intention that names the paper asks for it: `I want to
+				// replicate the from zero; paper`. The sentence still has to name the
+				// paper, so `I want to try something` asks for nothing.
+				(paperAskSelfIntentionPattern.MatchString(sentenceText) &&
+					!paperNounPattern.MatchString(sentenceText)) ||
 				(paperAskPastePattern.MatchString(sentenceText) &&
 					!paperAskListAskPattern.MatchString(sentenceText) &&
 					!sentenceCarriesOwnId) ||

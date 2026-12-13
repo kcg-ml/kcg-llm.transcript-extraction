@@ -34652,7 +34652,7 @@ window_id:   summary-window-of-10-messages-00047 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    the experiment
 entry:       try the experiment again | none
 carrier:     Synth: and try experiment again
 context:
@@ -49480,7 +49480,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000828 --
 message_key: 793568-260310 (words 5)
 window_id:   summary-window-of-10-messages-00550 (2026-03)
-kind:        task
+kind:        variant (matched: collect)
+variant:     yes
+matched:     collect
+artifact:    papers
 entry:       collect all papers and research on scale-invariant optimizers, e.g. network width, network depth, quantization | none
 carrier:     Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
 context:
@@ -57485,7 +57488,7 @@ window_id:   summary-window-of-10-messages-00723 (2026-04)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the hierarchical autoregressive transformer (HAT) architecture too
+artifact:    the hierarchical autoregressive transformer (HAT) architecture
 entry:       try the hierarchical autoregressive transformer (HAT) architecture too | none
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 context:
@@ -59478,7 +59481,10 @@ context:
 message_key: 860588-260414 (words 5)
 message_key: 860583-260414 (exact) carries "when you run"
 window_id:   summary-window-of-10-messages-00772 (2026-04)
-kind:        task
+kind:        variant (matched: collect)
+variant:     yes
+matched:     collect
+artifact:    metrics like load
 entry:       also collect metrics like load and multiply-add | when you run
 carrier:     Synth: and also metrics like load; multiply add, etc
 carrier:     Synth: when you run
@@ -61470,7 +61476,7 @@ window_id:   summary-window-of-10-messages-00858 (2026-07)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: And try positive semi definite, symmetric matrix only
 context:
@@ -63070,7 +63076,10 @@ context:
 message_key: 1120186-260930 (words 2)
 message_key: 1120187-260930 (exact) carries "not encode"
 window_id:   summary-window-of-10-messages-00932 (2026-09)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    decode only
 entry:       try decode only, not encode | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -63380,7 +63389,7 @@ window_id:   summary-window-of-10-messages-00956 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    training on decode token only
+artifact:    training on decode token
 entry:       try training on decode token only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:
@@ -76421,7 +76430,10 @@ context:
 message_key: 793568-260310 (words 5)
 message_key: 797048-260311 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00055 (2026-03)
-kind:        task
+kind:        variant (matched: collect)
+variant:     yes
+matched:     collect
+artifact:    papers
 entry:       collect all papers and research on scale-invariant optimizers, e.g. network width, depth, quantization | none
 carrier:     Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
 carrier:     Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fastest batch=1 implementation out there. The gap to EEmicroGPT is batching, f32 vs f64, and hand-tuned SIMD not the algorithm. Repo + full benchmarks: https://github.com/ssrhaso/microjpt Also working on a companion blog walking through all the matrix calculus and RMSNorm backward, softmax Jacobian, the dK/dQ asymmetry in attention. The main reason for this is because I want to improve my own understanding through Feynmann Learning whilst also explaining the fundamental principles which apply to almost all modern deep learning networks. Will post when its completed and please let me know if you have any questions or concerns I would love to hear your opinions! Upvote 102 Downvote 7 Go to comments ## BLAS Call vs Autograd Node BLAS (Basic Linear Algebra Subprograms) calls are highly optimized, low-level routines for matrix/vector operations like matrix multiplication (GEMM), dot products, etc. When you derive gradients analytically at the matrix level, your backward pass becomes a small number of these bulk operations—each one crunching through thousands of numbers in a single, cache-friendly, SIMD-optimized call. Autograd nodes are individual operations in a computational graph that automatic differentiation systems build during the forward pass. In scalar-level autograd (like Karpathy's micrograd), *every single arithmetic operation* (add, multiply, etc.) becomes a node that stores its inputs and knows how to compute its local gradient. For a GPT forward pass, this means tens of thousands of tiny nodes. ### Why ~20 vs ~57,000? | Approach | What happens | |----------|--------------| | Analytical matrix gradients | You derive $\frac{\partial L}{\partial W}$ by hand, then implement it as a few matrix multiplies. Each BLAS call does massive work. | | Scalar autograd | The graph tracks every a * b + c individually. A single matrix multiply explodes into $O(n^3)$ scalar ops, each a node. | ### The tradeoff - Autograd: Flexible, general-purpose, easy to modify architectures—but carries overhead from graph construction, memory for intermediate values, and Python-level dispatch per node. - Hand-derived BLAS: Minimal overhead, maximum speed—but you must derive and verify every gradient yourself (error-prone, less flexible). The post's point is that for a fixed, well-understood architecture like GPT, you can eliminate autograd's overhead entirely by doing the calculus once and implementing the result as direct matrix ops. Same math, dramatically less machinery.
@@ -81946,7 +81958,7 @@ window_id:   summary-window-of-100-messages-00072 (2026-04)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the HAT architecture too
+artifact:    the HAT architecture
 entry:       try the HAT architecture too | none
 carrier:     Synth: add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 context:
@@ -83387,7 +83399,10 @@ context:
 message_key: 860596-260414 (words 5)
 message_key: 860587-260414 (words 2) carries "instead of relying on wall clock timing"
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-kind:        task
+kind:        variant (matched: collect)
+variant:     yes
+matched:     collect
+artifact:    cycle time metrics
 entry:       collect cycle time metrics and a histogram and show the histogram | instead of relying on wall clock timing
 carrier:     Synth: get cycle time metrics and histogram and show historgram
 carrier:     Synth: you can calculate the time per cycle, wall clock
@@ -84631,7 +84646,7 @@ window_id:   summary-window-of-100-messages-00085 (2026-07)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: and see if matrices under adamw and sgr, remain positive semi definite
 carrier:     Synth: And try positive semi definite, symmetric matrix only
@@ -86065,7 +86080,10 @@ context:
 message_key: 1120186-260930 (words 2)
 message_key: 1120187-260930 (exact) carries "not encode"
 window_id:   summary-window-of-100-messages-00093 (2026-09)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    decode only
 entry:       try decode only, not encode | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -86306,7 +86324,7 @@ window_id:   summary-window-of-100-messages-00095 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    training on decode token only
+artifact:    training on decode token
 entry:       try training on decode token only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:
@@ -89000,7 +89018,7 @@ window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    the experiment
 entry:       use fp8 and a sin function for activation, or int8, or fp16 with sin activation, and try the experiment again | none
 carrier:     Synth: use fp8 and use sin function for activation
 carrier:     Synth: or int8
@@ -91942,7 +91960,7 @@ window_id:   summary-window-of-one-month-2026-07 (2026-07)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: and see if matrices under adamw and sgr, remain positive semi definite
 carrier:     Synth: And try positive semi definite, symmetric matrix only
@@ -93449,7 +93467,7 @@ window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    training on decode token only, separate encode/decode tokens into two token sets, use byte transformer only
+artifact:    training on decode token only, separate encode/decode tokens into two token sets, use byte transformer
 entry:       try training on decode token only, separate encode/decode tokens into two token sets, use byte transformer only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:

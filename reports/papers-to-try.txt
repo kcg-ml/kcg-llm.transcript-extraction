@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 141 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 143 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -1533,10 +1533,12 @@ context:
 -- PAPERS entry 000066 --
 message_key: 747479-260212 (exact)
 window_id:   summary-window-of-10-messages-00224 (2026-02)
-kind:        mention only (the chat states 747479-260212 "I want to replicate the from zero; paper", but that sentence repeats no word of the title)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "from zero")
 title:       from zero
 also named:  3 other window(s) name this paper
+asked by:    I want to replicate the from zero; paper
+ask_key:     747479-260212
 note:        Synth wants to replicate the "from zero" paper
 entry:       from zero | Synth wants to replicate the "from zero" paper
 carrier:     Synth: I want to replicate the from zero; paper
@@ -10454,10 +10456,12 @@ context:
 -- PAPERS entry 000442 --
 message_key: 747479-260212 (exact)
 window_id:   summary-window-of-100-messages-00022 (2026-02)
-kind:        mention only (the chat states 747479-260212 "I want to replicate the from zero; paper", but that sentence repeats no word of the title)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "from zero")
 title:       from zero
 also named:  3 other window(s) name this paper
+asked by:    I want to replicate the from zero; paper
+ask_key:     747479-260212
 note:        Synth wants to replicate the "from zero" paper
 entry:       from zero | Synth wants to replicate the "from zero" paper
 carrier:     Synth: I want to replicate the from zero; paper

@@ -560,3 +560,31 @@ round closes both.
   artifact 1 -> 0, `try` rows 30 over 20 distinct papers,
   `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (264996 keys checked)`.
+
+## Round 19: a mention-only row states the sentence the chat does carry
+
+INTENT: The 18th auditor found rows marked `mention only (the summary states an
+ask, the chat states no sentence)` while the row's own window held a directive.
+The row asserted a gap that does not exist. This round closes it without pairing
+a paper with a sentence that asks for a different paper.
+
+- A directive that repeats the words of the title names the paper without the
+  word `paper`: `try evolutionary strategies at scale` asks for the paper titled
+  `evolutionary strategies at scale`, so that row is `try` with `ask_key:
+  855442-260411`.
+- A row whose title is a note accepts any note title, because the row states its
+  paper through its identifier: `titleIsNoteText` tests the `(` prefix.
+- A mention-only row prints the directive the window does carry, with its key
+  and the reason the stage counted no `try` (`nearMissAskSentenceOf`):
+  `arXiv:2609.12303` prints `the chat states 1104990-260921 "Remember I said to
+  try lol byte model", but that sentence names no paper and repeats no word of
+  the title`, and `arXiv:2001.04878` prints `817781-260324 "task replicate
+  gradient formula and graphs for layer width scaling"`. 763 of the 768
+  mention-only rows state such a sentence, and 5 state none, which is true.
+- A directive anywhere in a paper's window does not mark the paper `try`. I
+  measured that rule: it paired `arXiv:2610.01583` with `Use Wezterm Wsl if not
+  on limux`, so the stage keeps the sentence-and-title rule and prints the near
+  miss instead.
+- Measured at this round: `try` rows 30 -> 31 over 20 distinct papers,
+  `variant: yes` 2453, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (264996 keys checked)`.

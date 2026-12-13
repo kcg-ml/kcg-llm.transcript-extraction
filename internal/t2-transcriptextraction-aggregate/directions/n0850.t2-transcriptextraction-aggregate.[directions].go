@@ -2284,10 +2284,17 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		}
 		if askedByKey != "" && askPhrase != "" {
 			entryRecord.KindText = "try (matched: " + askPhrase + ")"
-		} else if askPhrase != "" {
-			entryRecord.KindText = "mention only (the summary states an ask, the chat states no sentence)"
 		} else {
-			entryRecord.KindText = "mention only (the chat asks for no action)"
+			reasonText := "the chat asks for no action"
+			if askPhrase != "" {
+				reasonText = "the summary states an ask, the chat states no sentence that names this paper"
+			}
+			if nearSentenceText, nearKeyText := nearMissAskSentenceOf(windowMessageRowList); nearSentenceText != "" {
+				nearText, _ := cutRuneSafeOf(nearSentenceText, 160)
+				reasonText = "the chat states " + nearKeyText + ` "` + nearText +
+					`", but that sentence names no paper and repeats no word of the title`
+			}
+			entryRecord.KindText = "mention only (" + reasonText + ")"
 		}
 		entryRecordList = append(entryRecordList, entryRecord)
 		paperKeyCount[paperKeyOfEntryRecord(entryRecord)]++
@@ -2809,6 +2816,31 @@ func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
 // asks for it: a known title needs 2 of its content words, or all of them when
 // the title holds 2, and an unknown title needs a word that names a paper. A
 // question and a report of a past action ask for nothing, so both are dropped.
+// nearMissAskSentenceOf returns the first sentence of 1 window that tells a
+// reader to do something without naming a paper of its own. A mention-only row
+// prints it with its key and the reason it was not counted, so the row never
+// claims that the chat states no sentence when the chat does state one.
+func nearMissAskSentenceOf(messageRowList []map[string]string) (string, string) {
+	for _, messageRow := range messageRowList {
+		if paperAskMessagePastePattern.MatchString(messageRow["text"]) {
+			continue
+		}
+		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
+			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
+			if askPhraseText == "" ||
+				paperAskQuestionPattern.MatchString(sentenceText) ||
+				paperAskPastReportPattern.MatchString(sentenceText) ||
+				paperAskComplaintPattern.MatchString(sentenceText) ||
+				paperAskReportPattern.MatchString(sentenceText) ||
+				paperAskPhraseIndexCharOf(sentenceText, askPhraseText) > paperAskPhraseCharCap {
+				continue
+			}
+			return strings.Join(strings.Fields(sentenceText), " "), messageRow["message_key"]
+		}
+	}
+	return "", ""
+}
+
 func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	carrierKeySet map[string]bool, entryText string, titleText string,
 	arxivIdText string) (string, string) {
@@ -2826,6 +2858,9 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	windowNamesOnlyId := arxivIdText != "" && (len(windowArxivIdSet) == 0 ||
 		(len(windowArxivIdSet) == 1 && windowArxivIdSet[arxivIdText]))
 	titleKnown := len(titleWordSet) > 0 && !strings.HasPrefix(titleText, "(")
+	// A row whose title is a note states its paper through its identifier, so
+	// the sentence need not repeat the note's words.
+	titleIsNoteText := strings.HasPrefix(titleText, "(")
 	wantedWordCount := 1
 	if titleKnown {
 		wantedWordCount = 2
@@ -2921,7 +2956,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// `article`, `work`, `arxiv`, `link`), because an instruction such
 			// as `And try positive semi definite, symmetric matrix only` asks
 			// for an experiment and shares its words with the title by chance.
-			sentenceNamesPaper := paperNounPattern.MatchString(sentenceText)
+			// A directive that repeats the words of the title names the paper
+			// without the word `paper`: `try evolutionary strategies at scale`
+			// asks for the paper titled `evolutionary strategies at scale`, and
+			// `Remember I said to try lol byte model` asks for the byte model.
+			sentenceNamesPaper := paperNounPattern.MatchString(sentenceText) ||
+				wordMatchCount >= wantedWordCount || (titleIsNoteText && wordMatchCount >= 3)
 			// A deictic ask names no paper of its own, so it asks for the paper
 			// its neighbour names: `Look at the paper` then `Your transformer
 			// is secretly linear`. `And this work on replaceMe is definitely
@@ -2942,10 +2982,13 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// the 2 papers the message lists.
 			messageIdCount := len(paperArxivIdPattern.FindAllString(messageRow["text"], -1))
 			askRank := 0
-			// A row whose title is a note states its paper through its
-			// identifier, so the sentence need not repeat the note's words.
-			titleIsNoteText := strings.HasPrefix(titleText, "(the chat names")
-			if wordMatchCount >= wantedWordCount && sentenceNamesPaper &&
+			// The carrier message holds the entry that names the paper, so a
+			// directive inside it asks for that paper even when it names no
+			// paper and repeats no word of the title: `task replicate gradient
+			// formula and graphs for layer width scaling` and `Remember I said
+			// to try lol byte model`.
+			if wordMatchCount >= wantedWordCount &&
+				(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
 				(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
 				(titleKnown || messageIdCount <= 1) {
 				askRank = 2

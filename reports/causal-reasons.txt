@@ -76298,6 +76298,1213 @@ context:
    1174667-261108 Synth: It shoulds backprop only generalizea because of math bugs Ahahahahah
    ... 152 messages ...
 
+== PAIRS OUTSIDE THE CAUSAL FIELD (56 of 56) ==
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000001 --
+message_key: 611749-251128 (exact)
+window_id:   summary-window-of-10-messages-00026 (2025-11)
+entry:       Settings -> Subtitles -> Autotranslation Switch on -> English | none
+cause:       Settings
+effect:      Subtitles -> Autotranslation Switch on -> English | none
+carrier:     Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+context:
+   611749-251128 Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+   611754-251128 Vlad [russia][ml]: 
+   611755-251128 Vlad [russia][ml]: on the phone.
+   611756-251128 Synth: Very important
+   611757-251128 Synth: --
+   611758-251128 Synth: iterative estimator
+   611759-251128 Synth: Even if f(x) is valley
+   611760-251128 Synth: The delta approximation
+   611761-251128 Synth: Of f(x) as series of delta or denoising
+   611762-251128 Synth: May be fairly sparse
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000002 --
+message_key: 632274-251209 (words 5)
+window_id:   summary-window-of-10-messages-00056 (2025-12)
+entry:       hessian large -> step size small
+cause:       hessian large
+effect:      step size small
+carrier:     Synth: so if hessian is large; step size is small; slow if hessian is negative; then stuck at saddle point "Stuck"
+context:
+   632269-251209 Synth: ---
+   632270-251209 Synth: So hessian = 0 - means step size (optimal ) is infinite, lol
+   632271-251209 Synth: hessian with negative component = not positive semi-definite - adam wont converge well (not locally convex)
+   632272-251209 Synth: if hessian has negative component, it means that there is atleast one direction with negative eigenvalue and therefore the hessian is not positive semi-definite
+   632273-251209 Synth: --
+   632274-251209 Synth: so if hessian is large; step size is small; slow if hessian is negative; then stuck at saddle point "Stuck"
+   632276-251209 Synth: SGD diverges/wont work when hessian has negative value/direction (Gets stuck)
+   632277-251209 Synth: --
+   632278-251209 Synth: negative values in hessian result in layers that are "constant"; all inputs, give you same output; or will just "wipe data" So you need to detect those layers, then reset/randomize them called degerate layers
+   632400-251209 Synth: https://iopscience.iop.org/article/10.1209/0295-5075/9/4/003/pdf
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000003 --
+message_key: 640359-251212 (words 6)
+window_id:   summary-window-of-10-messages-00078 (2025-12)
+entry:       no time/people and LOL -> none of the printed papers ever get implemented or applied
+cause:       no time/people and LOL
+effect:      none of the printed papers ever get implemented or applied
+carrier:     Synth: and NONE of them ever get implemented or applied; because no time/people and LOL
+context:
+   640332-251212 Synth: 1024x1024 matrix as input; rotate it; to another matrix; its 1 million in 1, 1 million out; "ultra wide"
+   640350-251212 Synth: --
+   640351-251212 Synth: in my office, I have table
+   640355-251212 Synth: when I see important paper, I have ot printed
+   640356-251212 Synth: and table has 3 sq m2 of of papers, piled 80 cm high
+   640357-251212 Synth: then the really important papers, they go to second table; which has too many papers on it
+   640358-251212 Synth: then some of those go to main table, or third table
+   640359-251212 Synth: and NONE of them ever get implemented or applied; because no time/people and LOL
+   640360-251212 Synth: "publish 1 billion papers" but where are the results> LOL
+   640361-251212 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000004 --
+message_key: 747325-260212 (weak 1)
+window_id:   summary-window-of-10-messages-00215 (2026-02)
+entry:       A -> B B -> A Bijection
+cause:       A
+effect:      B B -> A Bijection
+carrier:     Synth: A -> B B -> A Bijection
+context:
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   747336-260212 Synth: and scripts are all small, lua, less than 4kb normally
+   747337-260212 Synth: and users want to prompt and then get code or add/change something,
+   747339-260212 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000005 --
+message_key: 747325-260212 (weak 1)
+window_id:   summary-window-of-10-messages-00215 (2026-02)
+entry:       A -> B and B -> A form a bijection
+cause:       A
+effect:      B and B -> A form a bijection
+carrier:     Synth: A -> B B -> A Bijection
+context:
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   747336-260212 Synth: and scripts are all small, lua, less than 4kb normally
+   747337-260212 Synth: and users want to prompt and then get code or add/change something,
+   747339-260212 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000006 --
+message_key: 747324-260212 (exact)
+window_id:   summary-window-of-10-messages-00215 (2026-02)
+entry:       LLM consistency loss | a loss that enforces A -> B and B -> A as a bijection
+cause:       LLM consistency loss | a loss that enforces A
+effect:      B and B -> A as a bijection
+carrier:     Synth: so its like "LLM consistency loss"
+context:
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   747336-260212 Synth: and scripts are all small, lua, less than 4kb normally
+   747337-260212 Synth: and users want to prompt and then get code or add/change something,
+   747339-260212 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000007 --
+message_key: 747325-260212 (exact)
+window_id:   summary-window-of-10-messages-00215 (2026-02)
+entry:       bijection | A -> B and B -> A both hold between the two directions
+cause:       bijection | A
+effect:      B and B -> A both hold between the two directions
+carrier:     Synth: A -> B B -> A Bijection
+context:
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   747336-260212 Synth: and scripts are all small, lua, less than 4kb normally
+   747337-260212 Synth: and users want to prompt and then get code or add/change something,
+   747339-260212 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000008 --
+message_key: 748134-260212 (exact)
+window_id:   summary-window-of-10-messages-00247 (2026-02)
+entry:       only claude/opus even works -> other models give very bad results
+cause:       only claude/opus even works
+effect:      other models give very bad results
+carrier:     Synth: only claude/opus even works
+context:
+   748133-260212 Synth: with z.ai
+   748134-260212 Synth: only claude/opus even works
+   748135-260212 Synth: getting very bad results
+   748167-260212 Synth: AstrillVPN iosysio_001@proton.me Pw12345678 - try , premium adn report if blocked
+   748168-260212 Synth: try premium and report
+   748171-260212 Synth: this is what $40/month gets, lol
+   748172-260212 Synth: and do speed test
+   748173-260212 Synth: and send result and ping to east coast US
+   748181-260212 Synth: only use models with "*" for torrent downloads
+   748182-260212 Synth: when using claude, always use same server
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000009 --
+message_key: 757053-260217 (words 5)
+window_id:   summary-window-of-10-messages-00332 (2026-02)
+entry:       Mastodon is "Decentralized" -> you cannot sue the server owner or there is no owner
+cause:       Mastodon is "Decentralized"
+effect:      you cannot sue the server owner or there is no owner
+carrier:     Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+context:
+   757048-260217 Synth: prototyped like 50 of them, tested them, worked myself to death
+   757049-260217 Synth: then they had jack dorsey implement "bluesky", but they never really used the advanced stuff
+   757050-260217 Synth: and there was mastodon
+   757051-260217 Synth: and matrix
+   757052-260217 Synth: matrix; was adapted by the EU governments as "chat beyond US control", was open source; but Soros funded it and every matrix server had back door Then back door became public and even 14 year old hackers; go into swiss government central bank matrix server and grab their messages or start spamming our company's internal matrix chat was hacked too
+   757053-260217 Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+   757054-260217 Synth: Tor was US government
+   757055-260217 Synth: and Signal is funded by US government
+   757058-260217 Synth: --
+   757059-260217 Synth: its sort of funny
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000010 --
+message_key: 757053-260217 (words 5)
+window_id:   summary-window-of-10-messages-00332 (2026-02)
+entry:       Mastodon server had a back door -> they could spy on and control the mob, see everyone, control everyone
+cause:       Mastodon server had a back door
+effect:      they could spy on and control the mob, see everyone, control everyone
+carrier:     Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+context:
+   757048-260217 Synth: prototyped like 50 of them, tested them, worked myself to death
+   757049-260217 Synth: then they had jack dorsey implement "bluesky", but they never really used the advanced stuff
+   757050-260217 Synth: and there was mastodon
+   757051-260217 Synth: and matrix
+   757052-260217 Synth: matrix; was adapted by the EU governments as "chat beyond US control", was open source; but Soros funded it and every matrix server had back door Then back door became public and even 14 year old hackers; go into swiss government central bank matrix server and grab their messages or start spamming our company's internal matrix chat was hacked too
+   757053-260217 Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+   757054-260217 Synth: Tor was US government
+   757055-260217 Synth: and Signal is funded by US government
+   757058-260217 Synth: --
+   757059-260217 Synth: its sort of funny
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000011 --
+message_key: 757052-260217 (words 7)
+window_id:   summary-window-of-10-messages-00332 (2026-02)
+entry:       Soros funded Matrix -> every Matrix server had a back door
+cause:       Soros funded Matrix
+effect:      every Matrix server had a back door
+carrier:     Synth: matrix; was adapted by the EU governments as "chat beyond US control", was open source; but Soros funded it and every matrix server had back door Then back door became public and even 14 year old hackers; go into swiss government central bank matrix server and grab their messages or start spamming our company's internal matrix chat was hacked too
+context:
+   757048-260217 Synth: prototyped like 50 of them, tested them, worked myself to death
+   757049-260217 Synth: then they had jack dorsey implement "bluesky", but they never really used the advanced stuff
+   757050-260217 Synth: and there was mastodon
+   757051-260217 Synth: and matrix
+   757052-260217 Synth: matrix; was adapted by the EU governments as "chat beyond US control", was open source; but Soros funded it and every matrix server had back door Then back door became public and even 14 year old hackers; go into swiss government central bank matrix server and grab their messages or start spamming our company's internal matrix chat was hacked too
+   757053-260217 Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+   757054-260217 Synth: Tor was US government
+   757055-260217 Synth: and Signal is funded by US government
+   757058-260217 Synth: --
+   757059-260217 Synth: its sort of funny
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000012 --
+message_key: 757049-260217 (exact)
+window_id:   summary-window-of-10-messages-00332 (2026-02)
+entry:       they never really used the advanced stuff -> Bluesky fell short of the prototypes
+cause:       they never really used the advanced stuff
+effect:      Bluesky fell short of the prototypes
+carrier:     Synth: then they had jack dorsey implement "bluesky", but they never really used the advanced stuff
+context:
+   757048-260217 Synth: prototyped like 50 of them, tested them, worked myself to death
+   757049-260217 Synth: then they had jack dorsey implement "bluesky", but they never really used the advanced stuff
+   757050-260217 Synth: and there was mastodon
+   757051-260217 Synth: and matrix
+   757052-260217 Synth: matrix; was adapted by the EU governments as "chat beyond US control", was open source; but Soros funded it and every matrix server had back door Then back door became public and even 14 year old hackers; go into swiss government central bank matrix server and grab their messages or start spamming our company's internal matrix chat was hacked too
+   757053-260217 Synth: and mastodon was "Decentralized" so you cant sue server owner or there is no owner; its on some bitcon VPS overseas; no one to sue, no one to supoena But mastodon server, had a backdoor so they could spy on and control the mob and see everyone, control everyone
+   757054-260217 Synth: Tor was US government
+   757055-260217 Synth: and Signal is funded by US government
+   757058-260217 Synth: --
+   757059-260217 Synth: its sort of funny
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000013 --
+message_key: 773555-260226 (exact)
+message_key: 773558-260226 (exact) carries "root cause analysis"
+window_id:   summary-window-of-10-messages-00458 (2026-02)
+entry:       task->plan->run cycle | the full cycle Vlad asks whether each single-line task needs; root cause analysis | Vlad asks why the agent suggested changing the git user, and the agent traces it to the CLAUDE.md directive
+cause:       task
+effect:      plan->run cycle | the full cycle Vlad asks whether each single-line task needs; root cause analysis | Vlad asks why the agent suggested changing the git user, and the agent traces it to the CLAUDE.md directive
+carrier:     Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+carrier:     Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+context:
+   773539-260226 Synth: --
+   773541-260226 Synth: Did you create a bunch of subtasks
+   773542-260226 Synth: That are very small
+   773543-260226 Synth: very specific
+   773544-260226 Synth: dont create huge tasks
+   773555-260226 Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+   773558-260226 Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+   773559-260226 Synth: you are getting a new agent soon
+   773560-260226 Synth: it will work while you sleep and just keep trying 24/7 until all problems are fixed
+   773561-260226 Synth: hhahahahahah
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000014 --
+message_key: 773555-260226 (words 7)
+window_id:   summary-window-of-10-messages-00458 (2026-02)
+entry:       whether each single-line task needs the whole task->plan->run cycle
+cause:       whether each single-line task needs the whole task
+effect:      plan->run cycle
+carrier:     Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+context:
+   773539-260226 Synth: --
+   773541-260226 Synth: Did you create a bunch of subtasks
+   773542-260226 Synth: That are very small
+   773543-260226 Synth: very specific
+   773544-260226 Synth: dont create huge tasks
+   773555-260226 Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+   773558-260226 Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+   773559-260226 Synth: you are getting a new agent soon
+   773560-260226 Synth: it will work while you sleep and just keep trying 24/7 until all problems are fixed
+   773561-260226 Synth: hhahahahahah
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000015 --
+message_key: 778236-260301 (exact)
+window_id:   summary-window-of-10-messages-00510 (2026-03)
+entry:       the expected value of the true distribution in pixel space may have very low probability -> the mean may not be a real image
+cause:       the expected value of the true distribution in pixel space may have very low probability
+effect:      the mean may not be a real image
+carrier:     Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
+context:
+   778230-260301 Synth: but is still being promoted today by karpathy, etc
+   778231-260301 Synth: ---
+   778234-260301 Synth: --
+   778235-260301 Synth: its called "metrinized" machine learning; or METRIC where you have a METRIC L2 isnt a metric, its not real, has nothing to do with performance at task, generalization, etc
+   778236-260301 Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
+   778241-260301 Synth: https://arxiv.org/abs/2401.00110
+   778242-260301 Synth: 
+   778243-260301 Synth: global minimum for MSE is blended point That is not on data manifold; may not even be valid image
+   778244-260301 Synth: but if you "found global minimum" it would converge to this as "optimal solution"
+   778246-260301 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000016 --
+message_key: 778243-260301 (words 8)
+window_id:   summary-window-of-10-messages-00510 (2026-03)
+entry:       the global minimum for MSE is a blended point -> it is not on the data manifold and may not be a valid image
+cause:       the global minimum for MSE is a blended point
+effect:      it is not on the data manifold and may not be a valid image
+carrier:     Synth: global minimum for MSE is blended point That is not on data manifold; may not even be valid image
+context:
+   778230-260301 Synth: but is still being promoted today by karpathy, etc
+   778231-260301 Synth: ---
+   778234-260301 Synth: --
+   778235-260301 Synth: its called "metrinized" machine learning; or METRIC where you have a METRIC L2 isnt a metric, its not real, has nothing to do with performance at task, generalization, etc
+   778236-260301 Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
+   778241-260301 Synth: https://arxiv.org/abs/2401.00110
+   778242-260301 Synth: 
+   778243-260301 Synth: global minimum for MSE is blended point That is not on data manifold; may not even be valid image
+   778244-260301 Synth: but if you "found global minimum" it would converge to this as "optimal solution"
+   778246-260301 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000017 --
+message_key: 778236-260301 (words 8)
+window_id:   summary-window-of-10-messages-00510 (2026-03)
+entry:       the mean is the global optimum under MSE loss -> MSE produces the mean image of all possible futures
+cause:       the mean is the global optimum under MSE loss
+effect:      MSE produces the mean image of all possible futures
+carrier:     Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
+context:
+   778230-260301 Synth: but is still being promoted today by karpathy, etc
+   778231-260301 Synth: ---
+   778234-260301 Synth: --
+   778235-260301 Synth: its called "metrinized" machine learning; or METRIC where you have a METRIC L2 isnt a metric, its not real, has nothing to do with performance at task, generalization, etc
+   778236-260301 Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
+   778241-260301 Synth: https://arxiv.org/abs/2401.00110
+   778242-260301 Synth: 
+   778243-260301 Synth: global minimum for MSE is blended point That is not on data manifold; may not even be valid image
+   778244-260301 Synth: but if you "found global minimum" it would converge to this as "optimal solution"
+   778246-260301 Synth: 
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000018 --
+message_key: 797242-260311 (words 3)
+window_id:   summary-window-of-10-messages-00558 (2026-03)
+entry:       shortest path A -> B -> D cost = 5
+cause:       shortest path A
+effect:      B -> D cost = 5
+carrier:     Synth: Graph Path Problem — Format Examples Problem definition: Given a graph (adjacency list) and two nodes, find a valid path from start to goal. ─── Example 1: Simple undirected graph graph_path: graph: {A:[B,C], B:[A,D,E], C:[A,F], D:[B], E:[B,F], F:[C,E,G], G:[F]} find path from A to G --- A -> C -> F -> G Other valid answers: A -> B -> E -> F -> G ─── Example 2: Directed graph graph_path_directed: graph: {1:[2,3], 2:[4], 3:[4,5], 4:[6], 5:[6], 6:[]} find path from 1 to 6 --- 1 -> 2 -> 4 -> 6 Other valid answers: 1 -> 3 -> 4 -> 6 1 -> 3 -> 5 -> 6 ─── Example 3: Weighted graph (shortest path) graph_shortest: graph: {A:[B:2,C:5], B:[D:3], C:[D:1], D:[]} find shortest path from A to D --- A -> C -> D (cost: 6) Note: A -> B -> D costs 5, so this answer is wrong. Correct: A -> B -> D (cost: 5) ─── Example 4: Constrained path (Category D) graph_path_constrained: graph: {A:[B,C], B:[D,E], C:[E,F], D:[G], E:[G], F:[G], G:[]} find path from A to G, node E cannot be used --- A -> B -> D -> G Other valid: A -> C -> F -> G Invalid: A -> B -> E -> G (violates constraint) ─── Example 5: Multi-round agentic (Category E) — graph is hidden graph_explore: [round 1] agent: neighbors(A)? → environment: [B, C] [round 2] agent: neighbors(B)? → environment: [A, D] [round 3] agent: neighbors(C)? → environment: [A, D, E] [round 4] agent: neighbors(D)? → environment: [B, C, F] [round 5] agent submits path A to F: A -> C -> D -> F --- correct (all edges exist: A-C ✓, C-D ✓, D-F ✓) ─── Why this problem is Category B (multiple valid outputs): | Property | Value | | -------------------------- | ------------------------------------------------------ | | Deterministic verification | Yes — check each edge exists in graph | | Unique output | No — multiple valid paths typically exist | | Unique reasoning trace | No — BFS, DFS, random walk all valid | | Output format | Ordered node list | | Grading | Any valid path = correct (unless shortest/constrained) | Variants that change the category: | Variant | Category | Why | | ---------------------------------- | -------- | ------------------------------- | | "Find any path A→G" | B | Multiple valid outputs | | "Find shortest path A→G" (unique) | A | Single correct output | | "Find path A→G, graph hidden" | E | Multi-round, agent must explore | | "Find path A→G, no node X" | D | Constrained | | "Find path A→G, edge costs hidden" | C | Hidden state |
+context:
+   797242-260311 Synth: Graph Path Problem — Format Examples Problem definition: Given a graph (adjacency list) and two nodes, find a valid path from start to goal. ─── Example 1: Simple undirected graph graph_path: graph: {A:[B,C], B:[A,D,E], C:[A,F], D:[B], E:[B,F], F:[C,E,G], G:[F]} find path from A to G --- A -> C -> F -> G Other valid answers: A -> B -> E -> F -> G ─── Example 2: Directed graph graph_path_directed: graph: {1:[2,3], 2:[4], 3:[4,5], 4:[6], 5:[6], 6:[]} find path from 1 to 6 --- 1 -> 2 -> 4 -> 6 Other valid answers: 1 -> 3 -> 4 -> 6 1 -> 3 -> 5 -> 6 ─── Example 3: Weighted graph (shortest path) graph_shortest: graph: {A:[B:2,C:5], B:[D:3], C:[D:1], D:[]} find shortest path from A to D --- A -> C -> D (cost: 6) Note: A -> B -> D costs 5, so this answer is wrong. Correct: A -> B -> D (cost: 5) ─── Example 4: Constrained path (Category D) graph_path_constrained: graph: {A:[B,C], B:[D,E], C:[E,F], D:[G], E:[G], F:[G], G:[]} find path from A to G, node E cannot be used --- A -> B -> D -> G Other valid: A -> C -> F -> G Invalid: A -> B -> E -> G (violates constraint) ─── Example 5: Multi-round agentic (Category E) — graph is hidden graph_explore: [round 1] agent: neighbors(A)? → environment: [B, C] [round 2] agent: neighbors(B)? → environment: [A, D] [round 3] agent: neighbors(C)? → environment: [A, D, E] [round 4] agent: neighbors(D)? → environment: [B, C, F] [round 5] agent submits path A to F: A -> C -> D -> F --- correct (all edges exist: A-C ✓, C-D ✓, D-F ✓) ─── Why this problem is Category B (multiple valid outputs): | Property | Value | | -------------------------- | ------------------------------------------------------ | | Deterministic verification | Yes — check each edge exists in graph | | Unique output | No — multiple valid paths typically exist | | Unique reasoning trace | No — BFS, DFS, random walk all valid | | Output format | Ordered node list | | Grading | Any valid path = correct (unless shortest/constrained) | Variants that change the category: | Variant | Category | Why | | ---------------------------------- | -------- | ------------------------------- | | "Find any path A→G" | B | Multiple valid outputs | | "Find shortest path A→G" (unique) | A | Single correct output | | "Find path A→G, graph hidden" | E | Multi-round, agent must explore | | "Find path A→G, no node X" | D | Constrained | | "Find path A→G, edge costs hidden" | C | Hidden state |
+   797269-260311 Synth: add task kcg-ml-llm-research https://colab.research.google.com/drive/1v-xUP33QmhOKtssGzgpp_ze9OThNM6Ns?usp=sharing ## Grounded Explanation: Dataset → Weight Synthesis Let me define every term and clarify exactly what "their weights" means. --- ### Definitions | Term | Definition | |------|------------| | Task | A specific classification problem (e.g., "classify points as class A or class B based on some decision boundary") | | Synthetic task | An artificially generated task—random data with random labels, created programmatically | | MLP (Multi-Layer Perceptron) | A simple neural network with input layer → hidden layers → output layer | | Weights | The numerical parameters inside a neural network that determine its behavior | | Support set | A small labeled dataset (e.g., 5 examples per class) given to define a new task | | PCA (Principal Component Analysis) | A technique to reduce high-dimensional data to fewer dimensions while preserving variance | | Encoder | A neural network that transforms input data into a compact representation | --- ### What "Their Weights" Refers To "Their weights" = the trained MLP weights for each synthetic task. Here's the concrete picture: 1. Create Task #1: Generate random 2D points with labels (e.g., points above a line = class 0, below = class 1) 2. Train an MLP on Task #1: Get a trained network with weights $W_1$ (a vector of, say, 500 numbers) 3. Repeat for 1000 tasks: Now you have $W_1, W_2, ..., W_{1000}$ "Their weights" = this collection of 1000 weight vectors, one per solved task. --- ### The Full Pipeline (Step by Step) #### Step 1: Build a Bank of Solved Tasks For i = 1 to 1000: Generate random classification data (synthetic task) Train a small MLP until it solves the task Save the trained weights as vector W_i Result: Weight bank = [W_1, W_2, ..., W_1000] Each W_i is a flattened vector of all MLP parameters #### Step 2: Compress Weights into Low-Dimensional Space Stack all weight vectors into a matrix (1000 × 500) Apply PCA to find the main directions of variation Keep top k principal components (e.g., k = 50) Result: Weight dictionary = k basis vectors Any weight vector ≈ linear combination of these basis vectors W ≈ c_1 * basis_1 + c_2 * basis_2 + ... + c_k * basis_k The coordinates $(c_1, c_2, ..., c_k)$ are a compact 50-dimensional representation of a 500-dimensional weight vector. #### Step 3: Train an Encoder to Predict Coordinates Input: A support set (small labeled dataset defining a task) Output: Coordinates (c_1, ..., c_k) in the PCA weight space The encoder learns: "Given these 10 labeled examples, what weight coordinates would produce a good classifier for this task?" #### Step 4: Reconstruct Weights and Classify Given a new task's support set: 1. Encoder predicts coordinates (c_1, ..., c_k) 2. Multiply coordinates by PCA basis vectors to get full weights 3. Load weights into MLP → instant classifier (no training needed) --- ### Why This Works (Intuition) The key insight: Good classifier weights for similar tasks live near each other in weight space.[^1] If you've solved 1000 classification tasks, the weights form a "manifold" (a curved surface) in the high-dimensional weight space. PCA finds the main axes of this manifold. The encoder learns to map "what the task looks like" (the support set) to "where on this manifold the solution lives."[^1] This is related to Meta-Learning with Latent Embedding Optimization (LEO) from DeepMind, which learns a low-dimensional latent space where model parameters can be efficiently generated from task data.[^1] --- ### Concrete Example Imagine: - Task A: Classify points by "above/below a horizontal line at y=0.3" - Task B: Classify points by "above/below a horizontal line at y=0.7" These tasks are similar, so their trained MLP weights $W_A$ and $W_B$ will be similar vectors. In PCA space, they'll have similar coordinates—maybe differing mainly in one component that controls "where the decision boundary is."
+   797270-260311 Synth: The encoder learns: "If the support set shows the boundary is around y=0.5, output coordinates that reconstruct weights for a y=0.5 classifier." --- ### Summary | Phrase | Grounded Meaning | |--------|------------------| | "Build a bank of solved synthetic tasks" | Train 1000 MLPs on 1000 random classification problems; save all their weights | | "Compress their weights" | Apply PCA to the 1000 weight vectors to find a low-dimensional basis | | "Train an encoder to map a dataset into weight space" | Train a network that takes labeled examples → outputs PCA coordinates | | "Reconstruct a model directly from the dataset" | Multiply predicted coordinates by PCA basis → get MLP weights → instant classifier | [^1]: [[1807.05960] Meta-Learning with Latent Embedding Optimization](https://arxiv.org/pdf/1807.05960) (100%) Add as reference https://arxiv.org/pdf/1807.05960
+   797271-260311 Synth: https://arxiv.org/pdf/1807.05960
+   797821-260311 Synth: --
+   797822-260311 Synth: There are some dark secrets to the llm
+   797823-260311 Synth: linear scaling KV was always better
+   797824-260311 Synth: nvidia and huggingface sabotaged cuda to make results look worse. Published papers to make look less scalable. When loss was actually lower
+   797825-260311 Synth: --
+   797826-260311 Synth: If N skills
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000019 --
+message_key: 797242-260311 (words 3)
+window_id:   summary-window-of-10-messages-00558 (2026-03)
+entry:       shortest path A -> C -> D cost = 6
+cause:       shortest path A
+effect:      C -> D cost = 6
+carrier:     Synth: Graph Path Problem — Format Examples Problem definition: Given a graph (adjacency list) and two nodes, find a valid path from start to goal. ─── Example 1: Simple undirected graph graph_path: graph: {A:[B,C], B:[A,D,E], C:[A,F], D:[B], E:[B,F], F:[C,E,G], G:[F]} find path from A to G --- A -> C -> F -> G Other valid answers: A -> B -> E -> F -> G ─── Example 2: Directed graph graph_path_directed: graph: {1:[2,3], 2:[4], 3:[4,5], 4:[6], 5:[6], 6:[]} find path from 1 to 6 --- 1 -> 2 -> 4 -> 6 Other valid answers: 1 -> 3 -> 4 -> 6 1 -> 3 -> 5 -> 6 ─── Example 3: Weighted graph (shortest path) graph_shortest: graph: {A:[B:2,C:5], B:[D:3], C:[D:1], D:[]} find shortest path from A to D --- A -> C -> D (cost: 6) Note: A -> B -> D costs 5, so this answer is wrong. Correct: A -> B -> D (cost: 5) ─── Example 4: Constrained path (Category D) graph_path_constrained: graph: {A:[B,C], B:[D,E], C:[E,F], D:[G], E:[G], F:[G], G:[]} find path from A to G, node E cannot be used --- A -> B -> D -> G Other valid: A -> C -> F -> G Invalid: A -> B -> E -> G (violates constraint) ─── Example 5: Multi-round agentic (Category E) — graph is hidden graph_explore: [round 1] agent: neighbors(A)? → environment: [B, C] [round 2] agent: neighbors(B)? → environment: [A, D] [round 3] agent: neighbors(C)? → environment: [A, D, E] [round 4] agent: neighbors(D)? → environment: [B, C, F] [round 5] agent submits path A to F: A -> C -> D -> F --- correct (all edges exist: A-C ✓, C-D ✓, D-F ✓) ─── Why this problem is Category B (multiple valid outputs): | Property | Value | | -------------------------- | ------------------------------------------------------ | | Deterministic verification | Yes — check each edge exists in graph | | Unique output | No — multiple valid paths typically exist | | Unique reasoning trace | No — BFS, DFS, random walk all valid | | Output format | Ordered node list | | Grading | Any valid path = correct (unless shortest/constrained) | Variants that change the category: | Variant | Category | Why | | ---------------------------------- | -------- | ------------------------------- | | "Find any path A→G" | B | Multiple valid outputs | | "Find shortest path A→G" (unique) | A | Single correct output | | "Find path A→G, graph hidden" | E | Multi-round, agent must explore | | "Find path A→G, no node X" | D | Constrained | | "Find path A→G, edge costs hidden" | C | Hidden state |
+context:
+   797242-260311 Synth: Graph Path Problem — Format Examples Problem definition: Given a graph (adjacency list) and two nodes, find a valid path from start to goal. ─── Example 1: Simple undirected graph graph_path: graph: {A:[B,C], B:[A,D,E], C:[A,F], D:[B], E:[B,F], F:[C,E,G], G:[F]} find path from A to G --- A -> C -> F -> G Other valid answers: A -> B -> E -> F -> G ─── Example 2: Directed graph graph_path_directed: graph: {1:[2,3], 2:[4], 3:[4,5], 4:[6], 5:[6], 6:[]} find path from 1 to 6 --- 1 -> 2 -> 4 -> 6 Other valid answers: 1 -> 3 -> 4 -> 6 1 -> 3 -> 5 -> 6 ─── Example 3: Weighted graph (shortest path) graph_shortest: graph: {A:[B:2,C:5], B:[D:3], C:[D:1], D:[]} find shortest path from A to D --- A -> C -> D (cost: 6) Note: A -> B -> D costs 5, so this answer is wrong. Correct: A -> B -> D (cost: 5) ─── Example 4: Constrained path (Category D) graph_path_constrained: graph: {A:[B,C], B:[D,E], C:[E,F], D:[G], E:[G], F:[G], G:[]} find path from A to G, node E cannot be used --- A -> B -> D -> G Other valid: A -> C -> F -> G Invalid: A -> B -> E -> G (violates constraint) ─── Example 5: Multi-round agentic (Category E) — graph is hidden graph_explore: [round 1] agent: neighbors(A)? → environment: [B, C] [round 2] agent: neighbors(B)? → environment: [A, D] [round 3] agent: neighbors(C)? → environment: [A, D, E] [round 4] agent: neighbors(D)? → environment: [B, C, F] [round 5] agent submits path A to F: A -> C -> D -> F --- correct (all edges exist: A-C ✓, C-D ✓, D-F ✓) ─── Why this problem is Category B (multiple valid outputs): | Property | Value | | -------------------------- | ------------------------------------------------------ | | Deterministic verification | Yes — check each edge exists in graph | | Unique output | No — multiple valid paths typically exist | | Unique reasoning trace | No — BFS, DFS, random walk all valid | | Output format | Ordered node list | | Grading | Any valid path = correct (unless shortest/constrained) | Variants that change the category: | Variant | Category | Why | | ---------------------------------- | -------- | ------------------------------- | | "Find any path A→G" | B | Multiple valid outputs | | "Find shortest path A→G" (unique) | A | Single correct output | | "Find path A→G, graph hidden" | E | Multi-round, agent must explore | | "Find path A→G, no node X" | D | Constrained | | "Find path A→G, edge costs hidden" | C | Hidden state |
+   797269-260311 Synth: add task kcg-ml-llm-research https://colab.research.google.com/drive/1v-xUP33QmhOKtssGzgpp_ze9OThNM6Ns?usp=sharing ## Grounded Explanation: Dataset → Weight Synthesis Let me define every term and clarify exactly what "their weights" means. --- ### Definitions | Term | Definition | |------|------------| | Task | A specific classification problem (e.g., "classify points as class A or class B based on some decision boundary") | | Synthetic task | An artificially generated task—random data with random labels, created programmatically | | MLP (Multi-Layer Perceptron) | A simple neural network with input layer → hidden layers → output layer | | Weights | The numerical parameters inside a neural network that determine its behavior | | Support set | A small labeled dataset (e.g., 5 examples per class) given to define a new task | | PCA (Principal Component Analysis) | A technique to reduce high-dimensional data to fewer dimensions while preserving variance | | Encoder | A neural network that transforms input data into a compact representation | --- ### What "Their Weights" Refers To "Their weights" = the trained MLP weights for each synthetic task. Here's the concrete picture: 1. Create Task #1: Generate random 2D points with labels (e.g., points above a line = class 0, below = class 1) 2. Train an MLP on Task #1: Get a trained network with weights $W_1$ (a vector of, say, 500 numbers) 3. Repeat for 1000 tasks: Now you have $W_1, W_2, ..., W_{1000}$ "Their weights" = this collection of 1000 weight vectors, one per solved task. --- ### The Full Pipeline (Step by Step) #### Step 1: Build a Bank of Solved Tasks For i = 1 to 1000: Generate random classification data (synthetic task) Train a small MLP until it solves the task Save the trained weights as vector W_i Result: Weight bank = [W_1, W_2, ..., W_1000] Each W_i is a flattened vector of all MLP parameters #### Step 2: Compress Weights into Low-Dimensional Space Stack all weight vectors into a matrix (1000 × 500) Apply PCA to find the main directions of variation Keep top k principal components (e.g., k = 50) Result: Weight dictionary = k basis vectors Any weight vector ≈ linear combination of these basis vectors W ≈ c_1 * basis_1 + c_2 * basis_2 + ... + c_k * basis_k The coordinates $(c_1, c_2, ..., c_k)$ are a compact 50-dimensional representation of a 500-dimensional weight vector. #### Step 3: Train an Encoder to Predict Coordinates Input: A support set (small labeled dataset defining a task) Output: Coordinates (c_1, ..., c_k) in the PCA weight space The encoder learns: "Given these 10 labeled examples, what weight coordinates would produce a good classifier for this task?" #### Step 4: Reconstruct Weights and Classify Given a new task's support set: 1. Encoder predicts coordinates (c_1, ..., c_k) 2. Multiply coordinates by PCA basis vectors to get full weights 3. Load weights into MLP → instant classifier (no training needed) --- ### Why This Works (Intuition) The key insight: Good classifier weights for similar tasks live near each other in weight space.[^1] If you've solved 1000 classification tasks, the weights form a "manifold" (a curved surface) in the high-dimensional weight space. PCA finds the main axes of this manifold. The encoder learns to map "what the task looks like" (the support set) to "where on this manifold the solution lives."[^1] This is related to Meta-Learning with Latent Embedding Optimization (LEO) from DeepMind, which learns a low-dimensional latent space where model parameters can be efficiently generated from task data.[^1] --- ### Concrete Example Imagine: - Task A: Classify points by "above/below a horizontal line at y=0.3" - Task B: Classify points by "above/below a horizontal line at y=0.7" These tasks are similar, so their trained MLP weights $W_A$ and $W_B$ will be similar vectors. In PCA space, they'll have similar coordinates—maybe differing mainly in one component that controls "where the decision boundary is."
+   797270-260311 Synth: The encoder learns: "If the support set shows the boundary is around y=0.5, output coordinates that reconstruct weights for a y=0.5 classifier." --- ### Summary | Phrase | Grounded Meaning | |--------|------------------| | "Build a bank of solved synthetic tasks" | Train 1000 MLPs on 1000 random classification problems; save all their weights | | "Compress their weights" | Apply PCA to the 1000 weight vectors to find a low-dimensional basis | | "Train an encoder to map a dataset into weight space" | Train a network that takes labeled examples → outputs PCA coordinates | | "Reconstruct a model directly from the dataset" | Multiply predicted coordinates by PCA basis → get MLP weights → instant classifier | [^1]: [[1807.05960] Meta-Learning with Latent Embedding Optimization](https://arxiv.org/pdf/1807.05960) (100%) Add as reference https://arxiv.org/pdf/1807.05960
+   797271-260311 Synth: https://arxiv.org/pdf/1807.05960
+   797821-260311 Synth: --
+   797822-260311 Synth: There are some dark secrets to the llm
+   797823-260311 Synth: linear scaling KV was always better
+   797824-260311 Synth: nvidia and huggingface sabotaged cuda to make results look worse. Published papers to make look less scalable. When loss was actually lower
+   797825-260311 Synth: --
+   797826-260311 Synth: If N skills
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000020 --
+message_key: 798048-260311 (exact)
+window_id:   summary-window-of-10-messages-00562 (2026-03)
+entry:       Delta Rule / Outer Product | lineage Hopfield -> Modern Hopfield -> DeltaNet -> Gated DeltaNet
+cause:       Delta Rule / Outer Product | lineage Hopfield
+effect:      Modern Hopfield -> DeltaNet -> Gated DeltaNet
+carrier:     Synth: Task 954 created. Task 954 — Research: Weight-Programming Networks, Gated Delta Layers, Fast/Slow Networks, Hierarchical Weight Generation Location: project.llm-research/260311.task-954.research-weight-programming-delta-layers-fast-slow-networks/ 9 research threads to cover: | # | Thread | Core Idea | | --- | -------------------------- | -------------------------------------------------------------------------------------------------------- | | 1 | Fast/Slow Weights | Schmidhuber (1992), Ba/Hinton (2016), Schlag et al. (2021) — linear attention IS fast weight programming | | 2 | HyperNetworks | One network generates weights for another (Ha/Dai/Le 2016) | | 3 | Meta-Learning | Learning to learn — LSTM outputs optimizer updates, MAML | | 4 | Delta Rule / Outer Product | Hopfield → Modern Hopfield → DeltaNet → Gated DeltaNet | | 5 | System 1/2 Processing | Adaptive computation, Universal Transformers, Mixture of Depths | | 6 | Hierarchical Controllers | NTM, DNC, Memory-Augmented NNs — controller writes to external memory | | 7 | Dynamic Weights | Input-conditioned convolutions, dynamic linear layers | | 8 | Modern Hybrid Recurrent | Mamba, RWKV, RetNet, Griffin, Jamba, Qwen3-Next, Kimi Linear | | 9 | Self-Modifying Networks | Schmidhuber (1993) — networks that modify own weights during inference | The key insight connecting all threads: Gated DeltaNet's state S is a fast weight matrix (proven by Schlag et al. 2021). The open research question: can a separate controller network program better updates to S than simple gated delta accumulation? Minimum 30 papers, full metadata, lineage map, gap analysis.
+context:
+   798048-260311 Synth: Task 954 created. Task 954 — Research: Weight-Programming Networks, Gated Delta Layers, Fast/Slow Networks, Hierarchical Weight Generation Location: project.llm-research/260311.task-954.research-weight-programming-delta-layers-fast-slow-networks/ 9 research threads to cover: | # | Thread | Core Idea | | --- | -------------------------- | -------------------------------------------------------------------------------------------------------- | | 1 | Fast/Slow Weights | Schmidhuber (1992), Ba/Hinton (2016), Schlag et al. (2021) — linear attention IS fast weight programming | | 2 | HyperNetworks | One network generates weights for another (Ha/Dai/Le 2016) | | 3 | Meta-Learning | Learning to learn — LSTM outputs optimizer updates, MAML | | 4 | Delta Rule / Outer Product | Hopfield → Modern Hopfield → DeltaNet → Gated DeltaNet | | 5 | System 1/2 Processing | Adaptive computation, Universal Transformers, Mixture of Depths | | 6 | Hierarchical Controllers | NTM, DNC, Memory-Augmented NNs — controller writes to external memory | | 7 | Dynamic Weights | Input-conditioned convolutions, dynamic linear layers | | 8 | Modern Hybrid Recurrent | Mamba, RWKV, RetNet, Griffin, Jamba, Qwen3-Next, Kimi Linear | | 9 | Self-Modifying Networks | Schmidhuber (1993) — networks that modify own weights during inference | The key insight connecting all threads: Gated DeltaNet's state S is a fast weight matrix (proven by Schlag et al. 2021). The open research question: can a separate controller network program better updates to S than simple gated delta accumulation? Minimum 30 papers, full metadata, lineage map, gap analysis.
+   798049-260311 Synth: ---
+   798050-260311 Synth: we have task X
+   798051-260311 Synth: if there is context
+   798052-260311 Synth: and it is unambigious
+   798054-260311 Synth: we are doing task X
+   798055-260311 Synth: then linear transformer
+   798056-260311 Synth: programs a weight matrix
+   798057-260311 Synth: that groks X
+   798058-260311 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000021 --
+message_key: 801191-260313 (words 4)
+window_id:   summary-window-of-10-messages-00583 (2026-03)
+entry:       the (x,y) -> (a,b) divide-and-remainder eval is formally equivalent to the worst case of x mod n
+cause:       the (x,y)
+effect:      (a,b) divide-and-remainder eval is formally equivalent to the worst case of x mod n
+carrier:     Synth: this is formally equivalent to worst case, of x mod n
+context:
+   801111-260313 Synth: mod artithematic is actually very hard by circuit depth task 1. add Xor, And, Now, etc 2. add radix, like Addition Radix 4, Addition Radix 8, etc, Addition Hex, , Addition Radix 2 (binary 3. Add tests for "length generationalization" - does groking result in length generalization; ex. 4 to 6 digit training; does it generalize to 6 to 12
+   801185-260313 Synth: ---
+   801186-260313 Synth: mod arithmetic for power of 2 is n mod k; where k is power of 2 or radix is add and truncate
+   801187-260313 Synth: if k is random number (like 7) ; and if n is more than 3 to 5 times larger than k the modulo arithmeaic is harder than division
+   801188-260313 Synth: because it it becomes division and remainer
+   801189-260313 Synth: ---
+   801190-260313 Synth: task: add task for Add another artihematic eval Two numbers (x,y) and give (a,b). where a is x divides y a times, and y is remainer
+   801191-260313 Synth: this is formally equivalent to worst case, of x mod n
+   801193-260313 Synth: x mod k has several cases
+   801194-260313 Synth: 1. k is power of 2 or radix (ex. 10) of digits used, etc 2. k x mod k; k is prime 3. x mod k ; ; where x is smaller than k (do nothing) 4. x mod k; where x is slightly larger than k (subtract) 5. x mod k ( where is ~2x k) <-- subtract twice 6. x mod k; where x is much larger than k (more than 10x) - must divide and get remainer
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000022 --
+message_key: 814169-260321 (id)
+message_key: 814172-260321 (weak 1) carries "Israel stops being suitable -> capital will flee"
+window_id:   summary-window-of-10-messages-00664 (2026-03)
+entry:       Israel stops being suitable -> capital will flee
+cause:       Israel stops being suitable
+effect:      capital will flee
+carrier:     Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+carrier:     Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+context:
+   814163-260321 Synth: You think he is still alive?
+   814164-260321 Synth: If I was trump or vance or thiel, i would have dropped the missile on him myself
+   814165-260321 Synth: Why would british protect Bibi The british hate russia
+   814166-260321 Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+   814167-260321 Synth: Laura Loomer. Sucks his dick and calls him Daddy
+   814169-260321 Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+   814170-260321 Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+   814171-260321 Synth: They are keeping all of the wexner / epstein people out of prison
+   814172-260321 Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+   814173-260321 Synth: Even Howard Kudnick was in files
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000023 --
+message_key: 814166-260321 (id)
+message_key: 814172-260321 (words 2) carries "Trump is being held very firmly by the balls -> his circle is constrained too"
+window_id:   summary-window-of-10-messages-00664 (2026-03)
+entry:       Trump is being held very firmly by the balls -> his circle is constrained too
+cause:       Trump is being held very firmly by the balls
+effect:      his circle is constrained too
+carrier:     Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+carrier:     Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+context:
+   814163-260321 Synth: You think he is still alive?
+   814164-260321 Synth: If I was trump or vance or thiel, i would have dropped the missile on him myself
+   814165-260321 Synth: Why would british protect Bibi The british hate russia
+   814166-260321 Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+   814167-260321 Synth: Laura Loomer. Sucks his dick and calls him Daddy
+   814169-260321 Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+   814170-260321 Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+   814171-260321 Synth: They are keeping all of the wexner / epstein people out of prison
+   814172-260321 Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+   814173-260321 Synth: Even Howard Kudnick was in files
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000024 --
+message_key: 814169-260321 (id)
+window_id:   summary-window-of-10-messages-00664 (2026-03)
+entry:       capital flees -> many hope it will flee to them
+cause:       capital flees
+effect:      many hope it will flee to them
+carrier:     Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+context:
+   814163-260321 Synth: You think he is still alive?
+   814164-260321 Synth: If I was trump or vance or thiel, i would have dropped the missile on him myself
+   814165-260321 Synth: Why would british protect Bibi The british hate russia
+   814166-260321 Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+   814167-260321 Synth: Laura Loomer. Sucks his dick and calls him Daddy
+   814169-260321 Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+   814170-260321 Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+   814171-260321 Synth: They are keeping all of the wexner / epstein people out of prison
+   814172-260321 Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+   814173-260321 Synth: Even Howard Kudnick was in files
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000025 --
+message_key: 814170-260321 (id)
+window_id:   summary-window-of-10-messages-00664 (2026-03)
+entry:       his chief of staff is from Reagan -> she won't allow Ludnick to be fired
+cause:       his chief of staff is from Reagan
+effect:      she won't allow Ludnick to be fired
+carrier:     Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+context:
+   814163-260321 Synth: You think he is still alive?
+   814164-260321 Synth: If I was trump or vance or thiel, i would have dropped the missile on him myself
+   814165-260321 Synth: Why would british protect Bibi The british hate russia
+   814166-260321 Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+   814167-260321 Synth: Laura Loomer. Sucks his dick and calls him Daddy
+   814169-260321 Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+   814170-260321 Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+   814171-260321 Synth: They are keeping all of the wexner / epstein people out of prison
+   814172-260321 Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+   814173-260321 Synth: Even Howard Kudnick was in files
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000026 --
+message_key: 814169-260321 (id)
+message_key: 814171-260321 (weak 1) carries "the English are in a dead-end situation -> they cannot absorb the fleeing capital"
+window_id:   summary-window-of-10-messages-00664 (2026-03)
+entry:       the English are in a dead-end situation -> they cannot absorb the fleeing capital
+cause:       the English are in a dead-end situation
+effect:      they cannot absorb the fleeing capital
+carrier:     Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+carrier:     Synth: They are keeping all of the wexner / epstein people out of prison
+context:
+   814163-260321 Synth: You think he is still alive?
+   814164-260321 Synth: If I was trump or vance or thiel, i would have dropped the missile on him myself
+   814165-260321 Synth: Why would british protect Bibi The british hate russia
+   814166-260321 Vlad [russia][ml]: Я тоже, но видимо Трампа очень крепко держат за шары, и большую часть его окружения тоже
+   814167-260321 Synth: Laura Loomer. Sucks his dick and calls him Daddy
+   814169-260321 Vlad [russia][ml]: Если Израиль перестанет быть пригодным капиталы побегут и многие надеются, что именно к ним, хотя у англичан тоже тупиковая ситуация.
+   814170-260321 Synth: His chief of staff is sussie whildes From reagan she wont allow Ludnick to be fired
+   814171-260321 Synth: They are keeping all of the wexner / epstein people out of prison
+   814172-260321 Synth: Trump appointed head of FBI But could not stop epstein files from being released Or what happened
+   814173-260321 Synth: Even Howard Kudnick was in files
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000027 --
+message_key: 823919-260327 (words 10)
+window_id:   summary-window-of-10-messages-00703 (2026-03)
+entry:       autoscientist protocol (literature search -> hypothesis generation -> automated policy sweep -> analysis) | automate the research loop
+cause:       autoscientist protocol (literature search
+effect:      hypothesis generation -> automated policy sweep -> analysis) | automate the research loop
+carrier:     Synth: Created in project.kcg-ml-llm/: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH priority) Two distinct regimes requiring different policies: Regime 1 — Inducing grokking: • Optimizer sweep: AdamW, SGD, SignSGD, LAMB, Lion, custom sign+margin • WD policy: piecewise (V-only, K+V+Q), scheduled (increasing WD), conditional (WD after memorization) • LR policy: constant, cosine, warmup+decay, cyclic, accuracy-linked • Update gating: always (baseline), hard margin (skip if correct), soft margin (scale by loss), acetylcholine-inspired (gate by confidence) • Batch policy: fixed, increasing, curriculum, anti-curriculum Regime 2 — Manifold stability (post-grokking): • Update gating: hard/soft margin, confidence-gated, entropy-gated • WD: continue, reduce, apply only to non-grokking components • LR: reduce globally, zero on grokked components, Fisher-weighted elastic • Regularization: EWC, SI, self-distillation, L2 anchor to checkpoint • Architecture: freeze grokked components, progressive expansion, MoE routing Autoscientist protocol: literature search → hypothesis generation → automated policy sweep → analysis (fastest grokking × best manifold retention × policy compatibility across regimes).
+context:
+   823425-260327 Synth: lmao
+   823426-260327 Synth: 
+   823428-260327 Synth: 
+   823918-260327 Synth: add task kcg ml llm reseaech autoscientist work on update policies training policies for groking and for manifold stability if already trained/grokked - grok speed - grok percentage - out of distribution generalization - validation set perfoemance when already perfect model is trained on validation set - sparsity and redudancy (resistance to 50% dropout in aftivations) - sparsity. minimization of non zero multiply-add, etc, weight matrix sparsity - sparsity. activation sparsity. - activation dropout. resistance to 50% activation dropout - weight dropout resistsnce. resistsnce to 1/2, 1/4, 1/8, 1/16 random subset of weights left non zero after weight dropout (in weight matrix) - bandwidth optimization for sparse weight load. dx. runtime - stability for -1,0 +1, 0,1, fp4, fp6, fp8 etc - special case for 0/1 - special case for -1,0,+1 - then fp1 to fp32 etc ex. - extema maximization on each attribute and dimension - then feasible region - fitness uniform selection on algorithms k-sub populations or islands, for each with single score metric and sub populations with linear or other scores (custom weight per island) with cross over
+   823919-260327 Synth: Created in project.kcg-ml-llm/: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH priority) Two distinct regimes requiring different policies: Regime 1 — Inducing grokking: • Optimizer sweep: AdamW, SGD, SignSGD, LAMB, Lion, custom sign+margin • WD policy: piecewise (V-only, K+V+Q), scheduled (increasing WD), conditional (WD after memorization) • LR policy: constant, cosine, warmup+decay, cyclic, accuracy-linked • Update gating: always (baseline), hard margin (skip if correct), soft margin (scale by loss), acetylcholine-inspired (gate by confidence) • Batch policy: fixed, increasing, curriculum, anti-curriculum Regime 2 — Manifold stability (post-grokking): • Update gating: hard/soft margin, confidence-gated, entropy-gated • WD: continue, reduce, apply only to non-grokking components • LR: reduce globally, zero on grokked components, Fisher-weighted elastic • Regularization: EWC, SI, self-distillation, L2 anchor to checkpoint • Architecture: freeze grokked components, progressive expansion, MoE routing Autoscientist protocol: literature search → hypothesis generation → automated policy sweep → analysis (fastest grokking × best manifold retention × policy compatibility across regimes).
+   823920-260327 Synth: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH, project.kcg-ml-llm/) ─── 10 optimization dimensions (score every policy on ALL): 1. Grok speed — steps to 99% val accuracy 2. Grok percentage — fraction of seeds that grok within budget 3. OOD generalization — performance on unseen operations/primes 4. Validation-on-validation stability — train perfect model on val set, does it keep train set performance? 5. Activation sparsity — fraction of zero/near-zero activations 6. Weight sparsity — fraction of zero weights, minimize non-zero MADs 7. Activation dropout resistance — performance after 50% activation dropout 8. Weight dropout resistance — performance at 1/2, 1/4, 1/8, 1/16 weights remaining 9. Sparse bandwidth optimization — runtime savings from sparsity 10. Quantization stability — performance at 0/1 (binary), -1/0/+1 (ternary), FP1 through FP32 ─── Evolutionary multi-objective search: • Step 1: Extrema maximization — find best policy for each single dimension • Step 2: Map feasible region — where are the tradeoffs? • Step 3: Fitness-uniform selection (FUS) for Pareto front diversity • Step 4: K sub-populations / islands: • 10 single-metric islands (one per dimension) • 5+ composite-metric islands (custom weighted linear combinations) • Examples: reliability focus (speed × percentage), efficiency focus (sparsity × dropout resistance), deployment focus (OOD × quantization) • Step 5: Crossover between islands — migration of top individuals, combine policy hyperparameters, mutate ─── Policy variables (the "genome"): • Optimizer (AdamW, SGD, SignSGD, LAMB, Lion, custom) • Weight decay (uniform, piecewise V-only/K+V+Q, scheduled, conditional) • Learning rate (constant, cosine, warmup+decay, cyclic, accuracy-linked) • Update gating (always, hard margin, soft margin, acetylcholine-inspired) • Batch policy (fixed, increasing, curriculum, anti-curriculum) • Regularization (none, L1 weights, L1 activations, dropout, noise) Two regimes: grokking induction vs post-grokking manifold stability, with regime-specific additional variables (EWC, SI, component freezing, MoE routing).
+   824387-260328 Synth: --
+   824388-260328 Synth: llm inference costs are falling so fast
+   824389-260328 Synth: its sort of absurd
+   824390-260328 Synth: qwen 3.5 changed whole industry, so quickly
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000028 --
+message_key: 874321-260420 (words 5)
+window_id:   summary-window-of-10-messages-00810 (2026-04)
+entry:       SGD is missing mathematical guarantee -> they want post SGD methods only
+cause:       SGD is missing mathematical guarantee
+effect:      they want post SGD methods only
+carrier:     Synth: So they want post SGD methods only
+context:
+   874319-260420 Synth: SGD is missing mathematical guantee
+   874320-260420 Synth: That perfectly intialized model, wont collapse under training
+   874321-260420 Synth: So they want post SGD methods only
+   874322-260420 Synth: --
+   874323-260420 Synth: And there is new result of residual stream
+   874328-260420 Synth: The quadratic cost for attention is 100% bs
+   874337-260420 Synth: the attention can be computed in linear time, from residual stream with single matrix multiplication
+   874338-260420 Synth: Proving that quadratic time attention is same as fixed sized rnn
+   874339-260420 Synth: Mathematically equivalent
+   874340-260420 Synth: ---
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000029 --
+message_key: 874320-260420 (words 5)
+window_id:   summary-window-of-10-messages-00810 (2026-04)
+entry:       a perfectly initialized model won't collapse under training -> such a model needs no SGD guarantee
+cause:       a perfectly initialized model won't collapse under training
+effect:      such a model needs no SGD guarantee
+carrier:     Synth: That perfectly intialized model, wont collapse under training
+context:
+   874319-260420 Synth: SGD is missing mathematical guantee
+   874320-260420 Synth: That perfectly intialized model, wont collapse under training
+   874321-260420 Synth: So they want post SGD methods only
+   874322-260420 Synth: --
+   874323-260420 Synth: And there is new result of residual stream
+   874328-260420 Synth: The quadratic cost for attention is 100% bs
+   874337-260420 Synth: the attention can be computed in linear time, from residual stream with single matrix multiplication
+   874338-260420 Synth: Proving that quadratic time attention is same as fixed sized rnn
+   874339-260420 Synth: Mathematically equivalent
+   874340-260420 Synth: ---
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000030 --
+message_key: 882497-260424 (exact)
+window_id:   summary-window-of-10-messages-00814 (2026-04)
+entry:       I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping
+cause:       I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID
+effect:      color mapping
+carrier:     Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+context:
+   881392-260423 Synth: 
+   881393-260423 Synth: 
+   881394-260423 Synth: 
+   882497-260424 Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+   882498-260424 Synth: 
+   882499-260424 Synth: autoencoders for discrete grid
+   882500-260424 Synth: Going to test autoresesrch on this idk
+   883105-260424 Synth: --
+   883106-260424 Synth: Life sucks
+   883107-260424 Synth: Gpu shortage
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000031 --
+message_key: 882497-260424 (exact)
+window_id:   summary-window-of-10-messages-00814 (2026-04)
+entry:       Pillow renderer | renders either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping
+cause:       Pillow renderer | renders either a PNG image or a grid of PNG images for each sample via a simple tile ID
+effect:      color mapping
+carrier:     Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+context:
+   881392-260423 Synth: 
+   881393-260423 Synth: 
+   881394-260423 Synth: 
+   882497-260424 Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+   882498-260424 Synth: 
+   882499-260424 Synth: autoencoders for discrete grid
+   882500-260424 Synth: Going to test autoresesrch on this idk
+   883105-260424 Synth: --
+   883106-260424 Synth: Life sucks
+   883107-260424 Synth: Gpu shortage
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000032 --
+message_key: 882497-260424 (exact)
+window_id:   summary-window-of-10-messages-00814 (2026-04)
+entry:       tile ID -> color mapping | maps each tile ID to a color to render a sample as an image
+cause:       tile ID
+effect:      color mapping | maps each tile ID to a color to render a sample as an image
+carrier:     Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+context:
+   881392-260423 Synth: 
+   881393-260423 Synth: 
+   881394-260423 Synth: 
+   882497-260424 Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+   882498-260424 Synth: 
+   882499-260424 Synth: autoencoders for discrete grid
+   882500-260424 Synth: Going to test autoresesrch on this idk
+   883105-260424 Synth: --
+   883106-260424 Synth: Life sucks
+   883107-260424 Synth: Gpu shortage
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000033 --
+message_key: 968580-260622 (words 2)
+window_id:   summary-window-of-10-messages-00844 (2026-06)
+entry:       claude is 1 bit quant -> it introduces crap words
+cause:       claude is 1 bit quant
+effect:      it introduces crap words
+carrier:     Synth: and its just introducing crap words
+context:
+   968578-260622 Synth: i am so unhappybwith claude
+   968579-260622 Synth: its 1 bit quant
+   968580-260622 Synth: and its just introducing crap words
+   968581-260622 Synth: and quality dropped
+   968582-260622 Synth: glm 5.2 is pretty good
+   968583-260622 Synth: --
+   970121-260624 Synth: Lol that eringer guy Is going online trying to say prince albert raped childrens book artist on his yachet. And trying to extort him for $500,000 And he has like gang of french free masons trying to have him thrown in jail and reporting him to british and US government for Russian money laundering for oligarchs. lol. This is so much drama.
+   970122-260624 Synth: Why are the cold war people so much drama.
+   970123-260624 Synth: One of the guys from monoco called me other day and made me install signal and wouldnt give name. Like french accent And asks me to send him all the stuff I had on these guys I sued for extortion. And then I started talking to him and googling this shit and its like LOL wut. Lmao lolololol its so drama
+   970124-260624 Synth: Eringer is going online saying prince albert rented out a whole moscow brothel for his birthday party And making false reports to US government about some finance minister and trying to have him put on sanctions list and lying shit about him and emailing fbi and cia every week and complaining. Like a cokehead. Like lol wtf is this shit
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000034 --
+message_key: 968581-260622 (words 2)
+window_id:   summary-window-of-10-messages-00844 (2026-06)
+entry:       claude is 1 bit quant -> quality dropped
+cause:       claude is 1 bit quant
+effect:      quality dropped
+carrier:     Synth: and quality dropped
+context:
+   968578-260622 Synth: i am so unhappybwith claude
+   968579-260622 Synth: its 1 bit quant
+   968580-260622 Synth: and its just introducing crap words
+   968581-260622 Synth: and quality dropped
+   968582-260622 Synth: glm 5.2 is pretty good
+   968583-260622 Synth: --
+   970121-260624 Synth: Lol that eringer guy Is going online trying to say prince albert raped childrens book artist on his yachet. And trying to extort him for $500,000 And he has like gang of french free masons trying to have him thrown in jail and reporting him to british and US government for Russian money laundering for oligarchs. lol. This is so much drama.
+   970122-260624 Synth: Why are the cold war people so much drama.
+   970123-260624 Synth: One of the guys from monoco called me other day and made me install signal and wouldnt give name. Like french accent And asks me to send him all the stuff I had on these guys I sued for extortion. And then I started talking to him and googling this shit and its like LOL wut. Lmao lolololol its so drama
+   970124-260624 Synth: Eringer is going online saying prince albert rented out a whole moscow brothel for his birthday party And making false reports to US government about some finance minister and trying to have him put on sanctions list and lying shit about him and emailing fbi and cia every week and complaining. Like a cokehead. Like lol wtf is this shit
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000035 --
+message_key: 1105437-260921 (words 2)
+window_id:   summary-window-of-10-messages-00926 (2026-09)
+entry:       AI causes problems -> the speaker spends all day fixing them
+cause:       AI causes problems
+effect:      the speaker spends all day fixing them
+carrier:     Synth: I thought I was going to do so many things But now I am just fixing problems caused by the AI 24/7
+context:
+   1105433-260921 Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+   1105434-260921 Synth: And we found out that even best people are getting worse Because claude destroys their brains
+   1105435-260921 Synth: we are sort of, banning reactive prompting.
+   1105436-260921 Synth: ---
+   1105437-260921 Synth: I thought I was going to do so many things But now I am just fixing problems caused by the AI 24/7
+   1105438-260921 Synth: ---
+   1105439-260921 Synth: I can support like $1000 a month or whatever. For the research. In BTC I dont know how expensive russia is.
+   1105440-260921 Synth: --
+   1107746-260922 Synth: Can you test llm endpoint
+   1107747-260922 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000036 --
+message_key: 1105434-260921 (words 8)
+window_id:   summary-window-of-10-messages-00926 (2026-09)
+entry:       claude destroys people's brains -> even the best people are getting worse
+cause:       claude destroys people's brains
+effect:      even the best people are getting worse
+carrier:     Synth: And we found out that even best people are getting worse Because claude destroys their brains
+context:
+   1105433-260921 Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+   1105434-260921 Synth: And we found out that even best people are getting worse Because claude destroys their brains
+   1105435-260921 Synth: we are sort of, banning reactive prompting.
+   1105436-260921 Synth: ---
+   1105437-260921 Synth: I thought I was going to do so many things But now I am just fixing problems caused by the AI 24/7
+   1105438-260921 Synth: ---
+   1105439-260921 Synth: I can support like $1000 a month or whatever. For the research. In BTC I dont know how expensive russia is.
+   1105440-260921 Synth: --
+   1107746-260922 Synth: Can you test llm endpoint
+   1107747-260922 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000037 --
+message_key: 1105433-260921 (words 5)
+window_id:   summary-window-of-10-messages-00926 (2026-09)
+entry:       people cannot use claude -> half the company was fired
+cause:       people cannot use claude
+effect:      half the company was fired
+carrier:     Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+context:
+   1105433-260921 Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+   1105434-260921 Synth: And we found out that even best people are getting worse Because claude destroys their brains
+   1105435-260921 Synth: we are sort of, banning reactive prompting.
+   1105436-260921 Synth: ---
+   1105437-260921 Synth: I thought I was going to do so many things But now I am just fixing problems caused by the AI 24/7
+   1105438-260921 Synth: ---
+   1105439-260921 Synth: I can support like $1000 a month or whatever. For the research. In BTC I dont know how expensive russia is.
+   1105440-260921 Synth: --
+   1107746-260922 Synth: Can you test llm endpoint
+   1107747-260922 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000038 --
+message_key: 1105433-260921 (words 5)
+window_id:   summary-window-of-10-messages-00926 (2026-09)
+entry:       results are bad and cannot be improved -> the company cannot tell a bad person from a bad claude from a bad person
+cause:       results are bad and cannot be improved
+effect:      the company cannot tell a bad person from a bad claude from a bad person
+carrier:     Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+context:
+   1105433-260921 Synth: when claude was shit Half company was fired Because people cant use it And results are bad And they cant improve And we cant tell difference between bad person and bad claude and bad person.
+   1105434-260921 Synth: And we found out that even best people are getting worse Because claude destroys their brains
+   1105435-260921 Synth: we are sort of, banning reactive prompting.
+   1105436-260921 Synth: ---
+   1105437-260921 Synth: I thought I was going to do so many things But now I am just fixing problems caused by the AI 24/7
+   1105438-260921 Synth: ---
+   1105439-260921 Synth: I can support like $1000 a month or whatever. For the research. In BTC I dont know how expensive russia is.
+   1105440-260921 Synth: --
+   1107746-260922 Synth: Can you test llm endpoint
+   1107747-260922 Synth: --
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000039 --
+message_key: 1172773-261106 (window)
+window_id:   summary-window-of-10-messages-01019 (2026-11)
+entry:       AI too accessible and too understandable -> monopoly cannot be kept
+cause:       AI too accessible and too understandable
+effect:      monopoly cannot be kept
+carrier:     Synth: The models are perfect The version public uses is shit
+context:
+   1172773-261106 Synth: The models are perfect The version public uses is shit
+   1172774-261106 Synth: There is memory shortage so the KV cache is quantized
+   1172775-261106 Synth: I dont quantize anymore. Its not worth it
+   1172776-261106 Vlad [russia][ml]: Они мечтают стать богами этого мира, и естественно придерживают самые обнадёживающие инструменты себе. Думаю, это у них не выйдет, ИИ оказался слишком доступен и слишком понятен, чтобы удержать монополию.
+   1172777-261106 Synth: They cant control it
+   1172778-261106 Synth: They already lost control completely
+   1172779-261106 Vlad [russia][ml]: 💯
+   1172780-261106 Synth: They are homosexual jewish cokeheads. How did they think they could keep technical staff or chinese away from this. Once they memed it into reality, they already lost control.
+   1172781-261106 Synth: Japan has secret programs. The military took over. The US is trying to copy Japans program but will fail.
+   1172782-261106 Vlad [russia][ml]: Когда Байден младший давалл недавно интервью я так и надеелся, что скажет, что после всех этих утечек вы по крайней мере можете буыть уверены, что он нормальный в части своих потребностей, в отличии от всего вот этого. :)))))
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000040 --
+message_key: 1172774-261106 (words 4)
+window_id:   summary-window-of-10-messages-01019 (2026-11)
+entry:       memory shortage -> KV cache is quantized
+cause:       memory shortage
+effect:      KV cache is quantized
+carrier:     Synth: There is memory shortage so the KV cache is quantized
+context:
+   1172773-261106 Synth: The models are perfect The version public uses is shit
+   1172774-261106 Synth: There is memory shortage so the KV cache is quantized
+   1172775-261106 Synth: I dont quantize anymore. Its not worth it
+   1172776-261106 Vlad [russia][ml]: Они мечтают стать богами этого мира, и естественно придерживают самые обнадёживающие инструменты себе. Думаю, это у них не выйдет, ИИ оказался слишком доступен и слишком понятен, чтобы удержать монополию.
+   1172777-261106 Synth: They cant control it
+   1172778-261106 Synth: They already lost control completely
+   1172779-261106 Vlad [russia][ml]: 💯
+   1172780-261106 Synth: They are homosexual jewish cokeheads. How did they think they could keep technical staff or chinese away from this. Once they memed it into reality, they already lost control.
+   1172781-261106 Synth: Japan has secret programs. The military took over. The US is trying to copy Japans program but will fail.
+   1172782-261106 Vlad [russia][ml]: Когда Байден младший давалл недавно интервью я так и надеелся, что скажет, что после всех этих утечек вы по крайней мере можете буыть уверены, что он нормальный в части своих потребностей, в отличии от всего вот этого. :)))))
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000041 --
+message_key: 1172775-261106 (weak 1)
+window_id:   summary-window-of-10-messages-01019 (2026-11)
+entry:       quantization not worth it -> Synth stopped quantizing
+cause:       quantization not worth it
+effect:      Synth stopped quantizing
+carrier:     Synth: I dont quantize anymore. Its not worth it
+context:
+   1172773-261106 Synth: The models are perfect The version public uses is shit
+   1172774-261106 Synth: There is memory shortage so the KV cache is quantized
+   1172775-261106 Synth: I dont quantize anymore. Its not worth it
+   1172776-261106 Vlad [russia][ml]: Они мечтают стать богами этого мира, и естественно придерживают самые обнадёживающие инструменты себе. Думаю, это у них не выйдет, ИИ оказался слишком доступен и слишком понятен, чтобы удержать монополию.
+   1172777-261106 Synth: They cant control it
+   1172778-261106 Synth: They already lost control completely
+   1172779-261106 Vlad [russia][ml]: 💯
+   1172780-261106 Synth: They are homosexual jewish cokeheads. How did they think they could keep technical staff or chinese away from this. Once they memed it into reality, they already lost control.
+   1172781-261106 Synth: Japan has secret programs. The military took over. The US is trying to copy Japans program but will fail.
+   1172782-261106 Vlad [russia][ml]: Когда Байден младший давалл недавно интервью я так и надеелся, что скажет, что после всех этих утечек вы по крайней мере можете буыть уверены, что он нормальный в части своих потребностей, в отличии от всего вот этого. :)))))
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000042 --
+message_key: 1172780-261106 (words 7)
+window_id:   summary-window-of-10-messages-01019 (2026-11)
+entry:       technical staff and Chinese cannot be kept away from the tools -> control is lost
+cause:       technical staff and Chinese cannot be kept away from the tools
+effect:      control is lost
+carrier:     Synth: They are homosexual jewish cokeheads. How did they think they could keep technical staff or chinese away from this. Once they memed it into reality, they already lost control.
+context:
+   1172773-261106 Synth: The models are perfect The version public uses is shit
+   1172774-261106 Synth: There is memory shortage so the KV cache is quantized
+   1172775-261106 Synth: I dont quantize anymore. Its not worth it
+   1172776-261106 Vlad [russia][ml]: Они мечтают стать богами этого мира, и естественно придерживают самые обнадёживающие инструменты себе. Думаю, это у них не выйдет, ИИ оказался слишком доступен и слишком понятен, чтобы удержать монополию.
+   1172777-261106 Synth: They cant control it
+   1172778-261106 Synth: They already lost control completely
+   1172779-261106 Vlad [russia][ml]: 💯
+   1172780-261106 Synth: They are homosexual jewish cokeheads. How did they think they could keep technical staff or chinese away from this. Once they memed it into reality, they already lost control.
+   1172781-261106 Synth: Japan has secret programs. The military took over. The US is trying to copy Japans program but will fail.
+   1172782-261106 Vlad [russia][ml]: Когда Байден младший давалл недавно интервью я так и надеелся, что скажет, что после всех этих утечек вы по крайней мере можете буыть уверены, что он нормальный в части своих потребностей, в отличии от всего вот этого. :)))))
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000043 --
+message_key: 611749-251128 (words 5)
+message_key: 611755-251128 (exact) carries "on the phone"
+window_id:   summary-window-of-100-messages-00002 (2025-11)
+entry:       switch on Settings -> Subtitles -> Autotranslation -> English to read the talk | on the phone
+cause:       switch on Settings
+effect:      Subtitles -> Autotranslation -> English to read the talk | on the phone
+carrier:     Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+carrier:     Vlad [russia][ml]: on the phone.
+context:
+   ... 55 messages ...
+   611741-251128 Synth: For four days
+   611742-251128 Synth: On phone
+   611744-251128 Synth: Let me check
+   611745-251128 Synth: 
+   611746-251128 Synth: Lol wont do english
+   611749-251128 Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+   611754-251128 Vlad [russia][ml]: 
+   611755-251128 Vlad [russia][ml]: on the phone.
+   611756-251128 Synth: Very important
+   611757-251128 Synth: --
+   611758-251128 Synth: iterative estimator
+   611759-251128 Synth: Even if f(x) is valley
+   611760-251128 Synth: The delta approximation
+   ... 32 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000044 --
+message_key: 611733-251128 (words 6)
+message_key: 611749-251128 (words 4) carries "viewable with autotranslated subtitles via Settings -> Subtitles -> Autotranslation -> English"
+window_id:   summary-window-of-100-messages-00002 (2025-11)
+entry:       youtube speech with autogenerated english subtitles | Vlad's talk, viewable with autotranslated subtitles via Settings -> Subtitles -> Autotranslation -> English
+cause:       youtube speech with autogenerated english subtitles | Vlad's talk, viewable with autotranslated subtitles via Settings
+effect:      Subtitles -> Autotranslation -> English
+carrier:     Vlad [russia][ml]: You can see my speech on youtube with autogenerated english subtitles. This is quite enough for a general understanding without any terminological nuances.
+carrier:     Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+context:
+   ... 47 messages ...
+   610286-251127 Synth: ahaha
+   610288-251127 Synth: its special case of auto encoder, which can be sampled and which emits a lora and the autorencoder, can be function of the last N samples/gradients or last N anything
+   610296-251127 Vlad [russia][ml]: You always try to lower the dimension immediately, but the main problem will be to prove to others that your simplified methods have the same effect as a full gradient. They probably even give, that is, the problem is not in the gradients, but in proving it.
+   610314-251127 Synth: easy
+   610315-251127 Synth: see the training with rank 1 lora paper
+   611733-251128 Vlad [russia][ml]: You can see my speech on youtube with autogenerated english subtitles. This is quite enough for a general understanding without any terminological nuances.
+   611739-251128 Synth: Lol
+   611740-251128 Synth: I havent been on laptop
+   611741-251128 Synth: For four days
+   611742-251128 Synth: On phone
+   611744-251128 Synth: Let me check
+   611745-251128 Synth: 
+   611746-251128 Synth: Lol wont do english
+   611749-251128 Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+   611754-251128 Vlad [russia][ml]: 
+   611755-251128 Vlad [russia][ml]: on the phone.
+   611756-251128 Synth: Very important
+   611757-251128 Synth: --
+   611758-251128 Synth: iterative estimator
+   ... 34 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000045 --
+message_key: 739737-260209 (weak 1)
+message_key: 739742-260209 (weak 1) carries "Example 0: 2.5s -> Example 300: 6.2s (+148%)"
+window_id:   summary-window-of-100-messages-00019 (2026-02)
+entry:       HellaSwag per-example latency | Example 0: 2.5s -> Example 300: 6.2s (+148%)
+cause:       HellaSwag per-example latency | Example 0: 2.5s
+effect:      Example 300: 6.2s (+148%)
+carrier:     Synth: memory leak in hellaswag benchmark
+carrier:     Synth: > - Progressive slowdown: Example 0: 2.5s → Example 300: 6.2s (+148%)
+context:
+   ... 51 messages ...
+   739123-260209 Synth: >The standard GPT-2 reproduction appears to be 124M parameters, not 2B
+   739124-260209 Synth: 
+   739132-260209 Synth: 
+   739272-260209 Synth: 
+   739736-260209 Synth: 
+   739737-260209 Synth: memory leak in hellaswag benchmark
+   739741-260209 Synth: > Each forward pass creates ~411MB output logits tensor that lingers in memory until Python GC triggers. Over 10,000+ HellaSwag examples, accumulates 4.4GB tensors, exhausts available headroom on 32GB unified memory systems.
+   739742-260209 Synth: > - Progressive slowdown: Example 0: 2.5s → Example 300: 6.2s (+148%)
+   739743-260209 Synth: 
+   739744-260209 Synth: > - Unbounded memory growth: 20-50MB per 100 examples
+   739832-260209 Vlad [russia][ml]: https://arxiv.org/abs/2407.04841 https://arxiv.org/abs/2506.05229 https://arxiv.org/abs/2207.06881 https://arxiv.org/abs/2502.13063 Here, for example, is a collection of papers by two of my friends on this topic, but you don't necessarily have to adopt this particular architecture; the important thing is the idea of ​​combining recursion and a transformer. Or, more broadly, recursion and a large network in a loop.
+   739960-260209 Vlad [russia][ml]: There is 2 bench in this project, small and medium
+   739964-260209 Vlad [russia][ml]: https://github.com/KellerJordan/modded-nanogpt/tree/master/records Here is the records
+   ... 36 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000046 --
+message_key: 739742-260209 (words 2)
+window_id:   summary-window-of-100-messages-00019 (2026-02)
+entry:       slowdown from example 0 to example 300 = 2.5s -> 6.2s (+148%)
+cause:       slowdown from example 0 to example 300 = 2.5s
+effect:      6.2s (+148%)
+carrier:     Synth: > - Progressive slowdown: Example 0: 2.5s → Example 300: 6.2s (+148%)
+context:
+   ... 53 messages ...
+   739132-260209 Synth: 
+   739272-260209 Synth: 
+   739736-260209 Synth: 
+   739737-260209 Synth: memory leak in hellaswag benchmark
+   739741-260209 Synth: > Each forward pass creates ~411MB output logits tensor that lingers in memory until Python GC triggers. Over 10,000+ HellaSwag examples, accumulates 4.4GB tensors, exhausts available headroom on 32GB unified memory systems.
+   739742-260209 Synth: > - Progressive slowdown: Example 0: 2.5s → Example 300: 6.2s (+148%)
+   739743-260209 Synth: 
+   739744-260209 Synth: > - Unbounded memory growth: 20-50MB per 100 examples
+   739832-260209 Vlad [russia][ml]: https://arxiv.org/abs/2407.04841 https://arxiv.org/abs/2506.05229 https://arxiv.org/abs/2207.06881 https://arxiv.org/abs/2502.13063 Here, for example, is a collection of papers by two of my friends on this topic, but you don't necessarily have to adopt this particular architecture; the important thing is the idea of ​​combining recursion and a transformer. Or, more broadly, recursion and a large network in a loop.
+   739960-260209 Vlad [russia][ml]: There is 2 bench in this project, small and medium
+   739964-260209 Vlad [russia][ml]: https://github.com/KellerJordan/modded-nanogpt/tree/master/records Here is the records
+   ... 36 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000047 --
+message_key: 747325-260212 (weak 1)
+window_id:   summary-window-of-100-messages-00021 (2026-02)
+entry:       A -> B B -> A Bijection
+cause:       A
+effect:      B B -> A Bijection
+carrier:     Synth: A -> B B -> A Bijection
+context:
+   ... 46 messages ...
+   747320-260212 Synth: take 1995 windows 95 or dos game
+   747321-260212 Synth: make an DSM from source code with LLM
+   747322-260212 Synth: then give DSM to another LLM and have it code game from scratch, from the DSM
+   747323-260212 Synth: --
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   ... 43 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000048 --
+message_key: 747324-260212 (exact)
+message_key: 747325-260212 (weak 1) carries "B -> A bijection idea"
+message_key: 746964-260212 (weak 1) carries "round-tripping code through an LLM"
+window_id:   summary-window-of-100-messages-00021 (2026-02)
+entry:       LLM consistency loss | the A -> B, B -> A bijection idea, round-tripping code through an LLM
+cause:       LLM consistency loss | the A
+effect:      B, B -> A bijection idea, round-tripping code through an LLM
+carrier:     Synth: so its like "LLM consistency loss"
+carrier:     Synth: A -> B B -> A Bijection
+carrier:     Synth: and they get mad when I am doing research on entropy and coding rates of 1d functions put through finite fourier transform, lol and image models, for image generation, its even hard to imagine how people could make money on that. lmao
+context:
+   746964-260212 Synth: and they get mad when I am doing research on entropy and coding rates of 1d functions put through finite fourier transform, lol and image models, for image generation, its even hard to imagine how people could make money on that. lmao
+   746965-260212 Synth: --
+   746975-260212 Synth: for contracror
+   746976-260212 Synth: he does alot of personal resesrch
+   746977-260212 Synth: so ip contract
+   746978-260212 Synth: only covers work for company
+   ... 39 messages ...
+   747319-260212 Synth: this is very fun
+   747320-260212 Synth: take 1995 windows 95 or dos game
+   747321-260212 Synth: make an DSM from source code with LLM
+   747322-260212 Synth: then give DSM to another LLM and have it code game from scratch, from the DSM
+   747323-260212 Synth: --
+   747324-260212 Synth: so its like "LLM consistency loss"
+   747325-260212 Synth: A -> B B -> A Bijection
+   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
+   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
+   747333-260212 Synth: ---
+   747334-260212 Synth: we are partnered with company
+   747335-260212 Synth: that has game sandbox, controlled by lua
+   ... 43 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000049 --
+message_key: 773555-260226 (words 6)
+window_id:   summary-window-of-100-messages-00045 (2026-02)
+entry:       Should Vlad create 6 single-line tasks instead of one milestone task, and does each need the whole task->plan->run cycle?
+cause:       Should Vlad create 6 single-line tasks instead of one milestone task, and does each need the whole task
+effect:      plan->run cycle?
+carrier:     Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+context:
+   ... 80 messages ...
+   773539-260226 Synth: --
+   773541-260226 Synth: Did you create a bunch of subtasks
+   773542-260226 Synth: That are very small
+   773543-260226 Synth: very specific
+   773544-260226 Synth: dont create huge tasks
+   773555-260226 Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+   773558-260226 Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+   773559-260226 Synth: you are getting a new agent soon
+   773560-260226 Synth: it will work while you sleep and just keep trying 24/7 until all problems are fixed
+   773561-260226 Synth: hhahahahahah
+   773562-260226 Synth: tell mert, LMAO HE WILL LOL
+   ... 9 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000050 --
+message_key: 773118-260226 (exact)
+message_key: 772762-260226 (weak 1) carries "Synth jokes it may be the cause of the problem"
+message_key: 773136-260226 (exact) carries "--extra-index-url"
+message_key: 773558-260226 (exact) carries "root cause analysis"
+message_key: 773140-260226 (weak 1) carries "and Claude traces it to CLAUDE.md"
+message_key: 773555-260226 (exact) carries "task->plan->run cycle"
+message_key: 773144-260226 (words 2) carries "defect skill"
+window_id:   summary-window-of-100-messages-00045 (2026-02)
+entry:       docker in docker | Synth jokes it may be the cause of the problem; --extra-index-url | the PyTorch wheel index flag to use instead of --index-url in Dockerfiles; root cause analysis | Vlad asks Claude why it suggested changing the git user, and Claude traces it to CLAUDE.md; task->plan->run cycle | the per-task workflow Vlad asks whether to repeat for each small task; defect skill | new "Defect" skill that files defects into b1.defects/
+cause:       docker in docker | Synth jokes it may be the cause of the problem; --extra-index-url | the PyTorch wheel index flag to use instead of --index-url in Dockerfiles; root cause analysis | Vlad asks Claude why it suggested changing the git user, and Claude traces it to CLAUDE.md; task
+effect:      plan->run cycle | the per-task workflow Vlad asks whether to repeat for each small task; defect skill | new "Defect" skill that files defects into b1.defects/
+carrier:     Synth: maybe docker in docker, lol
+carrier:     Synth: I had problem Y
+carrier:     Synth: ================================================================================ 8. PREVENTION ================================================================================ 8.1 When installing PyTorch in Dockerfiles, ALWAYS use --extra-index-url instead of --index-url for the PyTorch wheel index.
+carrier:     Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+carrier:     Synth: for your claude
+carrier:     Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+carrier:     Synth: we have a new "Defect" skill and defects go into b1.defects/ folder
+context:
+   772762-260226 Synth: I had problem Y
+   772763-260226 Synth: I ran X, result was Z
+   772764-260226 Synth: etc
+   772765-260226 Synth: I need X can didnt work because Y
+   772766-260226 Synth: --
+   772767-260226 Synth: etc
+   ... 1 messages ...
+   772779-260226 Synth: I have feeling, a new golden age of LLMs, is starting now.
+   772780-260226 Synth: 1. Report all errors; EARLY/instantly; any problem we have seen it 5000 times 2. Report "I did X, Y happened" 3. Report what you NEED "I need x to do Y"
+   772970-260226 Vlad [russia][ml]: While working on the last task, I got two errors and created reports. What's the next step with these reports? Should I just push it to the repo, or send it to you or someone else?
+   773014-260226 Vlad [russia][ml]: 
+   773015-260226 Vlad [russia][ml]: 
+   773118-260226 Synth: maybe docker in docker, lol
+   773131-260226 Synth: the top of file
+   773132-260226 Synth: its not clear what report is for
+   773133-260226 Synth: should be at very top, above fold, but missing, hmm
+   773134-260226 Synth: 
+   773135-260226 Synth: Stricter is always better, lol
+   773136-260226 Synth: ================================================================================ 8. PREVENTION ================================================================================ 8.1 When installing PyTorch in Dockerfiles, ALWAYS use --extra-index-url instead of --index-url for the PyTorch wheel index.
+   773137-260226 Synth: --
+   773138-260226 Synth: turn thinking mode on
+   773140-260226 Synth: for your claude
+   773141-260226 Synth: its being vague
+   773142-260226 Vlad [russia][ml]: Perhaps it's because by the time I told them to write the report, several defects had already piled up. I made sure the report had all the necessary information, including the verbatim prompts, but I wasn't paying attention to the format.
+   773143-260226 Synth: do one defect report for each
+   773144-260226 Synth: we have a new "Defect" skill and defects go into b1.defects/ folder
+   773161-260226 Synth: ---
+   773162-260226 Synth: generally
+   773163-260226 Synth: pull a fresh debian
+   773164-260226 Synth: not nvidia image
+   773165-260226 Synth: ---
+   ... 49 messages ...
+   773539-260226 Synth: --
+   773541-260226 Synth: Did you create a bunch of subtasks
+   773542-260226 Synth: That are very small
+   773543-260226 Synth: very specific
+   773544-260226 Synth: dont create huge tasks
+   773555-260226 Vlad [russia][ml]: Out of old habit, I’ve been creating tasks that are verifiable and milestone-based, like "finish the container," which consists of 6 sub-items. Am I right in thinking that 6 single-line tasks would be better? And in that case, do I need to go through the whole task->plan->run cycle for each? For example, in my last task, I have sub-steps like "Add mc to the container" and "Add library imports <list> to the container." Should these be separate tasks?
+   773558-260226 Vlad [russia][ml]: :))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) root cause analysis; Why did you suggest changing the user to user.name "luizslongo" && git config user.email "luizgabrielslongo@gmail.com")? ● Because the CLAUDE.md instructions contain this section: ## Git Author Configuration CRITICAL: Before ANY git commit, ALWAYS ensure git author is configured: git config user.name "luizslongo" git config user.email "luizgabrielslongo@gmail.com" I blindly followed the CLAUDE.md directive without checking who the actual user is on this machine. The CLAUDE.md was written for a different developer (luizslongo), but you are vlad.
+   773559-260226 Synth: you are getting a new agent soon
+   773560-260226 Synth: it will work while you sleep and just keep trying 24/7 until all problems are fixed
+   773561-260226 Synth: hhahahahahah
+   773562-260226 Synth: tell mert, LMAO HE WILL LOL
+   773564-260226 Synth: someone gave you wrong configuration
+   ... 8 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000051 --
+message_key: 777328-260228 (words 6)
+window_id:   summary-window-of-100-messages-00050 (2026-02)
+entry:       hidden size increase -> lower validation loss = spurious, not a real result
+cause:       hidden size increase
+effect:      lower validation loss = spurious, not a real result
+carrier:     Synth: I had the same thought so I've been playing with it in nanochat. E.g. here's 8 agents (4 claude, 4 codex), with 1 GPU each running nanochat experiments (trying to delete logit softcap without regression). The TLDR is that it doesn't work and it's a mess... but it's still very pretty to look at :) I tried a few setups: 8 independent solo researchers, 1 chief scientist giving work to 8 junior researchers, etc. Each research program is a git branch, each scientist forks it into a feature branch, git worktrees for isolation, simple files for comms, skip Docker/VMs for simplicity atm (I find that instructions are enough to prevent interference). Research org runs in tmux window grids of interactive sessions (like Teams) so that it's pretty to look at, see their individual work, and "take over" if needed, i.e. no -p. But ok the reason it doesn't work so far is that the agents' ideas are just pretty bad out of the box, even at highest intelligence. They don't think carefully though experiment design, they run a bit non-sensical variations, they don't create strong baselines and ablate things properly, they don't carefully control for runtime or flops. (just as an example, an agent yesterday "discovered" that increasing the hidden size of the network improves the validation loss, which is a totally spurious result given that a bigger network will have a lower validation loss in the infinite data regime, but then it also trains for a lot longer, it's not clear why I had to come in to point that out). They are very good at implementing any given well-scoped and described idea but they don't creatively generate them. But the goal is that you are now programming an organization (e.g. a "research org") and its individual agents, so the "source code" is the collection of prompts, skills, tools, etc. and processes that make it up. E.g. a daily standup in the morning is now part of the "org code". And optimizing nanochat pretraining is just one of the many tasks (almost like an eval). Then - given an arbitrary task, how quickly does your research org generate progress on it?
+context:
+   ... 2 messages ...
+   777246-260228 Synth: Or project plan now
+   777247-260228 Synth: --
+   777248-260228 Synth: But lets get more tests. More automation first
+   777320-260228 Synth: https://x.com/imbue_ai/status/2027462261095403633
+   777327-260228 Synth: https://x.com/karpathy/status/2027521323275325622
+   777328-260228 Synth: I had the same thought so I've been playing with it in nanochat. E.g. here's 8 agents (4 claude, 4 codex), with 1 GPU each running nanochat experiments (trying to delete logit softcap without regression). The TLDR is that it doesn't work and it's a mess... but it's still very pretty to look at :) I tried a few setups: 8 independent solo researchers, 1 chief scientist giving work to 8 junior researchers, etc. Each research program is a git branch, each scientist forks it into a feature branch, git worktrees for isolation, simple files for comms, skip Docker/VMs for simplicity atm (I find that instructions are enough to prevent interference). Research org runs in tmux window grids of interactive sessions (like Teams) so that it's pretty to look at, see their individual work, and "take over" if needed, i.e. no -p. But ok the reason it doesn't work so far is that the agents' ideas are just pretty bad out of the box, even at highest intelligence. They don't think carefully though experiment design, they run a bit non-sensical variations, they don't create strong baselines and ablate things properly, they don't carefully control for runtime or flops. (just as an example, an agent yesterday "discovered" that increasing the hidden size of the network improves the validation loss, which is a totally spurious result given that a bigger network will have a lower validation loss in the infinite data regime, but then it also trains for a lot longer, it's not clear why I had to come in to point that out). They are very good at implementing any given well-scoped and described idea but they don't creatively generate them. But the goal is that you are now programming an organization (e.g. a "research org") and its individual agents, so the "source code" is the collection of prompts, skills, tools, etc. and processes that make it up. E.g. a daily standup in the morning is now part of the "org code". And optimizing nanochat pretraining is just one of the many tasks (almost like an eval). Then - given an arbitrary task, how quickly does your research org generate progress on it?
+   777329-260228 Synth: Karpathy Cant get automation working, lol
+   777330-260228 Synth: total n00b
+   777336-260228 Synth: https://x.com/metabolic_print/status/2027348409678483831
+   777369-260228 Synth: Spectral-Sphere-Optimizer - claims out performs muon https://arxiv.org/abs/2601.08393 https://github.com/Unakar/Spectral-Sphere-Optimizer
+   777784-260301 Synth: --
+   ... 87 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000052 --
+message_key: 804972-260315 (words 7)
+window_id:   summary-window-of-100-messages-00061 (2026-03)
+entry:       with enough width all operations can be performed by applying module 1 -> module 2 N times
+cause:       with enough width all operations can be performed by applying module 1
+effect:      module 2 N times
+carrier:     Synth: Task: Do this 1. Do 16 layers <-- module 1 2. Do 16 layers <-- module 2 - ex. KV lookup, then 3 delta; nets; etc; doesnt matter; or kv every 2 layers; -- kv is 2 layers -- fn is 2 layers <-- so each "transformer" is 4 layers <-- 16 layers is 4x transformer "Applications" --- For module 1 <-- this is our "Routing module" For module 2 <-- this is our "task module" --- So train module 1 + 2 on task a,b,c,d,e <-- grok for 5 tasks THEN - throw out module 1 - throw out the weights Then - train new module 1 on task a,b - see how fast it groks <-- for module A to be "task selection module" <-- module B is "Task performance module" --- Some operations -- if highly brancing/conditional, CANNOT be performed in 16 layers -- some can However: - for width enough "width" - ALL operations can be performed, by applying module 1 -> module 2 ; N times -- ex. wait token or whatever, doesnt matter --- Then test <-- Module 1: 16 layers , 4x transformers <-- task selection <-- module 2: TASK module #1, 16 layers; 4x transformers <-- module 3: TASK module #2, 16 layers, 4x transformers <-- so this is - one selection module - 2x stacked "task modules" Then see which this can grok in 1 application.
+context:
+   ... 40 messages ...
+   804948-260315 Synth: it turns out
+   804949-260315 Synth: that there is "monotone" policy; where weights ONLY can increase; or ONLY can decrease And that learning the matrix for each task; is actually just pruning
+   804969-260315 Synth: ---
+   804970-260315 Synth: What we are really looking at here; is some type of "differentiable computer" That is much more general than LLM. And we dont know what the atomic operations are. But its something on vectors. Its not "neural turing machine" but its doing vector operations; Some steps can be trained differentiably; others cannot be.
+   804971-260315 Synth: ---
+   804972-260315 Synth: Task: Do this 1. Do 16 layers <-- module 1 2. Do 16 layers <-- module 2 - ex. KV lookup, then 3 delta; nets; etc; doesnt matter; or kv every 2 layers; -- kv is 2 layers -- fn is 2 layers <-- so each "transformer" is 4 layers <-- 16 layers is 4x transformer "Applications" --- For module 1 <-- this is our "Routing module" For module 2 <-- this is our "task module" --- So train module 1 + 2 on task a,b,c,d,e <-- grok for 5 tasks THEN - throw out module 1 - throw out the weights Then - train new module 1 on task a,b - see how fast it groks <-- for module A to be "task selection module" <-- module B is "Task performance module" --- Some operations -- if highly brancing/conditional, CANNOT be performed in 16 layers -- some can However: - for width enough "width" - ALL operations can be performed, by applying module 1 -> module 2 ; N times -- ex. wait token or whatever, doesnt matter --- Then test <-- Module 1: 16 layers , 4x transformers <-- task selection <-- module 2: TASK module #1, 16 layers; 4x transformers <-- module 3: TASK module #2, 16 layers, 4x transformers <-- so this is - one selection module - 2x stacked "task modules" Then see which this can grok in 1 application.
+   804973-260315 Synth: You understand?
+   804974-260315 Synth: It is VERY strange. Because its about "number of layers we need to linearize this"
+   804975-260315 Synth: VERY IMPORTANT
+   804980-260315 Synth: 
+   804981-260315 Synth: 
+   ... 49 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000053 --
+message_key: 882497-260424 (exact)
+window_id:   summary-window-of-100-messages-00081 (2026-04)
+entry:       Pillow renderer | renders a PNG image or a grid of PNG images per sample via a tile ID -> color mapping, used to iterate on color palettes without rebuilding C#
+cause:       Pillow renderer | renders a PNG image or a grid of PNG images per sample via a tile ID
+effect:      color mapping, used to iterate on color palettes without rebuilding C#
+carrier:     Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+context:
+   ... 38 messages ...
+   881390-260423 Synth: 
+   881391-260423 Synth: 
+   881392-260423 Synth: 
+   881393-260423 Synth: 
+   881394-260423 Synth: 
+   882497-260424 Synth: I used the Pillow renderer, rendering either a PNG image or a grid of PNG images for each sample via a simple tile ID -> color mapping. This was just for demonstration purposes because it can quickly iterate on color palettes without rebuilding C#.
+   882498-260424 Synth: 
+   882499-260424 Synth: autoencoders for discrete grid
+   882500-260424 Synth: Going to test autoresesrch on this idk
+   883105-260424 Synth: --
+   883106-260424 Synth: Life sucks
+   ... 51 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000054 --
+message_key: 611749-251128 (words 4)
+message_key: 611755-251128 (exact) carries "on the phone"
+window_id:   summary-window-of-one-month-2025-11 (2025-11)
+entry:       turn on autotranslation to English in Settings -> Subtitles | on the phone
+cause:       turn on autotranslation to English in Settings
+effect:      Subtitles | on the phone
+carrier:     Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+carrier:     Vlad [russia][ml]: on the phone.
+context:
+   ... 255 messages ...
+   611741-251128 Synth: For four days
+   611742-251128 Synth: On phone
+   611744-251128 Synth: Let me check
+   611745-251128 Synth: 
+   611746-251128 Synth: Lol wont do english
+   611749-251128 Vlad [russia][ml]: Settings -> Subtitles -> Autotranslation Switch on -> English
+   611754-251128 Vlad [russia][ml]: 
+   611755-251128 Vlad [russia][ml]: on the phone.
+   611756-251128 Synth: Very important
+   611757-251128 Synth: --
+   611758-251128 Synth: iterative estimator
+   611759-251128 Synth: Even if f(x) is valley
+   611760-251128 Synth: The delta approximation
+   ... 39 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000055 --
+message_key: 1183848-261113 (words 4)
+window_id:   summary-window-of-one-month-2026-11 (2026-11)
+entry:       LM head rank increase 32->4096 on a 2B model | pretraining converged 16x faster
+cause:       LM head rank increase 32
+effect:      4096 on a 2B model | pretraining converged 16x faster
+carrier:     Synth: >95–99% of the gradient norm is lost at the LM head during backprop. Authors show the softmax bottleneck (D≪V) hurts optimization, not just expressivity: raising head rank 32→4096 made 2B-model pretraining converge 16× faster.
+context:
+   ... 209 messages ...
+   1183323-261112 Synth: and randomize
+   1183324-261112 Synth: —-
+   1183325-261112 Synth: 1. normalize gradient across model - normal training 2. normalize gradient for attention/mlp seperately - and test exclusive self attention on/off 3. alternating attention only training (zero and normalize mlp) and mlp only training <— alternate 4. separate gradient normalization for - weights for activations - FC matrix activations 5. adding noise to attention weights/on off <— important —- Try this on groking and send benchmark
+   1183326-261112 Synth: the attention actually gets frozen early
+   1183330-261112 Synth: the attention weights collapse to 10 dimension sub-space, very early and are degnerate
+   1183848-261113 Synth: >95–99% of the gradient norm is lost at the LM head during backprop. Authors show the softmax bottleneck (D≪V) hurts optimization, not just expressivity: raising head rank 32→4096 made 2B-model pretraining converge 16× faster.
+   1183849-261113 Synth: this restriction too; is major cause
+   1184462-261113 Synth: Ещё одни соотечественники - чистое небо. Прислали на тест два изделия: 1. Avega Pixhawk 6X с тройным резервированием датчиков; 2. Avega F405 WING с внешним kill switch для безопасной подготовки к запуску и наличием слота microSD для записи логов полета (чтобы хохлы смогли найти точку запуска ))) Девайсы весьма достойные и конкурентные китайцам. Качественная пайка и сборка. Хорошая трассировка плат. Больше, без тестов на БПЛА, сказать невозможно, поэтому они поехали в учебный центр где их будут дрючить очумелые ручки, ну а мы про это расскажем 😉 А вы знайте что есть и такой производитель на Руси. #обзор@UAVDEV
+   1184463-261113 Synth: 
+   1184464-261113 Synth: Its been fifteen years
+   1184466-261113 Synth: and they only have one company
+   ... 70 messages ...
+
+-- PAIRS OUTSIDE THE CAUSAL FIELD entry 000056 --
+message_key: 1173046-261106 (weak 1)
+message_key: 1172584-261106 (weak 1) carries "in some cases the network started to grok successfully"
+window_id:   summary-window-of-one-month-2026-11 (2026-11)
+entry:       noise injection by reducing batch size and by betas=(0.9,0.95)->(0.8,0.95) | in some cases the network started to grok successfully; too much noise collapses the network entirely (section 4.2)
+cause:       noise injection by reducing batch size and by betas=(0.9,0.95)
+effect:      (0.8,0.95) | in some cases the network started to grok successfully; too much noise collapses the network entirely (section 4.2)
+carrier:     Synth: And !!! Add noise Add huge noise After you fix error, not add a bunch of noise And see if it groks now
+carrier:     Synth: Take two trained networks and align their neurons by permutation. Then average their weights: θ_α = (1−α)·θ₁ + α·θ₂. Variance collapse is what happens inside that averaged network. The variance of the hidden-unit activations shrinks layer by layer, so units in deep layers become nearly constant. The paper measures it as the ratio of summed per-neuron activation variance in the interpolated network to the endpoint average, v_α / ((v₁+v₂)/2). In a 35-layer MLP this ratio falls to nearly zero by the last layer ? In a 35-layer MLP this ratio falls to nearly zero by the last layer ? . For VGG and ResNet50, variance in the final layers falls by more than 10× ? . A network whose late activations are almost constant can't tell inputs apart, so loss and accuracy get much worse.
+context:
+   ... 31 messages ...
+   1172574-261106 Synth: The experts for qwen next flash Fit into rtx3090 l2 cache ahahahah
+   1172575-261106 Synth: So i used to measure hdm vs l2 cache speed
+   1172576-261106 Synth: And llm did pretty good job
+   1172577-261106 Synth: And did 2x speedup on first try
+   1172578-261106 Synth: --
+   1172584-261106 Synth: Take two trained networks and align their neurons by permutation. Then average their weights: θ_α = (1−α)·θ₁ + α·θ₂. Variance collapse is what happens inside that averaged network. The variance of the hidden-unit activations shrinks layer by layer, so units in deep layers become nearly constant. The paper measures it as the ratio of summed per-neuron activation variance in the interpolated network to the endpoint average, v_α / ((v₁+v₂)/2). In a 35-layer MLP this ratio falls to nearly zero by the last layer ? In a 35-layer MLP this ratio falls to nearly zero by the last layer ? . For VGG and ResNet50, variance in the final layers falls by more than 10× ? . A network whose late activations are almost constant can't tell inputs apart, so loss and accuracy get much worse.
+   1172697-261106 Vlad [russia][ml]: Дело в том, что там есть путанница между slingshoots и другим эффектом - рикошетами. ПО крайней мере в своей статье, поданной на ICLR я утверждал, что это два разных эффекта, и если слингшот связан с вычислителльной ошибкой, то с рикошетами всё не так однозначно. Всё это грустно, потому что теперь придётся всё пересчитывать и перепроверять с этой исправленной кросс-энтропией. Но что самое интересно, что искуственно вызывал срывы обучения аналогичные рикошетам, и это реально ускоряло гроккинг. Если хотите, я пришлю вам сейчас свою статью, она находится на процедуре review. Только чур дальше никому не передавать, чтобы я не отхватил Desck Reject из-за джеанонимизации случайно.
+   1172702-261106 Vlad [russia][ml]: Дезинформация. В реальности вместо этого министерство обороны закупает боевых роботов тысячами, и экономит на этом огромные деньги, потому что выплаты всего лишь одному убитому больше, чем стоимость такого робота. Буквально через пол года война в очередной раз поменяет свой облик, если не закончится раньше. Кажется министерство обороны получило разрешение бить на все деньги по инфраструктуре украины. Ещё середлина ноября, а на украине уже иодет одно отключение света и воды за другим. Такими темпами то что останется от страны станет неподъёмным грузом на донорах, взявшихся это оплачивать. Но, вероятно, это же означает, что мы решили не забирать себе большую часть украины, потмоу что без инфраструктуры для нас она тоже станет неоправданно тяжёллым грузом. Теперь там быдет то для чего в русском языке есть словосочетание "дикое поле".
+   1172703-261106 Vlad [russia][ml]: Я вышел на новую работу, и это очень сильно ударило по моему свободному времени. Но, видимо, сейчас я начну наверстывать ценой недосыпания. Не в первый раз моя жизно складывается именно так.
+   1172704-261106 Vlad [russia][ml]: А я говорил, что локальных минимумов не существует для перепараметризованных сетей. У меня был об этом доклад весной прошлого года. Впрочем практические выводы из этого всё ещё ограничены.
+   1172713-261106 Vlad [russia][ml]: Это очень легко исправить, о чём у меня тоже был доклад два года назад. Доваольно простым способом. ВОзмите необученную сеть и один батч - и отправте его по сети, а обратно градиенты. И посмотрите каков будет уровень градиентов на разных слоях. Еслли это необученная сеть вероятнее всего вы увидите, что от слоя к слою сигнал всё меньше по дисперсии, а градиент в обратную сторону на столько же меньше по модулю. Дальше вы просто берёте во сколько раз он упал на 10 слоях, например на пять порядков. Значит на одном сллое пол порядка. Дальше вы просто увеличиваете все веса на те же пол порядка в начально инициализации. И всё, сигнал перестаёт затухать, градиент тоже. Таким способом можно обучать сети глубиной в сотни и тысячи слоёв без затухания сигнала, а один мой знакомы, которые послушал мой доклад, немножко повозился с нормализациями мигналов и градиентов, и сумел успешно обучить на простенькой задаче сеть в миллион слоёв без skip connections. 1000000 layers fulliconnected. С практической точки зрения всего лиш небольшое улучшение начальных этапов обучения, но чисто теоретически результат, мне кажется, очень яркий.
+   ... 68 messages ...
+   1173038-261106 Synth: Do you know how important this result is.
+   1173039-261106 Synth: You just showed, that neural networks, only generalize under back proprogation, because of a math bug. And that gradient desecent is actually bullshit.
+   1173040-261106 Synth: Show graph of loss stability And if its perfectly stable and declining.
+   1173041-261106 Synth: ---
+   1173042-261106 Synth: Now redo with SGD to confirm result
+   1173046-261106 Synth: And !!! Add noise Add huge noise After you fix error, not add a bunch of noise And see if it groks now
+   1173047-261106 Synth: --
+   1173048-261106 Synth: I told you to do this 2 years ago
+   1173051-261106 Synth: This research will show 1. The neural network is mathematically broken 2. Backrprop cant generalize and doesnt converge at all 3. Then it leads to method of 50x speedup. called jump point search, where the error is added back in intentionally
+   1174159-261107 Synth: 
+   1174160-261107 Synth: 11,000 GB/s lol
+   ... 169 messages ...
+
 == REASONS (3522 of 3522) ==
 
 -- REASONS entry 000001 --

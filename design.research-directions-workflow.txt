@@ -794,3 +794,25 @@ and `decode only` ends in `only`.
   because the label of a `head | note` entry takes a path this rescue does not
   reach; the next round must instrument `buildVariantSectionRecordList` for that
   entry rather than guess.
+
+## Round 29: a pair written outside the causal field is still a pair
+
+INTENT: The auditor found `hessian large -> step size small` in `results` and 0
+occurrences in `causal-reasons.txt`, because the report listed only the `causal`
+and `reasons` fields.
+
+- `buildPairEntryRecordList` returns every entry of every other field whose text
+  holds `->`, with its cause and effect split, and the causal report prints them
+  as `PAIRS OUTSIDE THE CAUSAL FIELD`.
+- That section states no count line, because no field of
+  `data/summary_items.csv` holds its count; `ReportSectionRecord.PairSection`
+  marks it, so `writeReportFile` prints no `(equal)` line for it.
+- A sentence that repeats every content word of the title names that paper, so
+  the ask test no longer also requires the window to name 1 paper.
+- Measured at this round: causal report 7242 -> 7298 blocks, `try` rows 141,
+  `variant: yes` 2480, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (266028 keys checked)`.
+- Still open: the `from zero` row still prints `repeats no word of the title`
+  although the sentence, the title word set, the shared count, and the directive
+  test all pass when called directly, so the rejection sits in a branch of
+  `askSentenceOfMessageListOf` this round did not reach.

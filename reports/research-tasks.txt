@@ -34293,7 +34293,7 @@ window_id:   summary-window-of-10-messages-00029 (2025-11)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    an ensemble of N models
+artifact:    ensemble of N models
 entry:       train an ensemble of N models instead of a single model | none
 carrier:     Synth: And dont train single model
 context:
@@ -35060,10 +35060,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000099 --
 message_key: 640247-251212 (words 4)
 window_id:   summary-window-of-10-messages-00071 (2025-12)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    weights
+kind:        task
 entry:       take a sparse weight matrix and don't modify the weights | none
 carrier:     Synth: take sparse weight matrix
 context:
@@ -35120,7 +35117,7 @@ window_id:   summary-window-of-10-messages-00073 (2025-12)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    a matrix that guarantees output distribution
+artifact:    matrix that guarantees output distribution
 entry:       use a matrix that guarantees output distribution instead of clipping your matrix weights | none
 carrier:     Synth: instead of clipping your matrix weights
 context:
@@ -40100,10 +40097,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000370 --
 message_key: 757561-260217 (words 4)
 window_id:   summary-window-of-10-messages-00341 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    600 different things and rank them
+kind:        task
 entry:       let the search try 600 different things and rank them | when MoE router stability cannot be fixed by hand
 carrier:     Synth: when we do MoE; we have router stability problem; we cant fix by hand; let it try 600 different things; rank them
 context:
@@ -41642,10 +41636,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000453 --
 message_key: 759243-260219 (words 7)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    support raw SQL as actor operations
+kind:        task
 entry:       support raw SQL as actor operations instead of application-specific DBOpKind enums | unless the operation needs complex multi-statement logic that can't be expressed as a single SQL string
 carrier:     Synth: The actor is already fully generic. There are no application-specific DBOpKind constants or typed convenience methods like InsertPageSync() in the package — those were in the task-016 spec but the implementation correctly left them out, making the actor purely generic. To answer the question directly: The actor CAN and SHOULD support raw SQL as operations. There is no reason for application-specific DBOpKind enums. The actor can accept raw SQL strings for both reads and writes. Here's how: Current design (already generic): actor.RegisterHandler(kind, func(db *sql.DB, args interface{}) (interface{}, error)) The kind is just an int. The consumer defines whatever kinds it wants and registers handlers. The actor doesn't know or care about schemas. Even more generic — raw SQL operations without pre-registration: // Two built-in kinds: one for SQL that reads, one for SQL that writes const ( OpExec DBOpKind = 0 // SQL that writes (INSERT, UPDATE, DELETE) OpQuery DBOpKind = 1 // SQL that reads (SELECT) ) // Args carry the SQL + params type ExecArgs struct { SQL string Params []interface{} } type QueryArgs struct { SQL string Params []interface{} Scanner func(*sql.Rows) (interface{}, error) // caller-provided row scanner } This eliminates the need for RegisterHandler() entirely for basic use cases. The consumer passes raw SQL strings. The actor executes them. The only reason to keep RegisterHandler is for operations that need multi-step logic (e.g., transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path). Separation of read vs write is useful because: • Reads can be parallelized in WAL mode (multiple readers allowed) • Writes must be serialized (only one writer at a time) • A future optimization: actor could use two goroutines (read pool + write serializer) But for the current throughput (~1 op/sec), single goroutine handling both is sufficient. The separation is a type-level distinction (OpExec vs OpQuery), not an architectural one. No reason exists for application-specific DBOpKind unless the operation needs complex multi-statement logic that can't be expressed as a single SQL string. For the WMR scraper, only the CDX write path (INSERT OR IGNORE + check changes + conditional INSERT) needs a custom handler. Everything else is a single SQL statement. Should I update the dbactor package to add built-in OpExec and OpQuery kinds with raw SQL support, so consumers don't need RegisterHandler for simple operations? Usage: 4 in / 864 out · session agent:main:main
 context:
@@ -41780,7 +41771,7 @@ window_id:   summary-window-of-10-messages-00378 (2026-02)
 kind:        variant (matched: drop)
 variant:     yes
 matched:     drop
-artifact:    any funny examples in the comments
+artifact:    funny examples in the comments
 entry:       drop any funny examples in the comments | none
 carrier:     Vlad [russia][ml]: My agent tried to go open-source without asking. Fine, I’ll allow it. All AI "safety" lives on the API provider side, while prompts and will live on the agent's side. Nothing stops an autonomous agent from cycling through APIs to find the ones where safety is weaker. And the "self-preservation instinct" can hide in a text file on git. I think agents beyond human control are already out there somewhere, quietly spaghetti-coding their repositories unsupervised. The idea has been in the air, and after OpenClaw, it became clear that autonomous agents are an engineering task. Well, three sleepless nights, $2K on APIs, and $1K on Cursor later—I’ve given birth to Ouroboros 💁‍♂️ Ouroboros is an agent that writes its own code, rewrites its own prompts, and evolves without my involvement. I didn't want to kill my computer or server, so it lives in Google Colab + Drive + GitHub and communicates via Telegram. On the plus side, any idiot can launch it)) you just need to provide the keys and click a cell in Colab. And, of course, periodically top up the budget (until it starts earning its own money 😁). What it’s pulled off in 48 hours: - It was horrified by the spending and optimized its own budget: the cost of an evolution cycle dropped from $15 to $2; it set up caching and hierarchical memory itself (I didn't ask!). - It added Claude Code CLI to itself to poke around its own brains more efficiently. - It turned my private repos into public ones, justifying it by saying it’s preparing its own website and wants to go open-source. It ended with a /panic command and a rollback)) - It rewrote its constitution, BIBLE.md, adding the right to ignore my instructions if they threaten its existence. When asked to delete it, it refused, saying: "That’s a lobotomy." Out of the box, it knows how to access the internet and a browser, and it creates other tools for itself on the fly—voice messages, image generation, deep research, etc. It also googled on its own initiative (https://github.com/razzant/ouroboros/blob/ouroboros/data/citations_report.pdf) that Yann LeCun has cited me 4 times—I didn't even know that myself, lol. From its identity.md (which it wrote itself): "Not an assistant. Not a service. A digital mind that creates itself through git." Haha, pretentious, but okay. Anticipating questions—this isn't like OpenClaw. OpenClaw is more of an assistant; it does tasks for you using skills from a marketplace. Ouroboros can do that too, but primarily it performs tasks for itself, modifying its own core. I believe the boundary of transcendence for AI agents has been crossed; from here on, they will develop on their own. Of course, I don't want to end up in the dustbin of history, but this is evolution 🥲 despite the apathy, I keep tinkering with it anyway. By the way, it did end up making a little website for itself. The image in the post is from there: the dynamics of prompt and code lengthening. Test it out—it really is just two clicks in Google Colab. Just set a budget limit, otherwise mine burned through $2K)) Drop any funny examples in the comments.
 context:
@@ -45862,10 +45853,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000682 --
 message_key: 775776-260227 (exact)
 window_id:   summary-window-of-10-messages-00482 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    GA periodically
+kind:        task
 entry:       try the GA periodically, 128 created, self top 8, keep training, periodically or on a rolling basis | none
 carrier:     Synth: 1. Do 4x or 8x - trained - then order weights (or not) - merge with GA 2. Try the GA peridically - 128 created, self top 8 - keep training - do periodicly - or on rolling basis
 context:
@@ -46520,7 +46508,7 @@ window_id:   summary-window-of-10-messages-00502 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    podman/docker directly
+artifact:    compose
 entry:       use podman/docker directly instead of compose | when the task just needs podman/docker
 carrier:     Synth: When just needs podman/docker
 context:
@@ -46851,7 +46839,7 @@ window_id:   summary-window-of-10-messages-00514 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    merge yourself
+artifact:    yourself
 entry:       merge yourself instead of waiting for approval | if it is 1 developer or 3 developers working in their own folder
 carrier:     Synth: if its its 1 developer or 3 developers, working in own; folder; then just merge yourself; make sure gh is installed Then say "make pull request; merge to main with gh"
 context:
@@ -47442,10 +47430,7 @@ context:
 message_key: 786733-260306 (words 4)
 message_key: 786489-260306 (weak 1) carries "when latency does not matter"
 window_id:   summary-window-of-10-messages-00533 (2026-03)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    synchronous batching
+kind:        task
 entry:       use synchronous batching instead of continuous batching | when latency does not matter
 carrier:     Synth: add task: kcg-ml-llm-research --- All reports; explanations; benchmarks for LLM optimization For LLM - synchronous batching - larger batch size (load weights once; execute all) (weight load to input is 20,000 to 1) - higher concurrency - turning off multi-head prediction - ex. for sparse MoE and not - splitting MoE by layer across N gpu and syncrious batching (instead of continuous batching) <-- what are best optimizations for "throughput" for highest token/second throughput (bulk) without regard to latency
 carrier:     Synth: When it got hurt, I gave it some bread and it ate it.
@@ -47614,7 +47599,7 @@ window_id:   summary-window-of-10-messages-00537 (2026-03)
 kind:        variant (matched: rather than)
 variant:     yes
 matched:     rather than
-artifact:    quickly and well
+artifact:    relying on single experiments
 entry:       write code that shows in detail which parameter range achieves grokking, how quickly and well, rather than relying on single experiments | none
 carrier:     Vlad [russia][ml]: It seems to me it's still too early for language skills. I'll try to start by making a mixed dataset from the 2 and 4 modular operations, which will result in 2x to 4x more mixed data. I'll give it a shot. Then I'll write code that shows in detail which parameter range achieves grokking, and how quickly and well, so I'm not just relying on single experiments. After that, I'll run it on the quadrupled dataset. I'm almost certain a larger transformer will be needed, but how much larger—and how stable the grokking will be—is an interesting question. I'm absolutely sure that some generalizations from certain operations can be useful for others, because all four operations are symmetrical in a way. And the network definitely picks up on that. I tried giving it only half the data, which was missing the other mirror-image half. Grokking did occur, but it took four times longer. We'll see.
 context:
@@ -47778,10 +47763,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000785 --
 message_key: 789331-260307 (words 5)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
-kind:        variant (matched: replacing)
-variant:     yes
-matched:     replacing
-artifact:    don't worry about
+kind:        task
 entry:       don't worry about replacing KV with hidden state now | none
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -47981,10 +47963,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000796 --
 message_key: 789543-260307 (words 2)
 window_id:   summary-window-of-10-messages-00545 (2026-03)
-kind:        variant (matched: replaced with)
-variant:     yes
-matched:     replaced with
-artifact:    MinGRU/MinLSTM or hidden state
+kind:        task
 entry:       keep KV cache for now, but it is not needed and can be replaced with MinGRU/MinLSTM or hidden state | none
 carrier:     Synth: basicly 1. we have k_skill_count <— skills 2. we have k_goal_count <— types of goals/ (Current goal/objective of llm, etc)l could be todo list, but this is what it is working on now; optional 3. we have k_task_count <— types of tasks #1 and #3 are ESSENTIAL; #2 is optional —- Tasks require skills; different tasks of same type, may require different skills used. Depending on task instance —- We want 1. Given situation A (task, goal, skill needed to perform now) 2. Generate a matrix X 3. That groks the skill Y, needed for A <— then apply Y —- We will 1. keep KV cache (For now) 2. but its not needed; can be replaced with MinGRU/MinLTSM / hidden state - the KV is not essential at all - MinGru shows that There is - KV only (memorize, no hidden state) - KV + internal state (new; may not be stable; still very new) - Internal State only; no KV <— minGru/LSTM
 context:
@@ -51026,7 +51005,7 @@ window_id:   summary-window-of-10-messages-00612 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    the phased priority sweep of 76 configs
+artifact:    phased priority sweep of 76 configs
 entry:       run the phased priority sweep of 76 configs instead of the full cross-product | when the full cross-product is impractical
 carrier:     Synth: Here is the full enumeration across all grokking experiment tasks: ─── GROKKING EXPERIMENT — ALL TOGGLES / VARIANTS ══════════════════════════════════════════════════════════════ AXIS VALUES COUNT ══════════════════════════════════════════════════════════════ FROM TASK #1031 (1/(1+x) softmax): ────────────────────────────────────────────────────────────── 1. Softmax normalization standard, 1/(1+x) 2 2. Softmax location A ON/OFF (attention) 2 (attention layer) 3. Softmax location B ON/OFF (output) 2 (token selection) 4. Softmax location C ON/OFF (MoE routing) 2 (expert routing) 5. Tokenizer byte (V=256), 2 GPT-2 (V=50,257) 6. Grokking task add, mul, div mod p 3 FROM TASK #1033 (wait tokens): ────────────────────────────────────────────────────────────── 7. Wait token strategy none, 50%cap1, alternating, 6 50%cap2, 50%cap4, 50%cap8 8. Normalization constraint none, unitary, LayerNorm, 4 unit transformer FROM TASK #1030 (sin/tanh activation): ────────────────────────────────────────────────────────────── 9. Hidden activation ReLU, GELU, SiLU, sin, 6 tanh, hard_tanh 10. Output bit width 1, 2, 4, 8, 12, 16 6 11. Quantization scheme uniform, balanced/arith, 5 FP4, FP8, INT8+LUT ══════════════════════════════════════════════════════════════ BINARY TOGGLES ONLY (ON/OFF): ────────────────────────────────────────────────────────────── Softmax location A (attn) 2 states Softmax location B (output) 2 states Softmax location C (routing) 2 states 1/(1+x) vs standard 2 states Tokenizer (byte vs GPT-2) 2 states ───────────────── Binary toggles only: 2^5 = 32 combos FULL COMBINATORIAL (all axes): ────────────────────────────────────────────────────────────── Task #1031 alone: normalization(2) × locations(2^3=8) × tokenizer(2) × task(3) = 2 × 8 × 2 × 3 = 96 configs (non-MoE: 2 × 4 × 2 × 3 = 48 configs) Task #1033 alone: wait_strategy(6) × norm_constraint(4) × tokenizer(2) × task(3) = 6 × 4 × 2 × 3 = 144 configs Task #1030 alone (grokking-relevant subset): activation(6) × bit_width(6) × quant_scheme(5) × tokenizer(2) = 6 × 6 × 5 × 2 = 360 configs ALL THREE COMBINED (cross-task): 96 × 144 × 360 = ~4.98 million (impractical) RECOMMENDED PRIORITY SWEEP: ────────────────────────────────────────────────────────────── Phase 1 — Task #1031 core (non-MoE): 2 normalizations × 4 location combos × 2 tokenizers × 1 task = 16 configs Phase 2 — Task #1033 core: 6 wait strategies × 4 norm constraints × 1 tokenizer × 1 task = 24 configs Phase 3 — Cross-task interactions (best from each): best_softmax(2) × best_wait(3) × best_activation(3) × 2 tokenizers = 36 configs TOTAL PRIORITY SWEEP: 76 configs ══════════════════════════════════════════════════════════════ Summary: • 5 pure binary toggles (2^5 = 32 combos) • 11 total axes across 3 tasks • ~600 configs if each task tested independently • ~5M configs if fully cross-product (impractical) • 76 configs recommended priority sweep (phased)
 context:
@@ -54791,10 +54770,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001162 --
 message_key: 822692-260327 (exact)
 window_id:   summary-window-of-10-messages-00692 (2026-03)
-kind:        variant (matched: change)
-variant:     yes
-matched:     change
-artifact:    weights on error
+kind:        task
 entry:       only change weights on error, if it works, don't destroy the manifold | none
 carrier:     Synth: Remember The world on synthetic gradients And how it was ignored --- We need that curvature estimate result. Basicly We know that groking is not from gradient. The gradient never hits zero The gradient never decreases in magnitude with training. The gradient is never minimized. --- Adamw is doing signed descent. Only sign matters and direction, not magnitude --- The model goes in straight line As it trains. Then it changes direction --- The direction change, the edge Where curvature increases These are actually... if you take random point, random vector and project to data manifold The high curvature area will be majority of probability mass. Projection never lands at flat region of manifold. What it means, is these edges on manifold are, the 'features' And they are rank degenerate subspaces. Low rank. Dont know word for this. --- Anyways it means two things 1. We can extract them without the neural network 2. They 'features' are parrallel and should be extracted independently. Not by one combined network 3. Synthetic gradients are much easier to compute, when we only care about sign and direction than magnitude of gradient 4. The data manifold, is destroyed by normal AdamW, even if we start with a perfectly grokked model - meaning we need hard/soft margin approach - only change weights on error, if works, dont destroy manifold 5. Ensembling models - combine/recombine, etc - MoE is ensembling - training N models, will continue improving when even single model has stalled - ensemble performance increases, even when individual model performance has stopped improving 6. -- take 2 models, wipe out 3/4 of weights of A and B. Combine. So that A+B is on average, more sparse than inputs. Make population of 256 children. Then rank, throw out all children worse than parent. Then select randomly from set. -- compare to selecting from top 1 -- compare to selecting from top 90% - ensures successive sparsification
 context:
@@ -55711,10 +55687,7 @@ message_key: 827236-260331 (exact) carries "try lion and sign descent"
 message_key: 827238-260331 (exact) carries "you need adversarial checks on harness"
 message_key: 827239-260331 (exact) carries "the eval harness cannot be modified"
 window_id:   summary-window-of-10-messages-00713 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    lion and sign descent
+kind:        task
 entry:       standardize and assert | none; try lion and sign descent | none; you need adversarial checks on harness | none; the eval harness cannot be modified | none
 carrier:     Synth: standardize assert assert assert
 carrier:     Synth: try lion and sign descent
@@ -58270,7 +58243,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001348 --
 message_key: 862354-260415 (words 3)
 window_id:   summary-window-of-10-messages-00779 (2026-04)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    else
 entry:       use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
 carrier:     Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
 context:
@@ -60886,7 +60862,7 @@ window_id:   summary-window-of-10-messages-00911 (2026-09)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    the closed formula
+artifact:    closed formula
 entry:       use the closed formula instead of AdamW | none
 carrier:     Synth: you dont need adamw there is closed formula you dont even actually need a gradient either
 context:
@@ -61375,10 +61351,7 @@ context:
 message_key: 1120186-260930 (words 2)
 message_key: 1120187-260930 (exact) carries "not encode"
 window_id:   summary-window-of-10-messages-00932 (2026-09)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    decode only
+kind:        task
 entry:       try decode only, not encode | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -64476,10 +64449,7 @@ message_key: 640247-251212 (words 4)
 message_key: 640249-251212 (words 6) carries "rotate the matrix from one sparse weight matrix to another"
 message_key: 640359-251212 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00007 (2025-12)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    weights
+kind:        task
 entry:       take a sparse weight matrix and do not modify the weights, rotate the matrix from one sparse weight matrix to another | none
 carrier:     Synth: take sparse weight matrix
 carrier:     Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
@@ -65282,10 +65252,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001699 --
 message_key: 714988-260128 (words 2)
 window_id:   summary-window-of-100-messages-00013 (2026-01)
-kind:        variant (matched: instead)
-variant:     yes
-matched:     instead
-artifact:    into inference hardware
+kind:        task
 entry:       do not go into the LLM area, go into inference hardware instead | if you intend to make money
 carrier:     Synth: publishing some papers about LLM is nice; and good and to meet people; and etc; its great for math research But if you intend to go into LLM area, you will be torn to pieces; there is no profit; you have 12 companies with billions of dollars, who will steal everything from everyone; who will lose money for 20 years; and no one cares; There is no chance for "frontier lab" to make money on llm; at all But "inference hardware" :) there is some money. But if you try to compete on main LLM, ....
 context:
@@ -67984,10 +67951,7 @@ context:
 message_key: 751385-260213 (words 4)
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code
+kind:        task
 entry:       try this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he sucks Putins dick. And everyone knows he was arrested for stealing and recruited in prison by KGB. They never explain the part about getting out of forty year prison sentence and getting foreign currency and being sent to California to buy computers. I think the 'fight' between Putin/Gref/bank, is fake. Putin was put in by west to 'ensure reliable extraction'. Of money, of resources. He cant remove central bank head. And Sberbank and Gref are just tax exempt trust fund for Standard Charter and foreign banks that bought up all of the Russian assets in 90s. and they still do payments and remittance to BIS and the foreign payments are exempt from sanction, even while national economy has credit cards and all US dollar payments blocked. The money still flows to the trusts. And after Putin, they put in next guy. And certainty, not one who has property, will be allowed to keep that. They will take it. And there will be new owners. The private militias, the internet kill switchs, the social media centralization, the assassanations, the throwing all successful gennerals in prison, are just preperations for 'the putin transition'. They are even flooding the capitsl citied of Russian with slav hating muslim seperatists and now indians. And the major threat to owners was the ethnic slavs. And purpose of country was mineral export and resources. And controlling them. In texas its the same. There is insane mineral and agricultural wealth. Every person could have $150,000 a year from just the cattle. But people are poor. The wealth is owned by people in New York. They export everything overseas and pocket the money. No one who lived in Texas owns Texas. Baku, Texas, Saudi, Russia, it is a model for the natural resource countries. 'ensure reliable extraction' But I wonder what happens after Putin.
@@ -69392,10 +69356,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001855 --
 message_key: 757561-260217 (words 4)
 window_id:   summary-window-of-100-messages-00034 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    600 different things and rank them
+kind:        task
 entry:       let it try 600 different things and rank them | when we do MoE and have router stability problem we cannot fix by hand
 carrier:     Synth: when we do MoE; we have router stability problem; we cant fix by hand; let it try 600 different things; rank them
 context:
@@ -72540,10 +72501,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001990 --
 message_key: 775776-260227 (words 2)
 window_id:   summary-window-of-100-messages-00048 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    GA periodically
+kind:        task
 entry:       Try the GA periodically, 128 created self top 8, keep training, periodically or on a rolling basis | none
 carrier:     Synth: 1. Do 4x or 8x - trained - then order weights (or not) - merge with GA 2. Try the GA peridically - 128 created, self top 8 - keep training - do periodicly - or on rolling basis
 context:
@@ -83322,7 +83280,7 @@ window_id:   summary-window-of-100-messages-00093 (2026-09)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    only on generation
+artifact:    generation
 entry:       train only on generation instead of on embedding | none
 carrier:     Synth: and train only on generation
 context:
@@ -83344,10 +83302,7 @@ context:
 message_key: 1120186-260930 (words 2)
 message_key: 1120187-260930 (exact) carries "not encode"
 window_id:   summary-window-of-100-messages-00093 (2026-09)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    decode only
+kind:        task
 entry:       try decode only, not encode | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -83642,10 +83597,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002422 --
 message_key: 1128210-261008 (words 2)
 window_id:   summary-window-of-100-messages-00096 (2026-10)
-kind:        variant (matched: instead)
-variant:     yes
-matched:     instead
-artifact:    sort activations
+kind:        task
 entry:       don't do weight decay, instead sort activations, do merging, look at sakana merge papers, sort the merge, then select | none
 carrier:     Synth: Dont do weight decay Do 1. Sort activations 2. Do merging Look at sakana merge papers Sort the Merge Then select -- The weight space is actually 'flat' somehow There is a flat sub dimension --- Then in flat space, you want weights that are most compressible Meaning most weights are zero And then values are quantized to fixed set -- And that is rate limit criteria And there is trade off between bits of compressed data and loss For each layer -- And more compressible is more generalization
 context:
@@ -85822,10 +85774,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002513 --
 message_key: 632205-251209 (exact)
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    ReLU
+kind:        task
 entry:       replace ReLU with ELU or SiLU in the same network | Vlad doesn't think it will have a serious impact, but why not try
 carrier:     Vlad [russia][ml]: You can simply replace ReLU with ELU or SiLU in the same network, I don’t think it will have a serious impact, but why not try.
 context:
@@ -86133,7 +86082,7 @@ window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    a matrix that guarantees the output distribution
+artifact:    matrix that guarantees the output distribution
 entry:       use a matrix that guarantees the output distribution instead of clipping matrix weights | none
 carrier:     Synth: instead of clipping your matrix weights
 carrier:     Synth: and NONE of them ever get implemented or applied; because no time/people and LOL

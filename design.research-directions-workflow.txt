@@ -151,9 +151,13 @@ research-items`, and `transcriptextraction check-reports`.
     content words or more needs 3 of them in the sentence, and a title the chat
     never states needs 4, so `Look at the paper Recursive Language Model` asks
     for the paper it names and not for `an unnamed paper on transformer as
-    programming language`. A sentence beside the carrier asks for the paper its
-    neighbour message names, so `Look at the paper` then `Your transformer is
-    secretly linear` asks for that paper. A paste (`====`, `Priority:`, `Status:`,
+    programming language`. A deictic sentence beside the carrier asks for the
+    paper its neighbour message names, so `Look at the paper` then `Your
+    transformer is secretly linear` asks for that paper; a deictic sentence
+    names no paper of its own, so it holds no content word beyond the ask
+    phrase and the paper noun. `And this work on replaceMe is definitely worth
+    trying to reproduce` names replaceMe, so it asks for that paper and not for
+    the paper of its neighbour. A paste (`====`, `Priority:`, `Status:`,
     a numbered list item) and a report of a past non-action (`didn't get a
     chance`, `was about to`, `Regarding`) name no ask.
 

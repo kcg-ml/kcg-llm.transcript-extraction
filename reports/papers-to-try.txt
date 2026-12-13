@@ -12,13 +12,13 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 25 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 21 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
 
 The chat names no arXiv id and no DOI for 297 of the 799 rows, and no title for
-401 of them, so those rows state the gap instead of borrowing another paper's
+404 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
 == COUNTS ==
@@ -7061,7 +7061,7 @@ message_key: 854446-260411 (exact)
 window_id:   summary-window-of-10-messages-00758 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
-title:       ReplaceMe
+title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
 note:        ITMO work on LLM compression: replaces a sequence of transformer blocks with a single linear operation fitted on a small calibration dataset, no retraining; removes roughly up to a quarter of layers and retains about 90% of original performance
 entry:       ReplaceMe | ITMO work on LLM compression: replaces a sequence of transformer blocks with a single linear operation fitted on a small calibration dataset, no retraining; removes roughly up to a quarter of layers and retains about 90% of original performance
@@ -7152,7 +7152,7 @@ message_key: 857871-260413 (exact)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
 kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
-title:       replaceMe
+title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
 asked by:    And this work on replaceMe is definitely worth trying to reproduce
 ask_key:     857871-260413
@@ -7174,11 +7174,9 @@ context:
 -- PAPERS entry 000318 --
 message_key: 857870-260413 (words 3)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       secret linearity paper
-asked by:    And this work on replaceMe is definitely worth trying to reproduce
-ask_key:     857871-260413
 note:        discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
 entry:       secret linearity paper | discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
 carrier:     Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only important thing you need to watch is the place where it is non-linear. Imagine that you are transforming some large mathematical expression. The entire line is rewritten without changes, except for one place where you replaced one variable with some transformation of it, if you just compare the two lines, you could say that you aren't doing anything, because the line hardly changed, but in fact the only reason for the existence of these two lines is that small place where you transformed something. This doesn't mean that the work isn't important, on the contrary, it reveals very important information about how neural networks work with accumulation through skip connections, but not everyone understands it correctly. If your network works almost linearly \that doesn't mean that you should only keep the linear part, on the contrary it means that the only part that matters to you is the one that is non-linear. From this directly follows the idea of recurrent transformers, in which one or more layers are applied multiple times until a flag is raised indicating that the network is confident in the transformation it made. But right now many people agree with this idea, but few are ready to invest in its detailed development. Пол года назад обсуждал этот вопрос с Оселедцем - научным руководителем и той работы про тайную линейность, это в некотором смысле вычислительный артефакт. Если модель в каждый момент изменяет одну некоторую часть контекста, и не трогает остальные, то на активациях включающих весь контекст это будет выглядеть так, словно с данными почти ничего не делается, но н асамом деле единственное важное за чем нужно следить - то место, где она не линейна. Представьте, что вы преобразуете какое-нибуь большое математическое выражение. Вся строка переписывается без изменений, ктоме одного места, где вы заменили одну переменную на какое-то её преобразование, если просто сравнить две строки, то можно сказать, что вы ничего не делаете, потому что строка почти не изменилась, но на самом деле единственный смысл существования этих двух строк - то маленькое место, где вы что-то преобразовали. Это не значит, что работа не важна, наоборот, она выявляет очень важную информацию о том, как работают нейросети с накоплением через скипконнешены, но не все понимают её правильно. Если ваша сеть работает почти линейно \то не значит, что нужно оставлять только линейную часть, наоборот это означает, что значение для вас имеет только та часть, которая нелинейна. Отсюда напрямую вытекает идея рекурентных трансформеров, в которых один или несколько слоёв применяются несколько раз до тех пор пока не подымется флаг, что сеть уверена в сделанном преобразовании. Но сейчас с этой идеей многие согласны, но мало кто готов вкладываться в её детальную разработку.
@@ -16641,12 +16639,10 @@ context:
 -- PAPERS entry 000663 --
 message_key: 857871-260413 (exact)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
-title:       replaceMe
+title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
-asked by:    And this work on replaceMe is definitely worth trying to reproduce
-ask_key:     857871-260413
 note:        Vlad says the work is worth reproducing, and notes its advisor is Zagoruyko
 entry:       replaceMe | Vlad says the work is worth reproducing, and notes its advisor is Zagoruyko
 carrier:     Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки воспроизводства. Забавно, что её научный руководитель - Загоруйко, мой первые доклад на ODS был посвящен изучению ошибки, допущенной в torch.opt.SGD после его решения, которая существует до сих пор и очевидно не будет исправлена никогда по причинам обратной совместимости. :)
@@ -16668,11 +16664,9 @@ context:
 -- PAPERS entry 000664 --
 message_key: 857870-260413 (words 5)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       secret linearity paper (advisor Oseledets)
-asked by:    And this work on replaceMe is definitely worth trying to reproduce
-ask_key:     857871-260413
 note:        Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
 entry:       secret linearity paper (advisor Oseledets) | Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
 carrier:     Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only important thing you need to watch is the place where it is non-linear. Imagine that you are transforming some large mathematical expression. The entire line is rewritten without changes, except for one place where you replaced one variable with some transformation of it, if you just compare the two lines, you could say that you aren't doing anything, because the line hardly changed, but in fact the only reason for the existence of these two lines is that small place where you transformed something. This doesn't mean that the work isn't important, on the contrary, it reveals very important information about how neural networks work with accumulation through skip connections, but not everyone understands it correctly. If your network works almost linearly \that doesn't mean that you should only keep the linear part, on the contrary it means that the only part that matters to you is the one that is non-linear. From this directly follows the idea of recurrent transformers, in which one or more layers are applied multiple times until a flag is raised indicating that the network is confident in the transformation it made. But right now many people agree with this idea, but few are ready to invest in its detailed development. Пол года назад обсуждал этот вопрос с Оселедцем - научным руководителем и той работы про тайную линейность, это в некотором смысле вычислительный артефакт. Если модель в каждый момент изменяет одну некоторую часть контекста, и не трогает остальные, то на активациях включающих весь контекст это будет выглядеть так, словно с данными почти ничего не делается, но н асамом деле единственное важное за чем нужно следить - то место, где она не линейна. Представьте, что вы преобразуете какое-нибуь большое математическое выражение. Вся строка переписывается без изменений, ктоме одного места, где вы заменили одну переменную на какое-то её преобразование, если просто сравнить две строки, то можно сказать, что вы ничего не делаете, потому что строка почти не изменилась, но на самом деле единственный смысл существования этих двух строк - то маленькое место, где вы что-то преобразовали. Это не значит, что работа не важна, наоборот, она выявляет очень важную информацию о том, как работают нейросети с накоплением через скипконнешены, но не все понимают её правильно. Если ваша сеть работает почти линейно \то не значит, что нужно оставлять только линейную часть, наоборот это означает, что значение для вас имеет только та часть, которая нелинейна. Отсюда напрямую вытекает идея рекурентных трансформеров, в которых один или несколько слоёв применяются несколько раз до тех пор пока не подымется флаг, что сеть уверена в сделанном преобразовании. Но сейчас с этой идеей многие согласны, но мало кто готов вкладываться в её детальную разработку.
@@ -19867,11 +19861,9 @@ message_key: 958254-260613 (words 2)
 message_key: 970123-260624 (weak 1) carries "Synth asks Vlad to replicate it"
 message_key: 958261-260613 (words 6) carries "says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token"
 window_id:   summary-window-of-one-month-2026-06 (2026-06)
-kind:        try (matched: replicate)
+kind:        mention only (the summary states an ask, the chat states no sentence)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       compression paper (the optimality paper)
-asked by:    replicafte the compression paper
-ask_key:     958254-260613
 note:        Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
 entry:       compression paper (the optimality paper) | Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
 carrier:     Synth: replicafte the compression paper

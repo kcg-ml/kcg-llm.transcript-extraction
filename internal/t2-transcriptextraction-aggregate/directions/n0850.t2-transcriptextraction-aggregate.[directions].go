@@ -154,6 +154,12 @@ func matchedVariantPhraseOf(entryText string) string {
 		variantQuestionEndPattern.MatchString(entryText) {
 		return ""
 	}
+	// `training on the full gradient ... doesn't significantly hinder grokking`
+	// states what a change did not do, so the entry names a result and no
+	// change a reader can make.
+	if variantNegationPattern.MatchString(entryText) {
+		return ""
+	}
 	for _, phrasePatternRecord := range variantPhrasePatternRecordList {
 		if !phrasePatternRecord.PhrasePattern.MatchString(entryText) {
 			continue
@@ -203,6 +209,14 @@ var paperAskPastReportPattern = regexp.MustCompile(
 
 // paperNounPattern matches a word that names a written work or a code base, so
 // a sentence that names no such word names no paper to try.
+// paperNounWordSet holds the words paperNounPattern matches, so a deictic ask
+// names no paper of its own: `Look at the paper`, `Read this`.
+var paperNounWordSet = map[string]bool{"paper": true, "papers": true,
+	"article": true, "preprint": true, "arxiv": true, "work": true,
+	"study": true, "blog": true, "post": true, "thread": true, "writeup": true,
+	"write-up": true, "talk": true, "video": true, "repo": true,
+	"repository": true, "codebase": true, "link": true, "pdf": true}
+
 var paperNounPattern = regexp.MustCompile(
 	`(?i)\b(?:paper|papers|article|preprint|arxiv|work|study|blog|post|thread|` +
 		`writeup|write-up|talk|video|repo|repository|codebase|link|pdf)\b`)
@@ -959,6 +973,16 @@ var artifactObjectPhraseSet = map[string]bool{"replace": true, "swap": true,
 // `replace X with Y`, so the artifact is X.
 var artifactWithSeparatorList = []string{" with ", " for ", " by ", " to ", " of "}
 
+// artifactLeadingChangeVerbSet holds the verbs that open the recommended
+// action of a contrast phrase, so the artifact is the object of the verb:
+// `set weights to -1, 0, +1 instead of continuous changes` names `weights`.
+var artifactLeadingChangeVerbSet = map[string]bool{"set": true, "use": true,
+	"merge": true, "shorten": true, "keep": true, "make": true, "train": true,
+	"run": true, "add": true, "apply": true, "choose": true, "pick": true,
+	"put": true, "give": true, "take": true, "sample": true, "store": true,
+	"compute": true, "cut": true, "prune": true, "quantize": true,
+	"scale": true, "write": true, "build": true, "implement": true}
+
 // artifactStopWordSet holds the words that name no artifact.
 var artifactStopWordSet = map[string]bool{"a": true, "an": true, "the": true,
 	"it": true, "this": true, "that": true, "them": true, "these": true,
@@ -1057,6 +1081,18 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	if artifactBeforePhraseSet[matchedPhrase] {
 		firstSideText, secondSideText = secondSideText, afterText
+		if leadingWordList := strings.Fields(firstSideText); len(leadingWordList) > 1 &&
+			artifactLeadingChangeVerbSet[strings.ToLower(leadingWordList[0])] {
+			// `set weights to -1, 0, +1 instead of continuous changes` names the
+			// object of its verb, not the verb.
+			firstSideText = strings.Join(leadingWordList[1:], " ")
+		}
+		// `training on the full gradient instead of stochastic gradient` names
+		// the object of its gerund: `the full gradient`.
+		if leadingWordList := strings.Fields(firstSideText); len(leadingWordList) > 1 &&
+			strings.HasSuffix(strings.ToLower(leadingWordList[0]), "ing") {
+			firstSideText = strings.Join(leadingWordList[1:], " ")
+		}
 		if strings.TrimSpace(firstSideText) == "" {
 			firstSideText = secondSideText
 			// `instead of X, do Y` names the change on the far side of its
@@ -1150,7 +1186,7 @@ var artifactModalSet = map[string]bool{"have": true, "has": true, "had": true,
 // of the artifact, so `try this account` names `account` and `try with iosys
 // llm endpoint` names `iosys llm endpoint`.
 var artifactLeadingFillerSet = map[string]bool{"this": true, "that": true,
-	"of":    true,
+	"of": true, "any": true, "all": true,
 	"these": true, "those": true, "a": true, "an": true, "the": true,
 	"with": true, "without": true, "on": true, "using": true, "for": true,
 	"in": true, "via": true, "by": true, "at": true, "from": true,
@@ -1215,7 +1251,9 @@ var artifactVagueWordSet = map[string]bool{"rest": true, "main": true,
 	"same": true, "thing": true, "things": true, "stuff": true, "part": true,
 	"parts": true, "way": true, "ways": true, "case": true, "cases": true,
 	"time": true, "times": true, "one": true, "ones": true, "everything": true,
-	"anything": true, "something": true, "nothing": true, "it": true}
+	"anything": true, "something": true, "nothing": true, "it": true,
+	"result": true, "results": true, "difference": true, "differences": true,
+	"improvement": true, "improvements": true}
 
 // artifactTextIsShortNameOf reports whether the text is a name a reader reads as
 // an artifact even though it holds 2 letters: `KV`, `RL`, `fp64`, `fp16`, `4-bit`.
@@ -1324,6 +1362,19 @@ func cutRuneSafeOf(text string, charCap int) (string, bool) {
 	return string(runeList[:charCap]), true
 }
 
+// variantNegationPattern matches a negation, so an entry that states what a
+// change did NOT do names a result and no change.
+var variantNegationPattern = regexp.MustCompile(
+	`(?i)\b(?:doesn't|does not|don't|do not|didn't|did not|isn't|is not|` +
+		`aren't|are not|won't|will not|can't|cannot)\b`)
+
+// artifactMannerWordSet holds the words that state how, not what, so
+// `quickly and well` names no artifact.
+var artifactMannerWordSet = map[string]bool{"quickly": true, "slowly": true,
+	"well": true, "badly": true, "fast": true, "slow": true, "early": true,
+	"late": true, "easily": true, "nicely": true, "properly": true,
+	"correctly": true, "efficiently": true}
+
 // artifactDiscourseWordSet holds the words of a remark that names no artifact,
 // so `Of course not!!!!!` and `why` are no artifact.
 var artifactDiscourseWordSet = map[string]bool{"of": true, "course": true,
@@ -1353,6 +1404,33 @@ func artifactTextIsBrokenOf(candidateText string) bool {
 	// `and then` joins 2 statements, so the text states a sequence of actions
 	// and names no artifact: `users want to prompt and then get code`.
 	if strings.Contains(lowerText, " and then ") {
+		return true
+	}
+	// A negation states a result, not a change: `stochastic gradient doesn't
+	// significantly hinder grokking`, `don't worry about replacing KV`.
+	for _, negationText := range []string{"doesn't", "does not", "don't",
+		"do not", "isn't", "is not", "won't", "will not", "can't", "cannot",
+		" not "} {
+		if strings.Contains(lowerText, negationText) {
+			return true
+		}
+	}
+	// An adverb closes a manner phrase, not an artifact: `out entirely`,
+	// `quickly and well`.
+	artifactWordList := strings.Fields(lowerText)
+	if len(artifactWordList) > 0 && len(artifactWordList) <= 2 &&
+		strings.HasSuffix(artifactWordList[len(artifactWordList)-1], "ly") {
+		return true
+	}
+	mannerCount := 0
+	contentCount := 0
+	for wordText := range contentWordSetOf(candidateText) {
+		contentCount++
+		if artifactMannerWordSet[wordText] || strings.HasSuffix(wordText, "ly") {
+			mannerCount++
+		}
+	}
+	if contentCount > 0 && mannerCount == contentCount {
 		return true
 	}
 	contentWordSet := contentWordSetOf(candidateText)
@@ -1433,6 +1511,11 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		}
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = tableTitleText
+		}
+		if strings.EqualFold(strings.TrimSpace(titleText), "replaceMe") {
+			// The speaker wrote `replaceMe` where the title belongs, so the chat
+			// names no title for this paper.
+			titleText = "(the chat names this paper by a placeholder: replaceMe)"
 		}
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = "(the chat names this paper by its identifier only)"
@@ -1834,6 +1917,12 @@ func paperTitleGapTextOf(noteTitleText string) string {
 		noteTitleText + ")"
 }
 
+// askPhraseWordSetOf returns the content words of an ask phrase, so a deictic
+// ask is a sentence whose only content words are the ask and the paper noun.
+func askPhraseWordSetOf(askPhrase string) map[string]bool {
+	return contentWordSetOf(askPhrase)
+}
+
 // neighbourMessageSharesTitleOf reports whether a message beside the sentence
 // names the title, so `Look at the paper` asks for the title its next message
 // states.
@@ -1964,10 +2053,25 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// as `And try positive semi definite, symmetric matrix only` asks
 			// for an experiment and shares its words with the title by chance.
 			sentenceNamesPaper := paperNounPattern.MatchString(sentenceText)
+			// A deictic ask names no paper of its own, so it asks for the paper
+			// its neighbour names: `Look at the paper` then `Your transformer
+			// is secretly linear`. `And this work on replaceMe is definitely
+			// worth trying to reproduce` names replaceMe, so it asks for that
+			// paper and not for the paper of its neighbour.
+			askPhraseWordSet := askPhraseWordSetOf(askPhraseText)
+			extraWordCount := 0
+			for wordText := range contentWordSetOf(sentenceText) {
+				if paperNounWordSet[wordText] || artifactStopWordSet[wordText] ||
+					artifactVagueWordSet[wordText] || askPhraseWordSet[wordText] {
+					continue
+				}
+				extraWordCount++
+			}
+			deicticAsk := extraWordCount <= 1
 			askRank := 0
 			if wordMatchCount >= wantedWordCount && sentenceNamesPaper {
 				askRank = 2
-			} else if titleKnown && sentenceNamesPaper &&
+			} else if titleKnown && sentenceNamesPaper && deicticAsk &&
 				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) &&
 				(wordMatchCount >= 1 ||
 					neighbourMessageSharesTitleOf(messageRowList, messageIndex, titleWordSet,

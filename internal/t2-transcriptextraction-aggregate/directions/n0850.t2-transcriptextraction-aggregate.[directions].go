@@ -2849,6 +2849,11 @@ func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
 	for back := messageIndex - 1; back >= 0 && back >= messageIndex-2; back-- {
 		idMessageText := messageRowList[back]["text"]
 		if !strings.Contains(idMessageText, arxivIdText) {
+			// A message that posts another paper is the paper this directive
+			// sits beside, so 1 sentence is never the ask of 2 papers.
+			if len(paperArxivIdPattern.FindAllString(idMessageText, -1)) > 0 {
+				return false
+			}
 			continue
 		}
 		if len(paperArxivIdPattern.FindAllString(idMessageText, -1)) != 1 ||

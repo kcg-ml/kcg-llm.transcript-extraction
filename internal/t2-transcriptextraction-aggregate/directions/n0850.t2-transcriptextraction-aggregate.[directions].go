@@ -3536,6 +3536,47 @@ func titleTokenInOrderOf(lineText string, titleText string) bool {
 	return true
 }
 
+// identifierFollowsTitleOf reports whether the identifier of 1 message comes
+// after the title and within 60 words of it, so a message that states the id of
+// its own subject before a passing mention of another paper lends no id to that
+// paper.
+func identifierFollowsTitleOf(messageText string, titleText string,
+	idList []string) bool {
+	if len(idList) != 1 {
+		return false
+	}
+	lowerMessageText := strings.ToLower(messageText)
+	titleIndex := strings.Index(lowerMessageText,
+		normalizedSpaceTextOf(strings.ToLower(titleText)))
+	if titleIndex < 0 {
+		tokenList := titleTokenListOf(titleText)
+		if len(tokenList) == 0 {
+			return false
+		}
+		titleIndex = strings.Index(lowerMessageText, tokenList[0])
+	}
+	if titleIndex < 0 {
+		return false
+	}
+	idIndex := strings.Index(lowerMessageText, strings.ToLower(idList[0]))
+	if idIndex < titleIndex {
+		return false
+	}
+	return len(strings.Fields(lowerMessageText[titleIndex:idIndex])) <= 60
+}
+
+// titleSitsBeforeIndexOf reports whether the title of 1 row starts before 1
+// index of the message, so a numbered `1. Read paper` subtask asks for the paper
+// the notice states above it.
+func titleSitsBeforeIndexOf(messageText string, titleText string, lineIndex int) bool {
+	tokenList := titleTokenListOf(titleText)
+	if len(tokenList) == 0 {
+		return false
+	}
+	titleIndex := strings.Index(strings.ToLower(messageText), tokenList[0])
+	return titleIndex >= 0 && titleIndex < lineIndex
+}
+
 // linkOnlyLineOf reports whether 1 line holds a link and at most 2 other
 // words, so the id of that line names the title above it.
 func linkOnlyLineOf(lineText string) bool {
@@ -3849,17 +3890,23 @@ func chatIdentifierOfTitleOf(messageRowList []map[string]string, titleText strin
 			idText = "doi:" + doiTextTrimmedOf(doiText)
 		} else if len(titleWordSet) >= 4 &&
 			strings.Contains(normalizedSpaceTextOf(strings.ToLower(messageText)),
-				fullTitleText) {
+				fullTitleText) &&
+			identifierFollowsTitleOf(messageText, titleText,
+				distinctArxivIdListOf(messageText)) {
 			// A paste that quotes the whole title and states 1 identifier gives
 			// that identifier to the paper: `1) Find and review the article "Let
 			// Me Grok for You: Accelerating Grokking via Embedding Transfer from
-			// a Weaker Model," ...` states `2504.13292` 600 words later.
+			// a Weaker Model," ...` states `2504.13292` 98 words later. The id
+			// comes after the title, so a notice that lists the paper as a
+			// follow-up after the id of its own subject lends nothing.
 			if idList := distinctArxivIdListOf(messageText); len(idList) == 1 {
 				idText = "arXiv:" + idList[0]
 			}
 		} else if len(titleWordSet) <= 3 && len(strings.Fields(messageText)) <= 120 &&
 			len(distinctArxivIdListOf(messageText)) == 1 &&
-			sharedWordCountOf(titleWordSet, messageWordSet) == len(titleWordSet) {
+			titleTokenInOrderOf(messageText, titleText) &&
+			identifierFollowsTitleOf(messageText, titleText,
+				distinctArxivIdListOf(messageText)) {
 			// A short message that names every word of a nickname and states 1
 			// identifier gives that identifier to the paper: `nGPT: Normalized
 			// Transformer with Representation Learning on the Hypersphere` states
@@ -4125,9 +4172,19 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 			if !strings.Contains(messageRow["text"], arxivIdText) {
 				continue
 			}
-			if lineText := numberedReadPaperLineTextOf(messageRow["text"]); lineText != "" {
-				return cutAskedByText(lineText), messageRow["message_key"]
+			lineText := numberedReadPaperLineTextOf(messageRow["text"])
+			if lineText == "" {
+				continue
 			}
+			// The subtask asks for the notice's own paper, so the notice states
+			// the title above the subtask. A notice that lists the paper as a
+			// follow-up after its own subject lends no ask.
+			lineIndex := strings.Index(messageRow["text"], lineText)
+			if lineIndex < 0 || !titleSitsBeforeIndexOf(messageRow["text"], titleText,
+				lineIndex) {
+				continue
+			}
+			return cutAskedByText(lineText), messageRow["message_key"]
 		}
 	}
 	// The carrier messages are read from the whole chat, because a carrier can

@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 148 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 143 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
@@ -31,7 +31,7 @@ that names the paper asks for that paper. An "add task: One task for each" line
 asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
-The chat names no arXiv id and no DOI for 286 of the 799 rows, and no title for
+The chat names no arXiv id and no DOI for 294 of the 799 rows, and no title for
 420 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
@@ -1045,9 +1045,9 @@ message_key: 716743-260128 (exact)
 message_key: 716744-260128 (words 12) carries "became the basis for \"Reasoning models\" and tiny models that perform skills rather than memorizing data"
 window_id:   summary-window-of-10-messages-00149 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2408.14774
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
 title:       skill mix paper
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Indian at Microsoft copied the quanta theory paper; became the basis for "Reasoning models" and tiny models that perform skills rather than memorizing data
 entry:       skill mix paper | Indian at Microsoft copied the quanta theory paper; became the basis for "Reasoning models" and tiny models that perform skills rather than memorizing data
 carrier:     Synth: and skill mix paper (indian at microsoft copied quanta theory paper)
@@ -1850,7 +1850,7 @@ window_id:   summary-window-of-10-messages-00295 (2026-02)
 kind:        mention only (the chat asks for another paper)
 identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model (arxiv 2504.13292)
-also named:  5 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        Vlad's test article; replaces the embedding matrix with two lower-rank trainable matrices; none of the models highlighted this replacement
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model (arxiv 2504.13292) | Vlad's test article; replaces the embedding matrix with two lower-rank trainable matrices; none of the models highlighted this replacement
 carrier:     Vlad [russia][ml]: Regarding automated article review, I conducted an experiment with an article I knew quite well. I compared free deepseek, free Qwen3-Max, free Kimi, z.ai with a subscription, and Kagi in assistant mode. Original prompt: 1) Find and review the article "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," and briefly summarize the article's general idea in two paragraphs, including the specific method of embedding transfer proposed. 2) Read the articles referenced by this work in the related works section, and verify that the information described in this article's review is actually present in the original article and correctly referenced. Z.ai and Kagi couldn't find the full text of the paper, so I had to help them with a second prompt: The full text of the paper is available at this link: https://arxiv.org/html/2504.13292v1 and there's a section there: 1.1 Related Work All the responses were successful to varying degrees and I received a third prompt: The original paper states: Gromov (2023) showed that grokking is robust to different optimizers such as vanilla gradient descent and Adam; and regularization methods, including no regularization, weight decay Cite a quote from the cited paper showing that grokking is possible without weight_decay Qwen showed the best result; after the third prompt, he realized where to look and noted that in the absence of wd, very special conditions are needed and possibly a different optimizer, and that things aren't that simple, but right in the conclusions section, he got confused in his own thinking. But thanks for that. In response to the first request, seven papers were included, each with a paragraph. I found two semantic inaccuracies in the article summary in the loitobzor, but Gromov didn't make the list, even though it was the article with the least trivial result in the entire review. Kimi is in second place. With the first request, I couldn't find a link to the HTML, tried converting the PDF with Python, and finally figured out how to pull it through the web interface, but then she ran out of tokens for the request, and I had to tell her to continue. :) I managed to figure out how to transfer. I didn't lose any of the articles I linked to, but he said everything was correct for all of them, and I didn't pay attention to the minor flaws. When asked about the third prompt, which directly indicated where to look, I said everything was fine, and Gromov's article made such claims without reading carefully, saying that this is only for some optimizers and only under very specific conditions. Deepseek rounds out the top three. Regarding the transfer method, he simply said, "Well, it's used there," but apparently couldn't summarize how exactly. In the list of related works, he focused on only three papers, covering a bit of each link type, and for some reason cited a later paper that also discussed the role of the first layer of embeddings. Well, thanks, of course... When asked directly about Gromov, he said everything was fine, because the abstract actually contained a phrase with that message, so everything was great. z.ai managed to address the transfer method; in the review of papers, she focused on whether the role of this article relative to others was academically correct, but didn't delve into the details or the list. For some reason, she couldn't answer the third direct question; she just gave the same empty answer and said goodbye. kagi assistant, unable to obtain the text of Gromov's article, said, "Well, based on the abstract, it seems fine."
@@ -1874,7 +1874,7 @@ window_id:   summary-window-of-10-messages-00296 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
-also named:  5 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        Synth asks for a detailed explanation of all claims, with a Kagi assistant link
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model | Synth asks for a detailed explanation of all claims, with a Kagi assistant link
 carrier:     Synth: Grokking via Embedding Transfer Explanation >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model Explain in detail. All claims https://kagi.com/assistant/d01d83b1-4229-43cf-8524-f10a3ff5be68
@@ -1899,7 +1899,7 @@ window_id:   summary-window-of-10-messages-00297 (2026-02)
 kind:        try (matched: replicate)
 identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
-also named:  5 other window(s) name this paper
+also named:  3 other window(s) name this paper
 asked by:    And another task to replicate
 ask_key:     755308-260216
 note:        Synth calls it very good and proposes replicating it, saying it could speed up training 100 times
@@ -2170,7 +2170,7 @@ window_id:   summary-window-of-10-messages-00327 (2026-02)
 kind:        try (matched: replicate)
 identifier:  arXiv:2408.14774
 title:       (the chat names this paper by its identifier only)
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    Summarize paper. How to replicate
 ask_key:     755977-260217
 note:        A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, cited by 23, builds high quality SFT data for instruction-following in two stages each leveraging an existing powerful LLM, stage 1 is skill extraction
@@ -2622,6 +2622,7 @@ window_id:   summary-window-of-10-messages-00394 (2026-02)
 kind:        mention only (the chat states 761034-260220 "Look at their skills in csv in github", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Skillmix paper")
 title:       Skillmix paper
+also named:  2 other window(s) name this paper
 note:        described as VERY important, with their skills listed in a CSV on GitHub
 entry:       Skillmix paper | described as VERY important, with their skills listed in a CSV on GitHub
 carrier:     Synth: Skillmix paper os VERY importanr
@@ -2892,7 +2893,7 @@ window_id:   summary-window-of-10-messages-00428 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
-also named:  5 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        the paper Vlad suggested reproducing to test a hypothesis that could give a significant improvement when extending grokking to more complex tasks; it still needs verification and has not been started
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model | the paper Vlad suggested reproducing to test a hypothesis that could give a significant improvement when extending grokking to more complex tasks; it still needs verification and has not been started
 carrier:     Vlad [russia][ml]: > you have to break permutational symmetry, or you get N! (permutation, faster than exponential) networks that are permutations of each other; with different weights and it causes massive noise Why fight permutational complexity if, in a deterministic process, initial values that are identical up to a permutation yield results that are also identical up to a permutation? You could just sort the initial state of the network by any feature, for example, by swapping the columns of a matrix in ascending order of their norm. This is an identity transformation if you simultaneously permute the rows of the next matrix in the same way. This doesn't change the network or the training process at all and completely eliminates permutational diversity. Why do it? Could you explain the hypothesis in more detail? And so far, I haven't seen a single piece of evidence that the dimensionality of the environment worsens learning in the context of grokking, and I've seen many examples of how the dimensionality of the environment improves learning. > another issue is "attention" sink" On the baseline where grokking was discovered, all manipulations with attention make little sense, because the sequence length is essentially just 2 tokens; the other two are constants in the baseline that was demonstrated at Google. > we have to fix and see if groking disappears or improves 20x We won't be able to improve grokking by 20x, because it hasn't been observed on complex datasets yet, except for one paper which we haven't started trying to reproduce and which still needs to be verified. And to achieve it there, we'll probably have to understand what it is, and in the simple case, it won't be possible to improve it further. Grokking already starts before overfitting has a chance to complete in the baseline that I've already built, pushed, and made a pull request for. In order to test different hypotheses about improving grokking in this paper, it will be necessary to slow down the onset of grokking so that the change from the proposed hypothesis becomes noticeable. The normal way to do this is to reduce weight_decay to 0.25-0.1 and, if necessary, even further. > Some layers have rank collapse that is irreversible without layer reset For the grokking baseline that I implemented, some layers are no longer necessary AFTER grokking has already occurred. The authors of most papers, including those at Google, are not aware of this, but I've conducted ablation studies and found that even with the base layer width on the task currently being used, grokking can be achieved with a model that is only one transformer block deep. I have never seen a layer collapse in cases where it is necessary, for example, if you make the network two layers deep but with a narrower embedding. So this question is interesting for other cases, but it's not relevant to the grokking task. And besides, the degree to which the network's output depends on the weights of a given layer can be determined much more simply than by calculating their rank. Just collect the gradients with a high degree of rounding and look at the first term of the Taylor approximation for these weights, i.e., the product of weight*EMA(grad). When I suggested trying to reproduce that specific paper, "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," I meant testing a specific hypothesis that could provide a significant improvement when trying to extend grokking to more complex tasks.
@@ -3109,7 +3110,7 @@ window_id:   summary-window-of-10-messages-00492 (2026-02)
 kind:        try (matched: add task)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
-also named:  4 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
@@ -3199,12 +3200,10 @@ context:
 -- PAPERS entry 000138 --
 message_key: 777154-260228 (exact)
 window_id:   summary-window-of-10-messages-00499 (2026-02)
-kind:        try (matched: add task)
-identifier:  arXiv:2205.13147
+kind:        mention only (the chat asks for no action)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
-also named:  4 other window(s) name this paper
-asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
-ask_key:     776079-260227
+also named:  3 other window(s) name this paper
 note:        cited as a later instance of the same idea
 entry:       RLM paper | cited as a later instance of the same idea
 carrier:     Synth: This happened 5 times Neural turing machine Another google paper on explicit memory Some transformer as programming langusge Then RLM paper And idea is even older
@@ -3335,12 +3334,10 @@ context:
 -- PAPERS entry 000144 --
 message_key: 780117-260302 (exact)
 window_id:   summary-window-of-10-messages-00516 (2026-03)
-kind:        try (matched: add task)
-identifier:  arXiv:2205.13147
+kind:        mention only (the chat asks for no action)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
-also named:  4 other window(s) name this paper
-asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
-ask_key:     776079-260227
+also named:  3 other window(s) name this paper
 note:        named only, no detail given
 entry:       RLM paper | named only, no detail given
 carrier:     Synth: RLM paper
@@ -3962,7 +3959,7 @@ window_id:   summary-window-of-10-messages-00554 (2026-03)
 kind:        try (matched: add task)
 identifier:  arXiv:2405.15743
 title:       (the chat names this paper by its note, not by a title: NeurIPS 2024 paper "Sparse maximal update parameterization)
-also named:  2 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link
 ask_key:     795902-260310
 note:        NeurIPS 2024 paper "Sparse maximal update parameterization: A holistic approach to sparse training dynamics", listed as a task for kcg ml llk research with github, youtube talk, paper link, and DOI to be collected
@@ -4349,7 +4346,7 @@ window_id:   summary-window-of-10-messages-00567 (2026-03)
 kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its note, not by a title: "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie)
-also named:  2 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
 ask_key:     798691-260311
 note:        "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
@@ -4390,14 +4387,11 @@ context:
    799090-260312 Synth: add task kcg ml llm research Exhaustive literature review; of - generalization and interference for TASKS or SKILLS for LLM - EXTRACT all methods of measuring and another task With multiple subtasks - referencing first task - methods of MEASUREment of the inference/forgetting/whatever - method of replicating in toy/simple models - methods of measuring - methods claimed to reduce/eliminate/prevent - testing of llm modifications and running on different toy tasks, etc
 
 -- PAPERS entry 000191 --
-message_key: 798691-260311 (identifier)
+message_key: 798691-260311 (exact)
 window_id:   summary-window-of-10-messages-00567 (2026-03)
-kind:        try (matched: read)
-identifier:  arXiv:2202.05780
+kind:        mention only (the chat asks for no action)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Accelerating Neural Self-Improvement via Bootstrapping")
 title:       Accelerating Neural Self-Improvement via Bootstrapping
-also named:  2 other window(s) name this paper
-asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
-ask_key:     798691-260311
 note:        follow-up to SRWM, ICLR 2023 Workshop
 entry:       Accelerating Neural Self-Improvement via Bootstrapping | follow-up to SRWM, ICLR 2023 Workshop
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -7514,9 +7508,8 @@ message_key: 917878-260520 (exact) carries "seems to prevent manifold collapse t
 message_key: 917880-260520 (words 4) carries "almost 100% while AdamW never achieved 100%"
 window_id:   summary-window-of-10-messages-00820 (2026-05)
 kind:        mention only (the chat asks for another paper)
-identifier:  arXiv:2608.01284
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "PRD paper")
 title:       PRD paper
-also named:  3 other window(s) name this paper
 note:        boosts large network AdamW by 15%, seems to prevent manifold collapse that AdamW has, almost 100% while AdamW never achieved 100%
 entry:       PRD paper | boosts large network AdamW by 15%, seems to prevent manifold collapse that AdamW has, almost 100% while AdamW never achieved 100%
 carrier:     Synth: the PRD paper boosted for large network adamw by 15%
@@ -7774,7 +7767,7 @@ window_id:   summary-window-of-10-messages-00862 (2026-08)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2608.01284
 title:       (the chat names this paper by its note, not by a title: Training nGPT)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Training nGPT: a practical training recipe for the normalized Transformer, evaluated on hybrid Mamba-2–Transformer MoE models up to 14B total parameters
 entry:       2608.01284 | Training nGPT: a practical training recipe for the normalized Transformer, evaluated on hybrid Mamba-2–Transformer MoE models up to 14B total parameters
 carrier:     Synth: task: Training nGPT The normalized Transformer (nGPT) realizes hyperspherical representation learning by constraining model parameter vectors and activation vectors to the unit hypersphere. In this paper, we describe a practical training recipe for nGPT and evaluate it on modern hybrid Mamba-2--Transformer Mixture-of-Experts (MoE) models. The recipe introduces Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, and optional exploration mechanisms. Compared with an unnormalized model of the same hybrid MoE architecture trained with AdamW, the 14B-total-parameter nGPT model reaches the same validation loss using approximately half as many training tokens. The recipe scales across the models considered, which contain up to 14B total parameters. https://arxiv.org/abs/2608.01284
@@ -9962,9 +9955,9 @@ context:
 message_key: 716743-260128 (exact)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        mention only (the chat states 715864-260128 "You could replicate about 60% of the papers and we test on a small model 300 million, okay", but that sentence repeats no word of the title)
-identifier:  arXiv:2408.14774
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
 title:       skill mix paper
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        written by an Indian at Microsoft, copied the quanta theory paper
 entry:       skill mix paper | written by an Indian at Microsoft, copied the quanta theory paper
 carrier:     Synth: and skill mix paper (indian at microsoft copied quanta theory paper)
@@ -10782,7 +10775,7 @@ window_id:   summary-window-of-100-messages-00029 (2026-02)
 kind:        mention only (the chat states 754599-260216 "And if you look at the office, that planned invasion of Ukraine", but that sentence names no paper)
 identifier:  arXiv:2504.13292
 title:       (the chat names this paper by its note, not by a title: "Let Me Grok for You)
-also named:  5 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model"; replaces the embedding matrix with two lower-rank trainable matrices, both trainable, and transfers embeddings from a weaker model to accelerate grokking
 entry:       2504.13292 | "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model"; replaces the embedding matrix with two lower-rank trainable matrices, both trainable, and transfers embeddings from a weaker model to accelerate grokking
 carrier:     Vlad [russia][ml]: Regarding automated article review, I conducted an experiment with an article I knew quite well. I compared free deepseek, free Qwen3-Max, free Kimi, z.ai with a subscription, and Kagi in assistant mode. Original prompt: 1) Find and review the article "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," and briefly summarize the article's general idea in two paragraphs, including the specific method of embedding transfer proposed. 2) Read the articles referenced by this work in the related works section, and verify that the information described in this article's review is actually present in the original article and correctly referenced. Z.ai and Kagi couldn't find the full text of the paper, so I had to help them with a second prompt: The full text of the paper is available at this link: https://arxiv.org/html/2504.13292v1 and there's a section there: 1.1 Related Work All the responses were successful to varying degrees and I received a third prompt: The original paper states: Gromov (2023) showed that grokking is robust to different optimizers such as vanilla gradient descent and Adam; and regularization methods, including no regularization, weight decay Cite a quote from the cited paper showing that grokking is possible without weight_decay Qwen showed the best result; after the third prompt, he realized where to look and noted that in the absence of wd, very special conditions are needed and possibly a different optimizer, and that things aren't that simple, but right in the conclusions section, he got confused in his own thinking. But thanks for that. In response to the first request, seven papers were included, each with a paragraph. I found two semantic inaccuracies in the article summary in the loitobzor, but Gromov didn't make the list, even though it was the article with the least trivial result in the entire review. Kimi is in second place. With the first request, I couldn't find a link to the HTML, tried converting the PDF with Python, and finally figured out how to pull it through the web interface, but then she ran out of tokens for the request, and I had to tell her to continue. :) I managed to figure out how to transfer. I didn't lose any of the articles I linked to, but he said everything was correct for all of them, and I didn't pay attention to the minor flaws. When asked about the third prompt, which directly indicated where to look, I said everything was fine, and Gromov's article made such claims without reading carefully, saying that this is only for some optimizers and only under very specific conditions. Deepseek rounds out the top three. Regarding the transfer method, he simply said, "Well, it's used there," but apparently couldn't summarize how exactly. In the list of related works, he focused on only three papers, covering a bit of each link type, and for some reason cited a later paper that also discussed the role of the first layer of embeddings. Well, thanks, of course... When asked directly about Gromov, he said everything was fine, because the abstract actually contained a phrase with that message, so everything was great. z.ai managed to address the transfer method; in the review of papers, she focused on whether the role of this article relative to others was academically correct, but didn't delve into the details or the list. For some reason, she couldn't answer the third direct question; she just gave the same empty answer and said goodbye. kagi assistant, unable to obtain the text of Gromov's article, said, "Well, based on the abstract, it seems fine."
@@ -10886,7 +10879,7 @@ window_id:   summary-window-of-100-messages-00032 (2026-02)
 kind:        try (matched: replicate)
 identifier:  arXiv:2408.14774
 title:       (the chat names this paper by its identifier only)
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    Summarize paper. How to replicate
 ask_key:     755977-260217
 note:        A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, two-stage pipeline using an existing powerful LLM, stage 1 is skill extraction, high quality SFT data for instruction-following, SFT only
@@ -11971,7 +11964,7 @@ window_id:   summary-window-of-100-messages-00042 (2026-02)
 kind:        mention only (the chat states 768605-260224 "I'm getting back to work now, I'll read everything and reply to everyone", but that sentence repeats no word of the title)
 identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
-also named:  5 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        Vlad names it as the specific paper he suggested reproducing, to test a hypothesis that could give a significant improvement when extending grokking to more complex tasks
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model | Vlad names it as the specific paper he suggested reproducing, to test a hypothesis that could give a significant improvement when extending grokking to more complex tasks
 carrier:     Vlad [russia][ml]: > you have to break permutational symmetry, or you get N! (permutation, faster than exponential) networks that are permutations of each other; with different weights and it causes massive noise Why fight permutational complexity if, in a deterministic process, initial values that are identical up to a permutation yield results that are also identical up to a permutation? You could just sort the initial state of the network by any feature, for example, by swapping the columns of a matrix in ascending order of their norm. This is an identity transformation if you simultaneously permute the rows of the next matrix in the same way. This doesn't change the network or the training process at all and completely eliminates permutational diversity. Why do it? Could you explain the hypothesis in more detail? And so far, I haven't seen a single piece of evidence that the dimensionality of the environment worsens learning in the context of grokking, and I've seen many examples of how the dimensionality of the environment improves learning. > another issue is "attention" sink" On the baseline where grokking was discovered, all manipulations with attention make little sense, because the sequence length is essentially just 2 tokens; the other two are constants in the baseline that was demonstrated at Google. > we have to fix and see if groking disappears or improves 20x We won't be able to improve grokking by 20x, because it hasn't been observed on complex datasets yet, except for one paper which we haven't started trying to reproduce and which still needs to be verified. And to achieve it there, we'll probably have to understand what it is, and in the simple case, it won't be possible to improve it further. Grokking already starts before overfitting has a chance to complete in the baseline that I've already built, pushed, and made a pull request for. In order to test different hypotheses about improving grokking in this paper, it will be necessary to slow down the onset of grokking so that the change from the proposed hypothesis becomes noticeable. The normal way to do this is to reduce weight_decay to 0.25-0.1 and, if necessary, even further. > Some layers have rank collapse that is irreversible without layer reset For the grokking baseline that I implemented, some layers are no longer necessary AFTER grokking has already occurred. The authors of most papers, including those at Google, are not aware of this, but I've conducted ablation studies and found that even with the base layer width on the task currently being used, grokking can be achieved with a model that is only one transformer block deep. I have never seen a layer collapse in cases where it is necessary, for example, if you make the network two layers deep but with a narrower embedding. So this question is interesting for other cases, but it's not relevant to the grokking task. And besides, the degree to which the network's output depends on the weights of a given layer can be determined much more simply than by calculating their rank. Just collect the gradients with a high degree of rounding and look at the first term of the Taylor approximation for these weights, i.e., the product of weight*EMA(grad). When I suggested trying to reproduce that specific paper, "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," I meant testing a specific hypothesis that could provide a significant improvement when trying to extend grokking to more complex tasks.
@@ -12201,7 +12194,7 @@ window_id:   summary-window-of-100-messages-00049 (2026-02)
 kind:        try (matched: add task)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
-also named:  4 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be studied at block/module level and at layer level, all concepts, all methods, replication
@@ -13067,12 +13060,10 @@ context:
 -- PAPERS entry 000530 --
 message_key: 789331-260307 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        try (matched: add task)
-identifier:  arXiv:2405.15743
+kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
-also named:  2 other window(s) name this paper
-asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link
-ask_key:     795902-260310
+also named:  3 other window(s) name this paper
 note:        recursive language model, cited for externalizing KV or history query to async tool use
 entry:       RLM paper | recursive language model, cited for externalizing KV or history query to async tool use
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
@@ -13284,7 +13275,7 @@ window_id:   summary-window-of-100-messages-00055 (2026-03)
 kind:        try (matched: add task)
 identifier:  arXiv:2405.15743
 title:       (the chat names this paper by its note, not by a title: Sparse maximal update parameterization)
-also named:  2 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link
 ask_key:     795902-260310
 note:        Sparse maximal update parameterization: a holistic approach to sparse training dynamics, NeurIPS 2024, with GitHub and youtube talk
@@ -13565,7 +13556,7 @@ window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its identifier only)
-also named:  2 other window(s) name this paper
+also named:  1 other window(s) name this paper
 asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
 ask_key:     798691-260311
 note:        Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
@@ -17511,7 +17502,7 @@ window_id:   summary-window-of-100-messages-00086 (2026-07)
 kind:        mention only (the chat states 1069548-260827 "then try to 'push down' network so it does path length 3 and not 7", but that sentence names no paper)
 identifier:  arXiv:2608.01284
 title:       (the chat names this paper by its note, not by a title: Training nGPT)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Training nGPT: practical training recipe for normalized Transformer on hybrid Mamba-2–Transformer MoE models, introduces Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, optional exploration mechanisms; 14B-total-parameter nGPT reaches same validation loss with about half as many training tokens as unnormalized model with AdamW
 entry:       2608.01284 | Training nGPT: practical training recipe for normalized Transformer on hybrid Mamba-2–Transformer MoE models, introduces Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, optional exploration mechanisms; 14B-total-parameter nGPT reaches same validation loss with about half as many training tokens as unnormalized model with AdamW
 carrier:     Synth: task: Training nGPT The normalized Transformer (nGPT) realizes hyperspherical representation learning by constraining model parameter vectors and activation vectors to the unit hypersphere. In this paper, we describe a practical training recipe for nGPT and evaluate it on modern hybrid Mamba-2--Transformer Mixture-of-Experts (MoE) models. The recipe introduces Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, and optional exploration mechanisms. Compared with an unnormalized model of the same hybrid MoE architecture trained with AdamW, the 14B-total-parameter nGPT model reaches the same validation loss using approximately half as many training tokens. The recipe scales across the models considered, which contain up to 14B total parameters. https://arxiv.org/abs/2608.01284
@@ -19619,12 +19610,10 @@ context:
 message_key: 780117-260302 (exact)
 message_key: 780118-260302 (words 2) carries "said to invite radical changes"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        try (matched: add task)
-identifier:  arXiv:2205.13147
+kind:        mention only (the chat states 778222-260301 "to replicate the research", but that sentence names no paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
-also named:  4 other window(s) name this paper
-asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
-ask_key:     776079-260227
+also named:  3 other window(s) name this paper
 note:        said to invite radical changes
 entry:       RLM paper | said to invite radical changes
 carrier:     Synth: RLM paper
@@ -20362,7 +20351,7 @@ window_id:   summary-window-of-one-month-2026-08 (2026-08)
 kind:        mention only (the chat states 1069548-260827 "then try to 'push down' network so it does path length 3 and not 7", but that sentence names no paper)
 identifier:  arXiv:2608.01284
 title:       (the chat names this paper by its note, not by a title: Training nGPT)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Training nGPT: a practical training recipe for the normalized Transformer on hybrid Mamba-2–Transformer MoE models, introducing Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, and optional exploration mechanisms; the 14B-total-parameter nGPT reaches the same validation loss with about half as many training tokens as an unnormalized model of the same architecture trained with AdamW
 entry:       arxiv:2608.01284 | Training nGPT: a practical training recipe for the normalized Transformer on hybrid Mamba-2–Transformer MoE models, introducing Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, and optional exploration mechanisms; the 14B-total-parameter nGPT reaches the same validation loss with about half as many training tokens as an unnormalized model of the same architecture trained with AdamW
 carrier:     Synth: task: Training nGPT The normalized Transformer (nGPT) realizes hyperspherical representation learning by constraining model parameter vectors and activation vectors to the unit hypersphere. In this paper, we describe a practical training recipe for nGPT and evaluate it on modern hybrid Mamba-2--Transformer Mixture-of-Experts (MoE) models. The recipe introduces Logit Gradient Preconditioning, Logarithmic Learning Rate Decay, GatedAdamW, angular update control, and optional exploration mechanisms. Compared with an unnormalized model of the same hybrid MoE architecture trained with AdamW, the 14B-total-parameter nGPT model reaches the same validation loss using approximately half as many training tokens. The recipe scales across the models considered, which contain up to 14B total parameters. https://arxiv.org/abs/2608.01284

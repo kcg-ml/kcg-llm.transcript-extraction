@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/kcg-ml/kcg-llm.transcript-extraction/internal/t0-transcriptextraction-table/table"
 )
@@ -40,14 +41,16 @@ const (
 var variantPhraseList = []string{
 	"instead of", "rather than", "in place of", "you need to try",
 	"you should try", "what if we", "modify", "change", "replace", "swap",
-	"switch to", "remove", "drop", "try",
+	"switch to", "remove", "drop", "try", "switch from", "replaced with",
+	"replacing", "instead",
 }
 
 // variantObjectPhraseSet holds the phrases that name a change only when a real
 // artifact follows them, because `give it a try` changes nothing.
 var variantObjectPhraseSet = map[string]bool{"modify": true, "change": true,
 	"replace": true, "swap": true, "switch to": true, "remove": true,
-	"drop": true, "try": true}
+	"drop": true, "try": true, "switch from": true, "replaced with": true,
+	"replacing": true}
 
 // variantDeterminerSet holds the words that turn a change verb into a noun, as
 // in `make one change at a time`.
@@ -207,13 +210,13 @@ var paperNounPattern = regexp.MustCompile(
 // paperAskPastePattern matches a sentence that is a tool call or a pasted
 // block, which states no directive a reader can follow.
 var paperAskPastePattern = regexp.MustCompile(
-	`(?i)<tool_call>|<arg_key>|^\s*reasoning:`)
+	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•`)
 
 // paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
 // runes. A directive puts its verb near the start, while a pasted description
 // buries it, so `demonstrating how to program ... to implement` asks for
 // nothing.
-const paperAskPhraseCharCap = 150
+const paperAskPhraseCharCap = 60
 
 // paperAskComplaintPattern matches a sentence that complains about the chance to
 // read, as in `Unfortunately, I don't have the opportunity ... to read all the
@@ -947,12 +950,13 @@ func causalSplitOf(entryText string) (string, string) {
 // artifactBeforePhraseSet holds the phrases whose artifact sits before the
 // phrase, because the phrase names the alternative: `use 8 heads instead of 12`.
 var artifactBeforePhraseSet = map[string]bool{"instead of": true,
-	"rather than": true, "in place of": true}
+	"rather than": true, "in place of": true, "instead": true}
 
 // artifactObjectPhraseSet holds the phrases that name the artifact they change
 // right after themselves: `replace ReLU with ELU` changes ReLU.
 var artifactObjectPhraseSet = map[string]bool{"replace": true, "swap": true,
-	"switch to": true}
+	"switch to": true, "switch from": true, "replaced with": true,
+	"replacing": true}
 
 // artifactWithSeparatorList holds the words that close the artifact of
 // `replace X with Y`, so the artifact is X.
@@ -987,7 +991,16 @@ var artifactVerbSet = map[string]bool{"use": true, "add": true, "set": true,
 	"make": true, "keep": true, "train": true, "run": true, "apply": true,
 	"put": true, "give": true, "choose": true, "let": true, "have": true,
 	"take": true, "get": true, "reduce": true, "increase": true, "raise": true,
-	"lower": true, "cut": true, "scale": true, "test": true, "try": true}
+	"lower": true, "cut": true, "scale": true, "test": true, "try": true,
+	"drop": true, "change": true, "replace": true, "swap": true,
+	"remove": true, "switch": true, "miss": true, "seize": true,
+	"push": true, "explain": true, "understand": true, "cause": true,
+	"happen": true, "become": true, "seem": true, "need": true,
+	"allow": true, "require": true, "work": true, "go": true, "come": true,
+	"does": true, "misses": true, "seizes": true, "pushes": true,
+	"explains": true, "understands": true, "causes": true, "happens": true,
+	"becomes": true, "seems": true, "needs": true, "allows": true,
+	"requires": true, "works": true, "goes": true, "comes": true}
 
 // artifactQuestionWordSet holds the words that open a question, which names no
 // artifact: `why X instead of Y` asks about X, it does not change X.
@@ -1132,6 +1145,57 @@ var artifactLeadingFillerSet = map[string]bool{"this": true, "that": true,
 	"and": true, "or": true, "then": true, "also": true, "just": true,
 	"only": true, "both": true, "each": true, "every": true, "some": true}
 
+// artifactAuxiliaryWordSet holds the words that make a candidate a clause
+// rather than the noun phrase that names an artifact.
+var artifactAuxiliaryWordSet = map[string]bool{"is": true, "are": true,
+	"was": true, "were": true, "will": true, "would": true, "can": true,
+	"could": true, "should": true, "must": true, "has": true, "have": true,
+	"had": true, "do": true, "does": true, "did": true, "may": true,
+	"might": true}
+
+// artifactTextIsClauseOf reports whether the text states a clause rather than
+// the noun phrase that names an artifact: `AI and robotics will`, `Chile is to
+// seize the copper mines`, `Corporations are pushing AI`, `sharply`, `... and
+// drop`, `the bullet misses on the first`, `LLM is good for "Behavior`.
+func artifactTextIsClauseOf(candidateText string) bool {
+	if strings.ContainsAny(candidateText, "\"<>") {
+		return true
+	}
+	wordList := strings.Fields(strings.ToLower(candidateText))
+	if len(wordList) == 0 {
+		return true
+	}
+	for wordIndex, wordText := range wordList {
+		if wordIndex > 0 && artifactAuxiliaryWordSet[wordText] {
+			return true
+		}
+		if wordIndex > 0 && strings.HasSuffix(wordText, "s") &&
+			(artifactVerbSet[strings.TrimSuffix(wordText, "s")] ||
+				artifactVerbSet[strings.TrimSuffix(wordText, "es")]) {
+			return true
+		}
+	}
+	lastWord := wordList[len(wordList)-1]
+	if artifactAuxiliaryWordSet[lastWord] || artifactVerbSet[lastWord] {
+		return true
+	}
+	// A dangling `to` opens an infinitive the text never finishes.
+	if lastWord == "to" {
+		return true
+	}
+	// A gerund that opens a consequence names no artifact.
+	if strings.HasSuffix(wordList[0], "ing") &&
+		(artifactVerbSet[strings.TrimSuffix(wordList[0], "ing")] ||
+			artifactVerbSet[strings.TrimSuffix(wordList[0], "ing")+"e"]) {
+		return true
+	}
+	// An adverb names how a change happens, not what changes.
+	if len(wordList) == 1 && strings.HasSuffix(lastWord, "ly") {
+		return true
+	}
+	return false
+}
+
 // artifactVagueWordSet holds the words that name no artifact, so `modify and
 // test` and `improve the rest` name nothing a reader can change.
 var artifactVagueWordSet = map[string]bool{"rest": true, "main": true,
@@ -1214,6 +1278,9 @@ func artifactTextIsRealOf(candidateText string) bool {
 	if variantClauseStartSet[wordList[0]] || artifactPronounSet[wordList[0]] {
 		return false
 	}
+	if artifactTextIsClauseOf(candidateText) {
+		return false
+	}
 	// A vague word names no artifact, but it does not spoil a specific one:
 	// `the other endpoint for Qwen 3.5 27B` and `one layer's matmul` name an
 	// artifact, while `modify and test` and `improve the rest` name none.
@@ -1284,6 +1351,9 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			inputTables.PaperRowList)
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = paperTitleFromNoteOf(noteText)
+			if titleText != "" {
+				titleText = paperTitleGapTextOf(titleText)
+			}
 		}
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = quotedPaperTitleOf(noteText + " " + entryText)
@@ -1317,7 +1387,15 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			carrierRecordList)
 		// A paper is a paper to try only when a message of the chat asks for it,
 		// so every `try` row states the sentence and the key it came from.
-		if askPhrase != "" && askedByKey != "" {
+		if askedByKey != "" && askPhrase == "" {
+			// The summary states no ask, but the chat does: `Look at the paper
+			// Recursive Language Model`.
+			askPhrase = matchedPaperAskPhraseOf(askedByText)
+			if askPhrase == "" {
+				askPhrase, _ = paperAskPrefixOf(askedByText)
+			}
+		}
+		if askedByKey != "" && askPhrase != "" {
 			entryRecord.KindText = "try (matched: " + askPhrase + ")"
 		} else if askPhrase != "" {
 			entryRecord.KindText = "mention only (the summary states an ask, the chat states no sentence)"
@@ -1331,7 +1409,98 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		entryRecordList[entryIndex].AlsoNamedCount =
 			paperKeyCount[paperKeyOfEntryRecord(entryRecordList[entryIndex])] - 1
 	}
+	statePaperIdentifierConflictOf(entryRecordList, inputTables.PaperRowList)
 	return entryRecordList
+}
+
+// paperIdentifierInTextPattern matches the arXiv id a report row prints, so the
+// conflict pass groups the rows by it.
+var paperIdentifierInTextPattern = regexp.MustCompile(
+	`(?i)arXiv:\s*(\d{4}\.\d{4,5})`)
+
+// bareArxivIdPattern matches an arXiv id a title spells without its prefix.
+var bareArxivIdPattern = regexp.MustCompile(`\d{4}\.\d{4,5}`)
+
+// arxivIdTextOfIdentifierText returns the arXiv id the identifier line states,
+// or the empty text when the line states a DOI or no identifier.
+func arxivIdTextOfIdentifierText(identifierText string) string {
+	matchTextList := paperIdentifierInTextPattern.FindStringSubmatch(identifierText)
+	if matchTextList == nil {
+		return ""
+	}
+	return matchTextList[1]
+}
+
+// paperTitleKeyOf returns the form 2 rows must share to name the same paper:
+// lower case, no quote, no trailing punctuation, and no arXiv id.
+func paperTitleKeyOf(titleText string) string {
+	titleKeyText := bareArxivIdPattern.ReplaceAllString(strings.ToLower(titleText), " ")
+	titleKeyText = strings.Trim(titleKeyText, " \t\"'“”‘’.,:;!?()[]{}<>-—–")
+	return strings.Join(strings.Fields(titleKeyText), " ")
+}
+
+// statePaperIdentifierConflictOf states the conflict on every row that shares
+// an arXiv id with a row naming a different title, so no row borrows another
+// paper's id: the chat may give 1 id to 2 titles, and the report says so.
+func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
+	paperRowList []map[string]string) {
+	titleKeySetById := make(map[string]map[string]bool, len(entryRecordList))
+	rowIndexListById := make(map[string][]int, len(entryRecordList))
+	for rowIndex, entryRecord := range entryRecordList {
+		identifierText := arxivIdTextOfIdentifierText(entryRecord.IdentifierText)
+		if identifierText == "" || strings.HasPrefix(entryRecord.TitleText, "(") {
+			continue
+		}
+		titleKeyText := paperTitleKeyOf(entryRecord.TitleText)
+		if titleKeyText == "" {
+			continue
+		}
+		if titleKeySetById[identifierText] == nil {
+			titleKeySetById[identifierText] = make(map[string]bool, 2)
+		}
+		titleKeySetById[identifierText][titleKeyText] = true
+		rowIndexListById[identifierText] = append(rowIndexListById[identifierText], rowIndex)
+	}
+	tableTitleById := make(map[string]string, len(paperRowList))
+	for _, paperRow := range paperRowList {
+		if tableTitleById[paperRow["arxiv_id"]] == "" && paperRow["title"] != "" {
+			tableTitleById[paperRow["arxiv_id"]] = paperRow["title"]
+		}
+	}
+	for identifierText, titleKeySet := range titleKeySetById {
+		if len(titleKeySet) < 2 {
+			continue
+		}
+		keeperIndex := rowIndexListById[identifierText][0]
+		tableTitleText := tableTitleById[identifierText]
+		if tableTitleText != "" {
+			tableTitleWordSet := contentWordSetOf(tableTitleText)
+			bestWordCount := -1
+			for _, rowIndex := range rowIndexListById[identifierText] {
+				wordCount := sharedWordCountOf(tableTitleWordSet,
+					contentWordSetOf(entryRecordList[rowIndex].TitleText))
+				if wordCount > bestWordCount {
+					bestWordCount = wordCount
+					keeperIndex = rowIndex
+				}
+			}
+		}
+		for _, rowIndex := range rowIndexListById[identifierText] {
+			if rowIndex == keeperIndex {
+				continue
+			}
+			if tableTitleText != "" {
+				entryRecordList[rowIndex].IdentifierText =
+					"(the chat gives arXiv id " + identifierText +
+						" to this title; data/papers.csv gives it to \"" +
+						tableTitleText + "\")"
+				continue
+			}
+			entryRecordList[rowIndex].IdentifierText =
+				"(the chat gives arXiv id " + identifierText +
+					" to more than 1 title, so the report cannot tell which paper this row names)"
+		}
+	}
 }
 
 // arxivIdTextOfCarrier returns the arXiv id of the 1 message that both carries
@@ -1585,6 +1754,41 @@ func messageIndexIsNearCarrierOf(messageIndex int, carrierIndexList []int) bool 
 	return false
 }
 
+// paperTitleGapTextOf states that the chat names the paper only in its note,
+// which is the gap a reader must know.
+func paperTitleGapTextOf(noteTitleText string) string {
+	return "(the chat names this paper by its note, not by a title: " +
+		noteTitleText + ")"
+}
+
+// paperAskPrefixPattern matches a request to reproduce a paper that the chat
+// spells with a typo (`replicafte the compression paper`).
+var paperAskPrefixPattern = regexp.MustCompile(
+	`(?i)\breplic[a-z]*\b|\breproduc[a-z]*\b|\breimplement[a-z]*\b`)
+
+// paperAskPrefixOf returns the request word the sentence holds and the rune
+// index it sits at, or the empty text when the sentence holds none.
+func paperAskPrefixOf(sentenceText string) (string, int) {
+	matchIndexList := paperAskPrefixPattern.FindStringIndex(sentenceText)
+	if matchIndexList == nil {
+		return "", 0
+	}
+	return "replicate", utf8.RuneCountInString(sentenceText[:matchIndexList[0]])
+}
+
+// paperAskVerbUseOf reports whether the ask phrase is a verb the sentence uses,
+// so `replicafte the compression paper` asks and `give it a try` does not.
+func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
+	phrasePattern := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(askPhraseText) + `\b`)
+	matchIndexList := phrasePattern.FindStringIndex(sentenceText)
+	if matchIndexList == nil {
+		return true
+	}
+	beforeText := strings.TrimSpace(sentenceText[:matchIndexList[0]])
+	afterText := strings.TrimSpace(sentenceText[matchIndexList[1]:])
+	return variantVerbUseOf(beforeText, afterText)
+}
+
 // askSentenceOfMessageListOf returns the 1 sentence of the message list that
 // asks a reader to act on the paper, and the message key it came from.
 //
@@ -1605,8 +1809,10 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	} else {
 		// The chat names no title, so the entry text is the only reference the
 		// ask sentence can share a word with, and the sentence must also name a
-		// written work or a code base.
+		// written work or a code base. 3 shared words keep a summary of the
+		// paper apart from the sentence that asks for it.
 		titleWordSet = contentWordSetOf(entryText)
+		wantedWordCount = 3
 	}
 	carrierIndexList := make([]int, 0, len(messageRowList))
 	for messageIndex, messageRow := range messageRowList {
@@ -1621,7 +1827,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	for messageIndex, messageRow := range messageRowList {
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
 			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
-			askPhraseIndex := paperAskPhraseIndexCharOf(sentenceText, askPhraseText)
+			askPhraseIndex := 0
+			if askPhraseText != "" {
+				askPhraseIndex = paperAskPhraseIndexCharOf(sentenceText, askPhraseText)
+			} else {
+				askPhraseText, askPhraseIndex = paperAskPrefixOf(sentenceText)
+			}
 			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
@@ -1631,6 +1842,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				continue
 			}
 			if askPhraseText == "try" && paperTryPronounPattern.MatchString(sentenceText) {
+				continue
+			}
+			// A noun use of a change verb asks for nothing: `but I'll give it a
+			// try` names no paper to read.
+			if variantObjectPhraseSet[askPhraseText] &&
+				!paperAskVerbUseOf(sentenceText, askPhraseText) {
 				continue
 			}
 			if !titleKnown && !paperNounPattern.MatchString(sentenceText) {
@@ -1643,8 +1860,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			askRank := 0
 			if wordMatchCount >= wantedWordCount {
 				askRank = 2
-			} else if paperNounPattern.MatchString(sentenceText) &&
+			} else if titleKnown && wordMatchCount >= 1 &&
+				paperNounPattern.MatchString(sentenceText) &&
 				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) {
+				// A sentence beside the carrier asks for the paper only when it
+				// also names 1 of its words: `Look at the paper` then
+				// `Recursive Language Model`.
 				askRank = 1
 			}
 			if askRank == 0 {

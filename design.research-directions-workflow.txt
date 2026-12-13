@@ -855,3 +855,28 @@ failed a different test.
   blocks, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports`, `research-items` 7720 items with
   ungrounded 0.
+
+## Round 32: the versioned id, the fragment, and the DOI the chat gives
+
+INTENT: The auditor found 4 `try` rows whose identifier line denied an id the
+row's own title states, 2 of them printing a mid-word fragment as the ask, and 9
+rows that claimed no DOI although a carrier message posts a DOI link.
+
+- `paperArxivIdPattern` accepts the version suffix (`2109.05687v1`), and
+  `bareArxivIdentifierTextOf` prints the id without it, so the row states
+  `arXiv:2109.05687`.
+- `bareArxivIdTextOfTitle` states the id a title spells, so a row whose title is
+  the identifier names that identifier instead of a gap.
+- `splitSentenceListOf` keeps a `.` that sits between 2 digits
+  (`sentenceDotIsDecimalOf`), so `(2109.05687v1)` stays in 1 sentence and the ask
+  never prints the fragment `05687v1) — download`.
+- A sentence that carries the row's own id is accepted at rank 2
+  (`ownIdSentenceText`), whatever guard inside the loop would drop it, and the
+  phrase char cap does not apply to it.
+- `paperDoiPattern` states the DOI a carrier message posts, so 9 rows print
+  `doi:10.1209/0295-5075/9/4/003/pdf` instead of claiming the chat names none,
+  and a DOI is never printed as a title.
+- Measured at this round: gap rows 290 -> 272, DOI rows 0 -> 16, `try` rows
+  143 -> 144, `variant: yes` 2487, causal 7298 blocks,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (266119 keys checked)`.

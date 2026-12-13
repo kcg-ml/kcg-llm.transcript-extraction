@@ -1283,3 +1283,36 @@ for "nGPT", and `000178` for "Schmidhuber (1992)".
 Measured: identifiers `arXiv:` 480 -> 488, `doi:` 14 -> 17, gap 305 -> 294 of 799
 rows; 0 ids that name more than 1 paper over 44 ids; 0 conflict notes; `try` 143,
 `mention only` 656; `variant: yes` 2582 blocks.
+
+## Round 46
+
+- **A nickname that truncates a word names the title** (`sharedWordCountStemOf`,
+  `titleTokenInOrderOf`): `Generalization beyond overfit` names `Grokking:
+  Generalization Beyond Overfitting on Small Algorithmic Datasets`, so the 4
+  rows of that nickname print `arXiv:2201.02177`.
+- **A blank line between a title and its link lends the id** (`arxivIdOnTitleLineOf`):
+  the link sits 1 line below the title with a blank line between them, and the
+  blank line blocks nothing.
+- **An id that sits far before the title on a long line lends nothing**: a
+  366-word post states the id of `Titans` 900 runes before the quoted title of
+  another paper, so a line of more than 25 words lends no id that precedes its
+  title.
+- **A short title takes an id from below only when its own line reads as a
+  title**: a post says `from zero` in a sentence and states another paper's id 2
+  lines below, so a title of 3 words or fewer needs a line of at most 12 words.
+- **A nickname whose every word matches a word of a longer title names that
+  title's paper** (`titleWordSetStemSubsetOf`, `titleWordSetWithoutPaperNounOf`,
+  `titleBodyWordSetOf`): `secret linearity paper` and `transformers are secretly
+  linear` name `your transformer is secretly linear`, so the 5 rows of those
+  nicknames print `arXiv:2405.12250`. The rule needs at least 1 word that
+  matches by stem alone and no more than 2 extra words, so `Annotation is all you
+  need` takes no DOI from `Annotation Vocabulary (Might Be) All You Need`, and
+  the paper's noun (`paper`, `article`) names no part of a title.
+- **`paperNameCountOf`, `distinctTitleWordSetCountOf`, and the title sets of
+  `checkPaperIdentifier` apply the same rule** (`titleWordSetNamesSamePaperOf`),
+  so `check-reports` counts the 5 rows as 1 paper and `0 ids name more than 1
+  paper over 45 ids`.
+
+Measured: identifiers `arXiv:` 488 -> 497, `doi:` 17, gap 294 -> 285 of 799 rows;
+9 rows gained an id and no other row changed; `try` 143, `mention only` 656;
+`variant: yes` 2582 blocks; `papers-to-try.txt` holds 21 201 lines.

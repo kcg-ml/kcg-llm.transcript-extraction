@@ -3063,6 +3063,18 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
 				continue
 			}
+			// The row names the keeper's paper by a shorter title whose every word
+			// matches: `secret linearity paper` names `your transformer is
+			// secretly linear`, so the row prints the keeper's id.
+			ownBodyWordSet := titleWordSetWithoutPaperNounOf(
+				titleBodyWordSetOf(entryRecordList[rowIndex].TitleText))
+			keeperBodyWordSet := titleWordSetWithoutPaperNounOf(
+				titleBodyWordSetOf(entryRecordList[keeperIndex].TitleText))
+			if len(ownBodyWordSet) >= 2 && len(keeperBodyWordSet) <= len(ownBodyWordSet)+2 &&
+				titleWordSetStemSubsetOf(ownBodyWordSet, keeperBodyWordSet) {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+				continue
+			}
 			// The row's own title spells the id, so the row names that paper and
 			// the note about 2 titles is not this row's business:
 			// `Child-Tuning (2109.05687v1)` and `(2410.01131)`.
@@ -3135,6 +3147,22 @@ func samePaperTitleCountOf(entryRecordList []ReportEntryRecord,
 // `ImageNet Classification with Deep Convolutional Neural Networks` and `A
 // Theoretical Analysis of Generalization Dynamics in Neural Networks` name 2
 // although both carry the word `networks`.
+// titleWordSetNamesSamePaperOf reports whether the words of 1 title set all sit
+// in the words of another, so the 2 titles name 1 paper: `transformers are
+// secretly linear` names `your transformer is secretly linear`.
+func titleWordSetNamesSamePaperOf(shortWordSet map[string]bool,
+	longWordSet map[string]bool) bool {
+	if sharedWordCountOf(shortWordSet, longWordSet) == len(shortWordSet) {
+		return true
+	}
+	shortBodyWordSet := titleWordSetWithoutPaperNounOf(shortWordSet)
+	longBodyWordSet := titleWordSetWithoutPaperNounOf(longWordSet)
+	if len(shortBodyWordSet) < 2 || len(longBodyWordSet) > len(shortBodyWordSet)+2 {
+		return false
+	}
+	return titleWordSetStemSubsetOf(shortBodyWordSet, longBodyWordSet)
+}
+
 func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
 	distinctCount := 0
 	for firstIndex, firstWordSet := range titleWordSetList {
@@ -3146,7 +3174,7 @@ func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
 			if len(secondWordSet) == len(firstWordSet) {
 				// 2 rows with the same title name 1 paper, and the earlier row
 				// counts for it.
-				if sharedWordCountOf(firstWordSet, secondWordSet) == len(firstWordSet) &&
+				if titleWordSetNamesSamePaperOf(firstWordSet, secondWordSet) &&
 					secondIndex < firstIndex {
 					nestedIn = true
 					break
@@ -3155,7 +3183,7 @@ func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
 			}
 			// The words of this title all sit in the words of a longer title, so
 			// the 2 name 1 paper and the longer title counts for it.
-			if sharedWordCountOf(firstWordSet, secondWordSet) == len(firstWordSet) {
+			if titleWordSetNamesSamePaperOf(firstWordSet, secondWordSet) {
 				nestedIn = true
 				break
 			}
@@ -3304,6 +3332,47 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 				continue
 			}
 		}
+		// A nickname whose every word matches a word of another row's title names
+		// that paper: `secret linearity paper` names `your transformer is secretly
+		// linear`, so the row prints the id of that title.
+		stemOwnWordSet := titleWordSetWithoutPaperNounOf(ownWordSet)
+		if len(stemOwnWordSet) >= 2 {
+			stemIdentifierText := ""
+			stemWordCount := 0
+			for otherIndex, otherRecord := range entryRecordList {
+				if otherIndex == entryIndex ||
+					!strings.HasPrefix(otherRecord.IdentifierText, "arXiv:") &&
+						!strings.HasPrefix(otherRecord.IdentifierText, "doi:") {
+					continue
+				}
+				if strings.HasPrefix(strings.TrimSpace(otherRecord.TitleText), "(") {
+					continue
+				}
+				otherWordSet := titleWordSetWithoutPaperNounOf(titleWordSetList[otherIndex])
+				// The 2 titles name 1 paper only when they nearly coincide: a
+				// nickname of 2 words sits inside a title of 4 words, and never
+				// inside a title of 7.
+				if len(otherWordSet) <= len(stemOwnWordSet) ||
+					len(otherWordSet) > len(stemOwnWordSet)+2 {
+					continue
+				}
+				if !titleWordSetStemSubsetOf(stemOwnWordSet, otherWordSet) {
+					continue
+				}
+				// The nearest superset names the paper, so `transformers are
+				// secretly linear` takes the id of `your transformer is secretly
+				// linear` and never the id of `Linear Transformers Are Secretly
+				// Fast Weight Programmers`.
+				if stemIdentifierText == "" || len(otherWordSet) < stemWordCount {
+					stemWordCount = len(otherWordSet)
+					stemIdentifierText = otherRecord.IdentifierText
+				}
+			}
+			if stemIdentifierText != "" {
+				entryRecordList[entryIndex].IdentifierText = stemIdentifierText
+				continue
+			}
+		}
 		if len(ownWordSet) < 3 {
 			continue
 		}
@@ -3336,6 +3405,64 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 	}
 }
 
+// titleBodyWordSetOf returns the words of 1 title without the words of its own
+// parenthesis note, because the note names the author and not the paper.
+func titleBodyWordSetOf(titleText string) map[string]bool {
+	return contentWordSetOf(strings.Join(titleTokenListOf(titleText), " "))
+}
+
+// titleWordSetWithoutPaperNounOf returns the words of 1 title set without the
+// nouns for the paper itself, because `paper` names no part of a title.
+func titleWordSetWithoutPaperNounOf(wordSet map[string]bool) map[string]bool {
+	titleWordSet := make(map[string]bool, len(wordSet))
+	for wordText := range wordSet {
+		if paperNounWordSet[wordText] {
+			continue
+		}
+		titleWordSet[wordText] = true
+	}
+	return titleWordSet
+}
+
+// titleWordSetStemSubsetOf reports whether every word of 1 title set matches a
+// word of another title set, allowing a stem match of 5 letters or more, so a
+// nickname names the paper whose full title holds every word of it.
+func titleWordSetStemSubsetOf(ownWordSet map[string]bool,
+	otherWordSet map[string]bool) bool {
+	stemMatchCount := 0
+	for wordText := range ownWordSet {
+		// A noun for the paper itself names no part of a title: `secret linearity
+		// paper` names `your transformer is secretly linear`.
+		if paperNounWordSet[wordText] {
+			continue
+		}
+		if otherWordSet[wordText] {
+			continue
+		}
+		if len(wordText) < 5 {
+			return false
+		}
+		matched := false
+		for otherWordText := range otherWordSet {
+			if strings.HasPrefix(otherWordText, wordText) ||
+				strings.HasPrefix(wordText, otherWordText) {
+				matched = true
+				break
+			}
+		}
+		if !matched {
+			return false
+		}
+		stemMatchCount++
+	}
+	// A title that 1 longer title holds word for word is another paper: `Annotation
+	// is all you need` names no paper that `Annotation Vocabulary (Might Be) All
+	// You Need` names, because both reuse the same phrase. A truncated word names
+	// the paper: `secret linearity paper` names `your transformer is secretly
+	// linear`.
+	return stemMatchCount > 0
+}
+
 // arxivIdOnTitleLineOf returns the arXiv id of 1 message that sits on the line
 // that names the title, so a message that lists several papers lends no id to
 // the wrong row. A list states 1 paper per line: `2020 | On Layer Normalization
@@ -3355,7 +3482,7 @@ func arxivIdOnTitleLineOf(messageText string, titleText string,
 	bestLineIndex := -1
 	bestSharedCount := 0
 	for lineIndex, lineText := range lineTextList {
-		sharedCount := sharedWordCountOf(titleWordSet, contentWordSetOf(lineText))
+		sharedCount := sharedWordCountStemOf(titleWordSet, lineText)
 		if sharedCount > bestSharedCount {
 			bestSharedCount = sharedCount
 			bestLineIndex = lineIndex
@@ -3386,12 +3513,24 @@ func arxivIdOnTitleLineOf(messageText string, titleText string,
 	}
 	idMatchList := paperArxivIdPattern.FindAllStringIndex(lineText, -1)
 	if len(idMatchList) == 0 {
+		// A title of 3 words or fewer sits in prose by accident: a post says
+		// `from zero` in a sentence and states the id of another paper 2 lines
+		// below, so a short title takes an id from below only when its own line
+		// reads as a title.
+		if len(titleWordSet) <= 3 && len(strings.Fields(lineText)) > 12 {
+			return ""
+		}
 		// A reading list states the title on 1 line and the id on 1 of the 3
 		// lines below it, so the id below the title counts when no other paper's
 		// title sits between the 2.
 		for nextIndex := bestLineIndex + 1; nextIndex <= bestLineIndex+3 &&
 			nextIndex < len(lineTextList); nextIndex++ {
 			nextLineText := lineTextList[nextIndex]
+			// A blank line between the title and the link states nothing, so it
+			// lends nothing and blocks nothing.
+			if strings.TrimSpace(nextLineText) == "" {
+				continue
+			}
 			// The id below the title belongs to the title only when the line
 			// below is a link and nothing else: the line `arXiv: https://arxiv.org/
 			// abs/1610.06258 | NeurIPS 2016` sits under the title of another
@@ -3408,6 +3547,17 @@ func arxivIdOnTitleLineOf(messageText string, titleText string,
 		return ""
 	}
 	if len(idMatchList) == 1 {
+		// The id must not sit far before the title: a 366-word post states the id
+		// of `Titans` 900 runes before the quoted title of another paper, so that
+		// id belongs to `Titans` and not to the quoted title. A short reading
+		// list line that states the id first still lends it.
+		titleTokenList := titleTokenListOf(titleText)
+		if len(titleTokenList) > 0 && len(strings.Fields(lineText)) > 25 {
+			titleIndex := strings.Index(strings.ToLower(lineText), titleTokenList[0])
+			if titleIndex >= 0 && idMatchList[0][1] < titleIndex {
+				return ""
+			}
+		}
 		return lineText[idMatchList[0][0]:idMatchList[0][1]]
 	}
 	// The line states several ids, so the id nearest the title word counts.
@@ -3452,7 +3602,7 @@ func doiOnTitleLineOf(messageText string, titleText string,
 	bestLineIndex := -1
 	bestSharedCount := 0
 	for lineIndex, lineText := range lineTextList {
-		sharedCount := sharedWordCountOf(titleWordSet, contentWordSetOf(lineText))
+		sharedCount := sharedWordCountStemOf(titleWordSet, lineText)
 		if sharedCount > bestSharedCount {
 			bestSharedCount = sharedCount
 			bestLineIndex = lineIndex
@@ -3522,8 +3672,13 @@ func titleTokenInOrderOf(lineText string, titleText string) bool {
 			// A plural states the same word: `Neural Turing Machine` is the title
 			// of the paper the chat names `Neural Turing Machines`.
 			foundText := lowerLineText[searchIndex+match[0] : searchIndex+match[1]]
+			// A nickname cuts a long word: `Generalization beyond overfit` names
+			// `Grokking: Generalization Beyond Overfitting on Small Algorithmic
+			// Datasets`, so a word of 5 letters or more matches its own stem.
 			if foundText == tokenText || foundText == tokenText+"s" ||
-				foundText == tokenText+"es" || foundText+"s" == tokenText {
+				foundText == tokenText+"es" || foundText+"s" == tokenText ||
+				(len(tokenText) >= 5 && (strings.HasPrefix(foundText, tokenText) ||
+					strings.HasPrefix(tokenText, foundText))) {
 				nextIndex = searchIndex + match[0]
 				break
 			}
@@ -3534,6 +3689,32 @@ func titleTokenInOrderOf(lineText string, titleText string) bool {
 		searchIndex = nextIndex + len(tokenText)
 	}
 	return true
+}
+
+// sharedWordCountStemOf counts the words of 1 title set that 1 line states,
+// allowing a stem match of 5 letters or more, so a nickname that truncates a
+// long word still names the title: `Generalization beyond overfit` names
+// `Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets`.
+func sharedWordCountStemOf(wordSet map[string]bool, lineText string) int {
+	lineWordSet := contentWordSetOf(lineText)
+	sharedCount := 0
+	for wordText := range wordSet {
+		if lineWordSet[wordText] {
+			sharedCount++
+			continue
+		}
+		if len(wordText) < 5 {
+			continue
+		}
+		for lineWordText := range lineWordSet {
+			if strings.HasPrefix(lineWordText, wordText) ||
+				strings.HasPrefix(wordText, lineWordText) {
+				sharedCount++
+				break
+			}
+		}
+	}
+	return sharedCount
 }
 
 // identifierFollowsTitleOf reports whether the identifier of 1 message comes
@@ -5564,7 +5745,7 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
 				continue
 			}
-			noteTitleWordSet := contentWordSetOf(titleMatch[1])
+			noteTitleWordSet := titleBodyWordSetOf(titleMatch[1])
 			if len(noteTitleWordSet) == 0 {
 				continue
 			}
@@ -5588,7 +5769,9 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			}
 			continue
 		}
-		titleWordSet := contentWordSetOf(titleMatch[1])
+		// The parenthesis note of a title names the author and not the paper, so
+		// the words of the note name no part of the title.
+		titleWordSet := titleBodyWordSetOf(titleMatch[1])
 		if len(titleWordSet) == 0 {
 			continue
 		}
@@ -5655,6 +5838,12 @@ func paperNameCountOf(titleWordSetList []map[string]bool) int {
 	for _, titleWordSet := range titleWordSetList {
 		if len(titleWordSet) == len(largestWordSet) &&
 			sharedWordCountOf(titleWordSet, largestWordSet) == len(largestWordSet) {
+			continue
+		}
+		// A title whose every word matches a word of the largest title names that
+		// paper: `secret linearity paper` names `your transformer is secretly
+		// linear`.
+		if titleWordSetNamesSamePaperOf(titleWordSet, largestWordSet) {
 			continue
 		}
 		if len(titleWordSet) <= 2 ||

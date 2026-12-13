@@ -35307,7 +35307,10 @@ context:
 message_key: 662912-251224 (exact)
 message_key: 662914-251224 (words 5) carries "use a toy task where the next output token is one of TWO tokens"
 window_id:   summary-window-of-10-messages-00087 (2025-12)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    toy task
 entry:       repeat your LLM result | use a toy task where the next output token is one of TWO tokens
 carrier:     Synth: Repeat your llm result
 carrier:     Synth: Where next output token is one of TWO tokens are some points
@@ -37600,7 +37603,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000224 --
 message_key: 744087-260211 (words 4)
 window_id:   summary-window-of-10-messages-00205 (2026-02)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    statement
 entry:       test whether the statement is universal or conditional, and what it is conditional on | none
 carrier:     Synth: because weight intializer! or weight decay! so we have to test , to see if statement is universal, or its conditional; and what its conditional on
 context:
@@ -39426,7 +39432,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000318 --
 message_key: 754329-260216 (words 2)
 window_id:   summary-window-of-10-messages-00285 (2026-02)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    diagram
 entry:       make a diagram showing 1, 2, and 3 layer deep networks with all lottery ensemble sub-networks labelled and counted | none
 carrier:     Synth: kcg-ml task code add task - example of provable task, arena tasks about matrices, neural networks, permutations, and counting/labeling --- use grounded language. two layer neural network. Ex. 5 dim, - layer_depth= 2 - input_dim = 5 - etc. explicitly state variables - one output - some loss function; like x^2 = loss_function (on output, doesnt matter), some polynomial Show 1. a k element sub-network (k -neurons) - example: k=2, k=3 - show example weights w_i_j. - and presume there is a sub-network; some starting network; then others derived by permutation - assume we have a "weight" of these sub-networks of different orders, 2,3, etc -- and 0, 1 or more sub-networks (lottery ensembles, etc) - and that the weight matrix is sum of the permutation invarient networks Make diagram, show for 1,2,3 layer deep network - label and count all of these "lottery ensemble" sub-networks of order k=2, k=3, etc --- for layer dim_layer_1_in dim_layer_2_... so on ; with 1 output at final layer define variables cleanly 1. count number of float weights - show example; ex. 2 layer and 4, 4, 1, etc - include bias vector; but assume 0 2. find 2 variable (k=2) permutation/sub networks - give count/formula for number 3. show example permutation matrixes on network, that dont effect output/loss and map one k=2 network to another, etc; 4. count and number the k=2, k=3, subnetworks, give numbering scheme 5. show example where weight matrix is sum of weight (uniform) equal for a particular k=2 network, etc 6. Show example; where there is only one k=3 network with weight 1.0 and the other permutations of the same are weight 0 7. give example; ex. for 4x4 and 5x5 matrix - of k=3 subnet and label/show/enumerate all of the networks
 context:
@@ -45780,7 +45789,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000641 --
 message_key: 773175-260226 (weak 1)
 window_id:   summary-window-of-10-messages-00454 (2026-02)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    Ubuntu only
 entry:       use Ubuntu only if Debian is not an option | if you cannot use Debian
 carrier:     Synth: but I find that for rtx3090 if you can use debian, then use
 context:
@@ -46115,10 +46127,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000658 --
 message_key: 773669-260226 (weak 1)
 window_id:   summary-window-of-10-messages-00463 (2026-02)
-kind:        variant (matched: build)
+kind:        variant (matched: skip)
 variant:     yes
-matched:     build
-artifact:    publicly available engine containing the main VR mechanics out of the box
+matched:     skip
+artifact:    months of implementing the base
 entry:       build a publicly available engine containing the main VR mechanics out of the box, so indie developers skip months of implementing the base | if indie developers are to invent new games without spending many months on the base
 carrier:     Synth: and I have pico ultra now, but NO GAMES
 context:
@@ -46471,7 +46483,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000676 --
 message_key: 775700-260227 (words 6)
 window_id:   summary-window-of-10-messages-00475 (2026-02)
-kind:        task
+kind:        variant (matched: skip)
+variant:     yes
+matched:     skip
+artifact:    permissions
 entry:       skip permissions so claude stops nagging every command | none
 carrier:     Synth: Skipp permissions is si claude stops nagging every command
 context:
@@ -46977,7 +46992,10 @@ context:
 message_key: 775875-260227 (words 4)
 message_key: 775874-260227 (exact) carries "when training"
 window_id:   summary-window-of-10-messages-00487 (2026-02)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    on/off weight matrix
 entry:       test on/off weight matrix must be unitary while training | when training
 carrier:     Synth: just do on/off <-- unit normalize activations on/off <-- normalize weight matrix rows on/off <-- weight matrix must be unitary
 carrier:     Synth: when training
@@ -48424,7 +48442,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000773 --
 message_key: 787839-260306 (words 2)
 window_id:   summary-window-of-10-messages-00536 (2026-03)
-kind:        task
+kind:        variant (matched: update)
+variant:     yes
+matched:     update
+artifact:    chart
 entry:       update the chart, or make clear whether it is a moving average or average vs last step | none
 carrier:     Synth: ah. update chart. or make clear for movong average or average vs last step
 context:
@@ -49229,7 +49250,10 @@ context:
 message_key: 790585-260308 (words 5)
 message_key: 790533-260308 (weak 1) carries "e.g. CLS-kv-start"
 window_id:   summary-window-of-10-messages-00547 (2026-03)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    whether it
 entry:       test for each whether it is a special token or the same token, e.g. CLS-kv-start, CLS-generation-start, CLS-read-start vs CLS-generic | none
 carrier:     Synth: Add task kcg llm research Specifically - on effects of, and whether -- NO-OP or null or CLS tokens, should have gradient zeroed (the loss gradient zero, censoring llm output paper); if token cannot be emitted in generaiton Add task also - investigate ONE CLS/NULL token -- at start of KV on/off - at start of KV and start of generation -- start of generation yes/no (llm response) -- start of input (yes/no) (llm read) and for each - whether is special token or same - ex. -- CLS-kv-start -- CLS-generation-start -- CLS-read-start - vs - CLS-generic etc. and if more balancing or more interference effects - from fixed position KV (transformer attention is permutationally sysmmetric invarient?) - vs variable position (at start/end of generation) --- Also CLS-steam-end/KV-End <-- output generation position of next token - is it possible?
 carrier:     Synth: write this down We call - null token - no op token And we may have at start of generation as non printed. Like no-op.resumed no-op.response-started no-op Havevto think how to use Also called CLS token (but too vague)
@@ -50175,7 +50199,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000860 --
 message_key: 798225-260311 (words 6)
 window_id:   summary-window-of-10-messages-00563 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    the LLM does not randomly choose it, and name the skill
 entry:       make sure there is a trigger for the skill so the LLM does not randomly choose it, and name the skill | if the LLM is invoking the skill
 carrier:     Synth: From what I can see from the research, all training on multiple tasks interferes. There is some crossover or generalizability, but mostly interference. And what I'm seeing is that you have to run a bunch of tasks, thousands of them, thousands of problems, not tasks, problems. And then you have to look at the execution trace and you have to extract skills from those problems. And then you have to trade off the skills. And you can grok on the skill. And then you have to make sure that there is a trigger for that skill. So the LLM isn't randomly choosing the skill. If the LLM is invoking the skill, the skill has to be named. It has to be triggered. It's a decision that the LLM made and then it executes that skill. and it will grok as long as the skill is telegraphed, then there may not be any interference. 'Cause there's only a single skill to execute, and the single skill can be grok'd. But if the skill choice is not telegraphed, it is not the KV cache, then you're gonna have interference. Because there's ambiguity about which one's executing.
 context:
@@ -50698,7 +50725,10 @@ context:
 message_key: 799907-260312 (words 8)
 message_key: 799893-260312 (exact) carries "none"
 window_id:   summary-window-of-10-messages-00573 (2026-03)
-kind:        task
+kind:        variant (matched: skip)
+variant:     yes
+matched:     skip
+artifact:    hard case
 entry:       skip the hard case if the new model fails the easy closed-world thing | none
 carrier:     Synth: what I am saying is - closed world - controlled language is simple/easier than - open world - human language so if new model, fails the 'easy' thing. we can skip the hard one --- this is important for 'data efficiency reseaech' - how many samples it takes to learn if we use wikipedia as set to train, the answer is meaningless as the long tail, imposes problems. making it impossible to say if Model A is better than B the long tails makes many very bad, slow to learn models, all have equal scores!
 carrier:     Vlad [russia][ml]: I've already grasped your point that modern networks aren't good enough to handle tasks in a general form, but they can manage if they're forced to recombine pre-written chains of formal steps. But creating this complex set of skills is a separate and difficult task. The biological analogy with animal reflexes is interesting here. At the core of their behavior, animals have a wealth of hardcoded reflexive actions or chains of actions, and a certain amount of freedom to choose which chain to initiate. And not always. For some fish, scientists were able to make a fish repeat the entire chain of rituals associated with laying eggs by using a rubber model instead of a partner. At each stage, the fish was shown the next trigger movement, and it unconditionally performed its part of the ritual in response, from the initial introduction all the way to laying the eggs. At the same time, within a single genus (a group of species), you can find both those whose repertoire of skills is fixed and those that recombine them quite freely. For example, corvids are one of the bird families most famous for their intelligence. Some species can count, operate with a number of physical laws better than people without special education, make and use tools, and entertain themselves using whatever is at hand. For instance, they know how to snowboard: they fly up to a roof ridge with a jar lid, stand on it, and slide down to the edge of the roof, after which they fly back up with the lid and repeat this many times. Some species use words with a fair amount of understanding. But in the same corvid family, you also find a species like the rook, which can do all the same things in the wild but is completely unable to adapt its skills to a different environment and is therefore not found in cities. In general, successful existence in a city is a very good marker. No evolution prepared them for this, but some adapt with ease, like raccoons, while their relatives in the same family—coatis, or even closer relatives, the ring-tailed cat—cannot adapt to the city. My hypothesis is this: All animals have a certain hardwired behavioral repertoire, but some species, trying to occupy more diverse ecological niches, choose to break down their behavioral repertoire into fragments, thus creating space between these rigid skills for adaptation and decision-making. And apparently, changing this degree of fragmentation is much easier than growing a prehensile tail. In humans, who bet on the cultural transmission of their behavioral repertoire, this process has reached an extreme state, and we are left with only three unconditioned reflexes, none of which have any practical meaning. And everyone thinks of LLMs as almost human because they don't really understand how they work. But what you essentially want to do is enhance their usefulness by rolling them back to a slightly more conservative stage of mind development, where there are many fixed patterns, and intelligence consists of choosing which pattern to call upon in a given situation.
@@ -51022,7 +51052,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000903 --
 message_key: 801200-260313 (words 2)
 window_id:   summary-window-of-10-messages-00584 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    transformer
 entry:       make the transformer do more steps, but atomic steps | none
 carrier:     Synth: it should do more steps, but do atomic steps
 context:
@@ -51811,7 +51844,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000942 --
 message_key: 802831-260313 (words 8)
 window_id:   summary-window-of-10-messages-00602 (2026-03)
-kind:        task
+kind:        variant (matched: train)
+variant:     yes
+matched:     train
+artifact:    data points the model
 entry:       train on the data points the model is bad at until error goes to zero, without random sampling or equal weighting over the dataset | none
 carrier:     Synth: This result says "Take data points model is shit at", and "train on those" Until error goes to zero But dont do random sampling or equal weighting over dataset
 context:
@@ -52567,7 +52603,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000979 --
 message_key: 805371-260316 (exact)
 window_id:   summary-window-of-10-messages-00619 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    pull main tomorrow
 entry:       make sure to pull main tomorrow | none
 carrier:     Synth: doing some cleanup, make sure to pull main tomorrow
 context:
@@ -53266,7 +53305,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001014 --
 message_key: 808347-260317 (words 8)
 window_id:   summary-window-of-10-messages-00633 (2026-03)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    task
 entry:       add a task explaining why loss could go up under gradient descent and why it leads to eventual lower loss | none
 carrier:     Synth: add tasks To make concepts for all concepts here; the slingshot points - training instabilities, leading to lower loss - why network loss increases, increases before decreasing -- how loss could decrease, if we are merely doing local gradient descent, how is loss increase possible??? <-- add sub tasks: for concepts <-- add sub tasks for investigation/ <-- add sub-tasks for similar things in literature, literature search research Add a task - explain why loss could GO UP, if we are doing gradient descent?? - and why it leads to eventual lower loss??
 context:
@@ -56120,7 +56162,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001157 --
 message_key: 822780-260327 (words 10)
 window_id:   summary-window-of-10-messages-00692 (2026-03)
-kind:        task
+kind:        variant (matched: compare)
+variant:     yes
+matched:     compare
+artifact:    cosine angle of the instantaneous gradient with the angle of the EMA-smoothed
 entry:       compare the cosine angle of the instantaneous gradient with the angle of the EMA-smoothed gradient stored inside the optimizer | none
 carrier:     Vlad [russia][ml]: This is not a very correct approach, because the direction of the gradient and the direction of the instantaneous gradient differ significantly, precisely due to oscillations around the bottom. If you really want to compare the true situation, you need to calculate the direction along the bottom using my angular algorithm from the presentation this spring 2025, and take the transverse direction from there as well. And after that, compare the true direction along the bottom with the instantaneous gradient, and the true curvature with what the Hessian will show you, even if you try to calculate it honestly. The difference will surprise you. Furthermore, they calculate the Hessian using a single probe along the calculated instantaneous gradient using the previous point. But the previous point was calculated in a different batch, and you and I know from the angular metric we introduced that the angle between adjacent batches is almost always orthogonal to each other at the later stages. So, in this way, we are basically measuring the weather in the toilet. Even if you measure the curvature, you need to do two probes, for example, in opposite directions, and after that calculate the curvature along the gradient ON THIS SINGLE BATCH using three points. Besides, simply by comparing the cosine angle of the instantaneous gradient with the angle of the gradient smoothed by the exponential moving average, which is stored inside the optimizer, you can see that this angle is also very large, most often also 90 degrees. That is, in a real situation, both the instantaneous and smoothed gradients have a very non-obvious relationship with the direction along the bottom of the canyon that the optimizer is moving along.
 context:
@@ -56827,7 +56872,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001193 --
 message_key: 824532-260328 (words 5)
 window_id:   summary-window-of-10-messages-00704 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    ~10 zai ultra premium accounts once lmproxy
 entry:       use the ~10 zai ultra premium accounts once lmproxy is working | once lmproxy is working
 carrier:     Synth: I have ~10 zai ultra premium accounts as soon we get lmproxy working, can use those
 context:
@@ -57429,7 +57477,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001223 --
 message_key: 836624-260403 (words 4)
 window_id:   summary-window-of-10-messages-00720 (2026-04)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    run minGRU also
 entry:       make sure to run minGRU also | for grokking
 carrier:     Synth: make sure to run mingru also
 context:
@@ -58488,7 +58539,10 @@ context:
 message_key: 853013-260410 (words 4)
 message_key: 853015-260410 (words 3) carries "you will need it for review"
 window_id:   summary-window-of-10-messages-00751 (2026-04)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    "Export prompts" frequently
 entry:       make sure to "Export prompts" frequently | you will need it for review, later
 carrier:     Synth: make sure to "Export prompts" frequency
 carrier:     Synth: you will need for review, later
@@ -60422,7 +60476,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001375 --
 message_key: 864300-260415 (words 5)
 window_id:   summary-window-of-10-messages-00796 (2026-04)
-kind:        task
+kind:        variant (matched: keep)
+variant:     yes
+matched:     keep
+artifact:    one terminal generating reports
 entry:       keep one terminal generating reports while the other is the command terminal | none
 carrier:     Synth: one can generate reports, while the other is command terminal
 context:
@@ -61251,7 +61308,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001418 --
 message_key: 922494-260522 (exact)
 window_id:   summary-window-of-10-messages-00825 (2026-05)
-kind:        task
+kind:        variant (matched: keep)
+variant:     yes
+matched:     keep
+artifact:    hear anything
 entry:       keep me informed if you find out any information or hear anything | none
 carrier:     Synth: keep me informed
 context:
@@ -61802,7 +61862,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001446 --
 message_key: 1069550-260827 (words 7)
 window_id:   summary-window-of-10-messages-00867 (2026-08)
-kind:        task
+kind:        variant (matched: skip)
+variant:     yes
+matched:     skip
+artifact:    later layer
 entry:       drop out or skip a later layer to force the earlier layers | none
 carrier:     Synth: so even drop out or skip later layer to force to earlier layers
 context:
@@ -63425,7 +63488,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001528 --
 message_key: 1127062-261007 (exact)
 window_id:   summary-window-of-10-messages-00956 (2026-10)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    tell me
 entry:       make sure to tell me | none
 carrier:     Synth: Make sure to tell me
 context:
@@ -64908,7 +64974,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001603 --
 message_key: 1183321-261112 (words 9)
 window_id:   summary-window-of-10-messages-01032 (2026-11)
-kind:        task
+kind:        variant (matched: train)
+variant:     yes
+matched:     train
+artifact:    attention network
 entry:       train only the attention network with other gradients ignored and normalize | none
 carrier:     Synth: or only train attention network; with other gradients/ignored and normalize
 context:
@@ -65133,7 +65202,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001614 --
 message_key: 593103-251115 (exact)
 window_id:   summary-window-of-100-messages-00000 (2025-11)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    make english version
 entry:       make sure to make english version | none
 carrier:     Synth: Make sure to make english version
 context:
@@ -65488,7 +65560,10 @@ context:
 message_key: 610281-251127 (words 7)
 message_key: 610283-251127 (words 3) carries "then see if it groks better or worse"
 window_id:   summary-window-of-100-messages-00002 (2025-11)
-kind:        task
+kind:        variant (matched: rerun)
+variant:     yes
+matched:     rerun
+artifact:    only unitary matrices for weight matrices and only unit vectors for in/out vectors
 entry:       rerun training with only unitary matrices for weight matrices and only unit vectors for in/out vectors, then see if it groks better or worse | none
 carrier:     Synth: rerun your training BUT 1. only unitary matrix for weight matrix (on/off) 2. only unit vectors for in/out vectors (on/off)
 carrier:     Synth: see if it groks better/worse
@@ -65594,7 +65669,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001634 --
 message_key: 611786-251128 (words 5)
 window_id:   summary-window-of-100-messages-00002 (2025-11)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    16 models
 entry:       test 16 models where a different model is chosen randomly at each transformer layer | none
 carrier:     Synth: where different model is chosen randomly
 context:
@@ -66652,7 +66730,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001675 --
 message_key: 662916-251224 (words 7)
 window_id:   summary-window-of-100-messages-00008 (2025-12)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    toy task
 entry:       use a toy task where the next correct output token is one of exactly two tokens, or always one of exactly two tokens | none
 carrier:     Synth: Can be only one token, as only correct next output But should have some examples where next correct output token is one of exactly TWO tokens Or is always one of exactly two tokens
 context:
@@ -68473,7 +68554,10 @@ context:
 message_key: 744087-260211 (words 4)
 message_key: 744080-260211 (weak 1) carries "if a paper claims something like \"grokking is X\""
 window_id:   summary-window-of-100-messages-00020 (2026-02)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    paper's statement
 entry:       test whether a paper's statement is universal or conditional, and what it is conditional on | if a paper claims something like "grokking is X"
 carrier:     Synth: because weight intializer! or weight decay! so we have to test , to see if statement is universal, or its conditional; and what its conditional on
 carrier:     Synth: we input something complicated; call "DSM" with all our requirements; then we iterate the agent; in test environment; then evaluate and we run 1024 times or 64,000 times; adn see pass rate, score; all failed; some worked, etc and we will do this for ML; to automate some tests and experiments, So we can do alot of experiments; 100 at a time; 3 to 5 minutes per experiment; 1 experiment per GPU;
@@ -70226,7 +70310,10 @@ message_key: 753684-260215 (weak 1) carries "the LLM tested and trained"
 message_key: 754306-260216 (exact) carries "permutations"
 message_key: 754329-260216 (exact) carries "matrices"
 window_id:   summary-window-of-100-messages-00028 (2026-02)
-kind:        task
+kind:        variant (matched: build)
+variant:     yes
+matched:     build
+artifact:    verifiable environment
 entry:       build a verifiable environment where a question is given, scored, the LLM tested and trained, and data generated on neural networks, permutations, matrices, labeling | none
 carrier:     Synth: we need to make "verifiable environment" where we give in question/etc, score it, test LLM, train llm; generate data on neural networks, permutations, matrices, labeling, etc
 carrier:     Synth: And i think it can do KVM access through groundscale/tailscale But havent tested
@@ -72123,7 +72210,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001881 --
 message_key: 758473-260218 (words 4)
 window_id:   summary-window-of-100-messages-00036 (2026-02)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    claude code locally
 entry:       run claude code locally then have it do the operations on dev box | none
 carrier:     Vlad [russia][ml]: I'll have Claude create a testbed of .py files by extracting the code from this notebook. Then, I'll make a few iterative adjustments to make it more convenient to run different experiments. Only after that will I move on to reproduction.
 context:
@@ -74958,7 +75048,10 @@ message_key: 777130-260228 (exact)
 message_key: 777133-260228 (exact) carries "a unique id"
 message_key: 777134-260228 (words 2) carries "and an operator type Xxx.yyy.zzz"
 window_id:   summary-window-of-100-messages-00049 (2026-02)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    standard
 entry:       make a standard where every line of PyTorch code has a comment, a unique id, and an operator type Xxx.yyy.zzz | none
 carrier:     Synth: Make a standard
 carrier:     Synth: And a unique id
@@ -75755,7 +75848,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002027 --
 message_key: 787839-260306 (words 7)
 window_id:   summary-window-of-100-messages-00053 (2026-03)
-kind:        task
+kind:        variant (matched: update)
+variant:     yes
+matched:     update
+artifact:    angle chart
 entry:       update the angle chart or make clear whether it is moving average or last step | none
 carrier:     Synth: ah. update chart. or make clear for movong average or average vs last step
 context:
@@ -76993,7 +77089,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002071 --
 message_key: 798226-260311 (words 5)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    explicit
 entry:       make skill choice telegraphed and explicit | none
 carrier:     Synth: 1. problem/situation 2. execution trace of llm on problem 3. skills (extracted from execution trace) 4. name the skills. force explicit telegraph, which named, skill was used. explicitly telegraphed 5. make skill choice/ telegraphed and explicit 6. choosing next skill to invoke to solve problem, is also skill 7. problems/situations - should be named/telegraphed - subgoals/objectives must be telegraphed (todo list) -- Otherwise - there will be interence - between skill matrix - the matrices will not be sparse
 context:
@@ -77564,7 +77663,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002089 --
 message_key: 801190-260313 (words 5)
 window_id:   summary-window-of-100-messages-00058 (2026-03)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    another arithmetic eval: given (x,y) give (a,b)
 entry:       add another arithmetic eval: given (x,y) give (a,b) where a is x divided by y a times and b is remainder | none
 carrier:     Synth: task: add task for Add another artihematic eval Two numbers (x,y) and give (a,b). where a is x divides y a times, and y is remainer
 context:
@@ -77855,7 +77957,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002100 --
 message_key: 801780-260313 (words 4)
 window_id:   summary-window-of-100-messages-00058 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    two minio stores for checkpoints
 entry:       use the two minio stores for checkpoints or whatever you need | none
 carrier:     Synth: two minio 1. local on cluster (ssd) 2. one in basement on discs use for checkpoints or whatever if you need;
 context:
@@ -78743,7 +78848,10 @@ context:
 message_key: 805371-260316 (exact)
 message_key: 804191-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00061 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    pull main tomorrow
 entry:       make sure to pull main tomorrow | none
 carrier:     Synth: doing some cleanup, make sure to pull main tomorrow
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In practice, all standard LLMs have V >> D: • GPT-2: V/D = 31.4 • Llama-3-70B: V/D = 15.7 • Qwen/Qwen2-72B: V/D = 18.6 • Qwen/Qwen3-Coder-Next (235B/22B): V/D = 29.7 Critical insight: this is an OPTIMIZATION bottleneck, not just expressivity. Even alternative output architectures (Mixture of Softmaxes, etc.) cannot fix it because the Jacobian rank is bounded by D for any function f_θ(H_θ). The gradient bottleneck is inescapable within gradient-based training when V > D. This paper formally proves your Task #996 insight: "gradient useless / softmax after tokenizer." Status: QUEUED. Also updated Task #1026 notes with cross-reference.
@@ -81061,7 +81169,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002214 --
 message_key: 821241-260326 (words 2)
 window_id:   summary-window-of-100-messages-00069 (2026-03)
-kind:        task
+kind:        variant (matched: fix)
+variant:     yes
+matched:     fix
+artifact:    aliases
 entry:       fix the aliases or they will be confusing | none
 carrier:     Vlad [russia][ml]: I looked into the curvature, and I found a major problem with their approach. They measure the curvature not along the path, but actually either across it or just completely at random. The thing is, they approximate the curvature using several consecutive points, but as we remember from my presentation, our landscape is a very narrow tunnel with a monotonic exponential slope along the bottom, and the optimizer bounces off one wall and then the other, moving along the ravine in a zigzag. If you measure the curvature using two points along such a path, it will be the wall-to-wall curvature—essentially transverse—and it will be larger and more positive the narrower the tunnel is and the harder the optimizer hits the walls. So I can and will calculate their metric, but it will have absolutely no relation to the actual curvature of the bottom along the gradient.
 context:
@@ -81966,7 +82077,10 @@ context:
 message_key: 836624-260403 (words 4)
 message_key: 836625-260403 (exact) carries "for groking"
 window_id:   summary-window-of-100-messages-00072 (2026-04)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    run mingru also
 entry:       make sure to run mingru also | for groking
 carrier:     Synth: make sure to run mingru also
 carrier:     Synth: for groking
@@ -82895,7 +83009,10 @@ context:
 message_key: 853013-260410 (words 4)
 message_key: 853015-260410 (words 4) carries "you will need it for review later"
 window_id:   summary-window-of-100-messages-00075 (2026-04)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    "Export prompts" frequently
 entry:       make sure to "Export prompts" frequently, you will need it for review later | none
 carrier:     Synth: make sure to "Export prompts" frequency
 carrier:     Synth: you will need for review, later
@@ -84367,7 +84484,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002338 --
 message_key: 922494-260522 (exact)
 window_id:   summary-window-of-100-messages-00082 (2026-05)
-kind:        task
+kind:        variant (matched: keep)
+variant:     yes
+matched:     keep
+artifact:    hear anything
 entry:       keep me informed if you find out any information or hear anything | none
 carrier:     Synth: keep me informed
 context:
@@ -86408,7 +86528,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002417 --
 message_key: 1127062-261007 (exact)
 window_id:   summary-window-of-100-messages-00095 (2026-10)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    tell me about the results
 entry:       make sure to tell me about the results | none
 carrier:     Synth: Make sure to tell me
 context:
@@ -88242,7 +88365,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002493 --
 message_key: 610281-251127 (words 8)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: rerun)
+variant:     yes
+matched:     rerun
+artifact:    only unitary matrices for the weight matrix and only unit vectors for in/out vectors and see if it groks better or worse
 entry:       rerun the training with only unitary matrices for the weight matrix and only unit vectors for in/out vectors and see if it groks better or worse | none
 carrier:     Synth: rerun your training BUT 1. only unitary matrix for weight matrix (on/off) 2. only unit vectors for in/out vectors (on/off)
 context:
@@ -88460,7 +88586,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002501 --
 message_key: 595031-251116 (words 6)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    16 models
 entry:       test 16 models where a different model is chosen randomly at each transformer layer | none
 carrier:     Vlad [russia][ml]: The idea is certainly relevant, especially in light of the recent release of models with non-quadratic attention: https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning, which is based on last year's development: Titans: Learning to Memorize at Test Time Paper: https://arxiv.org/abs/2501.00663 Review: https://arxiviq.substack.com/p/titans-learning-to-memorize-at-test . But in the context of sparsification, I would not be particularly optimistic. My own experiments show that, firstly, the optimal network sizes vary dramatically at different phases of training, and secondly, it is not so much the actual number of non-zero weights that matters, but rather the number of weights that could potentially be non-zero. In other words, I distinguish between the current number of active weights in the model and the size of the search space, which refers to the number of weights that could potentially be included. I try to find solutions where the actual weights are as small as possible, and the number of possible weights is as large as possible. As an example from my conference talk last year: The same modula division dataset described in "Generalization beyond overfit" is the minimum network size at which the network can handle grokking ~200K dense weights, 2 transformers blocks with 96 embedding size or 1 block with embedding 128 (articles, including authoritative ones, often write, the minimum required is 2 blocks, but this is a mistake), however, the final network size to which you can sparsify the net while maintaining accuacy_train = accuracy_val = 100% is 3490 weights, obviously no network of this size will initially solve the problem. But moreover, if you look closely, you can see that some of the batch norm layer weights have been zeroed, which means that some channels have been completely disabled. If you disconnect these channels from the network before training, it will also be unable to get grokking. Moreover, during the sparsification process, some weights are disabled because they are no longer needed by the network, but they are later re-enabled because they are suddenly required, and sometimes more than once. A similar observation was made in a 2019 article, "rigging the lottery" (RiGL), Based on all of this, I don't even try to find solutions that are equally low-ranking at the beginning and the end of the training.
 context:
@@ -91682,7 +91811,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002590 --
 message_key: 922494-260522 (exact)
 window_id:   summary-window-of-one-month-2026-05 (2026-05)
-kind:        task
+kind:        variant (matched: keep)
+variant:     yes
+matched:     keep
+artifact:    hear anything
 entry:       keep me informed if you find out any information or hear anything | none
 carrier:     Synth: keep me informed
 context:

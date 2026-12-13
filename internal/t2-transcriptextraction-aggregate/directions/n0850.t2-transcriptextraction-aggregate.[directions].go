@@ -42,7 +42,7 @@ var variantPhraseList = []string{
 	"switch to", "remove", "drop", "try", "switch from", "replaced with",
 	"replacing", "instead", "set", "use", "add", "keep", "apply", "train",
 	"sample", "store", "compute", "merge", "split", "load", "mask",
-	"initialize", "quantize", "prune", "switch", "encode", "measure",
+	"initialize", "quantize", "prune", "rerun", "skip", "switch", "encode", "measure",
 }
 
 // variantObjectPhraseSet holds the phrases that name a change only when a real
@@ -165,6 +165,11 @@ func matchedVariantPhraseOf(entryText string) string {
 	if headText, noteText, splitFound := variantHeadAndNoteOf(entryText); splitFound {
 		if headPhrase := matchedVariantPhraseOf(headText); headPhrase != "" {
 			return headPhrase
+		}
+		// `batch normalization | Synth advises adding it to diagonalize ...`
+		// names the change `adding` and the head as its artifact.
+		if adviseMatchList := artifactNoteAdvisePattern.FindStringSubmatch(noteText); adviseMatchList != nil {
+			return strings.ToLower(adviseMatchList[1])
 		}
 		if verbText, verbIndex := openingChangeVerbOf(noteText); verbText != "" && verbIndex == 0 {
 			// The verb that opens the note is the phrase, so `return to
@@ -364,6 +369,14 @@ var artifactCompoundWordSet = map[string]bool{"normalization": true,
 // ordering policies to test` names `policy (fixed, increasing, curriculum,
 // anti-curriculum)` through its head.
 func variantArtifactTextOf(entryText string, phraseText string) string {
+	// The note names the change and the head names the artifact, so
+	// `batch normalization | Synth advises adding it` names `batch
+	// normalization`, and the note's own words name no artifact.
+	if headText, noteText, splitFound := variantHeadAndNoteOf(entryText); splitFound {
+		if artifactNoteAdvisePattern.MatchString(noteText) && artifactTextIsRealOf(headText) {
+			return headText
+		}
+	}
 	if artifactText := artifactTextOf(entryText, phraseText); artifactText != noArtifactText {
 		return artifactText
 	}
@@ -392,6 +405,12 @@ func variantHeadAndNoteOf(entryText string) (string, string, bool) {
 	}
 	return headText, noteText, true
 }
+
+// artifactNoteAdvisePattern matches a note that names a change to its head, as
+// in `batch normalization | Synth advises adding it to diagonalize ...`.
+var artifactNoteAdvisePattern = regexp.MustCompile(
+	`(?i)^\S+\s+(?:advises|suggests|recommends|proposes)\s+` +
+		`(adding|using|trying|training|changing|switching|dropping|removing|replacing)\b`)
 
 // artifactPronounWordSet holds the pronouns that name no artifact, so `try
 // this` and `try it` state no change a reader can make.
@@ -1699,9 +1718,23 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 		// `add back the token` names `the token`, so the particle of the
 		// phrasal verb is no part of the artifact.
 		imperativeWordList := strings.Fields(imperativeText)
+		// `train only the attention network` names `the attention network`,
+		// because `only` states no part of the object.
+		for len(imperativeWordList) > 1 &&
+			artifactDiscourseWordSet[strings.ToLower(imperativeWordList[0])] {
+			imperativeWordList = imperativeWordList[1:]
+			imperativeText = strings.Join(imperativeWordList, " ")
+		}
 		if len(imperativeWordList) > 1 && artifactPhrasalParticleSet[strings.ToLower(imperativeWordList[0])] {
 			imperativeText = strings.Join(imperativeWordList[1:], " ")
 			imperativeWordList = strings.Fields(imperativeText)
+		}
+		// `drop out or skip a later layer` names `a later layer`, because the
+		// connector and the second change verb name the same change.
+		if len(imperativeWordList) > 2 && artifactListConnectorSet[strings.ToLower(imperativeWordList[0])] &&
+			artifactChangeVerbSet[strings.ToLower(imperativeWordList[1])] {
+			imperativeWordList = imperativeWordList[2:]
+			imperativeText = strings.Join(imperativeWordList, " ")
 		}
 		// `make it adaptive sampling` and `set it in gateway mode` put the
 		// object after the pronoun, so the pronoun and the preposition that
@@ -1713,9 +1746,23 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 			}
 			imperativeText = strings.Join(imperativeWordList, " ")
 		}
+		// `add a task explaining why loss could go up` names `a task`, so the
+		// head noun phrase of the object is the artifact when the whole object
+		// reads as a clause.
+		if !artifactTextIsRealOf(imperativeText) {
+			if objectNounPhraseText := artifactObjectNounPhraseOf(imperativeText); objectNounPhraseText != "" {
+				imperativeText = objectNounPhraseText
+			}
+		}
 		if artifactTextIsRealOf(imperativeText) {
 			return strings.TrimRight(imperativeText, ",.;:!?")
 		}
+	}
+	// `you need to try that` points at the message the entry follows, so the
+	// pronoun is the artifact the entry names.
+	deicticText := strings.ToLower(strings.TrimRight(strings.TrimSpace(afterText), ",.;:!?"))
+	if strings.TrimSpace(beforeText) != "" && artifactPronounWordSet[deicticText] {
+		return deicticText
 	}
 	return noArtifactText
 }
@@ -2182,6 +2229,72 @@ func trimArtifactFillerOf(candidateText string) string {
 	}
 	return strings.Join(wordList, " ")
 }
+
+// artifactClauseHeadWordSet holds the words that open a clause after the noun
+// phrase, so the artifact ends before them.
+var artifactClauseHeadWordSet = map[string]bool{"that": true, "which": true,
+	"who": true, "why": true, "where": true, "when": true, "if": true,
+	"while": true, "so": true, "then": true, "until": true, "because": true,
+	"since": true, "or": true, "and": true, "but": true, "explaining": true,
+	"showing": true, "unless": true, "whether": true}
+
+// artifactHeadNounPhraseOf returns the noun phrase that opens the text, so
+// `add a task explaining why loss could go up` names `a task`.
+func artifactHeadNounPhraseOf(candidateText string) string {
+	wordList := strings.Fields(candidateText)
+	headWordList := make([]string, 0, len(wordList))
+	for wordIndex, wordText := range wordList {
+		lowerWordText := strings.ToLower(strings.TrimRight(wordText, ",.;:!?"))
+		if wordIndex > 0 && (artifactAuxiliaryWordSet[lowerWordText] ||
+			artifactClauseHeadWordSet[lowerWordText]) {
+			break
+		}
+		headWordList = append(headWordList, wordText)
+		if len(headWordList) >= 12 {
+			break
+		}
+	}
+	return strings.TrimRight(strings.Join(headWordList, " "), ",;:")
+}
+
+// artifactObjectNounPhraseOf returns the first noun phrase of an object that
+// states a clause, so `the attention network with other gradients ignored`
+// names `the attention network` and `training with only unitary matrices`
+// names `only unitary matrices`.
+func artifactObjectNounPhraseOf(candidateText string) string {
+	headNounPhraseText := artifactHeadNounPhraseOf(candidateText)
+	if artifactTextIsRealOf(headNounPhraseText) {
+		return headNounPhraseText
+	}
+	wordList := strings.Fields(candidateText)
+	for wordIndex, wordText := range wordList {
+		if wordIndex == 0 {
+			continue
+		}
+		lowerWordText := strings.ToLower(strings.TrimRight(wordText, ",.;:!?"))
+		if !artifactObjectCutWordSet[lowerWordText] {
+			continue
+		}
+		prefixText := strings.TrimRight(strings.Join(wordList[:wordIndex], " "), ",;:")
+		if artifactTextIsRealOf(prefixText) {
+			return prefixText
+		}
+		// `training with only unitary matrices` names the object after the
+		// preposition that follows the gerund.
+		afterText := strings.TrimRight(strings.Join(wordList[wordIndex+1:], " "), ",;:")
+		if artifactTextIsRealOf(afterText) {
+			return afterText
+		}
+	}
+	return ""
+}
+
+// artifactObjectCutWordSet holds the words that end the noun phrase of an
+// object, so the words after them state a clause or a modifier.
+var artifactObjectCutWordSet = map[string]bool{"with": true, "that": true,
+	"which": true, "where": true, "when": true, "if": true, "because": true,
+	"so": true, "then": true, "until": true, "while": true, "but": true,
+	"and": true, "or": true, "ignored": true, "using": true, "to": true}
 
 // artifactTextIsRealOf reports whether the text names an artifact.
 func artifactTextIsRealOf(candidateText string) bool {

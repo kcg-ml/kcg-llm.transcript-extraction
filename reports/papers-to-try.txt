@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 28 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 25 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -5792,11 +5792,9 @@ context:
 -- PAPERS entry 000257 --
 message_key: 808862-260317 (words 9)
 window_id:   summary-window-of-10-messages-00643 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "minimum required network size from dataset characteristics in Shannon information terms")
 title:       minimum required network size from dataset characteristics in Shannon information terms
-asked by:    Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information
-ask_key:     808862-260317
 note:        authors give no specific numbers for grokking and this baseline, though they write they tried a slightly smaller size with modulus 53; Vlad suspects they feared ridicule for using 3-5 thousand on a task needing fifty thousand or more
 entry:       minimum required network size from dataset characteristics in Shannon information terms | authors give no specific numbers for grokking and this baseline, though they write they tried a slightly smaller size with modulus 53; Vlad suspects they feared ridicule for using 3-5 thousand on a task needing fifty thousand or more
 carrier:     Vlad [russia][ml]: Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information? The paper didn't provide specific numbers for grokking and this baseline, although the authors write that they tried it (a slightly smaller size with a modulus of 53). I have a hunch they didn't give specific numbers because they thought they'd be ridiculed for using 3-5 thousand on a task that requires fifty thousand or more. But my experiments showed that the estimate of 3200 is quite valid. It's nice to know now how sparse a model can be, but the correct estimates will probably be shockingly low, and the question of how to get there is very much an open one.
@@ -15240,11 +15238,9 @@ context:
 -- PAPERS entry 000616 --
 message_key: 808862-260317 (words 8)
 window_id:   summary-window-of-100-messages-00064 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "paper on minimum required network size from dataset Shannon information")
 title:       paper on minimum required network size from dataset Shannon information
-asked by:    Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information
-ask_key:     808862-260317
 note:        authors write they tried grokking with modulus 53 but give no numbers; Vlad's experiments show the 3200 estimate is valid
 entry:       paper on minimum required network size from dataset Shannon information | authors write they tried grokking with modulus 53 but give no numbers; Vlad's experiments show the 3200 estimate is valid
 carrier:     Vlad [russia][ml]: Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information? The paper didn't provide specific numbers for grokking and this baseline, although the authors write that they tried it (a slightly smaller size with a modulus of 53). I have a hunch they didn't give specific numbers because they thought they'd be ridiculed for using 3-5 thousand on a task that requires fifty thousand or more. But my experiments showed that the estimate of 3200 is quite valid. It's nice to know now how sparse a model can be, but the correct estimates will probably be shockingly low, and the question of how to get there is very much an open one.
@@ -19364,12 +19360,10 @@ context:
 message_key: 780117-260302 (exact)
 message_key: 780118-260302 (words 2) carries "said to invite radical changes"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
-asked by:    Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information
-ask_key:     808862-260317
 note:        said to invite radical changes
 entry:       RLM paper | said to invite radical changes
 carrier:     Synth: RLM paper

@@ -263,6 +263,11 @@ func variantNegationGuardsOf(entryText string, phraseStartIndex int) bool {
 		return true
 	}
 	betweenText := strings.ToLower(entryText[phraseStartIndex:negationIndexList[0]])
+	// A negation that follows a comma closes an alternative, so
+	// `try decode only, not encode` names the change it proposes.
+	if strings.Contains(betweenText, ",") {
+		return false
+	}
 	for _, subordinatorText := range []string{" for ", " when ", " that ",
 		" if ", " unless ", " until ", " while ", " because ", " to "} {
 		if strings.Contains(betweenText, subordinatorText) {
@@ -1345,8 +1350,9 @@ func literalTryObjectOf(matchedPhrase string, afterText string) string {
 		}
 	}
 	objectText = strings.TrimSpace(cutSubordinateClauseOf(objectText))
+	objectText = strings.Trim(objectText, " ,;:.\"'“”‘’")
 	if len(strings.Fields(objectText)) < 2 || artifactTextIsPronounOnlyOf(objectText) ||
-		artifactTextIsBrokenOf(objectText) || !artifactTextIsRealOf(objectText) {
+		artifactTextIsBrokenOf(objectText) {
 		return ""
 	}
 	return objectText
@@ -1391,12 +1397,6 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if variantObjectPhraseSet[matchedPhrase] &&
 		!artifactContrastPhraseSet[matchedPhrase] &&
 		!variantVerbUseOf(beforeText, afterText) {
-		// `try the matrix valued llm for groking` names the thing to try, so a
-		// literal `try <noun phrase>` names its artifact even when no verb use
-		// follows the phrase.
-		if literalTryObjectText := literalTryObjectOf(matchedPhrase, afterText); literalTryObjectText != "" {
-			return literalTryObjectText
-		}
 		return noArtifactText
 	}
 	// `the weights change little but always in the same direction` states how
@@ -1417,6 +1417,14 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if matchedPhrase == "try" &&
 		strings.HasPrefix(strings.ToLower(strings.TrimSpace(afterText)), "to ") {
 		return noArtifactText
+	}
+	// `try the matrix valued llm for groking` names the thing to try, so a
+	// literal `try <noun phrase>` names its artifact even when no verb use
+	// follows the phrase.
+	if matchedPhrase == "try" {
+		if literalTryObjectText := literalTryObjectOf(matchedPhrase, afterText); literalTryObjectText != "" {
+			return literalTryObjectText
+		}
 	}
 	if artifactObjectPhraseSet[matchedPhrase] {
 		for _, separatorText := range artifactWithSeparatorList {

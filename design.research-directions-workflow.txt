@@ -761,3 +761,22 @@ agent plugin`.
 - Still open: the 5 entries the auditor named still print `variant: no`, because
   the label of a `head | note` entry is decided by a second path, not by
   `artifactTextOf` alone.
+
+## Round 27: a literal `try` names its artifact before any guard
+
+INTENT: The rescue of round 26 sat inside the verb-use guard, which runs only for
+a phrase of `variantObjectPhraseSet`, and `try` is not one, so the rescue never
+ran for the entries the auditor named.
+
+- The rescue now runs for every `try`, after the past-report and `try to` guards,
+  so `try the matrix valued llm for groking` and `try the "harness is the thing"
+  blog post` name their artifact.
+- The rescue no longer requires `artifactTextIsRealOf`, which rejects a real
+  object such as `the matrix valued llm`, and it trims trailing punctuation.
+- A negation that follows a comma closes an alternative, so `try decode only,
+  not encode` is no cancellation.
+- Measured at this round: `variant: yes` 2453 -> 2475, `try` rows 141,
+  `0 count mismatches over 21 count lines`.
+- Still open: `try decode only, not encode | none` and `collect cycle time
+  metrics ... | instead of ...` still print `variant: no`, so the label of a
+  `head | note` entry has a third path that the rescue does not reach.

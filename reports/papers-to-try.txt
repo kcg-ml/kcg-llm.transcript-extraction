@@ -31,7 +31,7 @@ that names the paper asks for that paper. An "add task: One task for each" line
 asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
-The chat names no arXiv id and no DOI for 285 of the 799 rows, and no title for
+The chat names no arXiv id and no DOI for 276 of the 799 rows, and no title for
 420 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
@@ -706,7 +706,7 @@ message_key: 644469-251214 (words 3)
 message_key: 644471-251214 (words 6) carries "Synth calls it \"100% bulshit\" because the authors took 5000 LoRAs of the same base model off the internet"
 window_id:   summary-window-of-10-messages-00084 (2025-12)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "universal subspaces research")
+identifier:  arXiv:2512.05117
 title:       universal subspaces research
 note:        Synth calls it "100% bulshit" because the authors took 5000 LoRAs of the same base model off the internet
 entry:       universal subspaces research | Synth calls it "100% bulshit" because the authors took 5000 LoRAs of the same base model off the internet
@@ -1045,7 +1045,7 @@ message_key: 716743-260128 (exact)
 message_key: 716744-260128 (words 12) carries "became the basis for \"Reasoning models\" and tiny models that perform skills rather than memorizing data"
 window_id:   summary-window-of-10-messages-00149 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
+identifier:  arXiv:2602.12670
 title:       skill mix paper
 also named:  2 other window(s) name this paper
 note:        Indian at Microsoft copied the quanta theory paper; became the basis for "Reasoning models" and tiny models that perform skills rather than memorizing data
@@ -1393,7 +1393,7 @@ context:
 message_key: 738589-260209 (words 2)
 window_id:   summary-window-of-10-messages-00193 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "recurrent transformer paper")
+identifier:  arXiv:2106.06295
 title:       recurrent transformer paper
 note:        Synth asks Vlad to send it, and the window carries no such paper
 entry:       recurrent transformer paper | Synth asks Vlad to send it, and the window carries no such paper
@@ -2620,7 +2620,7 @@ message_key: 761033-260220 (exact)
 message_key: 761034-260220 (words 3) carries "with their skills listed in a CSV on GitHub"
 window_id:   summary-window-of-10-messages-00394 (2026-02)
 kind:        mention only (the chat states 761034-260220 "Look at their skills in csv in github", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Skillmix paper")
+identifier:  arXiv:2602.12670
 title:       Skillmix paper
 also named:  2 other window(s) name this paper
 note:        described as VERY important, with their skills listed in a CSV on GitHub
@@ -3613,7 +3613,7 @@ context:
 message_key: 789061-260307 (exact)
 window_id:   summary-window-of-10-messages-00540 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skillsmix paper")
+identifier:  arXiv:2602.12670
 title:       skillsmix paper
 also named:  1 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -7340,7 +7340,7 @@ message_key: 874315-260420 (exact) carries "and Muon are being abandoned"
 message_key: 874318-260420 (words 2) carries "held back 3 years"
 window_id:   summary-window-of-10-messages-00809 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "The evolutionary strategies at scale")
+identifier:  arXiv:2509.24372
 title:       The evolutionary strategies at scale
 also named:  1 other window(s) name this paper
 note:        NVIDIA paper released because AdamW, SGD, and Muon are being abandoned; held back 3 years
@@ -9941,7 +9941,7 @@ context:
 message_key: 716743-260128 (exact)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        mention only (the chat states 715864-260128 "You could replicate about 60% of the papers and we test on a small model 300 million, okay", but that sentence repeats no word of the title)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skill mix paper")
+identifier:  arXiv:2602.12670
 title:       skill mix paper
 also named:  2 other window(s) name this paper
 note:        written by an Indian at Microsoft, copied the quanta theory paper
@@ -13174,7 +13174,7 @@ message_key: 789061-260307 (exact)
 message_key: 789328-260307 (words 3) carries "cited as a paper to look at for the library of skills"
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        try (matched: look at)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "skillsmix paper")
+identifier:  arXiv:2602.12670
 title:       skillsmix paper
 also named:  1 other window(s) name this paper
 asked by:    and look at - quanta theory - skillsmix paper, - etc
@@ -16918,7 +16918,7 @@ message_key: 874317-260420 (exact)
 message_key: 874318-260420 (words 2) carries "and Synth says it was held back 3 years"
 window_id:   summary-window-of-100-messages-00080 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "The evolutionary strategies at scale")
+identifier:  arXiv:2509.24372
 title:       The evolutionary strategies at scale
 also named:  1 other window(s) name this paper
 note:        NVIDIA released it, and Synth says it was held back 3 years

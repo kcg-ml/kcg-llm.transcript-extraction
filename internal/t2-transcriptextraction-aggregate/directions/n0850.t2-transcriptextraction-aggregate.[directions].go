@@ -2860,7 +2860,9 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 	// Programmers` prints `arXiv:2106.06295` from its duplicate row. The conflict
 	// pass runs after it, so an id copied into a row is checked too.
 	stateSharedIdentifierOf(entryRecordList)
+
 	statePaperIdentifierConflictOf(entryRecordList, inputTables.PaperRowList)
+
 	// 1 sentence is never both the ask of 1 paper and the near miss of another:
 	// `And this work on replaceMe is definitely worth trying to reproduce` asks
 	// for the replaceMe paper, so no other row prints it as its rejection.
@@ -3021,6 +3023,20 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 			}
 		}
 		tableTitleText := tableTitleById[identifierText]
+		// The papers table holds no title for most ids, so the fullest title is
+		// the keeper: `Going Beyond Linear Transformers with Recurrent Fast
+		// Weight Programmers` names the paper that `recurrent transformer paper`
+		// nicknames.
+		if tableTitleText == "" {
+			bestWordCount := -1
+			for _, rowIndex := range rowIndexListById[identifierText] {
+				wordCount := len(contentWordSetOf(entryRecordList[rowIndex].TitleText))
+				if wordCount > bestWordCount {
+					bestWordCount = wordCount
+					keeperIndex = rowIndex
+				}
+			}
+		}
 		if tableTitleText != "" {
 			tableTitleWordSet := contentWordSetOf(tableTitleText)
 			bestWordCount := -1
@@ -3055,6 +3071,14 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
 				continue
 			}
+			// The row names the keeper's paper by a nickname whose every word
+			// matches a word of the keeper's title: `recurrent transformer paper`
+			// names `Going Beyond Linear Transformers with Recurrent Fast Weight
+			// Programmers`.
+			if titleWordSetNicknameOf(ownTitleWordSet, keeperTitleWordSet) {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+				continue
+			}
 			// The row names the keeper's paper by a nickname of 2 words or fewer:
 			// `Long live RNN!` names the paper `M2RNN: Non-Linear RNNs with
 			// Matrix-Valued States for Scalable Language Modeling` names.
@@ -3066,9 +3090,9 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 			// The row names the keeper's paper by a shorter title whose every word
 			// matches: `secret linearity paper` names `your transformer is
 			// secretly linear`, so the row prints the keeper's id.
-			ownBodyWordSet := titleWordSetWithoutPaperNounOf(
+			ownBodyWordSet := titleWordSetWithoutGenericNounOf(
 				titleBodyWordSetOf(entryRecordList[rowIndex].TitleText))
-			keeperBodyWordSet := titleWordSetWithoutPaperNounOf(
+			keeperBodyWordSet := titleWordSetWithoutGenericNounOf(
 				titleBodyWordSetOf(entryRecordList[keeperIndex].TitleText))
 			if len(ownBodyWordSet) >= 2 && len(keeperBodyWordSet) <= len(ownBodyWordSet)+2 &&
 				titleWordSetStemSubsetOf(ownBodyWordSet, keeperBodyWordSet) {
@@ -3131,7 +3155,19 @@ func samePaperTitleCountOf(entryRecordList []ReportEntryRecord,
 	rowIndexList []int) int {
 	titleWordSetList := make([]map[string]bool, 0, len(rowIndexList))
 	for _, rowIndex := range rowIndexList {
-		titleWordSet := contentWordSetOf(entryRecordList[rowIndex].TitleText)
+		// The quoted span is the title, and the words around it name the author,
+		// the year, and the venue: `Irie, Schlag, Csordás, Schmidhuber (2021)
+		// "Going Beyond Linear Transformers ..."` names 1 paper with `Going
+		// Beyond Linear Transformers ...`.
+		titleText := entryRecordList[rowIndex].TitleText
+		if quotedTitleText := titleQuotedSpanOf(titleText); quotedTitleText != "" {
+			titleText = quotedTitleText
+		}
+		// The paper noun and the generic work noun name no part of a title, so
+		// `recurrent transformer paper` names the paper of `Going Beyond Linear
+		// Transformers with Recurrent Fast Weight Programmers`.
+		titleWordSet := titleWordSetWithoutGenericNounOf(
+			contentWordSetOf(titleText))
 		if len(titleWordSet) == 0 {
 			continue
 		}
@@ -3155,13 +3191,41 @@ func titleWordSetNamesSamePaperOf(shortWordSet map[string]bool,
 	if sharedWordCountOf(shortWordSet, longWordSet) == len(shortWordSet) {
 		return true
 	}
-	shortBodyWordSet := titleWordSetWithoutPaperNounOf(shortWordSet)
-	longBodyWordSet := titleWordSetWithoutPaperNounOf(longWordSet)
+	shortBodyWordSet := titleWordSetWithoutGenericNounOf(shortWordSet)
+	longBodyWordSet := titleWordSetWithoutGenericNounOf(longWordSet)
 	if len(shortBodyWordSet) < 2 || len(longBodyWordSet) > len(shortBodyWordSet)+2 {
 		return false
 	}
 	return titleWordSetStemSubsetOf(shortBodyWordSet, longBodyWordSet)
 }
+
+// reportTitleTextOf returns the title of 1 report title line, which is the
+// quoted span when the row quotes its title: `Irie, Schlag, Csordás,
+// Schmidhuber (2021) "Going Beyond Linear Transformers ..."` names the quoted
+// paper and not the 4 authors.
+func reportTitleTextOf(titleText string) string {
+	if quotedTitleText := titleQuotedSpanOf(titleText); quotedTitleText != "" {
+		return quotedTitleText
+	}
+	return titleText
+}
+
+// titleQuotedSpanOf returns the title 1 report title quotes, because a row that
+// names its paper by a quotation marks the title off from the author, the year,
+// and the venue. It returns "" when the title holds no quotation of 3 words.
+func titleQuotedSpanOf(titleText string) string {
+	for _, quotedMatch := range reportQuotedSpanPattern.FindAllStringSubmatch(titleText, -1) {
+		quotedText := strings.TrimSpace(quotedMatch[1])
+		if len(strings.Fields(quotedText)) >= 3 {
+			return quotedText
+		}
+	}
+	return ""
+}
+
+// reportQuotedSpanPattern matches a span of a report title inside straight
+// quotation marks.
+var reportQuotedSpanPattern = regexp.MustCompile(`"([^"]{12,})"`)
 
 func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
 	distinctCount := 0
@@ -3335,8 +3399,8 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 		// A nickname whose every word matches a word of another row's title names
 		// that paper: `secret linearity paper` names `your transformer is secretly
 		// linear`, so the row prints the id of that title.
-		stemOwnWordSet := titleWordSetWithoutPaperNounOf(ownWordSet)
-		if len(stemOwnWordSet) >= 2 {
+		stemOwnWordSet := titleWordSetWithoutGenericNounOf(ownWordSet)
+		if len(stemOwnWordSet) >= 1 {
 			stemIdentifierText := ""
 			stemWordCount := 0
 			for otherIndex, otherRecord := range entryRecordList {
@@ -3345,19 +3409,46 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 						!strings.HasPrefix(otherRecord.IdentifierText, "doi:") {
 					continue
 				}
+				// A placeholder title names the paper by the nickname its own
+				// note quotes, so `skill mix paper` names the paper of `Skillmix
+				// paper`.
+				placeholderNicknameText := ""
 				if strings.HasPrefix(strings.TrimSpace(otherRecord.TitleText), "(") {
+					placeholderNicknameText = placeholderNicknameTextOf(otherRecord.TitleText)
+					if placeholderNicknameText == "" {
+						continue
+					}
+				}
+				// The parenthesis note of a title names the author and the id and
+				// not the paper, so the words of the note name no part of it. A
+				// placeholder title holds no words before its note, so its
+				// nickname names the paper.
+				otherWordSet := titleWordSetWithoutGenericNounOf(
+					titleBodyWordSetOf(otherRecord.TitleText))
+				// A placeholder title names its paper by the nickname its note
+				// quotes, and the words of the note name no part of that paper: the
+				// note `the chat names this paper by its note, not by a title`
+				// holds `chat`, which is no part of `ChatDev`.
+				if placeholderNicknameText != "" {
+					otherWordSet = titleWordSetWithoutGenericNounOf(
+						contentWordSetOf(placeholderNicknameText))
+				}
+				// An empty set names no paper, and it would match every title.
+				if len(otherWordSet) == 0 {
 					continue
 				}
-				otherWordSet := titleWordSetWithoutPaperNounOf(titleWordSetList[otherIndex])
 				// The 2 titles name 1 paper only when they nearly coincide: a
 				// nickname of 2 words sits inside a title of 4 words, and never
-				// inside a title of 7.
-				if len(otherWordSet) <= len(stemOwnWordSet) ||
-					len(otherWordSet) > len(stemOwnWordSet)+2 {
-					continue
-				}
-				if !titleWordSetStemSubsetOf(stemOwnWordSet, otherWordSet) {
-					continue
+				// inside a title of 7. Either row may hold the longer title, so
+				// `the evolutionary strategies at scale` takes the id that
+				// `evolutionary strategies at scale paper` prints.
+				if !titleWordSetNicknameOf(stemOwnWordSet, otherWordSet) {
+					// 1 word that joins the words of the nickname names that
+					// paper: `skillmix` names `skill mix paper`.
+					if placeholderNicknameText == "" ||
+						!wordJoinsNicknameOf(stemOwnWordSet, placeholderNicknameText) {
+						continue
+					}
 				}
 				// The nearest superset names the paper, so `transformers are
 				// secretly linear` takes the id of `your transformer is secretly
@@ -3411,12 +3502,37 @@ func titleBodyWordSetOf(titleText string) map[string]bool {
 	return contentWordSetOf(strings.Join(titleTokenListOf(titleText), " "))
 }
 
-// titleWordSetWithoutPaperNounOf returns the words of 1 title set without the
-// nouns for the paper itself, because `paper` names no part of a title.
-func titleWordSetWithoutPaperNounOf(wordSet map[string]bool) map[string]bool {
+// titleGenericNounWordSet holds the nouns that name a kind of work rather than
+// a part of 1 title, so `research` names no part of `The Universal Weight
+// Subspace Hypothesis`.
+var titleGenericNounWordSet = map[string]bool{
+	"approach":    true,
+	"approaches":  true,
+	"direction":   true,
+	"directions":  true,
+	"experiment":  true,
+	"experiments": true,
+	"idea":        true,
+	"ideas":       true,
+	"method":      true,
+	"methods":     true,
+	"research":    true,
+	"result":      true,
+	"results":     true,
+	"technique":   true,
+	"techniques":  true,
+	"topic":       true,
+	"topics":      true,
+	"work":        true,
+}
+
+// titleWordSetWithoutGenericNounOf returns the words of 1 title set without the
+// nouns that name no part of a title, because `paper` and `research` name a kind
+// of work rather than a part of the title.
+func titleWordSetWithoutGenericNounOf(wordSet map[string]bool) map[string]bool {
 	titleWordSet := make(map[string]bool, len(wordSet))
 	for wordText := range wordSet {
-		if paperNounWordSet[wordText] {
+		if paperNounWordSet[wordText] || titleGenericNounWordSet[wordText] {
 			continue
 		}
 		titleWordSet[wordText] = true
@@ -3444,6 +3560,12 @@ func titleWordSetStemSubsetOf(ownWordSet map[string]bool,
 		}
 		matched := false
 		for otherWordText := range otherWordSet {
+			// The shorter word is the stem of the longer one, and a stem of 4
+			// letters names too many words to name a paper: `chat` is the stem of
+			// `chatdev` and of `chatgpt`.
+			if len(otherWordText) < 5 {
+				continue
+			}
 			if strings.HasPrefix(otherWordText, wordText) ||
 				strings.HasPrefix(wordText, otherWordText) {
 				matched = true
@@ -3460,7 +3582,88 @@ func titleWordSetStemSubsetOf(ownWordSet map[string]bool,
 	// You Need` names, because both reuse the same phrase. A truncated word names
 	// the paper: `secret linearity paper` names `your transformer is secretly
 	// linear`.
-	return stemMatchCount > 0
+	// 2 title sets of the same size that hold the same words name 1 paper, so
+	// `the evolutionary strategies at scale` names `evolutionary strategies at
+	// scale paper`.
+	return stemMatchCount > 0 || len(ownWordSet) == len(otherWordSet)
+}
+
+// placeholderNicknameTextOf returns the nickname that 1 placeholder title
+// quotes, in lower case, so `skill mix paper` is the name of the paper that
+// `(the chat names this paper by its note, not by a title: "skill mix paper")`
+// names.
+func placeholderNicknameTextOf(titleText string) string {
+	trimmedText := strings.TrimSpace(titleText)
+	if !strings.HasPrefix(trimmedText, "(") || !strings.HasSuffix(trimmedText, ")") {
+		return ""
+	}
+	firstQuoteIndex := strings.Index(trimmedText, "\"")
+	if firstQuoteIndex < 0 {
+		return ""
+	}
+	lastQuoteIndex := strings.LastIndex(trimmedText, "\"")
+	if lastQuoteIndex <= firstQuoteIndex {
+		return ""
+	}
+	return normalizedSpaceTextOf(strings.ToLower(
+		trimmedText[firstQuoteIndex+1 : lastQuoteIndex]))
+}
+
+// wordJoinsNicknameOf reports whether the 1 word of 1 title set is the words of
+// 1 nickname written without spaces, so `skillmix` names `skill mix paper`.
+func wordJoinsNicknameOf(ownWordSet map[string]bool, nicknameText string) bool {
+	if len(ownWordSet) != 1 {
+		return false
+	}
+	ownWordText := ""
+	for wordText := range ownWordSet {
+		ownWordText = wordText
+	}
+	if len(ownWordText) < 6 {
+		return false
+	}
+	nicknameJoinedText := strings.ReplaceAll(nicknameText, " ", "")
+	return strings.HasPrefix(nicknameJoinedText, ownWordText)
+}
+
+// wordSetJoinsOf reports whether 1 title set holds 1 word that is the join of 2
+// words of another title set, so `skillmix` names `skill mix`.
+func wordSetJoinsOf(ownWordSet map[string]bool, otherWordSet map[string]bool) bool {
+	if len(ownWordSet) != 1 || len(otherWordSet) < 2 || len(otherWordSet) > 4 {
+		return false
+	}
+	ownWordText := ""
+	for wordText := range ownWordSet {
+		ownWordText = wordText
+	}
+	if len(ownWordText) < 6 {
+		return false
+	}
+	for firstWordText := range otherWordSet {
+		for secondWordText := range otherWordSet {
+			if firstWordText == secondWordText {
+				continue
+			}
+			if firstWordText+secondWordText == ownWordText {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// titleWordSetNicknameOf reports whether 1 title set names the paper of another
+// set as a nickname: every word of the nickname matches a word of the title, or
+// the nickname is 1 word that joins 2 words of the title, or the title is 1 word
+// that joins 2 words of the nickname.
+func titleWordSetNicknameOf(nicknameWordSet map[string]bool,
+	titleWordSet map[string]bool) bool {
+	// The nickname is the left set, so only its words may be missing from the
+	// title: `edge of stability` names no part of `Analyzing Sharpness along GD
+	// Trajectory: Progressive Sharpening and Edge of Stability`.
+	return titleWordSetStemSubsetOf(nicknameWordSet, titleWordSet) ||
+		wordSetJoinsOf(nicknameWordSet, titleWordSet) ||
+		wordSetJoinsOf(titleWordSet, nicknameWordSet)
 }
 
 // arxivIdOnTitleLineOf returns the arXiv id of 1 message that sits on the line
@@ -3950,8 +4153,17 @@ func identifierStatedByEntryHeadTextOf(entryText string) string {
 	if idText := bareArxivIdTextOfTitle(startText); idText != "" {
 		return "arXiv:" + idText
 	}
+	// The head is the bare identifier, because the entry states the arXiv id
+	// before its note: `2106.06295 | Irie, Schlag, Csordás, Schmidhuber (2021)
+	// "Going Beyond Linear Transformers ..."`.
+	if reportBareArxivIdPattern.MatchString(startText) {
+		return "arXiv:" + bareArxivIdentifierTextOf(startText)
+	}
 	return ""
 }
+
+// reportBareArxivIdPattern matches an arXiv id written without its prefix.
+var reportBareArxivIdPattern = regexp.MustCompile(`^[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?$`)
 
 // reportEntryArxivPattern matches an identifier the entry prefixes with the
 // archive name, so a bare number inside an entry is no identifier.
@@ -5745,7 +5957,8 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
 				continue
 			}
-			noteTitleWordSet := titleBodyWordSetOf(titleMatch[1])
+			noteTitleWordSet := titleWordSetWithoutGenericNounOf(
+				titleBodyWordSetOf(reportTitleTextOf(titleMatch[1])))
 			if len(noteTitleWordSet) == 0 {
 				continue
 			}
@@ -5770,8 +5983,11 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			continue
 		}
 		// The parenthesis note of a title names the author and not the paper, so
-		// the words of the note name no part of the title.
-		titleWordSet := titleBodyWordSetOf(titleMatch[1])
+		// the words of the note name no part of the title. A row that quotes its
+		// title names the quoted paper, and the author, the year, and the venue
+		// around the quotation name no part of it.
+		titleWordSet := titleWordSetWithoutGenericNounOf(
+			titleBodyWordSetOf(reportTitleTextOf(titleMatch[1])))
 		if len(titleWordSet) == 0 {
 			continue
 		}

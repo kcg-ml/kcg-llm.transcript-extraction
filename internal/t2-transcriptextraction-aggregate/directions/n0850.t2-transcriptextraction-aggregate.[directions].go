@@ -1214,9 +1214,12 @@ func artifactTextIsRealOf(candidateText string) bool {
 	if variantClauseStartSet[wordList[0]] || artifactPronounSet[wordList[0]] {
 		return false
 	}
+	// A vague word names no artifact, but it does not spoil a specific one:
+	// `the other endpoint for Qwen 3.5 27B` and `one layer's matmul` name an
+	// artifact, while `modify and test` and `improve the rest` name none.
 	for _, wordText := range wordList {
-		if !artifactStopWordSet[wordText] {
-			return !artifactVagueWordSet[wordText]
+		if !artifactStopWordSet[wordText] && !artifactVagueWordSet[wordText] {
+			return true
 		}
 	}
 	return false

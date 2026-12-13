@@ -33576,7 +33576,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000019 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one matmul
 entry:       take one layer, one matmul, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -36213,7 +36216,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000161 --
 message_key: 716709-260128 (words 3)
 window_id:   summary-window-of-10-messages-00147 (2026-01)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    others and randomly choose
 entry:       try the others and randomly choose | none
 carrier:     Synth: use Mora, not Lora; and try the others; and randomly choose
 context:
@@ -48703,7 +48709,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000835 --
 message_key: 796107-260310 (words 2)
 window_id:   summary-window-of-10-messages-00554 (2026-03)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    the same with several possible mods
 entry:       first move to 4 tasks, then try the same with several possible mods rather than one, and only then add more complexity | when complicating the grokking task
 carrier:     Vlad [russia][ml]: So far, grokking has only been observed in strictly deterministic tasks. Even a small amount of non-determinism, where the same conditions can correspond to several different answers, already significantly hinders it. I wrote a separate post about this: https://t.me/GradientWitnesses/290 One could try to significantly complicate the task, for example, by feeding not 3-4 tokens, but 3 tokens for the main task without the operation sign, and another four tokens, again without the sign—but this time with the answer, as an example of the same task. But this is clearly not the first item on the list of complications. First, the transition to 4 tasks, which is already planned, then an attempt to d ...
 context:
@@ -50497,7 +50506,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000932 --
 message_key: 802623-260313 (words 4)
 window_id:   summary-window-of-10-messages-00597 (2026-03)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one operation (the transformer)
 entry:       if you wanted to replace one operation (the transformer), force 'solve this problem, but only use these 40 operations' | you want to replace the transformer
 carrier:     Synth: but if you wanted to replace, one operation (the transformer) and force, 'solve this problem, but only use these 40 operations' then you get ... same thing... but it looks like a program instead of transformer
 context:
@@ -63477,7 +63489,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001624 --
 message_key: 594385-251116 (words 8)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one mat mult
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -80907,7 +80922,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002308 --
 message_key: 860721-260414 (words 2)
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    other endpoint for Qwen 3.5 27B
 entry:       try the other endpoint for Qwen 3.5 27B | none
 carrier:     Synth: we have another endpoint for qwen 3.5 27 B
 context:
@@ -85428,7 +85446,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002498 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one mat mult
 entry:       take one layer, one mat mult, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:

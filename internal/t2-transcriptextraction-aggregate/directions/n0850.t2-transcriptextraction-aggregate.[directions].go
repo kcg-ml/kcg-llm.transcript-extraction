@@ -197,18 +197,20 @@ var paperAskQuestionPattern = regexp.MustCompile(
 var paperAskPastReportPattern = regexp.MustCompile(
 	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+)?(?:ran|tried|` +
 		`replicated|reproduced|read|did|made|built|implemented|started|` +
-		`finished|completed)\b`)
+		`finished|completed)\b|(?i)\b(?:didn't|did not|don't|do not)\s+` +
+		`(?:get|have)\s+(?:a|the)\s+chance\b|(?i)\b(?:was|were|is|are)\s+` +
+		`about\s+to\b|(?i)^\s*regarding\b`)
 
 // paperNounPattern matches a word that names a written work or a code base, so
 // a sentence that names no such word names no paper to try.
 var paperNounPattern = regexp.MustCompile(
 	`(?i)\b(?:paper|papers|article|preprint|arxiv|work|study|blog|post|thread|` +
-		`writeup|write-up|talk|video|repo|repository|codebase)\b`)
+		`writeup|write-up|talk|video|repo|repository|codebase|link|pdf)\b`)
 
 // paperAskPastePattern matches a sentence that is a tool call or a pasted
 // block, which states no directive a reader can follow.
 var paperAskPastePattern = regexp.MustCompile(
-	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•`)
+	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•|====|GitHub:|Priority:|Status:|^\s*\d+\)`)
 
 // paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
 // runes. A directive puts its verb near the start, while a pasted description
@@ -955,7 +957,7 @@ var artifactObjectPhraseSet = map[string]bool{"replace": true, "swap": true,
 
 // artifactWithSeparatorList holds the words that close the artifact of
 // `replace X with Y`, so the artifact is X.
-var artifactWithSeparatorList = []string{" with ", " for ", " by ", " to "}
+var artifactWithSeparatorList = []string{" with ", " for ", " by ", " to ", " of "}
 
 // artifactStopWordSet holds the words that name no artifact.
 var artifactStopWordSet = map[string]bool{"a": true, "an": true, "the": true,
@@ -1055,10 +1057,24 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	if artifactBeforePhraseSet[matchedPhrase] {
 		firstSideText, secondSideText = secondSideText, afterText
+		if strings.TrimSpace(firstSideText) == "" {
+			firstSideText = secondSideText
+			// `instead of X, do Y` names the change on the far side of its
+			// comma, so the artifact is what the entry recommends: `instead of
+			// training weight value, have a probability vector`.
+			if commaIndex := strings.Index(firstSideText, ", "); commaIndex > 0 {
+				firstSideText = firstSideText[commaIndex+2:]
+			}
+			firstSideText = strings.TrimPrefix(firstSideText, "of ")
+			firstSideText = strings.TrimPrefix(firstSideText, "Of ")
+		}
 	}
 	for _, candidateText := range []string{firstSideText, secondSideText} {
 		candidateText = cutArtifactText(candidateText)
 		candidateText = trimArtifactFillerOf(candidateText)
+		if artifactTextIsBrokenOf(candidateText) {
+			continue
+		}
 		if artifactTextIsRealOf(candidateText) {
 			return candidateText
 		}
@@ -1134,6 +1150,7 @@ var artifactModalSet = map[string]bool{"have": true, "has": true, "had": true,
 // of the artifact, so `try this account` names `account` and `try with iosys
 // llm endpoint` names `iosys llm endpoint`.
 var artifactLeadingFillerSet = map[string]bool{"this": true, "that": true,
+	"of":    true,
 	"these": true, "those": true, "a": true, "an": true, "the": true,
 	"with": true, "without": true, "on": true, "using": true, "for": true,
 	"in": true, "via": true, "by": true, "at": true, "from": true,
@@ -1276,10 +1293,17 @@ func artifactTextIsRealOf(candidateText string) bool {
 	if artifactTextIsClauseOf(candidateText) {
 		return false
 	}
+	// A clause that closes on a conjunction names no artifact, so
+	// `users want to prompt and then` names nothing.
+	if artifactTrailingConjunctionSet[strings.ToLower(
+		strings.TrimRight(wordList[len(wordList)-1], ",.;:!?"))] {
+		return false
+	}
 	// A vague word names no artifact, but it does not spoil a specific one:
 	// `the other endpoint for Qwen 3.5 27B` and `one layer's matmul` name an
 	// artifact, while `modify and test` and `improve the rest` name none.
 	for _, wordText := range wordList {
+		wordText = strings.TrimRight(wordText, ",.;:!?")
 		if !artifactStopWordSet[wordText] && !artifactVagueWordSet[wordText] {
 			return true
 		}
@@ -1300,6 +1324,60 @@ func cutRuneSafeOf(text string, charCap int) (string, bool) {
 	return string(runeList[:charCap]), true
 }
 
+// artifactDiscourseWordSet holds the words of a remark that names no artifact,
+// so `Of course not!!!!!` and `why` are no artifact.
+var artifactDiscourseWordSet = map[string]bool{"of": true, "course": true,
+	"not": true, "yes": true, "no": true, "ok": true, "okay": true,
+	"why": true, "what": true, "how": true, "so": true, "then": true}
+
+// artifactGenericWordSet holds the words of a remark about a framing, which
+// names no artifact: `as a specific achievable number` states a contrast of
+// framings, not a change to an artifact.
+var artifactGenericWordSet = map[string]bool{"specific": true,
+	"achievable": true, "number": true, "numbers": true, "phenomenon": true,
+	"framing": true, "contrast": true, "importance": true, "good": true,
+	"bad": true, "better": true, "worse": true, "best": true, "worst": true,
+	"thing": true, "things": true, "way": true, "ways": true}
+
+// artifactTextIsBrokenOf reports whether the candidate is a fragment the stage
+// cannot print as the artifact of a change: an unbalanced bracket, an example
+// marker, a remark, or a framing.
+func artifactTextIsBrokenOf(candidateText string) bool {
+	lowerText := strings.ToLower(candidateText)
+	if strings.Count(lowerText, ")") > strings.Count(lowerText, "(") {
+		return true
+	}
+	if strings.Contains(lowerText, "(e.g") || strings.Contains(lowerText, "e.g.") {
+		return true
+	}
+	// `and then` joins 2 statements, so the text states a sequence of actions
+	// and names no artifact: `users want to prompt and then get code`.
+	if strings.Contains(lowerText, " and then ") {
+		return true
+	}
+	contentWordSet := contentWordSetOf(candidateText)
+	if len(contentWordSet) == 0 {
+		return true
+	}
+	discourseCount := 0
+	genericCount := 0
+	for wordText := range contentWordSet {
+		if artifactDiscourseWordSet[wordText] {
+			discourseCount++
+		}
+		if artifactGenericWordSet[wordText] {
+			genericCount++
+		}
+	}
+	if discourseCount == len(contentWordSet) {
+		return true
+	}
+	if genericCount == len(contentWordSet) {
+		return true
+	}
+	return false
+}
+
 // cutArtifactText cuts an artifact at its first separator or at 90 characters.
 func cutArtifactText(artifactText string) string {
 	for _, separator := range []string{" | ", ", ", "; ", ". "} {
@@ -1307,7 +1385,10 @@ func cutArtifactText(artifactText string) string {
 			artifactText = artifactText[:separatorIndex]
 		}
 	}
-	return strings.TrimSpace(artifactText)
+	artifactText = strings.TrimSpace(artifactText)
+	// `add/change something,` names the word `something`, so the comma that
+	// closes the sentence is no part of the artifact.
+	return strings.TrimRight(artifactText, ",.;:!?")
 }
 
 // paperArxivIdPattern matches an arXiv id inside a text.
@@ -1753,6 +1834,23 @@ func paperTitleGapTextOf(noteTitleText string) string {
 		noteTitleText + ")"
 }
 
+// neighbourMessageSharesTitleOf reports whether a message beside the sentence
+// names the title, so `Look at the paper` asks for the title its next message
+// states.
+func neighbourMessageSharesTitleOf(messageRowList []map[string]string, messageIndex int,
+	titleWordSet map[string]bool, wantedWordCount int) bool {
+	for _, neighbourIndex := range []int{messageIndex + 1, messageIndex - 1} {
+		if neighbourIndex < 0 || neighbourIndex >= len(messageRowList) {
+			continue
+		}
+		neighbourWordSet := contentWordSetOf(messageRowList[neighbourIndex]["text"])
+		if sharedWordCountOf(titleWordSet, neighbourWordSet) >= wantedWordCount {
+			return true
+		}
+	}
+	return false
+}
+
 // paperAskPrefixPattern matches a request to reproduce a paper that the chat
 // spells with a typo (`replicafte the compression paper`).
 var paperAskPrefixPattern = regexp.MustCompile(
@@ -1763,6 +1861,11 @@ var paperAskPrefixPattern = regexp.MustCompile(
 func paperAskPrefixOf(sentenceText string) (string, int) {
 	matchIndexList := paperAskPrefixPattern.FindStringIndex(sentenceText)
 	if matchIndexList == nil {
+		return "", 0
+	}
+	// `completely random replications/papers` names the work, not a request.
+	matchWordText := strings.ToLower(sentenceText[matchIndexList[0]:matchIndexList[1]])
+	if strings.HasSuffix(matchWordText, "ion") || strings.HasSuffix(matchWordText, "ions") {
 		return "", 0
 	}
 	return "replicate", utf8.RuneCountInString(sentenceText[:matchIndexList[0]])
@@ -1798,13 +1901,20 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 		if len(titleWordSet) <= 2 {
 			wantedWordCount = len(titleWordSet)
 		}
+		if len(titleWordSet) >= 3 {
+			// A title of 3 words or more needs 3 of them in the sentence, so
+			// `Look at the paper Recursive Language Model` asks for the paper
+			// titled `Recursive Language Model`, not for `an unnamed paper on
+			// transformer as programming language`.
+			wantedWordCount = 3
+		}
 	} else {
 		// The chat names no title, so the entry text is the only reference the
 		// ask sentence can share a word with, and the sentence must also name a
 		// written work or a code base. 3 shared words keep a summary of the
 		// paper apart from the sentence that asks for it.
 		titleWordSet = contentWordSetOf(entryText)
-		wantedWordCount = 3
+		wantedWordCount = 4
 	}
 	carrierIndexList := make([]int, 0, len(messageRowList))
 	for messageIndex, messageRow := range messageRowList {
@@ -1849,15 +1959,21 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// A sentence that names a paper asks for it when it sits beside the
 			// message that names the title: `Look at the paper` then `"Your
 			// transformer is secretly linear"`.
+			// A sentence that asks for a paper names it as a paper (`paper`,
+			// `article`, `work`, `arxiv`, `link`), because an instruction such
+			// as `And try positive semi definite, symmetric matrix only` asks
+			// for an experiment and shares its words with the title by chance.
+			sentenceNamesPaper := paperNounPattern.MatchString(sentenceText)
 			askRank := 0
-			if wordMatchCount >= wantedWordCount {
+			if wordMatchCount >= wantedWordCount && sentenceNamesPaper {
 				askRank = 2
-			} else if titleKnown && wordMatchCount >= 1 &&
-				paperNounPattern.MatchString(sentenceText) &&
-				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) {
-				// A sentence beside the carrier asks for the paper only when it
-				// also names 1 of its words: `Look at the paper` then
-				// `Recursive Language Model`.
+			} else if titleKnown && sentenceNamesPaper &&
+				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) &&
+				(wordMatchCount >= 1 ||
+					neighbourMessageSharesTitleOf(messageRowList, messageIndex, titleWordSet,
+						wantedWordCount)) {
+				// `Look at the paper` asks for the paper its next message names:
+				// `Your transformer is secretly linear`.
 				askRank = 1
 			}
 			if askRank == 0 {

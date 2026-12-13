@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 35 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 25 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -516,10 +516,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-10-messages-00069 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -2178,11 +2180,9 @@ context:
 -- PAPERS entry 000095 --
 message_key: 757554-260217 (words 5)
 window_id:   summary-window-of-10-messages-00341 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       research paper about 40 to 60% of time (Sakana AI)
-asked by:    Sakana AI; was about to achieve, replication and confirmation of research paper about 40 to 60% of time; using LLM reading paper, writing code, testing it
-ask_key:     757554-260217
 note:        was about to achieve replication and confirmation; LLM reads paper, writes code, tests it
 entry:       research paper about 40 to 60% of time (Sakana AI) | was about to achieve replication and confirmation; LLM reads paper, writes code, tests it
 carrier:     Synth: Sakana AI; was about to achieve, replication and confirmation of research paper about 40 to 60% of time; using LLM reading paper, writing code, testing it
@@ -2630,11 +2630,9 @@ context:
 -- PAPERS entry 000115 --
 message_key: 761887-260220 (words 6)
 window_id:   summary-window-of-10-messages-00395 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Goldilocks hypothesis paper (270 citations on Google Scholar)
-asked by:    Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone
-ask_key:     761887-260220
 note:        Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
 entry:       Goldilocks hypothesis paper (270 citations on Google Scholar) | Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
 carrier:     Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall monotonically before, during, and after grokking, decaying exponentially at a constant rate determined by weight decay. If you view this on a graph with linear axes mixed with other layers, you can easily misinterpret it. With that, we can cross off one of the popular hypotheses. With a baseline in place, the experiment debunking a popular paper with 270 citations on Google Scholar took less than an hour.
@@ -2653,11 +2651,9 @@ context:
 -- PAPERS entry 000116 --
 message_key: 762169-260221 (words 3)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       embedding transfer paper
-asked by:    I also didn't get a chance to start reproducing the paper on embedding transfer
-ask_key:     762169-260221
 note:        Vlad did not get a chance to start reproducing the paper on embedding transfer
 entry:       embedding transfer paper | Vlad did not get a chance to start reproducing the paper on embedding transfer
 carrier:     Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. I haven't started porting modded-nanogpt to the devbox or switching to Docker yet. I also didn't get a chance to start reproducing the paper on embedding transfer. On top of that, I got the hang of working with Claude Code, managing up to two agents simultaneously, which I had never used before.
@@ -2676,11 +2672,9 @@ context:
 -- PAPERS entry 000117 --
 message_key: 762169-260221 (words 3)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
-kind:        try (matched: reproduce)
+kind:        mention only (the summary states an ask, the chat states no sentence)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       grokking example paper
-asked by:    I also didn't get a chance to start reproducing the paper on embedding transfer
-ask_key:     762169-260221
 note:        Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
 entry:       grokking example paper | Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
 carrier:     Vlad [russia][ml]: Over the last two and a half days, approximately 17-19 hours, I've ported a grokking example into our repository and adapted it for easy experimentation, including logging, reading, configurability, and convenient result output. I also ran the first simple experiment to reproduce a well-known paper. Additionally, I created one Skill, export_prompts, because the one you had seems to have been lost. I haven't started porting modded-nanogpt to the devbox or switching to Docker yet. I also didn't get a chance to start reproducing the paper on embedding transfer. On top of that, I got the hang of working with Claude Code, managing up to two agents simultaneously, which I had never used before.
@@ -2749,12 +2743,10 @@ context:
 -- PAPERS entry 000120 --
 message_key: 763486-260221 (identifier)
 window_id:   summary-window-of-10-messages-00408 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2412.18178
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
-asked by:    EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503
-ask_key:     763486-260221
 note:        VisionGRU, a follow-up work of minGRU
 entry:       2412.18178 | VisionGRU, a follow-up work of minGRU
 carrier:     Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================================================================ 5. TRAINING SPEED BENCHMARKS ================================================================================ Hardware: NVIDIA T4 GPU (16 GB), batch size 64 Seq Length minGRU minLSTM GRU LSTM Mamba minGRU Speedup --------- ------ ------- --- ---- ----- --------------- 512 2.72ms 2.97ms ~475ms ~700ms 2.71ms 175x vs GRU 4096 3.25ms 3.41ms ~4300ms ~4600ms 3.15ms 1324x vs GRU KEY: minGRU and Mamba have nearly identical training step time. minGRU is 1324x faster than GRU at sequence length 4096. Transformers required ~2.5x more training steps to reach comparable loss. MEMORY: minGRU/minLSTM use ~88% more memory than GRU/LSTM due to parallel scan computational graph. Mamba uses 56% more memory than minGRU. ================================================================================ 6. BENCHMARK RESULTS ================================================================================ --- 6A. SELECTIVE COPYING TASK (sequence length 4096) --- Model Accuracy ----- -------- S4 18.3% Hyena 28.4-30.1% Mamba (S6) 99.8% minGRU (3 layers) 99.5 +/- 0.2% minLSTM (3 layers) 96.0 +/- 2.8% --- 6B. REINFORCEMENT LEARNING — D4RL MuJoCo --- Dataset DT DS4 Aaren Mamba minLSTM minGRU ----------- ---- ---- ----- ----- ------- ------ HalfCheetah-M 42.6 42.5 42.2 42.8 42.7+/-0.7 43.0+/-0.4 Hopper-M 68.4 54.2 80.9 83.5 85.0+/-4.4 79.4+/-8.2 Walker-M 75.5 78.0 74.4 78.2 72.0+/-7.5 73.3+/-3.3 AVERAGE 76.4 68.6 75.0 78.8 78.1 78.2 minGRU average (78.2) matches Mamba (78.8) and beats Decision Transformer (76.4). --- 6C. LANGUAGE MODELING — Shakespeare character-level --- Model Test Loss Training Steps to Converge ----------- --------- ------------------------- Transformer 1.547 ~2000 minGRU 1.548 575 minLSTM 1.555 625 Mamba 1.575 400 minGRU matches Transformer loss (1.548 vs 1.547) in 575 steps vs 2000 steps. ================================================================================ 7-8. ARCHITECTURE / PARALLEL SCAN ================================================================================ All experiments: 3 layers, P100/T4 GPUs (16GB), batch 64. Parallel scan: O(log n) steps via prefix scan on linear recurrence. Log-space implementation: log(sigma(k)) = -Softplus(-k) for numerical stability. ================================================================================ 9. EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503.08451), VisionGRU (2412.18178) ================================================================================ 10-11. STABILITY / LIMITATIONS ================================================================================ minGRU has better training stability than minLSTM (single gate vs two gates). Limitations: 1. Small-scale experiments only (P100/T4, not A100 80GB) 2. No large-scale language modeling (only Shakespeare char-level) 3. No comparison at billion-parameter scale
@@ -2773,12 +2765,10 @@ context:
 -- PAPERS entry 000121 --
 message_key: 763486-260221 (identifier)
 window_id:   summary-window-of-10-messages-00408 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2503.08451
 title:       (the chat names this paper by its note, not by a title: MinGRU-Based Turbo Autoencoder)
 also named:  1 other window(s) name this paper
-asked by:    EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503
-ask_key:     763486-260221
 note:        MinGRU-Based Turbo Autoencoder, a follow-up work of minGRU
 entry:       2503.08451 | MinGRU-Based Turbo Autoencoder, a follow-up work of minGRU
 carrier:     Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================================================================ 5. TRAINING SPEED BENCHMARKS ================================================================================ Hardware: NVIDIA T4 GPU (16 GB), batch size 64 Seq Length minGRU minLSTM GRU LSTM Mamba minGRU Speedup --------- ------ ------- --- ---- ----- --------------- 512 2.72ms 2.97ms ~475ms ~700ms 2.71ms 175x vs GRU 4096 3.25ms 3.41ms ~4300ms ~4600ms 3.15ms 1324x vs GRU KEY: minGRU and Mamba have nearly identical training step time. minGRU is 1324x faster than GRU at sequence length 4096. Transformers required ~2.5x more training steps to reach comparable loss. MEMORY: minGRU/minLSTM use ~88% more memory than GRU/LSTM due to parallel scan computational graph. Mamba uses 56% more memory than minGRU. ================================================================================ 6. BENCHMARK RESULTS ================================================================================ --- 6A. SELECTIVE COPYING TASK (sequence length 4096) --- Model Accuracy ----- -------- S4 18.3% Hyena 28.4-30.1% Mamba (S6) 99.8% minGRU (3 layers) 99.5 +/- 0.2% minLSTM (3 layers) 96.0 +/- 2.8% --- 6B. REINFORCEMENT LEARNING — D4RL MuJoCo --- Dataset DT DS4 Aaren Mamba minLSTM minGRU ----------- ---- ---- ----- ----- ------- ------ HalfCheetah-M 42.6 42.5 42.2 42.8 42.7+/-0.7 43.0+/-0.4 Hopper-M 68.4 54.2 80.9 83.5 85.0+/-4.4 79.4+/-8.2 Walker-M 75.5 78.0 74.4 78.2 72.0+/-7.5 73.3+/-3.3 AVERAGE 76.4 68.6 75.0 78.8 78.1 78.2 minGRU average (78.2) matches Mamba (78.8) and beats Decision Transformer (76.4). --- 6C. LANGUAGE MODELING — Shakespeare character-level --- Model Test Loss Training Steps to Converge ----------- --------- ------------------------- Transformer 1.547 ~2000 minGRU 1.548 575 minLSTM 1.555 625 Mamba 1.575 400 minGRU matches Transformer loss (1.548 vs 1.547) in 575 steps vs 2000 steps. ================================================================================ 7-8. ARCHITECTURE / PARALLEL SCAN ================================================================================ All experiments: 3 layers, P100/T4 GPUs (16GB), batch 64. Parallel scan: O(log n) steps via prefix scan on linear recurrence. Log-space implementation: log(sigma(k)) = -Softplus(-k) for numerical stability. ================================================================================ 9. EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503.08451), VisionGRU (2412.18178) ================================================================================ 10-11. STABILITY / LIMITATIONS ================================================================================ minGRU has better training stability than minLSTM (single gate vs two gates). Limitations: 1. Small-scale experiments only (P100/T4, not A100 80GB) 2. No large-scale language modeling (only Shakespeare char-level) 3. No comparison at billion-parameter scale
@@ -7116,11 +7106,9 @@ context:
 message_key: 855440-260411 (exact)
 message_key: 855439-260411 (words 3) carries "Synth names it as the paper to consult for evolutionary strategies for grok"
 window_id:   summary-window-of-10-messages-00760 (2026-04)
-kind:        try (matched: try)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       evolutionary strategies at scale paper
-asked by:    try evolutionary strategies for grok; and find other metrics like the grok metrics
-ask_key:     855439-260411
 note:        Synth names it as the paper to consult for evolutionary strategies for grok
 entry:       evolutionary strategies at scale paper | Synth names it as the paper to consult for evolutionary strategies for grok
 carrier:     Synth: evolutionary strategies at scale paper
@@ -7186,9 +7174,11 @@ context:
 -- PAPERS entry 000318 --
 message_key: 857870-260413 (words 3)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       secret linearity paper
+asked by:    And this work on replaceMe is definitely worth trying to reproduce
+ask_key:     857871-260413
 note:        discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
 entry:       secret linearity paper | discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
 carrier:     Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only important thing you need to watch is the place where it is non-linear. Imagine that you are transforming some large mathematical expression. The entire line is rewritten without changes, except for one place where you replaced one variable with some transformation of it, if you just compare the two lines, you could say that you aren't doing anything, because the line hardly changed, but in fact the only reason for the existence of these two lines is that small place where you transformed something. This doesn't mean that the work isn't important, on the contrary, it reveals very important information about how neural networks work with accumulation through skip connections, but not everyone understands it correctly. If your network works almost linearly \that doesn't mean that you should only keep the linear part, on the contrary it means that the only part that matters to you is the one that is non-linear. From this directly follows the idea of recurrent transformers, in which one or more layers are applied multiple times until a flag is raised indicating that the network is confident in the transformation it made. But right now many people agree with this idea, but few are ready to invest in its detailed development. Пол года назад обсуждал этот вопрос с Оселедцем - научным руководителем и той работы про тайную линейность, это в некотором смысле вычислительный артефакт. Если модель в каждый момент изменяет одну некоторую часть контекста, и не трогает остальные, то на активациях включающих весь контекст это будет выглядеть так, словно с данными почти ничего не делается, но н асамом деле единственное важное за чем нужно следить - то место, где она не линейна. Представьте, что вы преобразуете какое-нибуь большое математическое выражение. Вся строка переписывается без изменений, ктоме одного места, где вы заменили одну переменную на какое-то её преобразование, если просто сравнить две строки, то можно сказать, что вы ничего не делаете, потому что строка почти не изменилась, но на самом деле единственный смысл существования этих двух строк - то маленькое место, где вы что-то преобразовали. Это не значит, что работа не важна, наоборот, она выявляет очень важную информацию о том, как работают нейросети с накоплением через скипконнешены, но не все понимают её правильно. Если ваша сеть работает почти линейно \то не значит, что нужно оставлять только линейную часть, наоборот это означает, что значение для вас имеет только та часть, которая нелинейна. Отсюда напрямую вытекает идея рекурентных трансформеров, в которых один или несколько слоёв применяются несколько раз до тех пор пока не подымется флаг, что сеть уверена в сделанном преобразовании. Но сейчас с этой идеей многие согласны, но мало кто готов вкладываться в её детальную разработку.
@@ -9203,10 +9193,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-100-messages-00006 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -11572,11 +11564,9 @@ context:
 -- PAPERS entry 000487 --
 message_key: 761887-260220 (words 3)
 window_id:   summary-window-of-100-messages-00039 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Goldilocks hypothesis paper
-asked by:    Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone
-ask_key:     761887-260220
 note:        states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
 entry:       Goldilocks hypothesis paper | states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
 carrier:     Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall monotonically before, during, and after grokking, decaying exponentially at a constant rate determined by weight decay. If you view this on a graph with linear axes mixed with other layers, you can easily misinterpret it. With that, we can cross off one of the popular hypotheses. With a baseline in place, the experiment debunking a popular paper with 270 citations on Google Scholar took less than an hour.
@@ -11682,12 +11672,10 @@ context:
 -- PAPERS entry 000491 --
 message_key: 763486-260221 (identifier)
 window_id:   summary-window-of-100-messages-00040 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2503.08451
 title:       (the chat names this paper by its note, not by a title: MinGRU-Based Turbo Autoencoder)
 also named:  1 other window(s) name this paper
-asked by:    EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503
-ask_key:     763486-260221
 note:        MinGRU-Based Turbo Autoencoder, a follow-up work
 entry:       2503.08451 | MinGRU-Based Turbo Autoencoder, a follow-up work
 carrier:     Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================================================================ 5. TRAINING SPEED BENCHMARKS ================================================================================ Hardware: NVIDIA T4 GPU (16 GB), batch size 64 Seq Length minGRU minLSTM GRU LSTM Mamba minGRU Speedup --------- ------ ------- --- ---- ----- --------------- 512 2.72ms 2.97ms ~475ms ~700ms 2.71ms 175x vs GRU 4096 3.25ms 3.41ms ~4300ms ~4600ms 3.15ms 1324x vs GRU KEY: minGRU and Mamba have nearly identical training step time. minGRU is 1324x faster than GRU at sequence length 4096. Transformers required ~2.5x more training steps to reach comparable loss. MEMORY: minGRU/minLSTM use ~88% more memory than GRU/LSTM due to parallel scan computational graph. Mamba uses 56% more memory than minGRU. ================================================================================ 6. BENCHMARK RESULTS ================================================================================ --- 6A. SELECTIVE COPYING TASK (sequence length 4096) --- Model Accuracy ----- -------- S4 18.3% Hyena 28.4-30.1% Mamba (S6) 99.8% minGRU (3 layers) 99.5 +/- 0.2% minLSTM (3 layers) 96.0 +/- 2.8% --- 6B. REINFORCEMENT LEARNING — D4RL MuJoCo --- Dataset DT DS4 Aaren Mamba minLSTM minGRU ----------- ---- ---- ----- ----- ------- ------ HalfCheetah-M 42.6 42.5 42.2 42.8 42.7+/-0.7 43.0+/-0.4 Hopper-M 68.4 54.2 80.9 83.5 85.0+/-4.4 79.4+/-8.2 Walker-M 75.5 78.0 74.4 78.2 72.0+/-7.5 73.3+/-3.3 AVERAGE 76.4 68.6 75.0 78.8 78.1 78.2 minGRU average (78.2) matches Mamba (78.8) and beats Decision Transformer (76.4). --- 6C. LANGUAGE MODELING — Shakespeare character-level --- Model Test Loss Training Steps to Converge ----------- --------- ------------------------- Transformer 1.547 ~2000 minGRU 1.548 575 minLSTM 1.555 625 Mamba 1.575 400 minGRU matches Transformer loss (1.548 vs 1.547) in 575 steps vs 2000 steps. ================================================================================ 7-8. ARCHITECTURE / PARALLEL SCAN ================================================================================ All experiments: 3 layers, P100/T4 GPUs (16GB), batch 64. Parallel scan: O(log n) steps via prefix scan on linear recurrence. Log-space implementation: log(sigma(k)) = -Softplus(-k) for numerical stability. ================================================================================ 9. EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503.08451), VisionGRU (2412.18178) ================================================================================ 10-11. STABILITY / LIMITATIONS ================================================================================ minGRU has better training stability than minLSTM (single gate vs two gates). Limitations: 1. Small-scale experiments only (P100/T4, not A100 80GB) 2. No large-scale language modeling (only Shakespeare char-level) 3. No comparison at billion-parameter scale
@@ -11784,11 +11772,9 @@ context:
 -- PAPERS entry 000494 --
 message_key: 765123-260222 (identifier)
 window_id:   summary-window-of-100-messages-00041 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:1701.05369
 title:       (the chat names this paper by its note, not by a title: "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov)
-asked by:    replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov
-ask_key:     765123-260222
 note:        "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 entry:       1701.05369 | "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 carrier:     Synth: Task created. Summary: Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100 Location: project.kcg-ml-concepts/260222.task-058.replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov. ICML 2017. arXiv 1701.05369v3. Achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss. Official repo: bayesgroup/variational-dropout-sparsifies-dnn. 9 files created (3 mandatory stage files + 6 subtask files): | Phase | Sub | File | Description | | ----- | --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | | 0 | S1 | subtask-document-paper | Extract VD method: ELBO, KL approx, log-alpha, ARD, training procedure | | 0 | S2 | subtask-extract-ground-concepts | Ground 6 core concepts (VD, unbounded log-alpha, KL approx, additive noise reparam, ARD, ELBO) to code | | 1 | S3 | subtask-replication-plan | Architecture selection (VGG-like), training schedule, 12-step implementation order | | 2 | S4 | subtask-replicate-cifar10 | Train dense baseline (~93%), then VD sparse (~91% at >50% sparsity), threshold sweep | | 3 | S5 | subtask-replicate-cifar100 | Train dense baseline (~73%), then VD sparse (~70% at >30% sparsity), threshold sweep | | 4 | S6 | subtask-analysis-comparison-report | Cross-dataset comparison: accuracy-sparsity curves, per-layer sparsity, log-alpha distributions | Dependency chain: S1 -> S2 -> S3 -> {S4, S5 in parallel} -> S6 Cross-reference: task-056 (CIFAR-10 dataset download may already be done) Sources: • arXiv paper • Official GitHub repo Usage: 14 in / 14k out
@@ -12237,11 +12223,9 @@ context:
 -- PAPERS entry 000508 --
 message_key: 777154-260228 (words 3)
 window_id:   summary-window-of-100-messages-00049 (2026-02)
-kind:        try (matched: look at)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       an unnamed paper on transformer as programming language
-asked by:    Look at the paper Recursive Language Model
-ask_key:     777148-260228
 note:        another earlier occurrence of the explicit-memory idea
 entry:       an unnamed paper on transformer as programming language | another earlier occurrence of the explicit-memory idea
 carrier:     Synth: This happened 5 times Neural turing machine Another google paper on explicit memory Some transformer as programming langusge Then RLM paper And idea is even older
@@ -16575,12 +16559,10 @@ context:
 message_key: 855443-260411 (identifier)
 message_key: 855440-260411 (words 4) carries "Synth names it as the \"evolutionary strategies at scale paper\" to try for grok"
 window_id:   summary-window-of-100-messages-00076 (2026-04)
-kind:        try (matched: try)
+kind:        mention only (the summary states an ask, the chat states no sentence)
 identifier:  arXiv:2509.24372
 title:       evolutionary strategies at scale paper
 also named:  1 other window(s) name this paper
-asked by:    try evolutionary strategies at scale
-ask_key:     855442-260411
 note:        Synth names it as the "evolutionary strategies at scale paper" to try for grok
 entry:       2509.24372 | Synth names it as the "evolutionary strategies at scale paper" to try for grok
 carrier:     Synth: https://arxiv.org/abs/2509.24372
@@ -16686,9 +16668,11 @@ context:
 -- PAPERS entry 000664 --
 message_key: 857870-260413 (words 5)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       secret linearity paper (advisor Oseledets)
+asked by:    And this work on replaceMe is definitely worth trying to reproduce
+ask_key:     857871-260413
 note:        Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
 entry:       secret linearity paper (advisor Oseledets) | Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
 carrier:     Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only important thing you need to watch is the place where it is non-linear. Imagine that you are transforming some large mathematical expression. The entire line is rewritten without changes, except for one place where you replaced one variable with some transformation of it, if you just compare the two lines, you could say that you aren't doing anything, because the line hardly changed, but in fact the only reason for the existence of these two lines is that small place where you transformed something. This doesn't mean that the work isn't important, on the contrary, it reveals very important information about how neural networks work with accumulation through skip connections, but not everyone understands it correctly. If your network works almost linearly \that doesn't mean that you should only keep the linear part, on the contrary it means that the only part that matters to you is the one that is non-linear. From this directly follows the idea of recurrent transformers, in which one or more layers are applied multiple times until a flag is raised indicating that the network is confident in the transformation it made. But right now many people agree with this idea, but few are ready to invest in its detailed development. Пол года назад обсуждал этот вопрос с Оселедцем - научным руководителем и той работы про тайную линейность, это в некотором смысле вычислительный артефакт. Если модель в каждый момент изменяет одну некоторую часть контекста, и не трогает остальные, то на активациях включающих весь контекст это будет выглядеть так, словно с данными почти ничего не делается, но н асамом деле единственное важное за чем нужно следить - то место, где она не линейна. Представьте, что вы преобразуете какое-нибуь большое математическое выражение. Вся строка переписывается без изменений, ктоме одного места, где вы заменили одну переменную на какое-то её преобразование, если просто сравнить две строки, то можно сказать, что вы ничего не делаете, потому что строка почти не изменилась, но на самом деле единственный смысл существования этих двух строк - то маленькое место, где вы что-то преобразовали. Это не значит, что работа не важна, наоборот, она выявляет очень важную информацию о том, как работают нейросети с накоплением через скипконнешены, но не все понимают её правильно. Если ваша сеть работает почти линейно \то не значит, что нужно оставлять только линейную часть, наоборот это означает, что значение для вас имеет только та часть, которая нелинейна. Отсюда напрямую вытекает идея рекурентных трансформеров, в которых один или несколько слоёв применяются несколько раз до тех пор пока не подымется флаг, что сеть уверена в сделанном преобразовании. Но сейчас с этой идеей многие согласны, но мало кто готов вкладываться в её детальную разработку.
@@ -17150,12 +17134,10 @@ context:
 -- PAPERS entry 000677 --
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-100-messages-00085 (2026-07)
-kind:        try (matched: try)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018)
 also named:  1 other window(s) name this paper
-asked by:    And try positive semi definite, symmetric matrix only
-ask_key:     1000313-260714
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018) | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -18866,10 +18848,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -19968,12 +19952,10 @@ context:
 -- PAPERS entry 000769 --
 message_key: 1000110-260714 (words 9)
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
-kind:        try (matched: try)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018
 also named:  1 other window(s) name this paper
-asked by:    And try positive semi definite, symmetric matrix only
-ask_key:     1000313-260714
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018 | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -20558,12 +20540,10 @@ context:
 message_key: 1127019-261007 (identifier)
 message_key: 1128210-261008 (words 4) carries "proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay"
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
-kind:        try (matched: try)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
 also named:  5 other window(s) name this paper
-asked by:    Try evolutionary strategies instead of PPO or gradient descent
-ask_key:     1130779-261010
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.

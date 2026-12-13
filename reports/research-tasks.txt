@@ -33888,10 +33888,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000036 --
 message_key: 609072-251127 (exact)
 window_id:   summary-window-of-10-messages-00019 (2025-11)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    +1
+kind:        task
 entry:       set weights to -1, 0, +1 instead of continuous changes | none
 carrier:     Synth: tip: also the changes to weights does not need to be continious can set weights to -1,0,+1 or generate/test/sample sparse weights for delta
 context:
@@ -36123,10 +36120,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000156 --
 message_key: 715928-260128 (exact)
 window_id:   summary-window-of-10-messages-00144 (2026-01)
-kind:        variant (matched: instead)
+kind:        variant (matched: instead of)
 variant:     yes
-matched:     instead
-artifact:    of training weight value
+matched:     instead of
+artifact:    a probability vector and sample the weights from it
 entry:       instead of training weight value, have a probability vector and sample the weights from it, optimize it, and apply normalization to the distribution | none
 carrier:     Synth: instead of training weight value have probability - 0 - 0.1 - 0.2 etc a vector and sample the weights from this vector and optimize this and apply normalization to distribution this is technique used in covariance matrix estimation. called a binned estimator -- for +1,0,-1 have 3 values p(w=0) p(w=-1) p(w=+1)
 context:
@@ -36347,10 +36344,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000168 --
 message_key: 716857-260128 (words 2)
 window_id:   summary-window-of-10-messages-00153 (2026-01)
-kind:        variant (matched: instead)
-variant:     yes
-matched:     instead
-artifact:    of Y
+kind:        task
 entry:       ask the LLM to explain why it did this, give every way to solve it, why X instead of Y, and what happens at X if Z happens | none
 carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
 context:
@@ -43808,7 +43802,7 @@ window_id:   summary-window-of-10-messages-00428 (2026-02)
 kind:        variant (matched: swap)
 variant:     yes
 matched:     swap
-artifact:    matrix columns in ascending order of their norm and permute the next matrix's rows the same way,
+artifact:    matrix columns in ascending order
 entry:       sort the initial state of the network by any feature, e.g. swap matrix columns in ascending order of their norm and permute the next matrix's rows the same way, to eliminate permutational diversity | none
 carrier:     Vlad [russia][ml]: > you have to break permutational symmetry, or you get N! (permutation, faster than exponential) networks that are permutations of each other; with different weights and it causes massive noise Why fight permutational complexity if, in a deterministic process, initial values that are identical up to a permutation yield results that are also identical up to a permutation? You could just sort the initial state of the network by any feature, for example, by swapping the columns of a matrix in ascending order of their norm. This is an identity transformation if you simultaneously permute the rows of the next matrix in the same way. This doesn't change the network or the training process at all and completely eliminates permutational diversity. Why do it? Could you explain the hypothesis in more detail? And so far, I haven't seen a single piece of evidence that the dimensionality of the environment worsens learning in the context of grokking, and I've seen many examples of how the dimensionality of the environment improves learning. > another issue is "attention" sink" On the baseline where grokking was discovered, all manipulations with attention make little sense, because the sequence length is essentially just 2 tokens; the other two are constants in the baseline that was demonstrated at Google. > we have to fix and see if groking disappears or improves 20x We won't be able to improve grokking by 20x, because it hasn't been observed on complex datasets yet, except for one paper which we haven't started trying to reproduce and which still needs to be verified. And to achieve it there, we'll probably have to understand what it is, and in the simple case, it won't be possible to improve it further. Grokking already starts before overfitting has a chance to complete in the baseline that I've already built, pushed, and made a pull request for. In order to test different hypotheses about improving grokking in this paper, it will be necessary to slow down the onset of grokking so that the change from the proposed hypothesis becomes noticeable. The normal way to do this is to reduce weight_decay to 0.25-0.1 and, if necessary, even further. > Some layers have rank collapse that is irreversible without layer reset For the grokking baseline that I implemented, some layers are no longer necessary AFTER grokking has already occurred. The authors of most papers, including those at Google, are not aware of this, but I've conducted ablation studies and found that even with the base layer width on the task currently being used, grokking can be achieved with a model that is only one transformer block deep. I have never seen a layer collapse in cases where it is necessary, for example, if you make the network two layers deep but with a narrower embedding. So this question is interesting for other cases, but it's not relevant to the grokking task. And besides, the degree to which the network's output depends on the weights of a given layer can be determined much more simply than by calculating their rank. Just collect the gradients with a high degree of rounding and look at the first term of the Taylor approximation for these weights, i.e., the product of weight*EMA(grad). When I suggested trying to reproduce that specific paper, "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," I meant testing a specific hypothesis that could provide a significant improvement when trying to extend grokking to more complex tasks.
 context:
@@ -47787,7 +47781,7 @@ window_id:   summary-window-of-10-messages-00541 (2026-03)
 kind:        variant (matched: replacing)
 variant:     yes
 matched:     replacing
-artifact:    KV
+artifact:    don't worry about
 entry:       don't worry about replacing KV with hidden state now | none
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -49763,10 +49757,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000892 --
 message_key: 799934-260312 (words 6)
 window_id:   summary-window-of-10-messages-00575 (2026-03)
-kind:        variant (matched: rather than)
+kind:        variant (matched: try)
 variant:     yes
-matched:     rather than
-artifact:    name one specific thing to change (e.g
+matched:     try
+artifact:    10 million different things
 entry:       name one specific thing to change (e.g. "I dont like this outer product operator; figure out something else") and try 10 million different things, rather than asking for a magical machine that does everything | none
 carrier:     Synth: if we ask "make magical machine, does everything!" maybe wont work But if we say "I dont like this outer product operator; figure out something else" and you did 10 million different things, its not going to take very long
 context:
@@ -50002,10 +49996,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000905 --
 message_key: 801208-260313 (words 7)
 window_id:   summary-window-of-10-messages-00585 (2026-03)
-kind:        variant (matched: rather than)
-variant:     yes
-matched:     rather than
-artifact:    why
+kind:        task
 entry:       review the execution trace and force `show your work!`, requiring the model to break steps down imperatively as WHAT IT DID rather than why | none
 carrier:     Synth: you can review execution trace and force; "show your work!" and do not require to "explain why you did this", but make it break steps down imperatively (WHAT IT DID), not why it did it; like "Compared two integers, in column, added, carry; last column was carrry so add one, etc"
 context:
@@ -50846,10 +50837,7 @@ context:
 message_key: 803454-260313 (exact)
 message_key: 803449-260313 (words 7) carries "when small models fail to learn a trivial pattern as vocab size grows"
 window_id:   summary-window-of-10-messages-00606 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    1 bit
+kind:        task
 entry:       try 1 bit, 2 bit, 4 bit, 8 bit, etc, and get rid of the tokenizer | when small models fail to learn a trivial pattern as vocab size grows
 carrier:     Synth: this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
 carrier:     Synth: >We also show that ~100M models struggle to learn a synth language where tokens are just repeated forever (e.g. AAAA...) when the vocab size increases. >Even when the pattern to learn is trivial for the Transformer backbone, the LM head can jam the training signal.
@@ -55277,7 +55265,7 @@ window_id:   summary-window-of-10-messages-00702 (2026-03)
 kind:        variant (matched: rather than)
 variant:     yes
 matched:     rather than
-artifact:    metric not measuring curvature) as the CENTRAL FINDING
+artifact:    limitations and caveats
 entry:       treat the discrepancies (scale error, SGD/AdamW mismatch, metric not measuring curvature) as the CENTRAL FINDING rather than limitations and caveats | none
 carrier:     Synth: Added to Task 1324 notes. The observation captures two problems: 1. The paper itself — theoretically reproducible metric, but dig deeper: formula assumes SGD (actual optimizer is AdamW), "curvature" is 80-90% gradient magnitude, values 10-53x too large given λ_max ≈ 18. Initial premises are fundamentally flawed. 2. LLM report bias — Claude's report highlighted what aligns with the paper's narrative (regime transitions, slingshot correlations) and glossed over what contradicts it (scale error, SGD/AdamW mismatch, metric doesn't measure curvature). These discrepancies were filed as "limitations" and "caveats" instead of being the CENTRAL FINDING. The things that don't fit the picture are the most important parts of the research. LLMs trained to be agreeable systematically de-emphasize contradictions.
 carrier:     Synth: Task 1333 — Experiment: SGD vs AdamW on Grokking (HIGH priority, project.kcg-ml-llm/) Baseline: mod addition, 2-layer transformer, dim=128 ─── EXPERIMENT A: OPTIMIZER COMPARISON (5 runs) | # | Optimizer | Weight Decay | Momentum | | --- | --------- | ------------------ | ------------ | | A1 | AdamW | yes (full network) | Adam default | | A2 | SGD | yes (full network) | none | | A3 | SGD | yes (full network) | 0.9 | | A4 | SGD | none | none | | A5 | AdamW | none | Adam default | ─── EXPERIMENT B: LEARNING RATE SWEEP For each of AdamW, SGD, SGD+momentum: sweep LR to find if grokking occurs at any LR. Report grokking time vs LR curve. ─── EXPERIMENT C: PIECEWISE WEIGHT DECAY ABLATION (32 runs) Each configuration run under BOTH SGD and AdamW = 2× everything below. Singles (7 configs × 2 optimizers = 14 runs): | # | WD applied to | | --- | ---------------------- | | C1 | V only | | C2 | K only | | C3 | Q only | | C4 | MLP only | | C5 | Embedding only | | C6 | Output projection only | | C7 | Layer norm only | Pairs (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------- | | C8 | K+V | | C9 | K+Q | | C10 | V+Q | Triple (1 config × 2 optimizers = 2 runs): | # | WD applied to | | --- | ------------- | | C11 | K+V+Q | Attention + other (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------------ | | C12 | K+V+Q+MLP | | C13 | K+V+Q+Embedding | | C14 | All (full network) | Controls (2 configs × 2 optimizers = 4 runs): | # | WD applied to | | --- | ------------- | | C15 | None | | C16 | All | Total Experiment C: 16 configs × 2 optimizers = 32 runs For each run, classify each component as: • SUFFICIENT: grokking occurs with WD on this component alone • NECESSARY: grokking fails when this component is excluded • IRRELEVANT: no change when included/excluded • SYNERGISTIC: pair produces effect neither single produces • INHIBITORY: adding this component prevents grokking Cross-compare: does V-sufficiency hold under SGD? Does K+V+Q necessity hold under SGD? Are classifications the same across optimizers? ─── EXPERIMENT D: SIGNED SGD (3 runs) | # | Optimizer | Weight Decay | Momentum | | --- | -------------------------------- | ------------------ | -------- | | D1 | SignSGD (update = -lr × sign(g)) | none | none | | D2 | SignSGD | yes (full network) | none | | D3 | SignSGD | yes (full network) | 0.9 | If SignSGD produces similar grokking dynamics to AdamW, confirms the signed-descent hypothesis (Task 1326). ─── MEASUREMENTS (all runs): • Train loss curve • Test accuracy curve • Grokking time (steps to 99% test accuracy, or "no grokking") • Slingshot detection (weight norm jumps per matrix: K, V, Q, MLP, embedding) • Fourier coefficient evolution • Gradient magnitude distribution • Cosine angle between consecutive gradients • Weight matrix rank evolution (especially V matrix) TOTAL RUNS: 5 (A) + LR sweep + 32 (C) + 3 (D) = 40+ runs
@@ -55891,10 +55879,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001220 --
 message_key: 836458-260403 (weak 1)
 window_id:   summary-window-of-10-messages-00718 (2026-04)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    1 2 4 8 up to 256
+kind:        task
 entry:       try scale 1 2 4 8 up to 256 | none
 carrier:     Synth: Both scale=1 and scale=10 achieved 100% train accuracy but did NOT grok (val_acc << 99.9% threshold). Scale=1: train_acc=100%, val_acc=0.57%, val_loss=19.5 Scale=10: train_acc=100%, val_acc=28.3%, val_loss=7.1 The 49x improvement in val_acc for scale=10 suggests that higher embedding rank provides a better representation for generalization, even though full grokking was not achieved.
 context:
@@ -56538,10 +56523,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001254 --
 message_key: 848404-260408 (words 3)
 window_id:   summary-window-of-10-messages-00740 (2026-04)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    1 by 1
+kind:        task
 entry:       merge in for code changes or tasks instead of 1 by 1 | none
 carrier:     Synth: For code changes or tasks
 context:
@@ -58288,10 +58270,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001348 --
 message_key: 862354-260415 (words 3)
 window_id:   summary-window-of-10-messages-00779 (2026-04)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    z.ai
+kind:        task
 entry:       use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
 carrier:     Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
 context:
@@ -64424,7 +64403,7 @@ window_id:   summary-window-of-100-messages-00007 (2025-12)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    clipping matrix weights
+artifact:    a matrix that guarantees the output distribution
 entry:       instead of clipping matrix weights, use a matrix that guarantees the output distribution | none
 carrier:     Synth: instead of clipping your matrix weights
 carrier:     Synth: you need to use matrix, that guantees output distribution
@@ -65746,10 +65725,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001718 --
 message_key: 716857-260128 (words 3)
 window_id:   summary-window-of-100-messages-00015 (2026-01)
-kind:        variant (matched: instead)
-variant:     yes
-matched:     instead
-artifact:    of Y
+kind:        task
 entry:       have LLM explain why you did this, give every way to solve this, why X instead of Y, what happens at X if Z happens | none
 carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
 context:
@@ -69187,7 +69163,7 @@ window_id:   summary-window-of-100-messages-00033 (2026-02)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    cleaning the training set)
+artifact:    pretraining
 entry:       focus on mathematical fundamentals and the training pipeline (SFT, token masking, cleaning the training set) instead of pretraining | none
 carrier:     Synth: they hit memory bandwidth wall; all new GPUs will be LPDDR5, not HDM memory; so they are going to change KVM cache; so current llms wont matter or will keep improving; we wont be able to stay ahead of curve; and there is no advantage or profit, and new thing comes out next week, etc; So should focus on mathematical fundamentals and also on training pipeline (ex. SFT, only etc; no 'pretrain/tune', token masking, cleaning/rewritign training set to be better; instead of crap data); groking; methods of reducing training time skills mix, etc Teaching llm skills
 context:
@@ -73800,10 +73776,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002044 --
 message_key: 789331-260307 (words 6)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    KV
+kind:        task
 entry:       replace KV with hidden state for 4096x speedup | eventually, do not worry about now
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:

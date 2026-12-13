@@ -33,3 +33,4 @@
 
 ## 261203 ITEMIZED REPORT
 - DONE 261203 09 M  itemized report `reports/research-items.txt`: 7720 blocks, 7205 grounded, 515 weak, 0 ungrounded   evidence: `.build/transcriptextraction research-items` prints that line; each block holds WHAT, REASONS, CAUSAL, SUGGESTIONS, OPEN, GROUNDED, WINDOW, MESSAGE, QUOTE, BEFORE, AFTER
+- DONE 261203 17 M  the 10th audit round: the ask sentence names the paper, and the artifact is not a fragment   evidence: `try` rows 35 -> 25 (a paper noun within the sentence, 3 title words, 4 for a gap title, a paste and a past non-action rejected); `variant: yes` 940 -> 897 (an unbalanced bracket, `(e.g`, `and then`, a remark, a framing, and a trailing conjunction name no artifact; `of` closes an artifact; `instead of X, do Y` names `Y`); check-reports 0 mismatches / 0 unknown keys

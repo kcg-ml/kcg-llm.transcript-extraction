@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 122 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 139 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
@@ -24,9 +24,11 @@ definitely worth trying to reproduce" asks a reader to reproduce that paper, and
 only when that sentence repeats no word of the title, names no other paper, and
 is no other row's ask.
 The sentence repeats a content word of the title or carries the arXiv id of the
-paper, except on 2 paths: a deictic ask ("Look at the paper") asks for the paper
-the next message posts, and a line of the message that names the paper asks for
-that paper. The "carrier:" lines below show the message that names the paper, so
+paper, except on 3 paths: a deictic ask ("Look at the paper") asks for the paper
+the next message posts, a deictic directive in the 2 messages after the post
+("try this too") asks for the paper that post names, and a line of the message
+that names the paper asks for that paper. An "add task: One task for each" line
+asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
 The chat names no arXiv id and no DOI for 272 of the 799 rows, and no title for
@@ -391,7 +393,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       (the chat names this paper by its identifier only)
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        Synth asks whether Vlad knows this paper, quoting its claim that integrating three moderate-size models (6B/13B) can rival or surpass a 175B+ model like ChatGPT
 entry:       2401.02994 | Synth asks whether Vlad knows this paper, quoting its claim that integrating three moderate-size models (6B/13B) can rival or surpass a 175B+ model like ChatGPT
@@ -610,7 +612,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2209.04836
 title:       (the chat names this paper by its note, not by a title: linked with no comment)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - find code
+asked by:    add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing
 ask_key:     809184-260317
 note:        linked with no comment
 entry:       arxiv:2209.04836 | linked with no comment
@@ -3102,7 +3104,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
 also named:  1 other window(s) name this paper
-asked by:    add task: kcg-ml-research paper workflow
+asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 entry:       arxiv:2205.13147 | Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
@@ -3260,7 +3262,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2003.06060
 title:       (the chat names this paper by its note, not by a title: "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020))
 also named:  2 other window(s) name this paper
-asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit
+asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020) arXiv:2003.06060
 ask_key:     778169-260301
 note:        "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020), cited by Synth as WRONG/INVALID because its energy function defines a probability that is distribution dependent
 entry:       arXiv:2003.06060 | "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020), cited by Synth as WRONG/INVALID because its energy function defines a probability that is distribution dependent
@@ -3676,7 +3678,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2305.11206
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm avoiding human reinforcement learning
+asked by:    add task kcg-ml-llm avoiding human reinforcement learning https://arxiv.org/abs/2305.11206
 ask_key:     790484-260308
 note:        LIMA: Less Is More for Alignment (Zhou et al., Meta AI, 2023) — fine-tuning LLaMA 65B on 1,000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
 entry:       2305.11206 | LIMA: Less Is More for Alignment (Zhou et al., Meta AI, 2023) — fine-tuning LLaMA 65B on 1,000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
@@ -3879,7 +3881,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: cited as an alternative to the no-op token/CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llm research Alternative to no op token/clr token
+asked by:    Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929
 ask_key:     791673-260309
 note:        cited as an alternative to the no-op token/CLR token, to implement and compare
 entry:       2306.12929 | cited as an alternative to the no-op token/CLR token, to implement and compare
@@ -3903,7 +3905,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.02188
 title:       Multi-Head Low-Rank Attention (2603.02188)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research Multi-Head Low-Rank Attention
+asked by:    add task kcg-ml-llm-research Multi-Head Low-Rank Attention https://arxiv.org/abs/2603.02188
 ask_key:     792052-260309
 note:        novel attention mechanism with native 4-way tensor parallelism; at 2.9B scale reaches SOTA perplexity and zero-shot common-sense reasoning, 2.8x decoding speedup over MLA
 entry:       Multi-Head Low-Rank Attention (2603.02188) | novel attention mechanism with native 4-way tensor parallelism; at 2.9B scale reaches SOTA perplexity and zero-shot common-sense reasoning, 2.8x decoding speedup over MLA
@@ -3927,7 +3929,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2407.05872
 title:       Scaling Exponents Across Parameterizations and Optimizers (2407.05872)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research paper workflow
+asked by:    add task kcg-ml-llm-research paper workflow https://arxiv.org/abs/2407.05872
 ask_key:     793569-260310
 note:        studies alignment assumptions between parameters and data, trains tens of thousands of models across 3 optimizers, 4 parameterizations, 14 model sizes up to 26.8B; finds all parameterizations can achieve hyperparameter transfer and proposes Adam-atan2
 entry:       Scaling Exponents Across Parameterizations and Optimizers (2407.05872) | studies alignment assumptions between parameters and data, trains tens of thousands of models across 3 optimizers, 4 parameterizations, 14 model sizes up to 26.8B; finds all parameterizations can achieve hyperparameter transfer and proposes Adam-atan2
@@ -3951,7 +3953,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2405.15743
 title:       (the chat names this paper by its note, not by a title: NeurIPS 2024 paper "Sparse maximal update parameterization)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics".
+asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link
 ask_key:     795902-260310
 note:        NeurIPS 2024 paper "Sparse maximal update parameterization: A holistic approach to sparse training dynamics", listed as a task for kcg ml llk research with github, youtube talk, paper link, and DOI to be collected
 entry:       2405.15743 | NeurIPS 2024 paper "Sparse maximal update parameterization: A holistic approach to sparse training dynamics", listed as a task for kcg ml llk research with github, youtube talk, paper link, and DOI to be collected
@@ -4411,7 +4413,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2503.10566
 title:       ASIDE: Architectural Separation of Instructions and Data in Language Models (arxiv 2503.10566)
 also named:  1 other window(s) name this paper
-asked by:    add task: kcg ml llm research replication. extraction/grounding. paper workflow
+asked by:    add task: kcg ml llm research replication. extraction/grounding. paper workflow >ASIDE, that allows language models to clearly separate instructions and data at the level of token embeddings. ASIDE applies an orthogonal rotation to the embeddings of data tokens, thus creating clearly distinct representations of instructions and data tokens without introducing any additional parameters. ASIDE: Architectural Separation of Instructions and Data in Language Models https://arxiv.org/abs/2503.10566
 ask_key:     799721-260312
 note:        applies an orthogonal rotation to the embeddings of data tokens, creating distinct representations of instructions and data tokens without adding parameters, allowing language models to clearly separate instructions and data at the level of token embeddings
 entry:       ASIDE: Architectural Separation of Instructions and Data in Language Models (arxiv 2503.10566) | applies an orthogonal rotation to the embeddings of data tokens, creating distinct representations of instructions and data tokens without adding parameters, allowing language models to clearly separate instructions and data at the level of token embeddings
@@ -4807,7 +4809,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.05498
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture.
+asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture. >The Spike, the Sparse and the Sink by Sun https://x.com/che_shr_cat/status/2033474062106640885
 ask_key:     807567-260316
 note:        The Spike, the Sparse and the Sink by Sun, Canziani, LeCun, Zhu (NYU/Meta, 2026-03-05): massive activations and attention sinks are not a functional package deal but an incidental math bug in pre-norm architecture; DynamicTanh normalization eradicates massive activations without performance loss at 7B scale trained from scratch
 entry:       2603.05498 | The Spike, the Sparse and the Sink by Sun, Canziani, LeCun, Zhu (NYU/Meta, 2026-03-05): massive activations and attention sinks are not a functional package deal but an incidental math bug in pre-norm architecture; DynamicTanh normalization eradicates massive activations without performance loss at 7B scale trained from scratch
@@ -5882,7 +5884,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       "blending is all you need"
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        paper that started the MoE trend, arXiv 2401.02994, states that integrating three moderate-size models (6B/13B) can rival or surpass a 175B+ model like ChatGPT
 entry:       "blending is all you need" | paper that started the MoE trend, arXiv 2401.02994, states that integrating three moderate-size models (6B/13B) can rival or surpass a 175B+ model like ChatGPT
@@ -5908,7 +5910,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2509.10534
 title:       (the chat names this paper by its note, not by a title: Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings — proposes PoPE)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - add task for groking research also (LLM varient/ KV improvements)
+asked by:    add task kcg-ml-llm-research - add task for groking research also (LLM varient/ KV improvements) - sub-tasks on OTHER attributes, that may be matched (SOAR, ACTR type memories, frames filtering, etc) Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings The attention mechanism in a Transformer architecture matches key to query based on both content -- the what -- and position in a sequence -- the where. We present an analysis indicating that what and where are entangled in the popular RoPE rotary position embedding. This entanglement can impair performance particularly when decisions require independent matches on these two factors. We propose an improvement to RoPE, which we call Polar Coordinate Position Embeddings or PoPE, that eliminates the what-where confound. PoPE is far superior on a diagnostic task requiring indexing solely by position or by content. On autoregressive sequence modeling in music, genomic, and natural language domains, Transformers using PoPE as the positional encoding scheme outperform baselines using RoPE with respect to evaluation loss (perplexity) and downstream task performance. On language modeling, these gains persist across model scale, from 124M to 774M parameters. Crucially, PoPE shows strong zero-shot length extrapolation capabilities compared not only to RoPE but even a method designed for extrapolation, YaRN, which requires additional fine tuning and frequency interpolation.
 ask_key:     808893-260317
 note:        Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings — proposes PoPE, which eliminates the what-where confound in RoPE, beats RoPE and YaRN on perplexity and downstream tasks, gains persist from 124M to 774M parameters, strong zero-shot length extrapolation
 entry:       2509.10534 | Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings — proposes PoPE, which eliminates the what-where confound in RoPE, beats RoPE and YaRN on perplexity and downstream tasks, gains persist from 124M to 774M parameters, strong zero-shot length extrapolation
@@ -5932,7 +5934,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       (the chat names this paper by its note, not by a title: "Blending Is All You Need)
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        "Blending Is All You Need: Cheaper, Better Alternative to Trillion-Parameters LLM"; says integrating just three models of moderate size (6B/13B parameters) can rival or even surpass the performance metrics of a substantially larger model like ChatGPT (175B+ parameters)
 entry:       2401.02994 | "Blending Is All You Need: Cheaper, Better Alternative to Trillion-Parameters LLM"; says integrating just three models of moderate size (6B/13B parameters) can rival or even surpass the performance metrics of a substantially larger model like ChatGPT (175B+ parameters)
@@ -5956,7 +5958,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2402.19449
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π
+asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π k , while sign descent (proxy for Adam) is independent of class frequencies. 1
 ask_key:     809076-260317
 note:        Synth says the paper proves GD convergence strongly depends on class frequencies π_k, while sign descent (a proxy for Adam) is independent of class frequencies
 entry:       2402.19449 | Synth says the paper proves GD convergence strongly depends on class frequencies π_k, while sign descent (a proxy for Adam) is independent of class frequencies
@@ -6023,7 +6025,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2402.19449
 title:       (the chat names this paper by its note, not by a title: proves GD convergence strongly depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies)
 also named:  2 other window(s) name this paper
-asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π
+asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π k , while sign descent (proxy for Adam) is independent of class frequencies. 1
 ask_key:     809076-260317
 note:        proves GD convergence strongly depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies
 entry:       arxiv:2402.19449 | proves GD convergence strongly depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies
@@ -6100,7 +6102,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2209.04836
 title:       (the chat names this paper by its note, not by a title: Git Re-Basin)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - find code
+asked by:    add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing
 ask_key:     809184-260317
 note:        Git Re-Basin: Merging Models modulo Permutation Symmetries — three algorithms permute units of one model to align with a reference model and merge in weight space; claims loss landscapes contain nearly a single basin after accounting for permutation symmetries of hidden units; first demonstration of zero-barrier linear mode connectivity between independently trained ResNet models on CIFAR-10; discusses model width and training time vs mode connectivity; gives a counterexample to the single basin theory
 entry:       2209.04836 | Git Re-Basin: Merging Models modulo Permutation Symmetries — three algorithms permute units of one model to align with a reference model and merge in weight space; claims loss landscapes contain nearly a single basin after accounting for permutation symmetries of hidden units; first demonstration of zero-barrier linear mode connectivity between independently trained ResNet models on CIFAR-10; discusses model width and training time vs mode connectivity; gives a counterexample to the single basin theory
@@ -6146,10 +6148,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       1810.10180 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6170,10 +6174,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809623-260318 (words 6) carries "listed as a task to read and as the reference for mass hyper parameter search methods"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: listed as a task to read and as the reference for mass hyper parameter search methods)
 also named:  3 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read and as the reference for mass hyper parameter search methods
 entry:       2002.11887 | listed as a task to read and as the reference for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6194,10 +6200,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2009.11243 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6218,10 +6226,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2101.07367 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6242,10 +6252,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2111.05803 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6266,10 +6278,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2203.11860 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6341,7 +6355,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2302.06675
 title:       (the chat names this paper by its note, not by a title: linked under a task to add the concepts "learned / symbolic optimizer" and "learned signed descent")
 also named:  1 other window(s) name this paper
-asked by:    add task: add concepts: - learned / symbolic optimizer
+asked by:    add task: add concepts: - learned / symbolic optimizer - learned signed descent Add task for concepts https://arxiv.org/pdf/2302.06675
 ask_key:     810749-260318
 note:        linked under a task to add the concepts "learned / symbolic optimizer" and "learned signed descent"
 entry:       arxiv:2302.06675 | linked under a task to add the concepts "learned / symbolic optimizer" and "learned signed descent"
@@ -6389,7 +6403,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2408.09310
 title:       (the chat names this paper by its note, not by a title: linked under the same task to add the learned optimizer concepts)
 also named:  1 other window(s) name this paper
-asked by:    add task: add concepts: - learned / symbolic optimizer
+asked by:    add task: add concepts: - learned / symbolic optimizer - learned signed descent Add task for concepts https://arxiv.org/pdf/2302.06675
 ask_key:     810749-260318
 note:        linked under the same task to add the learned optimizer concepts
 entry:       arxiv:2408.09310 | linked under the same task to add the learned optimizer concepts
@@ -6437,7 +6451,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.00742
 title:       (the chat names this paper by its note, not by a title: "To Use or not to Use Muon)
 also named:  1 other window(s) name this paper
-asked by:    add task: >To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters >For a long period of time, Adam has served as the ubiquitous default choice for training deep neural networks. Recently, many new optimizers have been introduced, out of which Muon has perhaps gained the highest popularity due to its superior training speed. While many papers set out to validate the benefits of Muon, our paper investigates the potential downsides stemming from the mechanism driving this speedup. We explore the biases induced when optimizing with Muon, providing theoretical analysis and its consequences to the learning trajectories and solutions learned. While the theory does provide justification for the benefits Muon brings, it also guides our intuition when coming up with a couple of examples where Muon-optimized models have disadvantages. The core problem we emphasize is that Muon optimization removes a simplicity bias that is naturally preserved by older, more thoroughly studied methods like Stochastic Gradient Descent (SGD). We take first steps toward understanding consequences this may have: Muon might struggle to uncover common underlying structure across tasks, and be more prone to fitting spurious features. More broadly, this paper should serve as a reminder: when developing new optimizers, it is essential to consider the biases they introduce, as these biases can fundamentally change a model's behavior -- for better or for worse.
+asked by:    add task: >To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters >For a long period of time, Adam has served as the ubiquitous default choice for training deep neural networks. Recently, many new optimizers have been introduced, out of which Muon has perhaps gained the highest popularity due to its superior training speed. While many papers set out to validate the benefits of Muon, our paper investigates the potential downsides stemming from the mechanism driving this speedup. We explore the biases induced when optimizing with Muon, providing theoretical analysis and its consequences to the learning trajectories and solutions learned. While the theory does provide justification for the benefits Muon brings, it also guides our intuition when coming up with a couple of examples where Muon-optimized models have disadvantages. The core problem we emphasize is that Muon optimization removes a simplicity bias that is naturally preserved by older, more thoroughly studied methods like Stochastic Gradient Descent (SGD). We take first steps toward understanding consequences this may have: Muon might struggle to uncover common underlying structure across tasks, and be more prone to fitting spurious features. More broadly, this paper should serve as a reminder: when developing new optimizers, it is essential to consider the biases they introduce, as these biases can fundamentally change a model's behavior -- for better or for worse. Add groking benchmark, siplicity bias https://arxiv.org/abs/2603.00742
 ask_key:     811825-260319
 note:        "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters" — argues Muon's speedup comes from a mechanism that removes the simplicity bias SGD preserves, so Muon may struggle to uncover common structure across tasks and be more prone to fitting spurious features; gives theoretical analysis plus examples where Muon-optimized models are worse
 entry:       2603.00742 | "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters" — argues Muon's speedup comes from a mechanism that removes the simplicity bias SGD preserves, so Muon may struggle to uncover common structure across tasks and be more prone to fitting spurious features; gives theoretical analysis plus examples where Muon-optimized models are worse
@@ -6462,7 +6476,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.05498
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture.
+asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture. >The Spike, the Sparse and the Sink by Sun https://x.com/che_shr_cat/status/2033474062106640885
 ask_key:     807567-260316
 note:        The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks, by Shangwen Sun, Alfredo Canziani, Yann LeCun, Jiachen Zhu; forwarded with TL;DR only
 entry:       2603.05498 | The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks, by Shangwen Sun, Alfredo Canziani, Yann LeCun, Jiachen Zhu; forwarded with TL;DR only
@@ -6506,10 +6520,12 @@ context:
 message_key: 817196-260324 (identifier)
 message_key: 817566-260324 (weak 1) carries "linked with no comment"
 window_id:   summary-window-of-10-messages-00675 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: add task)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: linked with no comment)
 also named:  3 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        linked with no comment, so the chat states nothing about it
 entry:       2002.11887 | linked with no comment, so the chat states nothing about it
 carrier:     Synth: https://arxiv.org/abs/2002.11887
@@ -6555,7 +6571,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2211.11052
 title:       (the chat names this paper by its note, not by a title: compares convex and nonconvex training on grokking)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster,
+asked by:    add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster, >The authors conjecture that grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models. >Figure 4: Comparison of the convex and nonconvex models on the modular division operation mod 97. >Here, we train the networks to reach 99% test accuracy and show that our convex training approach exhibits a signiﬁcantly faster convergence and lower test loss than the nonconvex training.
 ask_key:     817708-260324
 note:        compares convex and nonconvex training on grokking; convex training converges substantially faster to 99% test accuracy and lower test loss; authors conjecture grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models
 entry:       2211.11052 | compares convex and nonconvex training on grokking; convex training converges substantially faster to 99% test accuracy and lower test loss; authors conjecture grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models
@@ -6834,7 +6850,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:1805.04770
 title:       (the chat names this paper by its note, not by a title: Born-Again Neural Networks)
 also named:  2 other window(s) name this paper
-asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one:
+asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one: Born-Again Neural Networks https://arxiv.org/pdf/1805.04770
 ask_key:     836091-260403
 note:        Born-Again Neural Networks, cited as the inspiration for chain distillation, training models sequentially where each new model distills from the immediately preceding one
 entry:       1805.04770 | Born-Again Neural Networks, cited as the inspiration for chain distillation, training models sequentially where each new model distills from the immediately preceding one
@@ -6858,7 +6874,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2501.19399
 title:       (the chat names this paper by its note, not by a title: "Scalable-Softmax Is Superior for Attention" by Ken M. Nakanishi proposes SSMax to replace Softmax where input vector size varies)
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention
+asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention Ken M. Nakanishi The maximum element of the vector output by the Softmax function approaches zero as the input vector size increases. Transformer-based language models rely on Softmax to compute attention scores, causing the attention distribution to flatten as the context size grows. This reduces the model's ability to prioritize key information effectively and potentially limits its length generalization. To address this problem, we propose Scalable-Softmax (SSMax), which replaces Softmax in scenarios where the input vector size varies. SSMax can be seamlessly integrated into existing Transformer-based architectures. Experimental results in language modeling show that models using SSMax not only achieve faster loss reduction during pretraining but also significantly improve performance in long contexts and key information retrieval. Furthermore, an analysis of attention scores reveals that SSMax enables the model to focus attention on key information even in long contexts. Additionally, although models that use SSMax from the beginning of pretraining achieve better length generalization, those that have already started pretraining can still gain some of this ability by replacing Softmax in the attention layers with SSMax, either during or after pretraining. https://arxiv.org/abs/2501.19399
 ask_key:     837325-260403
 note:        "Scalable-Softmax Is Superior for Attention" by Ken M. Nakanishi proposes SSMax to replace Softmax where input vector size varies
 entry:       arxiv:2501.19399 | "Scalable-Softmax Is Superior for Attention" by Ken M. Nakanishi proposes SSMax to replace Softmax where input vector size varies
@@ -6906,7 +6922,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2604.01178
 title:       (the chat names this paper by its note, not by a title: "Screening Is Enough" introduces Multiscreen)
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Screening Is Enough
+asked by:    add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 ask_key:     837324-260403
 note:        "Screening Is Enough" introduces Multiscreen, an architecture with absolute query-key relevance via thresholded screening instead of softmax redistribution
 entry:       arxiv:2604.01178 | "Screening Is Enough" introduces Multiscreen, an architecture with absolute query-key relevance via thresholded screening instead of softmax redistribution
@@ -6926,10 +6942,12 @@ context:
 -- PAPERS entry 000302 --
 message_key: 838502-260404 (identifier)
 window_id:   summary-window-of-10-messages-00723 (2026-04)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        try (matched: try)
 identifier:  arXiv:2603.15953
 title:       (the chat names this paper by its note, not by a title: hierarchical autoregressive transformer (HAT) architecture)
 also named:  4 other window(s) name this paper
+asked by:    try this too
+ask_key:     838503-260404
 note:        hierarchical autoregressive transformer (HAT) architecture, offered as something to try
 entry:       2603.15953 | hierarchical autoregressive transformer (HAT) architecture, offered as something to try
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
@@ -9108,7 +9126,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       (the chat names this paper by its identifier only)
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        Synth asks whether Vlad knows it and quotes it: integrating just three models of moderate size (6B/13B parameters) can rival or even surpass the performance metrics of a substantially larger model like ChatGPT (175B+ parameters)
 entry:       2401.02994 | Synth asks whether Vlad knows it and quotes it: integrating just three models of moderate size (6B/13B parameters) can rival or even surpass the performance metrics of a substantially larger model like ChatGPT (175B+ parameters)
@@ -9400,7 +9418,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2209.04836
 title:       (the chat names this paper by its note, not by a title: posted as a stricter version of the lottery ticket hypothesis)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - find code
+asked by:    add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing
 ask_key:     809184-260317
 note:        posted as a stricter version of the lottery ticket hypothesis
 entry:       2209.04836 | posted as a stricter version of the lottery ticket hypothesis
@@ -12165,7 +12183,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
 also named:  1 other window(s) name this paper
-asked by:    add task: kcg-ml-research paper workflow
+asked by:    add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be studied at block/module level and at layer level, all concepts, all methods, replication
 entry:       2205.13147 | Matryoshka Representation Learning (MRL), to be studied at block/module level and at layer level, all concepts, all methods, replication
@@ -12390,7 +12408,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2003.06060
 title:       (the chat names this paper by its note, not by a title: "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020))
 also named:  2 other window(s) name this paper
-asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit
+asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020) arXiv:2003.06060
 ask_key:     778169-260301
 note:        "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020), Synth calls it WRONG/INVALID because the discriminator answers on-manifold/off-manifold while the energy function defines a probability, which is distribution dependent
 entry:       2003.06060 | "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020), Synth calls it WRONG/INVALID because the discriminator answers on-manifold/off-manifold while the energy function defines a probability, which is distribution dependent
@@ -12906,7 +12924,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2305.11206
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm avoiding human reinforcement learning
+asked by:    add task kcg-ml-llm avoiding human reinforcement learning https://arxiv.org/abs/2305.11206
 ask_key:     790484-260308
 note:        LIMA: Less Is More for Alignment, fine-tuning LLaMA 65B on 1000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
 entry:       2305.11206 | LIMA: Less Is More for Alignment, fine-tuning LLaMA 65B on 1000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
@@ -13226,7 +13244,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: alternative to no-op token / CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llm research Alternative to no op token/clr token
+asked by:    Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929
 ask_key:     791673-260309
 note:        alternative to no-op token / CLR token, to implement and compare
 entry:       2306.12929 | alternative to no-op token / CLR token, to implement and compare
@@ -13247,7 +13265,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2405.15743
 title:       (the chat names this paper by its note, not by a title: Sparse maximal update parameterization)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics".
+asked by:    Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link
 ask_key:     795902-260310
 note:        Sparse maximal update parameterization: a holistic approach to sparse training dynamics, NeurIPS 2024, with GitHub and youtube talk
 entry:       2405.15743 | Sparse maximal update parameterization: a holistic approach to sparse training dynamics, NeurIPS 2024, with GitHub and youtube talk
@@ -13274,7 +13292,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2407.05872
 title:       (the chat names this paper by its note, not by a title: Scaling Exponents Across Parameterizations and Optimizers)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research paper workflow
+asked by:    add task kcg-ml-llm-research paper workflow https://arxiv.org/abs/2407.05872
 ask_key:     793569-260310
 note:        Scaling Exponents Across Parameterizations and Optimizers: tens of thousands of models, three optimizers, four parameterizations, fourteen model sizes up to 26.8B, proposes Adam-atan2
 entry:       2407.05872 | Scaling Exponents Across Parameterizations and Optimizers: tens of thousands of models, three optimizers, four parameterizations, fourteen model sizes up to 26.8B, proposes Adam-atan2
@@ -13326,7 +13344,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.02188
 title:       (the chat names this paper by its note, not by a title: Multi-Head Low-Rank Attention)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research Multi-Head Low-Rank Attention
+asked by:    add task kcg-ml-llm-research Multi-Head Low-Rank Attention https://arxiv.org/abs/2603.02188
 ask_key:     792052-260309
 note:        Multi-Head Low-Rank Attention, novel attention mechanism with native 4-way tensor parallelism support, SOTA at 2.9B scale, 2.8x decoding speedup over MLA
 entry:       2603.02188 | Multi-Head Low-Rank Attention, novel attention mechanism with native 4-way tensor parallelism support, SOTA at 2.9B scale, 2.8x decoding speedup over MLA
@@ -13651,7 +13669,7 @@ kind:        try (matched: add task)
 identifier:  (the chat gives arXiv id 2503.10566 to more than 1 title, so the report cannot tell which paper this row names)
 title:       ASIDE: Architectural Separation of Instructions and Data in Language Models
 also named:  1 other window(s) name this paper
-asked by:    add task: kcg ml llm research replication. extraction/grounding. paper workflow
+asked by:    add task: kcg ml llm research replication. extraction/grounding. paper workflow >ASIDE, that allows language models to clearly separate instructions and data at the level of token embeddings. ASIDE applies an orthogonal rotation to the embeddings of data tokens, thus creating clearly distinct representations of instructions and data tokens without introducing any additional parameters. ASIDE: Architectural Separation of Instructions and Data in Language Models https://arxiv.org/abs/2503.10566
 ask_key:     799721-260312
 note:        "ASIDE: Architectural Separation of Instructions and Data in Language Models" — applies an orthogonal rotation to the embeddings of data tokens, creating distinct representations of instructions and data tokens without additional parameters
 entry:       2503.10566 | "ASIDE: Architectural Separation of Instructions and Data in Language Models" — applies an orthogonal rotation to the embeddings of data tokens, creating distinct representations of instructions and data tokens without additional parameters
@@ -14053,7 +14071,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.05498
 title:       The Spike, the Sparse and the Sink by Sun, Canziani, LeCun, Zhu (arXiv 2603.05498)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture.
+asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture. >The Spike, the Sparse and the Sink by Sun https://x.com/che_shr_cat/status/2033474062106640885
 ask_key:     807567-260316
 note:        massive activations and attention sinks are an incidental math bug in pre-norm architecture, not a functional package deal; DynamicTanh normalization eradicates massive activations without performance loss at 7B scale from scratch
 entry:       The Spike, the Sparse and the Sink by Sun, Canziani, LeCun, Zhu (arXiv 2603.05498) | massive activations and attention sinks are an incidental math bug in pre-norm architecture, not a functional package deal; DynamicTanh normalization eradicates massive activations without performance loss at 7B scale from scratch
@@ -15263,7 +15281,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2209.04836
 title:       (the chat names this paper by its note, not by a title: Git Re-Basin)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - find code
+asked by:    add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing
 ask_key:     809184-260317
 note:        Git Re-Basin: Merging Models modulo Permutation Symmetries; three algorithms to permute units into alignment to merge models in weight space, zero-barrier linear mode connectivity between ResNets on CIFAR-10
 entry:       2209.04836 | Git Re-Basin: Merging Models modulo Permutation Symmetries; three algorithms to permute units into alignment to merge models in weight space, zero-barrier linear mode connectivity between ResNets on CIFAR-10
@@ -15294,7 +15312,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       (the chat names this paper by its note, not by a title: Blending Is All You Need)
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        Blending Is All You Need: Cheaper, Better Alternative to Trillion-Parameters LLM; three 6B/13B models blended can rival or surpass ChatGPT 175B+
 entry:       2401.02994 | Blending Is All You Need: Cheaper, Better Alternative to Trillion-Parameters LLM; three 6B/13B models blended can rival or surpass ChatGPT 175B+
@@ -15326,7 +15344,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2402.19449
 title:       (the chat names this paper by its note, not by a title: claims GD convergence depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies)
 also named:  2 other window(s) name this paper
-asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π
+asked by:    add task add concept: This proves that GD convergence strongly depends on class frequencies π k , while sign descent (proxy for Adam) is independent of class frequencies. 1
 ask_key:     809076-260317
 note:        claims GD convergence depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies
 entry:       2402.19449 | claims GD convergence depends on class frequencies π_k while sign descent (proxy for Adam) is independent of class frequencies
@@ -15353,7 +15371,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2509.10534
 title:       (the chat names this paper by its note, not by a title: Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings (PoPE))
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research - add task for groking research also (LLM varient/ KV improvements)
+asked by:    add task kcg-ml-llm-research - add task for groking research also (LLM varient/ KV improvements) - sub-tasks on OTHER attributes, that may be matched (SOAR, ACTR type memories, frames filtering, etc) Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings The attention mechanism in a Transformer architecture matches key to query based on both content -- the what -- and position in a sequence -- the where. We present an analysis indicating that what and where are entangled in the popular RoPE rotary position embedding. This entanglement can impair performance particularly when decisions require independent matches on these two factors. We propose an improvement to RoPE, which we call Polar Coordinate Position Embeddings or PoPE, that eliminates the what-where confound. PoPE is far superior on a diagnostic task requiring indexing solely by position or by content. On autoregressive sequence modeling in music, genomic, and natural language domains, Transformers using PoPE as the positional encoding scheme outperform baselines using RoPE with respect to evaluation loss (perplexity) and downstream task performance. On language modeling, these gains persist across model scale, from 124M to 774M parameters. Crucially, PoPE shows strong zero-shot length extrapolation capabilities compared not only to RoPE but even a method designed for extrapolation, YaRN, which requires additional fine tuning and frequency interpolation.
 ask_key:     808893-260317
 note:        Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings (PoPE); claims what and where are entangled in RoPE, PoPE eliminates the confound, beats RoPE and YaRN on perplexity and length extrapolation from 124M to 774M params
 entry:       2509.10534 | Decoupling the "What" and "Where" With Polar Coordinate Positional Embeddings (PoPE); claims what and where are entangled in RoPE, PoPE eliminates the confound, beats RoPE and YaRN on perplexity and length extrapolation from 124M to 774M params
@@ -15550,10 +15568,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       1810.10180 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15590,10 +15610,12 @@ message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 message_key: 809623-260318 (words 5) carries "also cited for mass hyper parameter search methods"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  3 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks, also cited for mass hyper parameter search methods
 entry:       2002.11887 | one of 6 papers to turn into tasks, also cited for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15631,10 +15653,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2009.11243 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15670,10 +15694,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2101.07367 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15709,10 +15735,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2111.05803 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15748,10 +15776,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2203.11860 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15815,7 +15845,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2302.06675
 title:       (the chat names this paper by its note, not by a title: linked for the learned/symbolic optimizer and learned signed descent concepts)
 also named:  1 other window(s) name this paper
-asked by:    add task: add concepts: - learned / symbolic optimizer
+asked by:    add task: add concepts: - learned / symbolic optimizer - learned signed descent Add task for concepts https://arxiv.org/pdf/2302.06675
 ask_key:     810749-260318
 note:        linked for the learned/symbolic optimizer and learned signed descent concepts
 entry:       2302.06675 | linked for the learned/symbolic optimizer and learned signed descent concepts
@@ -15867,7 +15897,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2408.09310
 title:       (the chat names this paper by its note, not by a title: linked for the learned/symbolic optimizer and learned signed descent concepts)
 also named:  1 other window(s) name this paper
-asked by:    add task: add concepts: - learned / symbolic optimizer
+asked by:    add task: add concepts: - learned / symbolic optimizer - learned signed descent Add task for concepts https://arxiv.org/pdf/2302.06675
 ask_key:     810749-260318
 note:        linked for the learned/symbolic optimizer and learned signed descent concepts
 entry:       2408.09310 | linked for the learned/symbolic optimizer and learned signed descent concepts
@@ -15894,7 +15924,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.00742
 title:       (the chat names this paper by its note, not by a title: "To Use or not to Use Muon)
 also named:  1 other window(s) name this paper
-asked by:    add task: >To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters >For a long period of time, Adam has served as the ubiquitous default choice for training deep neural networks. Recently, many new optimizers have been introduced, out of which Muon has perhaps gained the highest popularity due to its superior training speed. While many papers set out to validate the benefits of Muon, our paper investigates the potential downsides stemming from the mechanism driving this speedup. We explore the biases induced when optimizing with Muon, providing theoretical analysis and its consequences to the learning trajectories and solutions learned. While the theory does provide justification for the benefits Muon brings, it also guides our intuition when coming up with a couple of examples where Muon-optimized models have disadvantages. The core problem we emphasize is that Muon optimization removes a simplicity bias that is naturally preserved by older, more thoroughly studied methods like Stochastic Gradient Descent (SGD). We take first steps toward understanding consequences this may have: Muon might struggle to uncover common underlying structure across tasks, and be more prone to fitting spurious features. More broadly, this paper should serve as a reminder: when developing new optimizers, it is essential to consider the biases they introduce, as these biases can fundamentally change a model's behavior -- for better or for worse.
+asked by:    add task: >To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters >For a long period of time, Adam has served as the ubiquitous default choice for training deep neural networks. Recently, many new optimizers have been introduced, out of which Muon has perhaps gained the highest popularity due to its superior training speed. While many papers set out to validate the benefits of Muon, our paper investigates the potential downsides stemming from the mechanism driving this speedup. We explore the biases induced when optimizing with Muon, providing theoretical analysis and its consequences to the learning trajectories and solutions learned. While the theory does provide justification for the benefits Muon brings, it also guides our intuition when coming up with a couple of examples where Muon-optimized models have disadvantages. The core problem we emphasize is that Muon optimization removes a simplicity bias that is naturally preserved by older, more thoroughly studied methods like Stochastic Gradient Descent (SGD). We take first steps toward understanding consequences this may have: Muon might struggle to uncover common underlying structure across tasks, and be more prone to fitting spurious features. More broadly, this paper should serve as a reminder: when developing new optimizers, it is essential to consider the biases they introduce, as these biases can fundamentally change a model's behavior -- for better or for worse. Add groking benchmark, siplicity bias https://arxiv.org/abs/2603.00742
 ask_key:     811825-260319
 note:        "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters": Muon removes the simplicity bias SGD preserves, may fit spurious features and struggle to find shared structure across tasks
 entry:       2603.00742 | "To Use or not to Use Muon: How Simplicity Bias in Optimizers Matters": Muon removes the simplicity bias SGD preserves, may fit spurious features and struggle to find shared structure across tasks
@@ -15921,7 +15951,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2603.05498
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture.
+asked by:    add task kcg-ml-llm-research > We've assumed massive activations and attention sinks in LLMs were a functional package deal. It turns out they're just an incidental math bug in the pre-norm architecture. >The Spike, the Sparse and the Sink by Sun https://x.com/che_shr_cat/status/2033474062106640885
 ask_key:     807567-260316
 note:        The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks, by Shangwen Sun, Alfredo Canziani, Yann LeCun, Jiachen Zhu
 entry:       2603.05498 | The Spike, the Sparse and the Sink: Anatomy of Massive Activations and Attention Sinks, by Shangwen Sun, Alfredo Canziani, Yann LeCun, Jiachen Zhu
@@ -15974,10 +16004,12 @@ context:
 -- PAPERS entry 000635 --
 message_key: 817196-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        try (matched: add task)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: posted as a bare link)
 also named:  3 other window(s) name this paper
+asked by:    add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        posted as a bare link, no comment
 entry:       2002.11887 | posted as a bare link, no comment
 carrier:     Synth: https://arxiv.org/abs/2002.11887
@@ -16004,7 +16036,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2211.11052
 title:       (the chat names this paper by its note, not by a title: added as a task with concepts)
 also named:  1 other window(s) name this paper
-asked by:    add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster,
+asked by:    add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster, >The authors conjecture that grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models. >Figure 4: Comparison of the convex and nonconvex models on the modular division operation mod 97. >Here, we train the networks to reach 99% test accuracy and show that our convex training approach exhibits a signiﬁcantly faster convergence and lower test loss than the nonconvex training.
 ask_key:     817708-260324
 note:        added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
 entry:       2211.11052 | added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
@@ -16263,7 +16295,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:1805.04770
 title:       (the chat names this paper by its note, not by a title: Born-Again Neural Networks)
 also named:  2 other window(s) name this paper
-asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one:
+asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one: Born-Again Neural Networks https://arxiv.org/pdf/1805.04770
 ask_key:     836091-260403
 note:        Born-Again Neural Networks, cited as inspiration for chain distillation
 entry:       1805.04770 | Born-Again Neural Networks, cited as inspiration for chain distillation
@@ -16353,7 +16385,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2501.19399
 title:       (the chat names this paper by its note, not by a title: Scalable-Softmax (SSMax) by Ken M. Nakanishi)
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention
+asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention Ken M. Nakanishi The maximum element of the vector output by the Softmax function approaches zero as the input vector size increases. Transformer-based language models rely on Softmax to compute attention scores, causing the attention distribution to flatten as the context size grows. This reduces the model's ability to prioritize key information effectively and potentially limits its length generalization. To address this problem, we propose Scalable-Softmax (SSMax), which replaces Softmax in scenarios where the input vector size varies. SSMax can be seamlessly integrated into existing Transformer-based architectures. Experimental results in language modeling show that models using SSMax not only achieve faster loss reduction during pretraining but also significantly improve performance in long contexts and key information retrieval. Furthermore, an analysis of attention scores reveals that SSMax enables the model to focus attention on key information even in long contexts. Additionally, although models that use SSMax from the beginning of pretraining achieve better length generalization, those that have already started pretraining can still gain some of this ability by replacing Softmax in the attention layers with SSMax, either during or after pretraining. https://arxiv.org/abs/2501.19399
 ask_key:     837325-260403
 note:        Scalable-Softmax (SSMax) by Ken M. Nakanishi, replaces Softmax so attention does not flatten as context grows, faster loss reduction and better long-context retrieval
 entry:       arxiv:2501.19399 | Scalable-Softmax (SSMax) by Ken M. Nakanishi, replaces Softmax so attention does not flatten as context grows, faster loss reduction and better long-context retrieval
@@ -16408,10 +16440,12 @@ context:
 message_key: 838502-260404 (identifier)
 message_key: 836488-260403 (weak 1) carries "suggested to try"
 window_id:   summary-window-of-100-messages-00072 (2026-04)
-kind:        mention only (the chat states 836898-260403 "add task: - kcg-autotask must have tool look at tasks look at tickets look at edits/commits and determine the reason - determine the set of principles, that tog", but that sentence names no paper)
+kind:        try (matched: try)
 identifier:  arXiv:2603.15953
 title:       (the chat names this paper by its note, not by a title: hierarchical autoregressive transformer (HAT) architecture)
 also named:  4 other window(s) name this paper
+asked by:    try this too
+ask_key:     838503-260404
 note:        hierarchical autoregressive transformer (HAT) architecture, suggested to try
 entry:       arxiv:2603.15953 | hierarchical autoregressive transformer (HAT) architecture, suggested to try
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
@@ -16450,7 +16484,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2604.01178
 title:       Screening Is Enough
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Screening Is Enough
+asked by:    add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 ask_key:     837324-260403
 note:        Multiscreen, "Screening Is Enough": absolute query-key relevance via threshold screening, ~40% fewer parameters than Transformer baseline, up to 3.2x lower inference latency at 100K context
 entry:       arxiv:2604.01178 | Multiscreen, "Screening Is Enough": absolute query-key relevance via threshold screening, ~40% fewer parameters than Transformer baseline, up to 3.2x lower inference latency at 100K context
@@ -18905,7 +18939,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2401.02994
 title:       (the chat names this paper by its identifier only)
 also named:  5 other window(s) name this paper
-asked by:    Add task kcg-ml-llm-research <-- groking research
+asked by:    Add task kcg-ml-llm-research <-- groking research - chosing 3 random models - blend - compare results for grok benchmark to single model
 ask_key:     808914-260317
 note:        Synth asks whether Vlad knows it; quotes that integrating just three models of moderate size (6B/13B parameters) can rival or surpass a substantially larger model like ChatGPT (175B+ parameters)
 entry:       2401.02994 | Synth asks whether Vlad knows it; quotes that integrating just three models of moderate size (6B/13B parameters) can rival or surpass a substantially larger model like ChatGPT (175B+ parameters)
@@ -19355,7 +19389,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2003.06060
 title:       (the chat names this paper by its note, not by a title: "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020))
 also named:  2 other window(s) name this paper
-asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit
+asked by:    add task Add task/paper workflow <-- this paper is wrong/bullshit "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020) arXiv:2003.06060
 ask_key:     778169-260301
 note:        "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020); Synth calls it WRONG because a discriminator asks on/off manifold while an energy function assigns a probability that depends on the training distribution and class imbalance
 entry:       2003.06060 | "Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling" (NeurIPS 2020); Synth calls it WRONG because a discriminator asks on/off manifold while an energy function assigns a probability that depends on the training distribution and class imbalance
@@ -19660,7 +19694,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:1805.04770
 title:       (the chat names this paper by its note, not by a title: Born-Again Neural Networks)
 also named:  2 other window(s) name this paper
-asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one:
+asked by:    add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one: Born-Again Neural Networks https://arxiv.org/pdf/1805.04770
 ask_key:     836091-260403
 note:        Born-Again Neural Networks, the inspiration for chain distillation where each new model distills from the preceding one
 entry:       1805.04770 | Born-Again Neural Networks, the inspiration for chain distillation where each new model distills from the preceding one
@@ -19787,7 +19821,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2501.19399
 title:       (the chat names this paper by its note, not by a title: Scalable-Softmax (SSMax) by Ken M. Nakanishi)
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention
+asked by:    add task: kcg- ml llm research Scalable-Softmax Is Superior for Attention Ken M. Nakanishi The maximum element of the vector output by the Softmax function approaches zero as the input vector size increases. Transformer-based language models rely on Softmax to compute attention scores, causing the attention distribution to flatten as the context size grows. This reduces the model's ability to prioritize key information effectively and potentially limits its length generalization. To address this problem, we propose Scalable-Softmax (SSMax), which replaces Softmax in scenarios where the input vector size varies. SSMax can be seamlessly integrated into existing Transformer-based architectures. Experimental results in language modeling show that models using SSMax not only achieve faster loss reduction during pretraining but also significantly improve performance in long contexts and key information retrieval. Furthermore, an analysis of attention scores reveals that SSMax enables the model to focus attention on key information even in long contexts. Additionally, although models that use SSMax from the beginning of pretraining achieve better length generalization, those that have already started pretraining can still gain some of this ability by replacing Softmax in the attention layers with SSMax, either during or after pretraining. https://arxiv.org/abs/2501.19399
 ask_key:     837325-260403
 note:        Scalable-Softmax (SSMax) by Ken M. Nakanishi: replaces Softmax so attention does not flatten as context grows, faster loss reduction and better long-context retrieval
 entry:       2501.19399 | Scalable-Softmax (SSMax) by Ken M. Nakanishi: replaces Softmax so attention does not flatten as context grows, faster loss reduction and better long-context retrieval
@@ -19835,10 +19869,12 @@ context:
 -- PAPERS entry 000759 --
 message_key: 838502-260404 (identifier)
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        mention only (the chat states 836898-260403 "add task: - kcg-autotask must have tool look at tasks look at tickets look at edits/commits and determine the reason - determine the set of principles, that tog", but that sentence names no paper)
+kind:        try (matched: try)
 identifier:  arXiv:2603.15953
 title:       (the chat names this paper by its note, not by a title: Hierarchical autoregressive transformer (HAT) architecture)
 also named:  4 other window(s) name this paper
+asked by:    try this too
+ask_key:     838503-260404
 note:        Hierarchical autoregressive transformer (HAT) architecture
 entry:       2603.15953 | Hierarchical autoregressive transformer (HAT) architecture
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
@@ -19864,7 +19900,7 @@ kind:        try (matched: add task)
 identifier:  arXiv:2604.01178
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    add task: kcg- ml llm research Screening Is Enough
+asked by:    add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 ask_key:     837324-260403
 note:        Multiscreen: screening gives absolute query-key relevance, ~40% fewer parameters than a Transformer baseline, stable at larger learning rates, up to 3.2x lower inference latency at 100K context
 entry:       2604.01178 | Multiscreen: screening gives absolute query-key relevance, ~40% fewer parameters than a Transformer baseline, stable at larger learning rates, up to 3.2x lower inference latency at 100K context

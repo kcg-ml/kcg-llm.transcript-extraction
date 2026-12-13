@@ -1058,3 +1058,37 @@ variant. 5 rules now read the noun phrase of that object:
 Measured: `variant: yes` 2458 -> 2570, `try` rows 122, 0 rows print
 `(the entry names no artifact)`, 0 count mismatches over 21 count lines, and
 0 unknown message keys over 6 reports (267084 keys checked).
+
+## Round 39
+
+The auditor's 5 objections, each closed by a rule that names its evidence.
+
+- **A `mention only` row never prints a reason its own `carrier:` line
+  contradicts.** The message `add task: One task for each: - and one task with
+  sub-tasks for each https://arxiv.org/abs/2203.11860 ...` tells a reader to
+  read every paper whose id the line carries, so the line is the ask of each of
+  them. `paperAddTaskTextOf` now reads on to the line that carries the id (up to
+  6 lines), and the pasted-task-list veto passes a text that carries an arXiv
+  id. Blocks `000269`-`000274` print `kind: try (matched: add task)` with
+  `asked by:` and `ask_key:`.
+- **A deictic directive after the post asks for the paper the post names.**
+  `identifierFollowingDeicticAskOf` reads the 2 messages after the message that
+  carries the row's own id, so `try this too` 1 message after the post that
+  names `2603.15953` is the ask of that paper.
+- **A `->` pair outside the causal field has its own count line.** The third
+  section of `reports/causal-reasons.txt` prints
+  `PAIRS OUTSIDE THE CAUSAL FIELD 56 56 pairs outside the causal field (equal)`,
+  and `check-reports` derives that 56 from `data/summary_items.csv` itself, so
+  the line is verified and not only printed.
+- **A preposition that opens the object names no part of the artifact.**
+  `change in the normalization scheme` names `the normalization scheme`:
+  `artifactTextOf` drops a leading `in`, `of`, `for`, `from`, `on`, `at`, `by`,
+  `into`, `onto`, `over`, or `under`.
+- **`such as` ends the object.** `use single-metric islands plus
+  composite-metric islands such as reliability (speed x percentage)` names
+  `single-metric islands plus composite-metric islands`.
+
+Measured: `variant: yes` 2570 -> 2581, `try` rows 122 -> 139, `mention only`
+677 -> 660, 0 rows print `(the entry names no artifact)`, 0 count mismatches
+over 22 count lines, and 0 unknown message keys over 6 reports (267214 keys
+checked).

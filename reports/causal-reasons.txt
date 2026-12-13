@@ -14,6 +14,7 @@ per part, so a list of 6 topics prints the 6 messages that carry them.
 == COUNTS ==
    section                                               in file in source  field counted
    CAUSAL                                                   3720     3720  causal (equal)
+   PAIRS OUTSIDE THE CAUSAL FIELD                             56       56  pairs outside the causal field (equal)
    REASONS                                                  3522     3522  reasons (equal)
 
 == CAUSAL (3720 of 3720) ==

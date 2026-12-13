@@ -4205,7 +4205,7 @@ message_key: 759019-260219 (exact)
 window_id:   summary-window-of-10-messages-00367 (2026-02)
 variant:     yes
 matched:     keep
-artifact:    always
+artifact:    brightness
 entry:       get blue light filter, built into windows and cell phone, always keep on and increase brightness | none
 carrier:     Synth: and get blue light filter; its built into windows; and cell phone; always keep on and increase brightness
 context:
@@ -5870,8 +5870,8 @@ context:
 message_key: 769238-260224 (exact)
 window_id:   summary-window-of-10-messages-00430 (2026-02)
 variant:     yes
-matched:     run
-artifact:    real numbers
+matched:     modify
+artifact:    experiments
 entry:       run, get real numbers, and have docker so I can modify for experiments | none
 carrier:     Synth: Run. Get real numbers. And have docker. I can modify for experiments.
 context:
@@ -10032,8 +10032,8 @@ context:
 message_key: 801843-260313 (words 5)
 window_id:   summary-window-of-10-messages-00588 (2026-03)
 variant:     yes
-matched:     learn
-artifact:    MCTS or other
+matched:     train
+artifact:    successful solutions
 entry:       learn with MCTS or other and get successful solutions, then train on those | if you no longer have derivative/next token
 carrier:     Synth: if you have set of these you can set "Do this task; but you have to do THESE operators at each step" <-- atomic operators Then you have input: thinking: output: but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
 context:
@@ -13554,7 +13554,25 @@ context:
 
    823920-260327 variant: no  score every policy on all 10 dimensions | none
 
-   823920-260327 variant: no  use single-metric islands plus composite-metric islands such as reliability (speed x percentage), efficiency (sparsity x dropout resistance), deployment (OOD x quantization) | none
+-- SUGGESTIONS FIELD entry 001191 --
+message_key: 823920-260327 (words 7)
+window_id:   summary-window-of-10-messages-00703 (2026-03)
+variant:     yes
+matched:     use
+artifact:    single-metric islands plus composite-metric islands
+entry:       use single-metric islands plus composite-metric islands such as reliability (speed x percentage), efficiency (sparsity x dropout resistance), deployment (OOD x quantization) | none
+carrier:     Synth: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH, project.kcg-ml-llm/) ─── 10 optimization dimensions (score every policy on ALL): 1. Grok speed — steps to 99% val accuracy 2. Grok percentage — fraction of seeds that grok within budget 3. OOD generalization — performance on unseen operations/primes 4. Validation-on-validation stability — train perfect model on val set, does it keep train set performance? 5. Activation sparsity — fraction of zero/near-zero activations 6. Weight sparsity — fraction of zero weights, minimize non-zero MADs 7. Activation dropout resistance — performance after 50% activation dropout 8. Weight dropout resistance — performance at 1/2, 1/4, 1/8, 1/16 weights remaining 9. Sparse bandwidth optimization — runtime savings from sparsity 10. Quantization stability — performance at 0/1 (binary), -1/0/+1 (ternary), FP1 through FP32 ─── Evolutionary multi-objective search: • Step 1: Extrema maximization — find best policy for each single dimension • Step 2: Map feasible region — where are the tradeoffs? • Step 3: Fitness-uniform selection (FUS) for Pareto front diversity • Step 4: K sub-populations / islands: • 10 single-metric islands (one per dimension) • 5+ composite-metric islands (custom weighted linear combinations) • Examples: reliability focus (speed × percentage), efficiency focus (sparsity × dropout resistance), deployment focus (OOD × quantization) • Step 5: Crossover between islands — migration of top individuals, combine policy hyperparameters, mutate ─── Policy variables (the "genome"): • Optimizer (AdamW, SGD, SignSGD, LAMB, Lion, custom) • Weight decay (uniform, piecewise V-only/K+V+Q, scheduled, conditional) • Learning rate (constant, cosine, warmup+decay, cyclic, accuracy-linked) • Update gating (always, hard margin, soft margin, acetylcholine-inspired) • Batch policy (fixed, increasing, curriculum, anti-curriculum) • Regularization (none, L1 weights, L1 activations, dropout, noise) Two regimes: grokking induction vs post-grokking manifold stability, with regime-specific additional variables (EWC, SI, component freezing, MoE routing).
+context:
+   823425-260327 Synth: lmao
+   823426-260327 Synth: 
+   823428-260327 Synth: 
+   823918-260327 Synth: add task kcg ml llm reseaech autoscientist work on update policies training policies for groking and for manifold stability if already trained/grokked - grok speed - grok percentage - out of distribution generalization - validation set perfoemance when already perfect model is trained on validation set - sparsity and redudancy (resistance to 50% dropout in aftivations) - sparsity. minimization of non zero multiply-add, etc, weight matrix sparsity - sparsity. activation sparsity. - activation dropout. resistance to 50% activation dropout - weight dropout resistsnce. resistsnce to 1/2, 1/4, 1/8, 1/16 random subset of weights left non zero after weight dropout (in weight matrix) - bandwidth optimization for sparse weight load. dx. runtime - stability for -1,0 +1, 0,1, fp4, fp6, fp8 etc - special case for 0/1 - special case for -1,0,+1 - then fp1 to fp32 etc ex. - extema maximization on each attribute and dimension - then feasible region - fitness uniform selection on algorithms k-sub populations or islands, for each with single score metric and sub populations with linear or other scores (custom weight per island) with cross over
+   823919-260327 Synth: Created in project.kcg-ml-llm/: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH priority) Two distinct regimes requiring different policies: Regime 1 — Inducing grokking: • Optimizer sweep: AdamW, SGD, SignSGD, LAMB, Lion, custom sign+margin • WD policy: piecewise (V-only, K+V+Q), scheduled (increasing WD), conditional (WD after memorization) • LR policy: constant, cosine, warmup+decay, cyclic, accuracy-linked • Update gating: always (baseline), hard margin (skip if correct), soft margin (scale by loss), acetylcholine-inspired (gate by confidence) • Batch policy: fixed, increasing, curriculum, anti-curriculum Regime 2 — Manifold stability (post-grokking): • Update gating: hard/soft margin, confidence-gated, entropy-gated • WD: continue, reduce, apply only to non-grokking components • LR: reduce globally, zero on grokked components, Fisher-weighted elastic • Regularization: EWC, SI, self-distillation, L2 anchor to checkpoint • Architecture: freeze grokked components, progressive expansion, MoE routing Autoscientist protocol: literature search → hypothesis generation → automated policy sweep → analysis (fastest grokking × best manifold retention × policy compatibility across regimes).
+   823920-260327 Synth: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH, project.kcg-ml-llm/) ─── 10 optimization dimensions (score every policy on ALL): 1. Grok speed — steps to 99% val accuracy 2. Grok percentage — fraction of seeds that grok within budget 3. OOD generalization — performance on unseen operations/primes 4. Validation-on-validation stability — train perfect model on val set, does it keep train set performance? 5. Activation sparsity — fraction of zero/near-zero activations 6. Weight sparsity — fraction of zero weights, minimize non-zero MADs 7. Activation dropout resistance — performance after 50% activation dropout 8. Weight dropout resistance — performance at 1/2, 1/4, 1/8, 1/16 weights remaining 9. Sparse bandwidth optimization — runtime savings from sparsity 10. Quantization stability — performance at 0/1 (binary), -1/0/+1 (ternary), FP1 through FP32 ─── Evolutionary multi-objective search: • Step 1: Extrema maximization — find best policy for each single dimension • Step 2: Map feasible region — where are the tradeoffs? • Step 3: Fitness-uniform selection (FUS) for Pareto front diversity • Step 4: K sub-populations / islands: • 10 single-metric islands (one per dimension) • 5+ composite-metric islands (custom weighted linear combinations) • Examples: reliability focus (speed × percentage), efficiency focus (sparsity × dropout resistance), deployment focus (OOD × quantization) • Step 5: Crossover between islands — migration of top individuals, combine policy hyperparameters, mutate ─── Policy variables (the "genome"): • Optimizer (AdamW, SGD, SignSGD, LAMB, Lion, custom) • Weight decay (uniform, piecewise V-only/K+V+Q, scheduled, conditional) • Learning rate (constant, cosine, warmup+decay, cyclic, accuracy-linked) • Update gating (always, hard margin, soft margin, acetylcholine-inspired) • Batch policy (fixed, increasing, curriculum, anti-curriculum) • Regularization (none, L1 weights, L1 activations, dropout, noise) Two regimes: grokking induction vs post-grokking manifold stability, with regime-specific additional variables (EWC, SI, component freezing, MoE routing).
+   824387-260328 Synth: --
+   824388-260328 Synth: llm inference costs are falling so fast
+   824389-260328 Synth: its sort of absurd
+   824390-260328 Synth: qwen 3.5 changed whole industry, so quickly
 
    824525-260328 variant: no  send link | none
 
@@ -21764,7 +21782,7 @@ message_key: 759019-260219 (exact)
 window_id:   summary-window-of-100-messages-00036 (2026-02)
 variant:     yes
 matched:     keep
-artifact:    always
+artifact:    brightness
 entry:       get blue light filter, built into windows and cell phone, always keep on and increase brightness | none
 carrier:     Synth: and get blue light filter; its built into windows; and cell phone; always keep on and increase brightness
 context:
@@ -33994,7 +34012,47 @@ context:
    840781-260406 Synth: >a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices Rank collapse is expected, normal --- But rank collapse to 0 is bad;
    ... 857 messages ...
 
-   836480-260403 variant: no  randomize the subspace and repeat, then train, then add in, accumulate weights, then repeat | when pure gradient descent in a fixed rank-30 subspace fails to generalize
+-- SUGGESTIONS FIELD entry 002579 --
+message_key: 836480-260403 (words 2)
+message_key: 836468-260403 (exact) carries "then train"
+message_key: 836469-260403 (exact) carries "then add in"
+message_key: 836471-260403 (words 2) carries "accumulate weights"
+message_key: 836470-260403 (exact) carries "then repeat"
+window_id:   summary-window-of-one-month-2026-04 (2026-04)
+variant:     yes
+matched:     add
+artifact:    accumulate weights
+entry:       randomize the subspace and repeat, then train, then add in, accumulate weights, then repeat | when pure gradient descent in a fixed rank-30 subspace fails to generalize
+carrier:     Synth: >Pure gradient descent within a fixed rank-30 subspace fails to generalize on modular arithmetic. You need to randomize the subspace, repeatly
+carrier:     Synth: then train
+carrier:     Synth: then add in
+carrier:     Synth: accumulate, weights, then repeat
+carrier:     Synth: then repeat?
+context:
+   ... 32 messages ...
+   836463-260403 Synth: 1. MERGE/RESET CYCLE ENABLES DIRECTION DISCOVERY. The adapter A-matrix proposes random directions; the optimizer selects informative ones via B-matrix learning; merge absorbs them into the embedding. This is a direction search mechanism, not regularization.
+   836464-260403 Synth: 3. RANK ALONE DOES NOT CAUSE GENERALIZATION. LoRA embed=30 (rank 30, val_acc=0.9%) vs adapter+SVD=30 (rank 30, val_acc=77.1%) proves this definitively.
+   836465-260403 Synth: 4. STATIC SUBSPACE IS A TRAP. Gradient descent within a fixed rank-30 subspace (LoRA embed) fails to generalize. The optimizer cannot discover the specific directions (likely Fourier modes) needed for modular arithmetic solutions.
+   836466-260403 Synth: —-
+   836467-260403 Synth: did you do random
+   836468-260403 Synth: then train
+   836469-260403 Synth: then add in
+   836470-260403 Synth: then repeat?
+   836471-260403 Synth: accumulate, weights, then repeat
+   836472-260403 Vlad [russia][ml]: Resultat: A method to overcome rank collapse, and proof that low rank is insufficient on its own, but might not be bad if perturbed in a certain way. Grokking starts almost from the very beginning, but I artificially slow it down by setting weight_decay=0.1 and only for the KVQ matrix, so that the difference between the methods is clearly visible.
+   836473-260403 Synth: I still dont understand
+   836474-260403 Synth: what was tested
+   836475-260403 Synth: what was result
+   836476-260403 Synth: rank 10; lora; was was enough? to train and accumulate into weights?
+   836477-260403 Synth: to start groking process?
+   836478-260403 Synth: >: A method to overcome rank collapse, and proof that low rank is insufficient on its own > proof that low rank is insufficient on its own > low rank is insufficient on its own no subject not complete sentence unsufficient for what? What is rank collapse?
+   836480-260403 Synth: >Pure gradient descent within a fixed rank-30 subspace fails to generalize on modular arithmetic. You need to randomize the subspace, repeatly
+   836481-260403 Vlad [russia][ml]: Looks like I'll have to make a much longer, manually written report. 😩((( With a description of the reasons why this specific experiment was conducted.
+   836488-260403 Vlad [russia][ml]: This is not a random result. Previously, I had already conducted experiments on reducing and then restoring matrix ranks in convolutional networks by excluding the least important convolutional kernels and filling them with new weights. Yesterday and today, I simply reproduced this experiment using a transformer, and at the same time compared them with keeping only the principal eigenvectors from the matrix and filling the matrix with new possible vectors, which you suggested a few weeks ago. The only difference is that I performed the addition not with random noise, but with a more careful method that avoids degrading the loss during these manipulations.
+   836623-260403 Synth: matrix ranks of what weight matrix?
+   836624-260403 Synth: make sure to run mingru also
+   836625-260403 Synth: for groking
+   ... 959 messages ...
 
    840334-260405 variant: no  reify your workflow: show nodes, state, transitions/operations, inputs/outputs for each pipeline stage, and the flow of data | none
 
@@ -36612,7 +36670,25 @@ context:
 
    711536-260126 variant: no  mechanistic interpretability | progress measures for grokking
 
-   711541-260126 variant: no  random search | move in a random direction with a step size and sign determined by direction gradient
+-- METHODS FIELD entry 000263 --
+message_key: 711541-260126 (exact)
+window_id:   summary-window-of-10-messages-00093 (2026-01)
+variant:     yes
+matched:     move
+artifact:    random direction with a step size
+entry:       random search | move in a random direction with a step size and sign determined by direction gradient
+carrier:     Synth: >Well, this is exactly a random search method - you move in a random direction with a step size (and sign) determined by direction gradient. Surprising that it is competitive with stochastic gradient descent.
+context:
+   711532-260126 Synth: >"Omnigrok: Grokking Beyond Algorithmic Data" >They argue that grokking, rather than being some quirk of algorithmic tasks, is just what happens when your weights start off too large. [1/8]
+   711533-260126 Synth: 
+   711534-260126 Synth: >With large initial weights and too little regularization to shrink them, it takes a ton of time for the weight norms to get small enough for the model to generalize. https://x.com/davisblalock/status/1581551158925017088
+   711535-260126 Synth: Grok >Phase changes happen because the general solution is "hard" to reach - something about the loss landscape makes models take a while to get there. But memorisation is easy to reach. So models memorise first. (4/17) >But generalising is simpler, so regularisation kicks in. The model slowly interpolates from memorising to generalising, until the phase change kicks in and it speeds up. Test loss only changes when the memorisation is totally gone. (5/17) Why training loss gets stuck, then drops off cliff
+   711536-260126 Synth: Progress measures for grokking via mechanistic interpretability https://arxiv.org/abs/2301.05217
+   711537-260126 Synth: Gradients without Backpropagation https://arxiv.org/abs/2202.08587
+   711538-260126 Synth: 
+   711539-260126 Synth: !!! TODO: - predict direction - then jump - process batch, wake/sleep - make larger more aggressive jumps - use conditioning and self correlation metrics (minimize)
+   711540-260126 Synth: So, do they simply replace the gradient with its projection on a random vector?
+   711541-260126 Synth: >Well, this is exactly a random search method - you move in a random direction with a step size (and sign) determined by direction gradient. Surprising that it is competitive with stochastic gradient descent.
 
    711543-260126 variant: no  AdaSwarm | gradient-free optimizer that approximates the gradient of any function, differentiable or not, using EMPSO parameters
 
@@ -41176,7 +41252,25 @@ context:
 
    791625-260309 variant: no  auxiliary losses | mitigation technique listed for the CoD concept catalog
 
-   791624-260309 variant: no  change in the normalization scheme | guessed cause of Qwen3.5's improvement
+-- METHODS FIELD entry 001372 --
+message_key: 791624-260309 (exact)
+window_id:   summary-window-of-10-messages-00549 (2026-03)
+variant:     yes
+matched:     change
+artifact:    normalization scheme
+entry:       change in the normalization scheme | guessed cause of Qwen3.5's improvement
+carrier:     Synth: add task kcg-llm-research >Qwen3.5 might be the first frontier LLM to tackle the Curse of Depth. Its layer-wise similarity shows much lower redundancy in deeper layers compared to Qwen3. My guess: given their unusual 9B size, either some clever layer reorganization (pruning/swapping/reusing) or a change in the normalization scheme https://x.com/Shiwei_Liu66/status/2029486566771466366 https://x.com/linexjlin/status/2030629923824804126 Why did Qwen3.5's dense models (4B, 9B, 27B) suddenly become so much stronger? This seems to be related to their resolution of the model's Curse of Depth (CoD). The Curse of Depth is that dense models tend to make the functions of layers very similar during training (equivalent to performing a target function compute allocation between adjacent layers), especially in deeper models, where effective reasoning is concentrated in the shallow layers, and the compute in the deep layers is almost idle. This manifests as the shallow layers already extracting very obvious features and passing them through the residual stream, while the incremental minor feature reasoning in the deep layers contributes almost nothing in the large-norm residual stream and has no impact on the prediction results. In the figure, this is reflected as the Qwen3-8B and 3.5-9B models still showing changes in the deep layers compared to before (that is, the bottom-right解 region in the figure shouldn't be too yellow, of course, it also shouldn't be too blue—too blue means it hasn't converged). The solution might involve reorganizing the layers, including: layer copying (expansion), pruning, layer cycling, etc. —- add concept: - Curse of Depth (CoD). - and measures - all pape,ers, etc, task, etc
+context:
+   791620-260309 Synth: Побег из ловушки инкрементальности: генерация «инопланетных» научных идей из смысловых атомов Alien Science: Sampling Coherent but Cognitively Unavailable Research Directions from Idea Atoms Alejandro H. Artiles, Martin Weiss, Levin Brinkmann, Anirudh Goyal, Nasim Rahaman Статья: https://arxiv.org/abs/2603.01092 Код: https://anonymous.4open.science/r/Paper-atomyzer-82F4 Ревью: https://arxiviq.substack.com/p/alien-science-sampling-coherent-but # TL;DR ЧТО сделали: Авторы представили пайплайн, который разбивает тысячи статей по машинному обучению на дискретные «атомы идей», а затем обучает две генеративные модели. Первая максимизирует структурную связность (coherence) комбинаций атомов, а вторая минимизирует их когнитивную доступность (availability) для типичных исследователей. Скомбинировав эти модели, система сэмплирует «инопланетные» направления исследований — строго логичные, но крайне маловероятные для того, чтобы их предложили живые учёные. ПОЧЕМУ это важно: Стандартные языковые модели, когда их просят сгенерировать научные идеи, склонны выдавать высоковероятные, но инкрементальные комбинации, сходясь к узкому спектру до боли знакомых концепций. Формально отделив правдоподобность идеи от того, насколько легко до неё может додуматься человек, этот фреймворк позволяет исследователям намеренно изучать слепые зоны научного сообщества. Это смещает роль ИИ с простого ускорения брейншторминга на дополнение его по-настоящему неочевидными траекториями. # Мясо 🍖 🐌 Бутылочное горлышко инкрементальности Научный прогресс требует идей, которые одновременно реализуемы и удивительны. Современные языковые модели отлично синтезируют знакомый материал, но с трудом генерируют направления исследований, которые сообщество сочло бы действительно неочевидными. Когда модель обучается предсказывать текст из научной литературы, её самые вероятные выходы естественно следуют по наиболее протоптанным концептуальным тропам. Увеличение размера моделей само по себе не устраняет это смещение, а лишь делает интерполяцию более плавной. Наивный промпт-инжиниринг мощных систем вроде Claude 4.5 Opus (https://claude.ai) или Gemini 3 Pro (https://gemini.google.com) с просьбой сгенерировать новые идеи обычно приводит к скатыванию в банальности. Модели просто комбинируют модные сейчас темы вместо того, чтобы исследовать огромное, валидное пространство незнакомых комбинаций. Чтобы генерировать по-настоящему оригинальные направления, нам нужен механизм, который явно ищет жизнеспособные идеи, до которых живые исследователи систематически вряд ли додумаются из-за ограничений локальной экспертизы и дисциплинарной изолированности. 🧱 Атомы идей как строительные блоки Чтобы математически оптимизировать неочевидность, авторам сначала пришлось сделать научные идеи композициональными. Они достигли этого, введя концепцию «атомов идей». Исследователи извлекли гранулярные концептуальные единицы из корпуса в 7339 статей по языковым моделям и кластеризовали их в общий словарь из 2457 повторяющихся строительных блоков. Вместо непрерывного потока текста статья трансформируется в разреженную последовательность таких дискретных токенов. Например, атом может представлять собой конкретную абстрактную концепцию вроде «Полисемантичность в нейронных сетях» или «Моделирование рассуждений как структурированного графа переходов состояний». Дискретизировав литературу, авторы создали конечное пространство состояний, где можно количественно моделировать совместимость и историческую совместную встречаемость различных методологий, инсайтов и архитектурных решений. 👽 Механика инопланетного сэмплирования В основе этого фреймворка лежит противостояние двух моделей: модели связности (Coherence Model) и модели доступности (Availability Model).
+   791621-260309 Synth: https://arxiv.org/abs/2603.01092
+   791624-260309 Synth: add task kcg-llm-research >Qwen3.5 might be the first frontier LLM to tackle the Curse of Depth. Its layer-wise similarity shows much lower redundancy in deeper layers compared to Qwen3. My guess: given their unusual 9B size, either some clever layer reorganization (pruning/swapping/reusing) or a change in the normalization scheme https://x.com/Shiwei_Liu66/status/2029486566771466366 https://x.com/linexjlin/status/2030629923824804126 Why did Qwen3.5's dense models (4B, 9B, 27B) suddenly become so much stronger? This seems to be related to their resolution of the model's Curse of Depth (CoD). The Curse of Depth is that dense models tend to make the functions of layers very similar during training (equivalent to performing a target function compute allocation between adjacent layers), especially in deeper models, where effective reasoning is concentrated in the shallow layers, and the compute in the deep layers is almost idle. This manifests as the shallow layers already extracting very obvious features and passing them through the residual stream, while the incremental minor feature reasoning in the deep layers contributes almost nothing in the large-norm residual stream and has no impact on the prediction results. In the figure, this is reflected as the Qwen3-8B and 3.5-9B models still showing changes in the deep layers compared to before (that is, the bottom-right解 region in the figure shouldn't be too yellow, of course, it also shouldn't be too blue—too blue means it hasn't converged). The solution might involve reorganizing the layers, including: layer copying (expansion), pruning, layer cycling, etc. —- add concept: - Curse of Depth (CoD). - and measures - all pape,ers, etc, task, etc
+   791625-260309 Synth: Two tasks created: task-635 — Research Qwen3.5 Curse of Depth Resolution • Location: project.llm-research/260309.task-635.research-qwen35-curse-of-depth-layer-redundancy/ • Status: PENDING • Sources: @Shiwei_Liu66 and @linexjlin posts on X • Scope: Layer-wise similarity analysis Qwen/Qwen3-8B vs Qwen/Qwen3.5-9B, CoD mechanism in dense transformers, resolution method (layer reorganization, normalization changes), benchmark comparisons task-636 — Catalog: Curse of Depth (CoD) Concept, Papers, Measures • Location: project.kcg-ml-concepts/260309.task-636.catalog-curse-of-depth-cod-concept-papers-measures/ • Status: PENDING • Scope: Full concept definition, all papers (original + measurement + mitigation), measurement methods (CKA, cosine similarity, RSA, gradient norms), mitigation techniques (layer pruning, cycling, normalization changes, auxiliary losses), practical examples (Qwen3.5, Llama, BERT/GPT), open questions Also noting: task-634 (terminal 3D rendering) research is still in progress — the OpenTUI agent returned a comprehensive analysis. I'll continue that execution and write the .06-execution.txt when you're ready.
+   791626-260309 Synth: Task created: task-637 — Implement Curse of Depth Measurement and Extraction • Location: project.kcg-ml-llm/260309.task-637.implement-curse-of-depth-measurement-extraction/ • Status: PENDING • Scope: Implementation in nanoGPT/nanoChat harness — forward hooks for per-layer activations, CKA computation (linear + RBF kernel), cosine similarity matrix, residual stream norm logging, effective depth estimation, layer similarity heatmap visualization, checkpoint-based CoD snapshots • Three related CoD tasks now form a cluster: • task-635 (llm-research): Qwen3.5 CoD resolution analysis • task-636 (ml-concepts): CoD concept catalog, all papers/measures • task-637 (kcg-ml-llm): CoD measurement/extraction implementation
+   791627-260309 Synth: --
+   791628-260309 Synth: Add to metrics/tasks too
+   791629-260309 Synth: --
+   791630-260309 Synth: Very important
+   791631-260309 Synth: These depth metrics
 
    791626-260309 variant: no  checkpoint-based CoD snapshots | implementation step for CoD measurement
 
@@ -47267,7 +47361,28 @@ context:
 
    711497-260126 variant: no  pruning algorithms | Vlad refined them and is sparsifying modded-nanogpt
 
-   711541-260126 variant: no  random search method | move in a random direction with step size and sign determined by direction gradient
+-- METHODS FIELD entry 002833 --
+message_key: 711541-260126 (exact)
+window_id:   summary-window-of-100-messages-00009 (2025-12)
+variant:     yes
+matched:     move
+artifact:    random direction with step size
+entry:       random search method | move in a random direction with step size and sign determined by direction gradient
+carrier:     Synth: >Well, this is exactly a random search method - you move in a random direction with a step size (and sign) determined by direction gradient. Surprising that it is competitive with stochastic gradient descent.
+context:
+   ... 34 messages ...
+   711536-260126 Synth: Progress measures for grokking via mechanistic interpretability https://arxiv.org/abs/2301.05217
+   711537-260126 Synth: Gradients without Backpropagation https://arxiv.org/abs/2202.08587
+   711538-260126 Synth: 
+   711539-260126 Synth: !!! TODO: - predict direction - then jump - process batch, wake/sleep - make larger more aggressive jumps - use conditioning and self correlation metrics (minimize)
+   711540-260126 Synth: So, do they simply replace the gradient with its projection on a random vector?
+   711541-260126 Synth: >Well, this is exactly a random search method - you move in a random direction with a step size (and sign) determined by direction gradient. Surprising that it is competitive with stochastic gradient descent.
+   711542-260126 Synth: https://x.com/arankomatsuzaki/status/1494488254304989228
+   711543-260126 Synth: AdaSwarm: Augmenting Gradient-Based Optimizers in Deep Learning With Swarm Intelligence This paper introduces AdaSwarm, a novel gradient-free optimizer which has similar or even better performance than the Adam optimizer adopted in neural networks. We show that, the gradient of any function, differentiable or not, can be approximated by using the parameters of EMPSO. https://ieeexplore.ieee.org/document/9472873
+   711544-260126 Synth: weakness in forward gradients - but can be solved - auto-correlation in output vectors is the problem
+   711545-260126 Synth: ---
+   711546-260126 Synth: i need strong Llm/ml/math guy
+   ... 55 messages ...
 
    712449-260127 variant: no  breaking permutation symmetry | to remove degeneracy under permutation that slows down neural networks
 
@@ -50322,7 +50437,7 @@ message_key: 840720-260406 (words 4)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
 variant:     yes
 matched:     rank
-artifact:    of a single matrix
+artifact:    a single matrix
 entry:       rank increase of a single matrix | Vlad's proposed method that raises the rank of one matrix without adding noise that interferes with training, so the experimenter controls the importance scale of new directions
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
 context:
@@ -50624,7 +50739,7 @@ message_key: 862449-260415 (weak 1) carries "test for grokking in the tuned mode
 window_id:   summary-window-of-100-messages-00078 (2026-04)
 variant:     yes
 matched:     test
-artifact:    for grokking in the tuned models
+artifact:    grokking in the tuned models
 entry:       groking test | test for grokking in the tuned models
 carrier:     Synth: we need to test for groking
 carrier:     Synth: possibly local llm or any provider; and it should be doing 10,000 tasks, trying to modify, test
@@ -66376,7 +66491,25 @@ context:
 
    711619-260126 variant: no  courts are backed up ~3 years, worse than the covid shutdown
 
-   711622-260126 variant: no  regime change in Chile is to seize the copper mines and cut copper supply to China
+-- REASONS FIELD entry 000232 --
+message_key: 711622-260126 (words 8)
+window_id:   summary-window-of-10-messages-00097 (2026-01)
+variant:     yes
+matched:     change
+artifact:    regime
+reason:       regime change in Chile is to seize the copper mines and cut copper supply to China
+carrier:     Synth: the CIA is in chile; burning down Chinese power plants and mines and they are going to do regime change in Chile to seize the copper mines and impose massive tarifs, unless all of the copper goes to US and they cut the copper supply off to china
+context:
+   711618-260126 Synth: even more
+   711619-260126 Synth: in united states; in denver, in bankrupcy court; the judges are taking 8 months to rule on simple motions; the courts are backed up ~3 years already, worse than when the courts were shutdown for covid
+   711620-260126 Synth: --
+   711621-260126 Synth: trump is attacking ships from russia; to force putin into a deal; and trump will "End Ukraine war"; so they can do elections and get rid of zelensky; then the day zelensky is gone; they will start war up again, with money going to his people and not biden's people; and then will start bombing moscow and moscow might not have electricity, lmao
+   711622-260126 Synth: the CIA is in chile; burning down Chinese power plants and mines and they are going to do regime change in Chile to seize the copper mines and impose massive tarifs, unless all of the copper goes to US and they cut the copper supply off to china
+   711623-260126 Synth: the whole world is insane, lmao
+   711624-260126 Synth: https://www.bloomberg.com/news/articles/2025-04-21/chile-to-treat-attack-on-china-owned-project-as-act-of-terrorism
+   711938-260126 Synth: —-
+   711939-260126 Synth: how much salary do you need
+   711940-260126 Synth: stop working at these boring companies
 
    712025-260127 variant: no  Synth's group does only research, so Vlad can spend all day on reports, experiments, paper replication, or graphs
 
@@ -73199,7 +73332,28 @@ context:
 
    857992-260413 variant: no  the network explains new observations through what it already knows, the opposite of a human researcher
 
-   857992-260413 variant: no  the network overlooks the sharp drop in train loss because it does not check the same point on other graphs
+-- REASONS FIELD entry 003166 --
+message_key: 857992-260413 (words 11)
+window_id:   summary-window-of-100-messages-00076 (2026-04)
+variant:     yes
+matched:     drop
+artifact:    loss
+reason:       the network overlooks the sharp drop in train loss because it does not check the same point on other graphs
+carrier:     Vlad [russia][ml]: The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data. They try to explain new observations through what they already know, which is exactly the opposite of what a human researcher does. To do automated research beyond just the level of small optimizations, we still have a lot of work to do to improve their skills and train them to set up series of confirming experiments and tasks, so that conclusions drawn from multiple tasks end up being consistent. But this is a massive undertaking, and we are arguably just starting this work. For example, the network looks at a grokking graph in ablation tests, sees that 100% hasn't been reached, and says: "We tested how the network size and the list of matrices subjected to weight_decay affect grokking, and saw that this size and list are insufficient." From its perspective, this is a report, but the network doesn't pay attention to the fact that at some point the graph clearly changes its characteristic behavioral pattern, which could mean that the network has transitioned into a completely different state. It doesn't bother to check what this point looks like on other graphs, and therefore misses the sharp 3-4 order of magnitude drop in train loss at this spot. From the network's point of view, it didn't discover anything, and the test merely says that these numbers shouldn't be looked at. From a human researcher's point of view, we've discovered a new variant of neural network behavior, the further study of which could finally lead to understanding how grokking differs from the state where the network has learned everything and stopped learning. I don't yet fully understand how to document such situations in reports, because from a formal standpoint, the network didn't make any mistakes; it simply overlooked the single most important, yet unconfirmed, result. Проблема не в галлюцинация, а в том, что сети очень плохо справляются с выводами, которые не соответствуют тому что встречалось в их обучающих данных. Они пытаются объяснить новые наблюдения через то, что они уже знают, а это в точности противоположно тому что делает человек-исследователь. Чтобы делать авторесёрч не только на уровне маленьких оптимизаций нам предстоит ещё очень сильно доработать их навыки и приучить ставить серии подтверждающих экспериментов и задач, чтобы выводы сделанные из нескольких задач получались целостными. Но это большая задача, работу по которой мы, можно сказать, только начинаем. Например, сеть смотрит на график гроккинга, в аблейшен тестах, видит, что 100% не достигнуто, и говорит: "Мы проверяли как размер сети и список матриц подвергающихся weight_decay влияют на гроккинг, и увидели, что этого размера и списка недостаточно" с её точки зрения это отчёт, но сеть не обращает внимания на то, что график в какой-то момент явно меняет свой характерный паттерн поведения, что может означать, что сеть перешла в совсем другое состояние, не лезет проверять как эта точка выглядит на других графиках, и поэтому не замечает резкого на 3-4 порядка уменьшения train loss в этом месте. С точки зрения сети она ничего не обнаружила, а тест говорит только что на такие цифры не нужно смотреть. С точки зрения человека-исследователя, мы обнаружили новый вариант поведения нейросети, дальнейшее изучение которого может привести наконец к пониманию чем гроккинг отличается от состояния когда сеть всё выучила и перестала учиться. Я пока не до конца понимаю как оформять подобные ситуации в рапорты, потому что с формальной точки зрения сеть не допустила ошибок, она просто проглядела единственно важный, но неподтверждённый результат.
+context:
+   ... 56 messages ...
+   857976-260413 Synth: dont assume anything
+   857977-260413 Synth: This is a blackbox
+   857978-260413 Synth: Result is already known
+   857979-260413 Synth: Presumptions are fatal
+   857980-260413 Synth: Run the system until it breaks. Then use errors to drive revision in workflow
+   857992-260413 Vlad [russia][ml]: The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data. They try to explain new observations through what they already know, which is exactly the opposite of what a human researcher does. To do automated research beyond just the level of small optimizations, we still have a lot of work to do to improve their skills and train them to set up series of confirming experiments and tasks, so that conclusions drawn from multiple tasks end up being consistent. But this is a massive undertaking, and we are arguably just starting this work. For example, the network looks at a grokking graph in ablation tests, sees that 100% hasn't been reached, and says: "We tested how the network size and the list of matrices subjected to weight_decay affect grokking, and saw that this size and list are insufficient." From its perspective, this is a report, but the network doesn't pay attention to the fact that at some point the graph clearly changes its characteristic behavioral pattern, which could mean that the network has transitioned into a completely different state. It doesn't bother to check what this point looks like on other graphs, and therefore misses the sharp 3-4 order of magnitude drop in train loss at this spot. From the network's point of view, it didn't discover anything, and the test merely says that these numbers shouldn't be looked at. From a human researcher's point of view, we've discovered a new variant of neural network behavior, the further study of which could finally lead to understanding how grokking differs from the state where the network has learned everything and stopped learning. I don't yet fully understand how to document such situations in reports, because from a formal standpoint, the network didn't make any mistakes; it simply overlooked the single most important, yet unconfirmed, result. Проблема не в галлюцинация, а в том, что сети очень плохо справляются с выводами, которые не соответствуют тому что встречалось в их обучающих данных. Они пытаются объяснить новые наблюдения через то, что они уже знают, а это в точности противоположно тому что делает человек-исследователь. Чтобы делать авторесёрч не только на уровне маленьких оптимизаций нам предстоит ещё очень сильно доработать их навыки и приучить ставить серии подтверждающих экспериментов и задач, чтобы выводы сделанные из нескольких задач получались целостными. Но это большая задача, работу по которой мы, можно сказать, только начинаем. Например, сеть смотрит на график гроккинга, в аблейшен тестах, видит, что 100% не достигнуто, и говорит: "Мы проверяли как размер сети и список матриц подвергающихся weight_decay влияют на гроккинг, и увидели, что этого размера и списка недостаточно" с её точки зрения это отчёт, но сеть не обращает внимания на то, что график в какой-то момент явно меняет свой характерный паттерн поведения, что может означать, что сеть перешла в совсем другое состояние, не лезет проверять как эта точка выглядит на других графиках, и поэтому не замечает резкого на 3-4 порядка уменьшения train loss в этом месте. С точки зрения сети она ничего не обнаружила, а тест говорит только что на такие цифры не нужно смотреть. С точки зрения человека-исследователя, мы обнаружили новый вариант поведения нейросети, дальнейшее изучение которого может привести наконец к пониманию чем гроккинг отличается от состояния когда сеть всё выучила и перестала учиться. Я пока не до конца понимаю как оформять подобные ситуации в рапорты, потому что с формальной точки зрения сеть не допустила ошибок, она просто проглядела единственно важный, но неподтверждённый результат.
+   857993-260413 Synth: Its called a presumption
+   858002-260413 Synth: Train 10 million different networks And enumerate feasible region Determine if ast tree, feasible region is convex. If it has disconnected islands Find the isosurface 8 experiments cannot enumerate an isosurface
+   858003-260413 Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
+   858004-260413 Synth: Run 100 experiments a second On a small project. Atleast 10 a second for 50 gpus
+   858005-260413 Synth: Allow correction This is 'forward only' You added character But are missing ability to delete character
+   ... 33 messages ...
 
    857992-260413 variant: no  the network's conclusions are an averaged general opinion from the most cited sources, not its own understanding
 
@@ -74368,7 +74522,25 @@ context:
 
    610203-251127 variant: no  the start weight vector and the end weight vector form a straight line
 
-   610205-251127 variant: no  the weights always change in the same direction, on a straight line
+-- CLAIMS FIELD entry 000067 --
+message_key: 610205-251127 (words 4)
+window_id:   summary-window-of-10-messages-00020 (2025-11)
+variant:     yes
+matched:     change
+artifact:    same direction
+entry:       the weights always change in the same direction, on a straight line
+carrier:     Synth: but they always change in same direction! on a straight line!
+context:
+   610199-251127 Synth: --
+   610200-251127 Synth: search 'gradient autocorrelation'
+   610201-251127 Synth: --
+   610202-251127 Synth: want to know a funny secret?
+   610203-251127 Synth: take starting weight vector take ending weight vector it is a straight line!
+   610204-251127 Synth: and the weights change very little
+   610205-251127 Synth: but they always change in same direction! on a straight line!
+   610206-251127 Synth: figure out how to graph and visualize
+   610207-251127 Synth: +-
+   610209-251127 Synth: 
 
    610204-251127 variant: no  the weights change very little during training
 
@@ -81286,25 +81458,7 @@ context:
 
    827239-260331 variant: no  the eval harness cannot be modified; you are not standardizing enough and also asserting; we can make much wider matrices if they are sparsified at the same time
 
--- CLAIMS FIELD entry 002984 --
-message_key: 827252-260331 (exact)
-window_id:   summary-window-of-10-messages-00714 (2026-03)
-variant:     yes
-matched:     try
-artifact:    for this capability
-entry:       it makes sense to test all the large networks we try for this capability; normalization is not as simple as it seems at first glance
-carrier:     Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
-context:
-   827252-260331 Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
-   827264-260331 Synth: hmmm
-   827265-260331 Synth: unexpected
-   827266-260331 Synth: hmmm
-   827287-260331 Vlad [russia][ml]: Tomorrow I need to take a day off, I'm going to my grandma's to call a doctor. I'll be reading some materials and will pick up on Wednesday from where I left off.
-   827443-260331 Synth: ok
-   828080-260331 Synth: I dont see anyone working on kcg-ml-llm
-   828081-260331 Synth: Macro recently came in to some minor refactoring
-   828082-260331 Synth: https://github.com/kk-digital/kcg-ml-llm/commits/main/
-   828117-260331 Synth: the russian did
+   827252-260331 variant: no  it makes sense to test all the large networks we try for this capability; normalization is not as simple as it seems at first glance
 
    830077-260401 variant: no  minimax has a self evolving execution/evaluation harness also
 
@@ -83039,7 +83193,7 @@ message_key: 1123997-261005 (words 3)
 window_id:   summary-window-of-10-messages-00948 (2026-10)
 variant:     yes
 matched:     try
-artifact:    on grok benchmark
+artifact:    grok benchmark
 entry:       the delta approach may be good to try on grok benchmark
 carrier:     Synth: This may be good to try on grok benchmark
 context:
@@ -89331,7 +89485,7 @@ message_key: 858066-260413 (exact)
 window_id:   summary-window-of-10-messages-00767 (2026-04)
 variant:     yes
 matched:     benchmark
-artifact:    on 1-3 GPUs for general language tasks
+artifact:    1-3 GPUs for general language tasks
 entry:       modded-nanogpt | benchmark run on 1-3 GPUs for general language tasks
 carrier:     Vlad [russia][ml]: No! 1) Grokking baseline takes 3-20 min, it deals with arithmetic tasks. 2) modded-nanogpt usually runs on 1 GPU, but can use 2 GPUs and can be modified to work with 3 GPUs. It takes ~1.5h or ~30h on a single GPU (the first option is for testing hypotheses regarding execution speed, the second option is for determining the maximum values achievable by the network), it deals with general language tasks. 3) Autoresearch benchmark takes 8x(several hours). This is for improving the autoresearch process and comparing different agents and different networks.
 context:
@@ -96560,7 +96714,7 @@ message_key: 1172577-261106 (words 2)
 window_id:   summary-window-of-10-messages-01015 (2026-11)
 variant:     yes
 matched:     try
-artifact:    of hbm vs l2 measurement = 2x
+artifact:    hbm vs l2 measurement = 2x
 entry:       speedup on first try of hbm vs l2 measurement = 2x
 carrier:     Synth: And did 2x speedup on first try
 context:
@@ -100218,7 +100372,28 @@ context:
 
    1161820-261030 variant: no  total with RAM = 40k usd
 
-   1172584-261106 variant: no  variance drop in VGG/ResNet50 final layers = more than 10×
+-- RESULTS FIELD entry 003747 --
+message_key: 1172584-261106 (words 6)
+window_id:   summary-window-of-100-messages-00101 (2026-10)
+variant:     yes
+matched:     drop
+artifact:    VGG/ResNet50 final layers = more
+entry:       variance drop in VGG/ResNet50 final layers = more than 10×
+carrier:     Synth: Take two trained networks and align their neurons by permutation. Then average their weights: θ_α = (1−α)·θ₁ + α·θ₂. Variance collapse is what happens inside that averaged network. The variance of the hidden-unit activations shrinks layer by layer, so units in deep layers become nearly constant. The paper measures it as the ratio of summed per-neuron activation variance in the interpolated network to the endpoint average, v_α / ((v₁+v₂)/2). In a 35-layer MLP this ratio falls to nearly zero by the last layer ? In a 35-layer MLP this ratio falls to nearly zero by the last layer ? . For VGG and ResNet50, variance in the final layers falls by more than 10× ? . A network whose late activations are almost constant can't tell inputs apart, so loss and accuracy get much worse.
+context:
+   ... 52 messages ...
+   1172574-261106 Synth: The experts for qwen next flash Fit into rtx3090 l2 cache ahahahah
+   1172575-261106 Synth: So i used to measure hdm vs l2 cache speed
+   1172576-261106 Synth: And llm did pretty good job
+   1172577-261106 Synth: And did 2x speedup on first try
+   1172578-261106 Synth: --
+   1172584-261106 Synth: Take two trained networks and align their neurons by permutation. Then average their weights: θ_α = (1−α)·θ₁ + α·θ₂. Variance collapse is what happens inside that averaged network. The variance of the hidden-unit activations shrinks layer by layer, so units in deep layers become nearly constant. The paper measures it as the ratio of summed per-neuron activation variance in the interpolated network to the endpoint average, v_α / ((v₁+v₂)/2). In a 35-layer MLP this ratio falls to nearly zero by the last layer ? In a 35-layer MLP this ratio falls to nearly zero by the last layer ? . For VGG and ResNet50, variance in the final layers falls by more than 10× ? . A network whose late activations are almost constant can't tell inputs apart, so loss and accuracy get much worse.
+   1172697-261106 Vlad [russia][ml]: Дело в том, что там есть путанница между slingshoots и другим эффектом - рикошетами. ПО крайней мере в своей статье, поданной на ICLR я утверждал, что это два разных эффекта, и если слингшот связан с вычислителльной ошибкой, то с рикошетами всё не так однозначно. Всё это грустно, потому что теперь придётся всё пересчитывать и перепроверять с этой исправленной кросс-энтропией. Но что самое интересно, что искуственно вызывал срывы обучения аналогичные рикошетам, и это реально ускоряло гроккинг. Если хотите, я пришлю вам сейчас свою статью, она находится на процедуре review. Только чур дальше никому не передавать, чтобы я не отхватил Desck Reject из-за джеанонимизации случайно.
+   1172702-261106 Vlad [russia][ml]: Дезинформация. В реальности вместо этого министерство обороны закупает боевых роботов тысячами, и экономит на этом огромные деньги, потому что выплаты всего лишь одному убитому больше, чем стоимость такого робота. Буквально через пол года война в очередной раз поменяет свой облик, если не закончится раньше. Кажется министерство обороны получило разрешение бить на все деньги по инфраструктуре украины. Ещё середлина ноября, а на украине уже иодет одно отключение света и воды за другим. Такими темпами то что останется от страны станет неподъёмным грузом на донорах, взявшихся это оплачивать. Но, вероятно, это же означает, что мы решили не забирать себе большую часть украины, потмоу что без инфраструктуры для нас она тоже станет неоправданно тяжёллым грузом. Теперь там быдет то для чего в русском языке есть словосочетание "дикое поле".
+   1172703-261106 Vlad [russia][ml]: Я вышел на новую работу, и это очень сильно ударило по моему свободному времени. Но, видимо, сейчас я начну наверстывать ценой недосыпания. Не в первый раз моя жизно складывается именно так.
+   1172704-261106 Vlad [russia][ml]: А я говорил, что локальных минимумов не существует для перепараметризованных сетей. У меня был об этом доклад весной прошлого года. Впрочем практические выводы из этого всё ещё ограничены.
+   1172713-261106 Vlad [russia][ml]: Это очень легко исправить, о чём у меня тоже был доклад два года назад. Доваольно простым способом. ВОзмите необученную сеть и один батч - и отправте его по сети, а обратно градиенты. И посмотрите каков будет уровень градиентов на разных слоях. Еслли это необученная сеть вероятнее всего вы увидите, что от слоя к слою сигнал всё меньше по дисперсии, а градиент в обратную сторону на столько же меньше по модулю. Дальше вы просто берёте во сколько раз он упал на 10 слоях, например на пять порядков. Значит на одном сллое пол порядка. Дальше вы просто увеличиваете все веса на те же пол порядка в начально инициализации. И всё, сигнал перестаёт затухать, градиент тоже. Таким способом можно обучать сети глубиной в сотни и тысячи слоёв без затухания сигнала, а один мой знакомы, которые послушал мой доклад, немножко повозился с нормализациями мигналов и градиентов, и сумел успешно обучить на простенькой задаче сеть в миллион слоёв без skip connections. 1000000 layers fulliconnected. С практической точки зрения всего лиш небольшое улучшение начальных этапов обучения, но чисто теоретически результат, мне кажется, очень яркий.
+   ... 37 messages ...
 
    1174677-261108 variant: no  "transformers are secretly linear" downloads = 60
 
@@ -113057,7 +113232,25 @@ context:
 
    610204-251127 variant: no  and the weights change very little
 
-   610205-251127 variant: no  but they always change in same direction! on a straight line!
+-- QUOTES FIELD entry 000084 --
+message_key: 610205-251127 (exact)
+window_id:   summary-window-of-10-messages-00020 (2025-11)
+variant:     yes
+matched:     change
+artifact:    same direction! on a straight line
+entry:       but they always change in same direction! on a straight line!
+carrier:     Synth: but they always change in same direction! on a straight line!
+context:
+   610199-251127 Synth: --
+   610200-251127 Synth: search 'gradient autocorrelation'
+   610201-251127 Synth: --
+   610202-251127 Synth: want to know a funny secret?
+   610203-251127 Synth: take starting weight vector take ending weight vector it is a straight line!
+   610204-251127 Synth: and the weights change very little
+   610205-251127 Synth: but they always change in same direction! on a straight line!
+   610206-251127 Synth: figure out how to graph and visualize
+   610207-251127 Synth: +-
+   610209-251127 Synth: 
 
    610203-251127 variant: no  take starting weight vector / take ending weight vector / it is a straight line!
 
@@ -114566,7 +114759,7 @@ message_key: 715835-260128 (exact)
 window_id:   summary-window-of-10-messages-00139 (2026-01)
 variant:     yes
 matched:     try
-artifact:    by training not the matrices themselves
+artifact:    training not the matrices themselves
 entry:       I just beat my old modded-nanogpt baseline on the first try, by training not the matrices themselves, but only the lore on top of them, and sometimes transferring its weights to a larger matrix used only in the forward pass
 carrier:     Vlad [russia][ml]: Pehaps low-ranking learning is very interesting. I just beat my old modded-nanogpt baseline on the first try, by training not the matrices themselves, but only the lore on top of them, and sometimes transferring its weights to a larger matrix used only in the forward pass. The improvement per step is smaller, but the speed of the steps themselves has increased significantly. Literally by hundredths, but I'm still ahead. It's a rather interesting and promising direction.
 context:
@@ -119935,7 +120128,25 @@ context:
 
    801855-260313 variant: no  adding "Hard" compound task; like x mod n <-- needs more layers, than OR function
 
-   801843-260313 variant: no  but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
+-- QUOTES FIELD entry 002539 --
+message_key: 801843-260313 (exact)
+window_id:   summary-window-of-10-messages-00588 (2026-03)
+variant:     yes
+matched:     train
+artifact:    "successsful solutions"
+entry:       but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
+carrier:     Synth: if you have set of these you can set "Do this task; but you have to do THESE operators at each step" <-- atomic operators Then you have input: thinking: output: but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
+context:
+   801781-260313 Synth: we should build some "do 10,000 jobs" thing, soon
+   801782-260313 Synth: and job orchestrator, and error collector
+   801838-260313 Synth: ohghhhh
+   801839-260313 Synth: SELECTIVE COPY TASKS
+   801841-260313 Synth: selective copy tasks 1. selective_copy.nth_item - given string x, position y (select nth character) - x= 23542432432 - y= 2 - output = 3 2. selective_copy.position_list - given character x, and string y x= 3 y= 262626235 print list 2,5,3 - of all positions x appears at 3. selective_copy.first_position - given character x, string y - give first position x appears at x = 3 y = 2342332432 output: position=2 4. selective_copy.run-length-encoding - given string x, character y; - x = 3 - y = 13113111311113 - output 1,2,4,4 <-- characters between appearance of x 5. selective_copy.character_removal - given character x, string y; print y with x removed - x = 2 - y = 4442266 - output= 44466
+   801842-260313 Synth: this seems simple but actually this is BASE atomic, cognitive operation But its missing something
+   801843-260313 Synth: if you have set of these you can set "Do this task; but you have to do THESE operators at each step" <-- atomic operators Then you have input: thinking: output: but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
+   801845-260313 Synth: 6. selective_copy.add_digits_at_x_y - given positions x1, x2, string y; get digit at x1 and x2 - add them and reutnr - x1= 1, x2= 3 - y = 264888 - output = 2 + 4 = 6
+   801854-260313 Synth: ---
+   801855-260313 Synth: !!! your result; shows 1. the depth of network <-- is log2 N; in number of tasks - adding more tasks, means we need to "Switch between tasks" so it has front layer to "choose task" being worked on 2. The depth of network - is bounded, by number of "Branches" the hardest task type costs -- branches are "if/then" /conditionals, related to "Circuit Depth" of the operation -- if all operations are "small circuit depth", then you dont need so many layers 3. No interference effects - training network of K layers if its enough for all tasks (we remove hard, branching tasks) - the training time for K tasks = same as 1 task, for groking --- Means: - adding "Hard" compound task; like x mod n <-- needs more layers, than OR function -- mod n has more branches - number of "layers" needed, grows with tasks (probably log2?) or just constant (2 or 8 layers at start for "task selection) -- more layers needed if task type is not "Telegraphed"; if we dont tell it the task EXACTLY; then needs more layers for processing vs "telegraphed task" type
 
    801842-260313 variant: no  this is BASE atomic, cognitive operation
 
@@ -120184,7 +120395,7 @@ message_key: 802937-260313 (exact)
 window_id:   summary-window-of-10-messages-00604 (2026-03)
 variant:     yes
 matched:     try
-artifact:    on integer arithemetic
+artifact:    integer arithemetic
 entry:       but try on integer arithemetic
 carrier:     Synth: but try on integer arithemetic
 context:
@@ -120711,7 +120922,25 @@ context:
 
    808659-260317 variant: no  claude doesnt do best job with these reports
 
-   808661-260317 variant: no  fully learning the training set, which happened around the 150th step, doesn't mean a noticeable drop in gradients
+-- QUOTES FIELD entry 002810 --
+message_key: 808661-260317 (exact)
+window_id:   summary-window-of-10-messages-00642 (2026-03)
+variant:     yes
+matched:     drop
+artifact:    gradients
+entry:       fully learning the training set, which happened around the 150th step, doesn't mean a noticeable drop in gradients
+carrier:     Vlad [russia][ml]: And by the way, here's what the gradient norms look like by layer. You can clearly see that, as is often the case with networks without aggressive skip connections, the smallest gradients are in the middle. Furthermore, it's clear that fully learning the training set, which happened around the 150th step, doesn't mean a noticeable drop in gradients. The third picture shows the same thing with less aggressive layer grouping.
+context:
+   808659-260317 Synth: claude doesnt do best job with these reports hmmm still ungrounded hmmm
+   808661-260317 Vlad [russia][ml]: And by the way, here's what the gradient norms look like by layer. You can clearly see that, as is often the case with networks without aggressive skip connections, the smallest gradients are in the middle. Furthermore, it's clear that fully learning the training set, which happened around the 150th step, doesn't mean a noticeable drop in gradients. The third picture shows the same thing with less aggressive layer grouping.
+   808662-260317 Vlad [russia][ml]: 
+   808663-260317 Vlad [russia][ml]: 
+   808670-260317 Vlad [russia][ml]: Same with the experiment setup. I had to correct him once when he was creating the virtual environment on the devbox, suggest that different experiments could be run on different cards, and that several experiments could easily be run in parallel, considering they use very little memory. If it weren't for my manual oversight, the experiment would have taken 6 hours to run, not 14 minutes. Then I corrected one incorrect thesis in the report; he didn't know where the initial division into "successful" and "unsuccessful" came from and assumed that experiment was done with default parameters, which wasn't the case. One 15-minute experiment and two defect reports...
+   808687-260317 Synth: use weight watchers truncate layers take best eigenvalues keep throw out shit ones it will 'compress' model and will increase performance on task
+   808738-260317 Vlad [russia][ml]: In this particular experiment, it's less relevant since there are few layers, and I know for a fact that with unstructured pruning, you can trim them in a way that structured pruning could only dream of. But with large networks, it's worth a shot. Train one network on several different chunks, then prune based on the largest eigenvalues, combine several networks like a matrix—similar to what I did with grokking transfer—and then quickly fine-tune it.
+   808761-260317 Synth: weight watchers can prune single network
+   808762-260317 Synth: doesnt need N examples
+   808763-260317 Vlad [russia][ml]: I understand, like I said, it's next on my list. But not so much for pruning, as to study the state of the matrices during grokking, and right before the slingshots.
 
    808687-260317 variant: no  it will 'compress' model and will increase performance on task
 
@@ -121677,25 +121906,7 @@ context:
 
    827239-260331 variant: no  the eval harness cannot be modified
 
--- QUOTES FIELD entry 003122 --
-message_key: 827252-260331 (exact)
-window_id:   summary-window-of-10-messages-00714 (2026-03)
-variant:     yes
-matched:     try
-artifact:    for this capability
-entry:       At least it is now clear that it makes sense to test all the large networks we try for this capability
-carrier:     Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
-context:
-   827252-260331 Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
-   827264-260331 Synth: hmmm
-   827265-260331 Synth: unexpected
-   827266-260331 Synth: hmmm
-   827287-260331 Vlad [russia][ml]: Tomorrow I need to take a day off, I'm going to my grandma's to call a doctor. I'll be reading some materials and will pick up on Wednesday from where I left off.
-   827443-260331 Synth: ok
-   828080-260331 Synth: I dont see anyone working on kcg-ml-llm
-   828081-260331 Synth: Macro recently came in to some minor refactoring
-   828082-260331 Synth: https://github.com/kk-digital/kcg-ml-llm/commits/main/
-   828117-260331 Synth: the russian did
+   827252-260331 variant: no  At least it is now clear that it makes sense to test all the large networks we try for this capability
 
    828080-260331 variant: no  I dont see anyone working on kcg-ml-llm
 
@@ -123818,7 +124029,7 @@ message_key: 1082836-260904 (exact)
 window_id:   summary-window-of-10-messages-00906 (2026-09)
 variant:     yes
 matched:     try
-artifact:    in browser
+artifact:    browser
 entry:       and you can try in browser
 carrier:     Synth: and you can try in browser
 context:
@@ -124306,7 +124517,7 @@ message_key: 1123997-261005 (exact)
 window_id:   summary-window-of-10-messages-00948 (2026-10)
 variant:     yes
 matched:     try
-artifact:    on grok benchmark
+artifact:    grok benchmark
 entry:       This may be good to try on grok benchmark
 carrier:     Synth: This may be good to try on grok benchmark
 context:
@@ -125345,7 +125556,28 @@ context:
 
    610212-251127 variant: no  but never tell the machine learning people this, because they will get so angry, because it means they're idiots
 
-   610205-251127 variant: no  but they always change in same direction! on a straight line!
+-- QUOTES FIELD entry 004377 --
+message_key: 610205-251127 (exact)
+window_id:   summary-window-of-100-messages-00002 (2025-11)
+variant:     yes
+matched:     change
+artifact:    same direction! on a straight line
+entry:       but they always change in same direction! on a straight line!
+carrier:     Synth: but they always change in same direction! on a straight line!
+context:
+   ... 1 messages ...
+   610200-251127 Synth: search 'gradient autocorrelation'
+   610201-251127 Synth: --
+   610202-251127 Synth: want to know a funny secret?
+   610203-251127 Synth: take starting weight vector take ending weight vector it is a straight line!
+   610204-251127 Synth: and the weights change very little
+   610205-251127 Synth: but they always change in same direction! on a straight line!
+   610206-251127 Synth: figure out how to graph and visualize
+   610207-251127 Synth: +-
+   610209-251127 Synth: 
+   610210-251127 Synth: 
+   610211-251127 Synth: Let me tell you a few secrets. The first secret is, when you're training, the gradients are all auto-correlated. And if you have the end weights and starting weight vector, the difference between them is a straight line. But the intermediates are also always on that line, meaning it just keeps going in the same direction, same direction, same direction. Second secret: the objective function is flat on that line. It's just flat across the whole line. There's no peaks, there's no valleys, it's just flat. As long as the width of the network is large enough, it's all flat. The third secret: almost every layer is linear. It's a unitary transform times a scaling parameter. Actually, all the weight matrices can be unitary transforms. That's another secret. Use unitary transform for the matrix and use a unit vector for all your input output vectors. It's very funny. And it fixes a lot of your gradient problems. Another secret is the gradients are all autocorrelated. the last 20, you try to do this experiment, very funny. Take the last 16 gradient vectors and try to predict the next gradient for that layer and see how well it can be predicted.
+   ... 88 messages ...
 
    610231-251127 variant: no  if you study the painting more closely, as I do, it turns out that the painting is much more complicated
 

@@ -52,3 +52,7 @@
 - DONE 261203 35 M the 23rd audit round: `askPhraseIsDirectiveOf` rejects a phrase inside a compound name, a parenthesis, or a measurement sentence, and a numbered line that repeats no title word; `paperAskPastReportPattern` accepts `I have already reproduced`, a sentence that carries the row's own arXiv id asks for it, and an `add task` message that carries the id asks wherever it sits; measured try 71 -> 59
 - DONE 261203 36 H an `add task` message states its own phrase, so its paper is `try (matched: add task)` with `asked by` printing the opening and the link line; measured try 59 -> 146 and the 24 add-task papers now hold a `try` row (0 missing)
 - DONE 261203 37 M the ask sentence must be the sentence that asks: `phraseLineTextOf` returns "" when no line holds the phrase, the claim, bullet, and count guards run before the phrase lookup, a numbered line needs a paper noun, and `matched` states the phrase of the ask sentence; measured try 146 -> 141 and the 14 false positives 0
+- OPEN 261203 38 H the 5 literal `try X` entries the auditor named still print `variant: no`; `literalTryObjectOf` lifted the count 2453 -> 2456 but the label of a `head | note` entry is decided by a second path
+- OPEN 261203 39 M the `from zero` row states `repeats no word of the title` although the sentence repeats both title words, and the capitalized duplicate row is `try`
+- OPEN 261203 40 M `causal-reasons.txt` holds no pair written outside the `causal` field: `hessian large -> step size small` sits in `results`
+

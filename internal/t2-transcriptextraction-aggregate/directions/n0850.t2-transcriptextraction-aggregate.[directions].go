@@ -1327,6 +1327,31 @@ var artifactQuestionWordSet = map[string]bool{"why": true, "how": true,
 	"should": true, "could": true, "would": true, "can": true, "is": true,
 	"does": true, "do": true, "did": true}
 
+// literalTryObjectOf returns the noun phrase a literal `try` names, or "" when
+// the phrase names no artifact: `try decode only, not encode` names
+// `decode only`, while `try it` names a pronoun and `try that` names 1 word.
+func literalTryObjectOf(matchedPhrase string, afterText string) string {
+	if matchedPhrase != "try" {
+		return ""
+	}
+	lowerText := strings.ToLower(afterText)
+	if strings.HasPrefix(lowerText, "to ") {
+		return ""
+	}
+	objectText := afterText
+	for _, separatorText := range artifactWithSeparatorList {
+		if separatorIndex := strings.Index(strings.ToLower(objectText), separatorText); separatorIndex > 0 {
+			objectText = objectText[:separatorIndex]
+		}
+	}
+	objectText = strings.TrimSpace(cutSubordinateClauseOf(objectText))
+	if len(strings.Fields(objectText)) < 2 || artifactTextIsPronounOnlyOf(objectText) ||
+		artifactTextIsBrokenOf(objectText) || !artifactTextIsRealOf(objectText) {
+		return ""
+	}
+	return objectText
+}
+
 // artifactTextOf returns the artifact the entry changes, or the text that
 // states the entry names none.
 //
@@ -1366,6 +1391,12 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if variantObjectPhraseSet[matchedPhrase] &&
 		!artifactContrastPhraseSet[matchedPhrase] &&
 		!variantVerbUseOf(beforeText, afterText) {
+		// `try the matrix valued llm for groking` names the thing to try, so a
+		// literal `try <noun phrase>` names its artifact even when no verb use
+		// follows the phrase.
+		if literalTryObjectText := literalTryObjectOf(matchedPhrase, afterText); literalTryObjectText != "" {
+			return literalTryObjectText
+		}
 		return noArtifactText
 	}
 	// `the weights change little but always in the same direction` states how

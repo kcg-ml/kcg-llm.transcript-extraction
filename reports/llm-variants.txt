@@ -88953,7 +88953,25 @@ context:
 
    716712-260128 variant: no  adapter dimensions considered = 1, 5, 25
 
-   716710-260128 variant: no  adapter ranks to try = 1, 5, 25
+-- RESULTS FIELD entry 000287 --
+message_key: 716710-260128 (weak 1)
+window_id:   summary-window-of-10-messages-00147 (2026-01)
+variant:     yes
+matched:     try
+artifact:    = 1, 5, 25
+entry:       adapter ranks to try = 1, 5, 25
+carrier:     Synth: what rank? 1,5,25? - repeat for different ranks
+context:
+   716709-260128 Synth: use Mora, not Lora; and try the others; and randomly choose
+   716710-260128 Synth: what rank? 1,5,25? - repeat for different ranks
+   716711-260128 Synth: what monitor; do you have; resolution; amount of ram; local gpus; and vram; and laptop or desktop; and operating system
+   716712-260128 Synth: it heavily depends on dim 1, dim 5, dim 25; for the adapter and lora vs mora vs others; Lora isnt best
+   716716-260128 Synth: 
+   716719-260128 Synth: https://kagi.com/assistant/e28b07be-6430-4502-ba34-ac5a12727b2a
+   716720-260128 Vlad [russia][ml]: This was just my first attempt, proof of concept. I'll be thrilled if I can get my name on the modded-nanogpt highscore list :)
+   716721-260128 Synth: for english text; you dont want to win; its just memorizing stuff; its a text compression algorithm...
+   716722-260128 Synth: you want to benchmark on skills, like cognitive skills or things that re reusable, not on specific text generation (text compression)
+   716723-260128 Synth: 
 
    716730-260128 variant: no  fundamental math issues found in the byte dance paper = over 11
 
@@ -119277,7 +119295,25 @@ context:
 
    827239-260331 variant: no  the eval harness cannot be modified
 
-   827252-260331 variant: no  At least it is now clear that it makes sense to test all the large networks we try for this capability
+-- QUOTES FIELD entry 003122 --
+message_key: 827252-260331 (exact)
+window_id:   summary-window-of-10-messages-00714 (2026-03)
+variant:     yes
+matched:     try
+artifact:    for this capability
+entry:       At least it is now clear that it makes sense to test all the large networks we try for this capability
+carrier:     Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
+context:
+   827252-260331 Vlad [russia][ml]: At least it is now clear that it makes sense to test all the large networks we try for this capability. On the other hand, network warmup, where normalization is only run for the first few hundred steps, didn't really yield anything good, although it did provide a slight advantage for grokking under tough conditions. Normalization is not as simple as it seems at first glance.
+   827264-260331 Synth: hmmm
+   827265-260331 Synth: unexpected
+   827266-260331 Synth: hmmm
+   827287-260331 Vlad [russia][ml]: Tomorrow I need to take a day off, I'm going to my grandma's to call a doctor. I'll be reading some materials and will pick up on Wednesday from where I left off.
+   827443-260331 Synth: ok
+   828080-260331 Synth: I dont see anyone working on kcg-ml-llm
+   828081-260331 Synth: Macro recently came in to some minor refactoring
+   828082-260331 Synth: https://github.com/kk-digital/kcg-ml-llm/commits/main/
+   828117-260331 Synth: the russian did
 
    828080-260331 variant: no  I dont see anyone working on kcg-ml-llm
 
@@ -121413,7 +121449,25 @@ context:
 
    1082837-260904 variant: no  and have it rip through all the papers
 
-   1082836-260904 variant: no  and you can try in browser
+-- QUOTES FIELD entry 003821 --
+message_key: 1082836-260904 (exact)
+window_id:   summary-window-of-10-messages-00906 (2026-09)
+variant:     yes
+matched:     try
+artifact:    in browser
+entry:       and you can try in browser
+carrier:     Synth: and you can try in browser
+context:
+   1082836-260904 Synth: and you can try in browser
+   1082837-260904 Synth: and have it rip through all the papers
+   1082838-260904 Synth: --
+   1082839-260904 Synth: and gpt varients
+   1082840-260904 Synth: --
+   1082841-260904 Synth: beware fable
+   1082842-260904 Synth: it sabotages
+   1082843-260904 Synth: and has alot of problema
+   1082844-260904 Synth: --
+   1082845-260904 Synth: i prefer pi agent
 
    1082841-260904 variant: no  beware fable
 

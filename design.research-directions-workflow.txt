@@ -625,3 +625,33 @@ This round closes both.
 - Measured at this round: `try` rows 31 -> 46 over 28 distinct papers,
   `variant: yes` 2453, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (264996 keys checked)`.
+
+## Round 21: the ask must repeat a word of the paper, and a gap must be real
+
+INTENT: The 20th auditor found 5 defects in `reports/papers-to-try.txt`: 3 `try`
+rows whose sentence asks for something else, 1 sentence printed as an ask and as
+a near miss at once, 9 rows whose `asked by` was the 2-word fragment `add task:`,
+and 7 rows that stated a missing arXiv id while another row of the same paper
+stated it. This round closes 4 of the 5.
+
+- A directive beside a posted paper must repeat 1 word of that paper
+  (`wordMatchCount >= 1`), so `KV cache check/query, is function etc 3`,
+  `you want to try our llm endpoint`, and `TEST/Subtask: - Byte Tranformer` ask
+  for no paper. An endpoint question (`paperAskEndpointPattern`) and a pasted
+  task list (`paperAskTaskListPattern`) ask for none.
+- `add task:` on its own line keeps the next non-empty line, so `asked by` states
+  `add task: One task for each: …` and never the fragment `add task:`.
+- A row whose identifier is the gap text takes the arXiv id that
+  `data/papers.csv` states for the same title (`tableArxivIdOfTitle`), so 7 rows
+  print an id the chat gave instead of a gap the chat does not have.
+- The carrier message names the paper when it repeats the words of the title,
+  including a note title (`messageNamesTitle`), so a directive inside that
+  message asks for that paper.
+- Measured at this round: `try` rows 46 -> 62, rows that state a missing arXiv id
+  297 -> 290, rows whose `asked by` is `add task:` 9 -> 0, `variant: yes` 2453,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (265008 keys checked)`.
+- Still open: the rows of `Let Me Grok for You` are `mention only` although the
+  chat says `And another task to replicate` and Vlad says `When I suggested
+  trying to reproduce that specific paper`, and 1 sentence
+  (`Remember I said to try lol byte model`) is the `asked by` of 2 papers.

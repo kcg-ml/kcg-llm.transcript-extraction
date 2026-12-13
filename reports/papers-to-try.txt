@@ -12,12 +12,12 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 46 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 62 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
 
-The chat names no arXiv id and no DOI for 297 of the 799 rows, and no title for
+The chat names no arXiv id and no DOI for 290 of the 799 rows, and no title for
 404 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
@@ -905,10 +905,12 @@ context:
 -- PAPERS entry 000039 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-10-messages-00113 (2026-01)
-kind:        mention only (the chat states 713833-260127 "The question is how to implement this", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
+asked by:    The question is how to implement this
+ask_key:     713833-260127
 note:        cited as evidence that what matters is not the number of weights but how many are potentially possible; a layer width of 250,000 would give a dense 250K x 250K matrix, yet a thousandth of the weights suffices
 entry:       2019 paper on the ReLU algorithm | cited as evidence that what matters is not the number of weights but how many are potentially possible; a layer width of 250,000 would give a dense 250K x 250K matrix, yet a thousandth of the weights suffices
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.
@@ -1588,10 +1590,12 @@ context:
 -- PAPERS entry 000069 --
 message_key: 748747-260212 (exact)
 window_id:   summary-window-of-10-messages-00252 (2026-02)
-kind:        mention only (the chat states 748713-260212 "we should try stacked autoencoder", but that sentence names no paper)
+kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking article")
 title:       Lee's grokking article
 also named:  1 other window(s) name this paper
+asked by:    Implement transfer learning approaches 4
+ask_key:     748747-260212
 note:        an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 entry:       Lee's grokking article | an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: - 1st layer only: Train with first layer trainable, rest frozen - 1st and 2nd layers: Train both, compare importance - Power law spectrum: alpha=3 random eigenvalues - Full network: Train complete network as baseline Layer Importance Analysis: - Compute gradient norms for each layer - Analyze activation magnitudes per layer - Meaure information contribution per layer Comparision with Lee Article: - Reproduce Lee's experimental conditions - Validate first layer concentration hypothesis - Compare training curves - Match implementation details Implementation Plan: 1. Design training regime (1st layer focus) 2. Create simplified architectures (fewer layers) 3. Implement transfer learning approaches 4. Create evaluation metrics (perplexity, accuracy) 5. Run ablation experiments 6. Document results Tasks to Be Added: - Find and analyze Lee's grokking article - Design 1st layer only training experiments - Design 1st and 2nd layer training experiments - Implement power law alpha=3 spectrum analysis - Create evaluation framework - Design transfer learning setup - Run comparative experiments - Document replication findings Status: Task definitions being created. Research planning complete. Ready for execution when requested. </arg_value></tool_call>
@@ -2512,9 +2516,11 @@ context:
 -- PAPERS entry 000110 --
 message_key: 759245-260219 (exact)
 window_id:   summary-window-of-10-messages-00377 (2026-02)
-kind:        mention only (the chat states 759244-260219 "ReplyCh (no nil check, no pending map, no waitChs) • Removed all pending map / waitChs logic from dispatch dbactor/dbactor_test", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2109.05687v1")
 title:       2109.05687v1
+asked by:    05687v1) — download, summarize, find source code, replicate
+ask_key:     759245-260219
 note:        Child-Tuning paper: randomly discard gradient updates during backprop, update only the "child network" subset; to be downloaded, summarized, source code found, and replicated; connection to Magma (task-094) documented
 entry:       2109.05687v1 | Child-Tuning paper: randomly discard gradient updates during backprop, update only the "child network" subset; to be downloaded, summarized, source code found, and replicated; connection to Magma (task-094) documented
 carrier:     Synth: Created 260211-p0009-kcg-ml-llm-research/task-096-gradient-masking-lora-mora-layer-blanking.txt. Four parts: 1. Document Child-Tuning paper (2109.05687v1) — download, summarize, find source code, replicate. Core idea: randomly discard gradient updates during backprop, update only "child network" subset. Connection to Magma (task-094) documented. 2. LoRA/MoRA with layer-wise blanking — two modes: • Float-per-layer vector: continuous scalar [0.0, 1.0] per layer • Binary 0/1 mask per layer • Four mask strategies: fixed, random-per-step, learned, scheduled 3. Accumulation into base weights — test whether blanking pattern during training affects quality of merged weights after LoRA/MoRA fold-in 4. N separate low-rank adapters + gradient benchmark — stack N adapters (A1*B1 ... AN*BN), benchmark forward/backward cost vs normal full-parameter training, vary N from 1-16, rank from 1-64, find crossover point Usage: 6 in / 2.2k out · session agent:main:main
@@ -2628,9 +2634,11 @@ context:
 -- PAPERS entry 000115 --
 message_key: 761887-260220 (words 6)
 window_id:   summary-window-of-10-messages-00395 (2026-02)
-kind:        mention only (the chat states 761887-260220 "If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually ", but that sentence names no paper)
+kind:        try (matched: look at)
 identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Goldilocks hypothesis paper (270 citations on Google Scholar" where the title belongs)
 title:       Goldilocks hypothesis paper (270 citations on Google Scholar)
+asked by:    If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases
+ask_key:     761887-260220
 note:        Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
 entry:       Goldilocks hypothesis paper (270 citations on Google Scholar) | Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
 carrier:     Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall monotonically before, during, and after grokking, decaying exponentially at a constant rate determined by weight decay. If you view this on a graph with linear axes mixed with other layers, you can easily misinterpret it. With that, we can cross off one of the popular hypotheses. With a baseline in place, the experiment debunking a popular paper with 270 citations on Google Scholar took less than an hour.
@@ -2918,12 +2926,10 @@ context:
 message_key: 775058-260227 (identifier)
 message_key: 775312-260227 (weak 1) carries "a link Synth posts with no comment"
 window_id:   summary-window-of-10-messages-00473 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2305.19240
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
-asked by:    The second parallel agent is reproducing grokking Transfer step by step
-ask_key:     775251-260227
 note:        a link Synth posts with no comment
 entry:       2305.19240 | a link Synth posts with no comment
 carrier:     Synth: https://ar5iv.labs.arxiv.org/html/2305.19240
@@ -3067,7 +3073,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: kcg-ml-research
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 entry:       arxiv:2205.13147 | Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
@@ -3788,12 +3794,10 @@ context:
 message_key: 790528-260308 (identifier)
 message_key: 790586-260308 (words 2) carries "linked by Synth alongside the attention-sink discussion"
 window_id:   summary-window-of-10-messages-00547 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat states 790585-260308 "-- CLS-kv-start -- CLS-generation-start -- CLS-read-start - vs - CLS-generic etc", but that sentence names no paper)
 identifier:  arXiv:2112.00114
 title:       (the chat names this paper by its note, not by a title: linked by Synth alongside the attention-sink discussion)
 also named:  1 other window(s) name this paper
-asked by:    TEST/Subtask: - Byte Tranformer; - seperate TOKENS for read letter; seperate token for write letter - agentic workflow <-- very important; create seperate linked subtask; and also include as part of ablation here Subtask: - all metrics on probability, stability, quantization of vectors; gradient flow, flow, blowup, loss, etc
-ask_key:     790586-260308
 note:        linked by Synth alongside the attention-sink discussion, no title or content stated
 entry:       2112.00114 | linked by Synth alongside the attention-sink discussion, no title or content stated
 carrier:     Synth: https://arxiv.org/pdf/2112.00114
@@ -3839,7 +3843,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: cited as an alternative to the no-op token/CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task
+asked by:    Add task Kcg ml llm research
 ask_key:     791673-260309
 note:        cited as an alternative to the no-op token/CLR token, to implement and compare
 entry:       2306.12929 | cited as an alternative to the no-op token/CLR token, to implement and compare
@@ -3925,9 +3929,11 @@ context:
 -- PAPERS entry 000172 --
 message_key: 796108-260310 (words 5)
 window_id:   summary-window-of-10-messages-00554 (2026-03)
-kind:        mention only (the chat states 796108-260310 "Still, it would be interesting to try, of course", but that sentence names no paper)
+kind:        try (matched: try)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "paper on applying grokking to language tasks")
 title:       paper on applying grokking to language tasks
+asked by:    Still, it would be interesting to try, of course
+ask_key:     796108-260310
 note:        Vlad recalls seeing it and says the authors claimed success, but what exactly they did would need analysis
 entry:       paper on applying grokking to language tasks | Vlad recalls seeing it and says the authors claimed success, but what exactly they did would need analysis
 carrier:     Vlad [russia][ml]: We can give it a shot. I even saw a paper about applying grokking to language tasks where they claimed to have succeeded, but we'd need to analyze what exactly they did. On a small 6d network, the TinyShakespeare task, and a 12d nanoGPT, I didn't see any signs of classic grokking, but I didn't look for them for very long either. Usually, grokking implies a heavily overparameterized network. Trying to find it on a network that is deliberately small for the task, without understanding what we're looking for and only knowing the external signs, means the probability of success isn't high. Still, it would be interesting to try, of course. The only thing I've seen on small tasks is a second type of grokking—as a result of extreme sparsification.
@@ -4470,9 +4476,11 @@ context:
 -- PAPERS entry 000197 --
 message_key: 802563-260313 (words 7)
 window_id:   summary-window-of-10-messages-00592 (2026-03)
-kind:        mention only (the chat states 802563-260313 "You could try using it as a model task for a recurrent transformer", but that sentence names no paper)
+kind:        try (matched: try)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "article on teaching an extremely small neural network to add numbers in columns")
 title:       article on teaching an extremely small neural network to add numbers in columns
+asked by:    You could try using it as a model task for a recurrent transformer
+ask_key:     802563-260313
 note:        Vlad says it is an interesting model task, although it is unclear how relevant it is
 entry:       article on teaching an extremely small neural network to add numbers in columns | Vlad says it is an interesting model task, although it is unclear how relevant it is
 carrier:     Vlad [russia][ml]: I'm sure that using reverse Polish notation will allow the transformer to solve fairly large problems. You could try using it as a model task for a recurrent transformer. There was an article recently where they taught some extremely small neural network to add numbers in columns. It's an interesting model task, although it's unclear how relevant it is.
@@ -5730,9 +5738,11 @@ context:
 -- PAPERS entry 000254 --
 message_key: 808447-260317 (exact)
 window_id:   summary-window-of-10-messages-00637 (2026-03)
-kind:        mention only (the chat states 808447-260317 "Implement LLAS detection — 8 new grok", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2305.12133v2")
 title:       2305.12133v2
+asked by:    Implement LLAS detection — 8 new grok
+ask_key:     808447-260317
 note:        "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 entry:       2305.12133v2 | "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 carrier:     Synth: Done. Task #1122: Research — Loss Spikes, Curvature, and LLAS Structure • Location: project.kcg-ml-llm/260317.task-1122.research-loss-spikes-curvature-llas-structure/ • Paper: "Loss Spike in Training Neural Networks" (Li, Xu, Zhang — arXiv 2305.12133v2) • Status: QUEUED Key concept — LLAS (Lower-Loss-As-Sharper): • In some loss landscape regions, lower loss = sharper curvature • Training enters LLAS → loss decreases → sharpness increases → exceeds stability threshold → loss exponentially increases (the spike) • Spike catapults to flat region → rapid descent driven by low-frequency components • lambda_max is good for sharpness but NOT for generalization (challenges flat=generalizes narrative) • Condensation: loss spikes cause input weights to align into same direction 4 subtasks: 1. Document LLAS paper — formal definitions, frequency analysis, condensation 2. Apply LLAS to grokking — does lambda_max increase before Kraidiky's slingshots? Does condensation correlate with grokking? 3. Implement LLAS detection — 8 new grok.* metrics: • grok.ckpt.hessian_lambda_max, grok.ckpt.llas_detected, grok.ckpt.stability_ratio, grok.ckpt.condensation_metric • grok.run.llas_region_count, grok.run.llas_total_steps, grok.run.stability_ratio_max, grok.run.condensation_terminal 4. Intentional spike induction — 3 hypotheses: • A: Universally better — always helps → test: induce spikes at regular intervals • B: Sample-and-discard — sometimes helps → save checkpoint, induce spike, evaluate, keep if improved, rollback if not • C: Not reliably better — spikes are symptom not cause → compare natural vs induced condensation 5 induction methods: lr spike (10x), gradient noise, curvature ascent (step toward v_max), anti-gradient, weight perturbation
@@ -5933,8 +5943,9 @@ context:
 message_key: 809092-260317 (exact)
 window_id:   summary-window-of-10-messages-00648 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Francazi et al., ICML 2023 (Theoretical Learning Dynamics under Class Imbalance" where the title belongs)
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Francazi et al., ICML 2023 (Theoretical Learning Dynamics under Class Imbalance)
+also named:  12 other window(s) name this paper
 note:        Theorem 4.1 gives per-class convergence condition 1 + cos(α) × C_t > 0; GD cannot guarantee monotonic convergence per class even for convex functions
 entry:       Francazi et al., ICML 2023 (Theoretical Learning Dynamics under Class Imbalance) | Theorem 4.1 gives per-class convergence condition 1 + cos(α) × C_t > 0; GD cannot guarantee monotonic convergence per class even for convex functions
 carrier:     Synth: Done. Task #1151: Research — Theoretical Learning Dynamics under Class Imbalance (Francazi et al., ICML 2023) • Location: project.kcg-ml-llm/260317.task-1151.research-theoretical-learning-dynamics-class-imbalance/ Key result — Theorem 4.1: Per-class convergence condition: 1 + cos(α) × C_t > 0 α = angle between per-class gradients C_t = ||grad_class1|| / ||grad_class0|| (gradient norm ratio) What this means: When two classes have opposed gradients (cos(α) < 0) and imbalanced gradient norms (C_t large), GD cannot guarantee that both classes improve. A step that helps the frequent class actively hurts the rare class. The stronger claim: "GD cannot guarantee monotonic convergence for each class even for CONVEX functions." This is not just "slow on rare classes" (task-1149) — it's "actively makes rare classes WORSE." How badly imbalance breaks things: • C_t = 10: cos(α) must be > -0.1 (almost impossible to satisfy) • C_t = 100: cos(α) must be > -0.01 (nearly all angles violate) • Zipf's law creates extreme C_t → per-class convergence almost never holds for rare tokens Adds Mechanism 8 to loss increase taxonomy (task-1117): class-level gradient interference — total loss decreases but individual class losses increase. NLM connection (task-1126): NLM is the direction where cos(α) = 1 for ALL classes (perfectly aligned, never hurts any class). But it's useless for generalization. The generalization direction MUST violate per-class convergence — rearranging from memorization to generalization requires hurting some class-specific representations. 4 new grok. metrics proposed:* grad_cos_alpha_mean, grad_cos_alpha_min, grad_norm_ratio_max, convergence_condition 5 subtasks: document paper, extract concepts, mechanism 8 formalization, per-class gradient tracking during grokking, NLM alignment analysis.
@@ -6074,7 +6085,7 @@ kind:        try (matched: read)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       1810.10180 | listed as a task to read, no content given
@@ -6100,7 +6111,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: listed as a task to read and as the reference for mass hyper parameter search methods)
 also named:  3 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read and as the reference for mass hyper parameter search methods
 entry:       2002.11887 | listed as a task to read and as the reference for mass hyper parameter search methods
@@ -6126,7 +6137,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2009.11243 | listed as a task to read, no content given
@@ -6152,7 +6163,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2101.07367 | listed as a task to read, no content given
@@ -6178,7 +6189,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2111.05803 | listed as a task to read, no content given
@@ -6204,7 +6215,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task:
+asked by:    add task: One task for each:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2203.11860 | listed as a task to read, no content given
@@ -6250,10 +6261,12 @@ context:
 message_key: 810720-260318 (identifier)
 message_key: 810760-260318 (weak 1) carries "linked by Synth with no comment"
 window_id:   summary-window-of-10-messages-00652 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: look at)
 identifier:  arXiv:1802.04434
 title:       (the chat names this paper by its note, not by a title: linked by Synth with no comment)
 also named:  1 other window(s) name this paper
+asked by:    And look at the sign flips and average them out and then go in that direction
+ask_key:     810760-260318
 note:        linked by Synth with no comment
 entry:       arxiv:1802.04434 | linked by Synth with no comment
 carrier:     Synth: https://arxiv.org/pdf/1802.04434v1
@@ -6296,10 +6309,12 @@ context:
 message_key: 810964-260318 (identifier)
 message_key: 810760-260318 (weak 1) carries "linked by Synth with no comment"
 window_id:   summary-window-of-10-messages-00652 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        try (matched: look at)
 identifier:  arXiv:2305.14683
 title:       (the chat names this paper by its note, not by a title: linked by Synth with no comment)
 also named:  1 other window(s) name this paper
+asked by:    And look at the sign flips and average them out and then go in that direction
+ask_key:     810760-260318
 note:        linked by Synth with no comment
 entry:       arxiv:2305.14683 | linked by Synth with no comment
 carrier:     Synth: https://arxiv.org/pdf/2305.14683v2
@@ -6455,10 +6470,12 @@ context:
 -- PAPERS entry 000285 --
 message_key: 817676-260324 (identifier)
 window_id:   summary-window-of-10-messages-00676 (2026-03)
-kind:        mention only (the chat states 817676-260324 "Replicate benchmarks 5", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
+asked by:    Replicate benchmarks 5
+ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
 carrier:     Synth: Task created. Task #1364 — Research: The Convex Landscape of Neural Networks + Layer Freezing Experiments • Status: QUEUED • Folder: project.llm-research/260324.task-1364.research-convex-landscape-neural-networks-layer-freezing-ablation/ • Paper: "The Convex Landscape of Neural Networks" by Tolga Ergen & Mert Pilanci — arXiv 2312.12657 (Stanford) • Code: https://github.com/pilancilab/convex_nn • Key finding: 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso). Stationary points = global optima of subsampled convex programs. • Experiments: Freeze 2 layers at a time → minimize → repeat in staggered pattern → compare with joint optimization • 6 subtasks: 1. Document paper 2. Extract concepts 3. Replication plan 4. Replicate benchmarks 5. Make convex function differentiable + incremental optimization 6. Extend for 1, 2, 4 layer with auto research sweep + test
@@ -6862,10 +6879,12 @@ context:
 -- PAPERS entry 000303 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-10-messages-00730 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        try (matched: implement)
 identifier:  arXiv:2103.03404
 title:       (the chat names this paper by its note, not by a title: "Attention is not all you need)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, the 2021 paper that popularized Rank Collapse for transformers, cited ~600 times
 entry:       2103.03404 | "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, the 2021 paper that popularized Rank Collapse for transformers, cited ~600 times
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -7576,8 +7595,9 @@ context:
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-10-messages-00857 (2026-07)
 kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Du et al., 2018 \"Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations\"")
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Du et al., 2018 "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations"
+also named:  12 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Du et al., 2018 "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -7758,8 +7778,9 @@ message_key: 1082831-260904 (exact)
 message_key: 1082830-260904 (words 3) carries "10.1103/8bps-t2vq)"
 window_id:   summary-window-of-10-messages-00905 (2026-09)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, 10.1103/8bps-t2vq" where the title belongs)
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, 10.1103/8bps-t2vq)
+also named:  12 other window(s) name this paper
 note:        forwarded abstract: activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; a deterministic regularizer multiplicatively combining weights and activations recapitulates noise-driven modularization; modularized ANNs are more robust to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, 10.1103/8bps-t2vq) | forwarded abstract: activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; a deterministic regularizer multiplicatively combining weights and activations recapitulates noise-driven modularization; modularized ANNs are more robust to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 carrier:     Synth: 🔬 Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (2026-06) Daoyuan Qian; Qiyao Liang; Ila Fiete in PRX Life vol. 4 (3) 10.1103/8bps-t2vq ID: id:1xblz41w4tevqsxroho37oofknr9f16j189n1kx8jg0lnmwjzl Publisher: American Physical Society (APS) Circuits in the brain commonly exhibit modular architectures that factorize complex tasks, resulting in the ability to compositionally generalize and reduce catastrophic forgetting. In contrast, artificial neural networks (ANNs) appear to mix all processing, because modular solutions are difficult to find as they are vanishing subspaces in the space of possible solutions. Here we draw inspiration from fault-tolerant computation and the Poisson-like firing of real neurons to show that activity-dependent neural noise, combined with nonlinear neural responses, drives the emergence of solutions that reflect an accurate understanding of modular tasks, corresponding to acquisition of a correct world model. We find that noise-driven modularization can be recapitulated by a deterministic regularizer that multiplicatively combines weights and activations, revealing rich phenomenology not captured in linear networks or by standard regularization methods. We show that modularized ANNs exhibit superior robustness to noise and adversarial attacks. When applied as an architectural constraint, a premodularized ANN acquires the ability to generalize and extrapolate well beyond training data, compared to ANNs without such inductive biases. Together, our work demonstrates a regularizer and architectures that could encourage modularity emergence to yield functional benefits. ㅤ
@@ -7916,7 +7937,7 @@ window_id:   summary-window-of-10-messages-00932 (2026-09)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        paper by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, forwarded with a review link; https://arxiv.org/abs/2609.07755
 entry:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay | paper by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, forwarded with a review link; https://arxiv.org/abs/2609.07755
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -7957,12 +7978,10 @@ context:
 -- PAPERS entry 000351 --
 message_key: 1123995-261005 (identifier)
 window_id:   summary-window-of-10-messages-00948 (2026-10)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1123997-261005 "This may be good to try on grok benchmark", but that sentence names no paper)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
-asked by:    This may be good to try on grok benchmark
-ask_key:     1123997-261005
 note:        Synth asks what "full state" and "layers" mean in it, calls the definitions ill defined, and asks for a detailed explanation of the concept
 entry:       2609.32457 | Synth asks what "full state" and "layers" mean in it, calls the definitions ill defined, and asks for a detailed explanation of the concept
 carrier:     Synth: Task: https://arxiv.org/abs/2609.32457 what is 'full state' what is 'layers' here Is ill defined Explain in detail the concept
@@ -7982,12 +8001,10 @@ context:
 message_key: 1123995-261005 (identifier)
 message_key: 1123996-261005 (exact) carries "Transformers that dont saturate with depth"
 window_id:   summary-window-of-10-messages-00948 (2026-10)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1123997-261005 "This may be good to try on grok benchmark", but that sentence names no paper)
 identifier:  arXiv:2609.32457
 title:       Transformers that dont saturate with depth
 also named:  3 other window(s) name this paper
-asked by:    This may be good to try on grok benchmark
-ask_key:     1123997-261005
 note:        application Synth draws from 2609.32457: use delta instead of repeating the X input each time
 entry:       Transformers that dont saturate with depth | application Synth draws from 2609.32457: use delta instead of repeating the X input each time
 carrier:     Synth: Task: https://arxiv.org/abs/2609.32457 what is 'full state' what is 'layers' here Is ill defined Explain in detail the concept
@@ -8008,9 +8025,9 @@ context:
 message_key: 1127019-261007 (identifier)
 window_id:   summary-window-of-10-messages-00955 (2026-10)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2609.07755
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; strictly proves, for a very primitive network architecture, that flattening of the landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; strictly proves, for a very primitive network architecture, that flattening of the landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -9659,10 +9676,12 @@ context:
 -- PAPERS entry 000416 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-100-messages-00011 (2026-01)
-kind:        mention only (the chat states 713833-260127 "The question is how to implement this", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
+asked by:    The question is how to implement this
+ask_key:     713833-260127
 note:        Vlad says it shows that what matters is not the number of weights but how many are potentially possible; a layer of width 250,000 would need a 250K x 250K dense matrix, yet a thousandth of the weights suffices
 entry:       2019 paper on the ReLU algorithm | Vlad says it shows that what matters is not the number of weights but how many are potentially possible; a layer of width 250,000 would need a 250K x 250K dense matrix, yet a thousandth of the weights suffices
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.
@@ -10427,10 +10446,12 @@ context:
 -- PAPERS entry 000445 --
 message_key: 748747-260212 (exact)
 window_id:   summary-window-of-100-messages-00025 (2026-02)
-kind:        mention only (the chat states 748708-260212 "so check linearity between layer n and m", but that sentence names no paper)
+kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking article")
 title:       Lee's grokking article
 also named:  1 other window(s) name this paper
+asked by:    Implement transfer learning approaches 4
+ask_key:     748747-260212
 note:        Synth's bot plans to find and analyze it on arXiv, reproduce Lee's experimental conditions, and validate the first layer concentration hypothesis
 entry:       Lee's grokking article | Synth's bot plans to find and analyze it on arXiv, reproduce Lee's experimental conditions, and validate the first layer concentration hypothesis
 carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: - 1st layer only: Train with first layer trainable, rest frozen - 1st and 2nd layers: Train both, compare importance - Power law spectrum: alpha=3 random eigenvalues - Full network: Train complete network as baseline Layer Importance Analysis: - Compute gradient norms for each layer - Analyze activation magnitudes per layer - Meaure information contribution per layer Comparision with Lee Article: - Reproduce Lee's experimental conditions - Validate first layer concentration hypothesis - Compare training curves - Match implementation details Implementation Plan: 1. Design training regime (1st layer focus) 2. Create simplified architectures (fewer layers) 3. Implement transfer learning approaches 4. Create evaluation metrics (perplexity, accuracy) 5. Run ablation experiments 6. Document results Tasks to Be Added: - Find and analyze Lee's grokking article - Design 1st layer only training experiments - Design 1st and 2nd layer training experiments - Implement power law alpha=3 spectrum analysis - Create evaluation framework - Design transfer learning setup - Run comparative experiments - Document replication findings Status: Task definitions being created. Research planning complete. Ready for execution when requested. </arg_value></tool_call>
@@ -11247,9 +11268,11 @@ context:
 -- PAPERS entry 000475 --
 message_key: 759245-260219 (words 4)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
-kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Child-Tuning (2109.05687v1" where the title belongs)
 title:       Child-Tuning (2109.05687v1)
+asked by:    05687v1) — download, summarize, find source code, replicate
+ask_key:     759245-260219
 note:        randomly discards gradient updates during backprop and updates only a "child network" subset; connected to Magma (task-094)
 entry:       Child-Tuning (2109.05687v1) | randomly discards gradient updates during backprop and updates only a "child network" subset; connected to Magma (task-094)
 carrier:     Synth: Created 260211-p0009-kcg-ml-llm-research/task-096-gradient-masking-lora-mora-layer-blanking.txt. Four parts: 1. Document Child-Tuning paper (2109.05687v1) — download, summarize, find source code, replicate. Core idea: randomly discard gradient updates during backprop, update only "child network" subset. Connection to Magma (task-094) documented. 2. LoRA/MoRA with layer-wise blanking — two modes: • Float-per-layer vector: continuous scalar [0.0, 1.0] per layer • Binary 0/1 mask per layer • Four mask strategies: fixed, random-per-step, learned, scheduled 3. Accumulation into base weights — test whether blanking pattern during training affects quality of merged weights after LoRA/MoRA fold-in 4. N separate low-rank adapters + gradient benchmark — stack N adapters (A1*B1 ... AN*BN), benchmark forward/backward cost vs normal full-parameter training, vary N from 1-16, rank from 1-64, find crossover point Usage: 6 in / 2.2k out · session agent:main:main
@@ -11590,9 +11613,11 @@ context:
 -- PAPERS entry 000487 --
 message_key: 761887-260220 (words 3)
 window_id:   summary-window-of-100-messages-00039 (2026-02)
-kind:        mention only (the chat states 760984-260220 "the llm will work in background and look at the forks and see if there are any useful changes", but that sentence repeats no word of the title)
+kind:        try (matched: look at)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Goldilocks hypothesis paper")
 title:       Goldilocks hypothesis paper
+asked by:    If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases
+ask_key:     761887-260220
 note:        states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
 entry:       Goldilocks hypothesis paper | states the norm of a network's weights must fall into a particular zone; Vlad says his experiment debunks it, a paper with 270 citations on Google Scholar
 carrier:     Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall monotonically before, during, and after grokking, decaying exponentially at a constant rate determined by weight decay. If you view this on a graph with linear axes mixed with other layers, you can easily misinterpret it. With that, we can cross off one of the popular hypotheses. With a baseline in place, the experiment debunking a popular paper with 270 citations on Google Scholar took less than an hour.
@@ -11914,12 +11939,10 @@ context:
 message_key: 775058-260227 (identifier)
 message_key: 774295-260227 (weak 1) carries "linked from ar5iv"
 window_id:   summary-window-of-100-messages-00047 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the chat states 775712-260227 "We will run 10,000 runs for llm We wont even be able to look at the data produced", but that sentence names no paper)
 identifier:  arXiv:2305.19240
 title:       (the chat names this paper by its note, not by a title: linked from ar5iv)
 also named:  1 other window(s) name this paper
-asked by:    The second parallel agent is reproducing grokking Transfer step by step
-ask_key:     775251-260227
 note:        linked from ar5iv, no description given
 entry:       2305.19240 | linked from ar5iv, no description given
 carrier:     Synth: https://ar5iv.labs.arxiv.org/html/2305.19240
@@ -13109,7 +13132,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: alternative to no-op token / CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task
+asked by:    Add task Kcg ml llm research
 ask_key:     791673-260309
 note:        alternative to no-op token / CLR token, to implement and compare
 entry:       2306.12929 | alternative to no-op token / CLR token, to implement and compare
@@ -13648,9 +13671,11 @@ context:
 -- PAPERS entry 000556 --
 message_key: 799840-260312 (exact)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        mention only (the chat states 799834-260312 "make task confirm/replicate the slow gradients paper", but that sentence repeats no word of the title)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Weight Watcher")
 title:       Weight Watcher
+asked by:    I have already reproduced one of them for you—the angular metrics
+ask_key:     799840-260312
 note:        metrics to be computed during training to see if grokking structure becomes visible
 entry:       Weight Watcher | metrics to be computed during training to see if grokking structure becomes visible
 carrier:     Vlad [russia][ml]: Right now, I'm working on two branches simultaneously: modded-nanogpt and grokking. Regarding modded-nanogpt, the long-term goal is to create a good, highly-optimized baseline for researching the generalization capabilities of networks on a real-world language task. So far, I've only managed to move it to the repository and create a pipeline for running experiments on the devboxes. I'm currently fixing minor issues with the configs. The immediate next steps are to adapt it for the 3090 card and for an odd number of accelerators. The original code is written in a way that only works with multiples of 8. The step after adaptation is to evaluate the training speed on a large volume of data—the task we discussed a few weeks ago. After that, I'll use this example to test everything I managed to discover on smaller models. Regarding grokking, the baseline is ready, and I'm running experiments. Right now, I'm running an experiment on 4 tasks simultaneously, which we talked about last week. It's already clear that grokking is happening there, and it's even better than on individual tasks, but the required network size increases sharply. I'm now doing a more precise selection of the necessary network size; several additional factors have emerged that complicate interpretation. Since this contradicts your assumptions in some ways, I need to check everything thoroughly before making a final report to be confident in the conclusions. Ultimately, the goal is to understand the mathematics behind intensive generalization. The hypotheses I plan to test in the near future are: 1) During grokking, the matrices of the later layers collapse, and their function is greatly simplified. 2) This is related to the acceleration of some kind of processing transformation in the layers, the nature of which is not yet fully understood, but it leads to the grouping of activations for a single class. By understanding it, we could make special improvements to the optimizer that would intensify generalization over memorization. 3) The grokking process can be accelerated by artificially inducing slingshots to restructure the connections in the network, rather than fighting them. This phenomenon might also be transferable to language networks. These assumptions are based on a number of my previous observations. I have already reproduced one of them for you—the angular metrics. Two others are: during grokking, the angle between gradients from samples of the same class decreases very sharply, down to literally 20 degrees. I showed you my old graph, but I haven't reproduced it on this baseline yet. The second observation is that the variance of activations for a single class decreases significantly during grokking, while this does not happen between activations of different classes. This indicates that the separation work is done by the weights at the very beginning of the network, and the later matrices only pass through and transform the already linearly separated sets. To test these hypotheses, I have planned: - To directly intercept activations and visualize their changes during training. - A hook that allows visualizing their changes between optimizer phases (separately from weight_decay, separately for gradient-based learning), in the hope that the underlying mathematics will become visible. - To run an experiment to calculate all the metrics from Weight Watcher and their changes during training, in case something becomes clearer. - To achieve grokking in scale-free networks (weights are normalized after every or several optimizer calls); Vetrov used such networks to achieve grokking on real-world CIFAR-10 tasks. - To implement artificial slingshots and see if they can accelerate grokking. If so, try it on language tasks. In the more distant future:
@@ -13733,12 +13758,10 @@ context:
 message_key: 802807-260313 (identifier)
 message_key: 802816-260313 (weak 1) carries "linked by Synth with no comment"
 window_id:   summary-window-of-100-messages-00060 (2026-03)
-kind:        try (matched: check)
+kind:        mention only (the chat states 802810-260313 "KV cache check/query, is function etc 3", but that sentence names no paper)
 identifier:  arXiv:2512.24601
 title:       (the chat names this paper by its note, not by a title: linked by Synth with no comment)
 also named:  1 other window(s) name this paper
-asked by:    KV cache check/query, is function etc 3
-ask_key:     802810-260313
 note:        linked by Synth with no comment
 entry:       2512.24601 | linked by Synth with no comment
 carrier:     Synth: https://arxiv.org/abs/2512.24601
@@ -14507,10 +14530,12 @@ context:
 message_key: 808417-260317 (identifier)
 message_key: 808447-260317 (words 8) carries "Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper)"
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        mention only (the chat states 808321-260317 "Created the additional task: Task #1111: Implement Generalization Bias Metrics • Location: project", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  arXiv:2305.12133
 title:       (the chat names this paper by its note, not by a title: Loss Spike in Training Neural Networks)
 also named:  1 other window(s) name this paper
+asked by:    Implement LLAS detection — 8 new grok
+ask_key:     808447-260317
 note:        Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 entry:       2305.12133 | Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 carrier:     Synth: https://arxiv.org/html/2305.12133v2#:~:text=3%20Loss%20spike,2%20%28a%2C%20d%2C
@@ -15848,10 +15873,12 @@ context:
 message_key: 817708-260324 (identifier)
 message_key: 817676-260324 (words 3) carries "added as a task with concepts"
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  arXiv:2211.11052
 title:       (the chat names this paper by its note, not by a title: added as a task with concepts)
 also named:  1 other window(s) name this paper
+asked by:    Replicate benchmarks 5
+ask_key:     817676-260324
 note:        added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
 entry:       2211.11052 | added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
 carrier:     Synth: add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster, >The authors conjecture that grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models. >Figure 4: Comparison of the convex and nonconvex models on the modular division operation mod 97. >Here, we train the networks to reach 99% test accuracy and show that our convex training approach exhibits a signiﬁcantly faster convergence and lower test loss than the nonconvex training. add concepts --- https://arxiv.org/abs/2211.11052
@@ -15878,10 +15905,12 @@ context:
 -- PAPERS entry 000637 --
 message_key: 817676-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
+asked by:    Replicate benchmarks 5
+ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
 carrier:     Synth: Task created. Task #1364 — Research: The Convex Landscape of Neural Networks + Layer Freezing Experiments • Status: QUEUED • Folder: project.llm-research/260324.task-1364.research-convex-landscape-neural-networks-layer-freezing-ablation/ • Paper: "The Convex Landscape of Neural Networks" by Tolga Ergen & Mert Pilanci — arXiv 2312.12657 (Stanford) • Code: https://github.com/pilancilab/convex_nn • Key finding: 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso). Stationary points = global optima of subsampled convex programs. • Experiments: Freeze 2 layers at a time → minimize → repeat in staggered pattern → compare with joint optimization • 6 subtasks: 1. Document paper 2. Extract concepts 3. Replication plan 4. Replicate benchmarks 5. Make convex function differentiable + incremental optimization 6. Extend for 1, 2, 4 layer with auto research sweep + test
@@ -16054,9 +16083,11 @@ context:
 -- PAPERS entry 000643 --
 message_key: 823389-260327 (exact)
 window_id:   summary-window-of-100-messages-00070 (2026-03)
-kind:        mention only (the chat states 823389-260327 "You check the initial premises, and it's even bigger crap", but that sentence names no paper)
+kind:        try (matched: check)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "the article about curvature")
 title:       the article about curvature
+asked by:    Theoretically reproducible, and it even provides some kind of metric
+ask_key:     823389-260327
 note:        Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
 entry:       the article about curvature | Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
 carrier:     Vlad [russia][ml]: Well, the article about curvature is a typical example. Theoretically reproducible, and it even provides some kind of metric. You dig deeper, and it's crap. You check the initial premises, and it's even bigger crap. What's more, if you get Claude to write a report, it highlights whatever aligns with the general consensus or the text of the article, and glosses over the aspects that don't fit the picture, even though those are the most important parts of the research. :(
@@ -16334,10 +16365,12 @@ context:
 -- PAPERS entry 000653 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        try (matched: implement)
 identifier:  arXiv:2103.03404
 title:       (the chat names this paper by its note, not by a title: "Attention is not all you need)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, popularized Rank Collapse for transformers in 2021, cited ~600 times
 entry:       2103.03404 | "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, popularized Rank Collapse for transformers in 2021, cited ~600 times
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -16408,10 +16441,12 @@ context:
 message_key: 848247-260408 (identifier)
 message_key: 840720-260406 (weak 1) carries "cited as GRPO"
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        try (matched: implement)
 identifier:  arXiv:2402.03300
 title:       (the chat names this paper by its note, not by a title: cited as GRPO)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        cited as GRPO, a complex RL setup that needs isolated environments for a verifiable reward signal
 entry:       2402.03300 | cited as GRPO, a complex RL setup that needs isolated environments for a verifiable reward signal
 carrier:     Synth: Unvalidated Self-Distillation: How Garbage Data Improves Code Generation Embarrassingly Simple Self-Distillation Improves Code Generation Ruixiang Zhang, Richard He Bai, Huangjie Zheng, Navdeep Jaitly, Ronan Collobert, Yizhe Zhang Article: https://arxiv.org/abs/2604.01193v1 Repo: https://github.com/apple/ml-ssd Review: https://arxiviq.substack.com/p/embarrassingly-simple-self-distillation # TL;DR WHAT was done: The researchers presented Simple Self-Distillation (SSD), a post-training method in which a language model fine-tunes on its own raw, unvalidated outputs. By generating samples with specific temperature and truncation settings and directly optimizing the cross-entropy loss on these targets, the model achieves a huge boost in quality without any reinforcement learning (RL), verifiers, or stronger teacher models. WHY this matters: The work fundamentally challenges the idea that improving a language model requires high-quality external data or complex sandboxes for code execution. The researchers showed that unvalidated, and sometimes even meaningless generated data can reorganize the model's internal probability distributions. This eliminates structural conflicts during decoding and offers a highly scalable, computationally cheap alternative to current AI alignment and reasoning model paradigms. FOR PRACTITIONERS: Historically, the main bottleneck for teams building AI assistants for programming has been the generation of validated synthetic data or the instability of RL. The paper demonstrates that the hidden signal of code generation can be extracted not from the "correctness" of the data but from how a shift in temperature during sampling causes the model to mathematically suppress distracter tokens in strict syntactic constructions while preserving diversity at critical branching points of the algorithm. # The Meat 🍖 🚧 The Problem of Verification and Decoding In the post-training era, there is a prevailing consensus that base models need strict and high-quality feedback to improve. Traditional approaches rely on SFT on external data (https://arxiv.org/abs/2107.03374), which requires expensive human annotation, or on complex RL setups like GRPO (https://arxiv.org/abs/2402.03300), which require isolated environments to obtain a verifiable reward signal. Other methods use strong frontier models to generate synthetic trajectories, which essentially limits the learner's potential to the teacher's ceiling. This paper changes the paradigm by assuming that the bottleneck is not a lack of correct knowledge but an internal conflict in how models decode probabilities. Code generation imposes conflicting requirements. In certain positions with strict syntax, the model must demonstrate absolute accuracy, which requires a low temperature during inference to suppress unlikely distracters. At other algorithmic branching points, the model must support open-ended exploration of multiple viable paths, which requires a high temperature to avoid collapsing into a single potentially erroneous strategy. Since fixed decoding policies apply a single temperature globally, they force a trade-off that inevitably degrades quality at one of these two poles. The authors propose Simple Self-Distillation (SSD) to resolve this tension by structurally altering the internal distribution of the base model rather than adjusting external decoding parameters.
@@ -17167,9 +17202,9 @@ context:
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-100-messages-00085 (2026-07)
 kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018" where the title belongs)
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018)
-also named:  1 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018) | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -17395,8 +17430,9 @@ message_key: 1082831-260904 (exact)
 message_key: 1082830-260904 (words 3) carries "doi:10.1103/8bps-t2vq)"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
 kind:        mention only (the chat states 1075957-260831 "and try only training on generation tokens no training on embedding tokens on/off", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, doi:10.1103/8bps-t2vq" where the title belongs)
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, doi:10.1103/8bps-t2vq)
+also named:  12 other window(s) name this paper
 note:        activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs show superior robustness to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, doi:10.1103/8bps-t2vq) | activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs show superior robustness to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 carrier:     Synth: 🔬 Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (2026-06) Daoyuan Qian; Qiyao Liang; Ila Fiete in PRX Life vol. 4 (3) 10.1103/8bps-t2vq ID: id:1xblz41w4tevqsxroho37oofknr9f16j189n1kx8jg0lnmwjzl Publisher: American Physical Society (APS) Circuits in the brain commonly exhibit modular architectures that factorize complex tasks, resulting in the ability to compositionally generalize and reduce catastrophic forgetting. In contrast, artificial neural networks (ANNs) appear to mix all processing, because modular solutions are difficult to find as they are vanishing subspaces in the space of possible solutions. Here we draw inspiration from fault-tolerant computation and the Poisson-like firing of real neurons to show that activity-dependent neural noise, combined with nonlinear neural responses, drives the emergence of solutions that reflect an accurate understanding of modular tasks, corresponding to acquisition of a correct world model. We find that noise-driven modularization can be recapitulated by a deterministic regularizer that multiplicatively combines weights and activations, revealing rich phenomenology not captured in linear networks or by standard regularization methods. We show that modularized ANNs exhibit superior robustness to noise and adversarial attacks. When applied as an architectural constraint, a premodularized ANN acquires the ability to generalize and extrapolate well beyond training data, compared to ANNs without such inductive biases. Together, our work demonstrates a regularizer and architectures that could encourage modularity emergence to yield functional benefits. ㅤ
@@ -17460,12 +17496,10 @@ context:
 message_key: 1079491-260902 (identifier)
 message_key: 1075957-260831 (weak 1) carries "a link only"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1075957-260831 "and try only training on generation tokens no training on embedding tokens on/off", but that sentence names no paper)
 identifier:  arXiv:2608.29530
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    you want to try our llm endpoint
-ask_key:     1080714-260903
 note:        a link only, no content stated
 entry:       arxiv:2608.29530 | a link only, no content stated
 carrier:     Synth: https://arxiv.org/pdf/2608.29530
@@ -17677,9 +17711,9 @@ context:
 message_key: 1120118-260930 (identifier)
 window_id:   summary-window-of-100-messages-00093 (2026-09)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2609.07755
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay, by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, with a review on arxiviq.substack.com
 entry:       2609.07755 | A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay, by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, with a review on arxiviq.substack.com
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -17727,12 +17761,10 @@ context:
 message_key: 1123995-261005 (identifier)
 message_key: 1123279-261004 (weak 1) carries "calls them ill defined"
 window_id:   summary-window-of-100-messages-00094 (2026-10)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its note, not by a title: asks what "full state" and "layers" mean in it)
 also named:  3 other window(s) name this paper
-asked by:    This may be good to try on grok benchmark
-ask_key:     1123997-261005
 note:        asks what "full state" and "layers" mean in it, calls them ill defined, asks for a detailed explanation of the concept
 entry:       2609.32457 | asks what "full state" and "layers" mean in it, calls them ill defined, asks for a detailed explanation of the concept
 carrier:     Synth: Task: https://arxiv.org/abs/2609.32457 what is 'full state' what is 'layers' here Is ill defined Explain in detail the concept
@@ -17791,9 +17823,9 @@ context:
 message_key: 1127019-261007 (identifier)
 window_id:   summary-window-of-100-messages-00095 (2026-10)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2609.07755
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive architecture that flattening of the landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive architecture that flattening of the landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -18945,10 +18977,12 @@ context:
 -- PAPERS entry 000734 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-one-month-2026-01 (2026-01)
-kind:        mention only (the chat states 711570-260126 "you also have to try groking on hyper sphere, one second", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
+asked by:    The question is how to implement this
+ask_key:     713833-260127
 note:        Vlad cites it for the point that how many weights are potentially possible matters more than how many weights there are
 entry:       2019 paper on the ReLU algorithm | Vlad cites it for the point that how many weights are potentially possible matters more than how many weights there are
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.
@@ -19209,10 +19243,12 @@ context:
 message_key: 787009-260306 (identifier)
 message_key: 790585-260308 (words 3) carries "linked by Synth as a possible fix for task interference"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        mention only (the chat states 778222-260301 "to replicate the research", but that sentence names no paper)
+kind:        try (matched: read)
 identifier:  arXiv:2112.15545
 title:       (the chat names this paper by its note, not by a title: linked by Synth as a possible fix for task interference)
 also named:  2 other window(s) name this paper
+asked by:    -- CLS-kv-start -- CLS-generation-start -- CLS-read-start - vs - CLS-generic etc
+ask_key:     790585-260308
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference
 carrier:     Synth: https://arxiv.org/pdf/2112.15545
@@ -19509,10 +19545,12 @@ context:
 -- PAPERS entry 000753 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        mention only (the chat states 836898-260403 "add task: - kcg-autotask must have tool look at tasks look at tickets look at edits/commits and determine the reason - determine the set of principles, that tog", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  arXiv:2103.03404
 title:       (the chat names this paper by its note, not by a title: "Attention is not all you need)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, the paper that popularized rank collapse for transformers, ~600 citations
 entry:       2103.03404 | "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas, the paper that popularized rank collapse for transformers, ~600 citations
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -19534,10 +19572,12 @@ context:
 -- PAPERS entry 000754 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        mention only (the chat states 836898-260403 "add task: - kcg-autotask must have tool look at tasks look at tickets look at edits/commits and determine the reason - determine the set of principles, that tog", but that sentence names no paper)
+kind:        try (matched: implement)
 identifier:  arXiv:2106.15013
 title:       Small random initialization is akin to spectral learning
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        Stöger, "Small random initialization is akin to spectral learning": adding noise to the gradient prevents rank collapse, but the noise itself harms training
 entry:       2106.15013 | Stöger, "Small random initialization is akin to spectral learning": adding noise to the gradient prevents rank collapse, but the noise itself harms training
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -19989,9 +20029,9 @@ context:
 message_key: 1000110-260714 (words 9)
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
 kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations\" Du et al., 2018")
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018
-also named:  1 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018 | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -20208,12 +20248,10 @@ context:
 message_key: 1079491-260902 (identifier)
 message_key: 1081078-260903 (weak 1) carries "posted with no comment"
 window_id:   summary-window-of-one-month-2026-09 (2026-09)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
 identifier:  arXiv:2608.29530
 title:       (the chat names this paper by its note, not by a title: posted with no comment)
 also named:  2 other window(s) name this paper
-asked by:    you want to try our llm endpoint
-ask_key:     1080714-260903
 note:        posted with no comment
 entry:       2608.29530 | posted with no comment
 carrier:     Synth: https://arxiv.org/pdf/2608.29530
@@ -20250,9 +20288,9 @@ message_key: 1120118-260930 (identifier)
 message_key: 1079439-260902 (weak 1) carries "forwarded from gonzo-обзоры ML статей"
 window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
-identifier:  arXiv:2609.07755
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay (2609.07755)
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        forwarded from gonzo-обзоры ML статей, no summary given
 entry:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay (2609.07755) | forwarded from gonzo-обзоры ML статей, no summary given
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -20326,13 +20364,16 @@ context:
    ... 131 messages ...
 
 -- PAPERS entry 000780 --
-message_key: 1082831-260904 (exact)
+message_key: 1120118-260930 (identifier)
+message_key: 1082831-260904 (exact) carries "Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq)"
 window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq" where the title belongs)
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq)
+also named:  12 other window(s) name this paper
 note:        noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs are more robust to noise and adversarial attacks and extrapolate beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq) | noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs are more robust to noise and adversarial attacks and extrapolate beyond training data
+carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
 carrier:     Synth: 🔬 Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (2026-06) Daoyuan Qian; Qiyao Liang; Ila Fiete in PRX Life vol. 4 (3) 10.1103/8bps-t2vq ID: id:1xblz41w4tevqsxroho37oofknr9f16j189n1kx8jg0lnmwjzl Publisher: American Physical Society (APS) Circuits in the brain commonly exhibit modular architectures that factorize complex tasks, resulting in the ability to compositionally generalize and reduce catastrophic forgetting. In contrast, artificial neural networks (ANNs) appear to mix all processing, because modular solutions are difficult to find as they are vanishing subspaces in the space of possible solutions. Here we draw inspiration from fault-tolerant computation and the Poisson-like firing of real neurons to show that activity-dependent neural noise, combined with nonlinear neural responses, drives the emergence of solutions that reflect an accurate understanding of modular tasks, corresponding to acquisition of a correct world model. We find that noise-driven modularization can be recapitulated by a deterministic regularizer that multiplicatively combines weights and activations, revealing rich phenomenology not captured in linear networks or by standard regularization methods. We show that modularized ANNs exhibit superior robustness to noise and adversarial attacks. When applied as an architectural constraint, a premodularized ANN acquires the ability to generalize and extrapolate well beyond training data, compared to ANNs without such inductive biases. Together, our work demonstrates a regularizer and architectures that could encourage modularity emergence to yield functional benefits. ㅤ
 context:
    ... 33 messages ...
@@ -20347,7 +20388,19 @@ context:
    1082834-260904 Synth: my ai system will be ready hopefully
    1082835-260904 Synth: someday
    1082836-260904 Synth: and you can try in browser
-   ... 276 messages ...
+   ... 258 messages ...
+   1119564-260930 Synth: 
+   1119565-260930 Synth: 
+   1119566-260930 Synth: 
+   1119567-260930 Synth: 
+   1119568-260930 Synth: The three .sexp files are the output of processing the first paper. Its title and link are included below. User Model Extraction via Belief Self-Distillation https://arxiv.org/abs/2609.31603
+   1120118-260930 Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
+   1120184-260930 Synth: --
+   1120185-260930 Synth: try
+   1120186-260930 Synth: decode only
+   1120187-260930 Synth: not encode
+   1120188-260930 Synth: and train only on generation
+   ... 7 messages ...
 
 -- PAPERS entry 000781 --
 message_key: 1083574-260905 (identifier)
@@ -20581,9 +20634,9 @@ message_key: 1127019-261007 (identifier)
 message_key: 1128210-261008 (words 4) carries "proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay"
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
-identifier:  arXiv:2609.07755
+identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  5 other window(s) name this paper
+also named:  12 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -20619,12 +20672,10 @@ context:
 message_key: 1123995-261005 (identifier)
 message_key: 1123996-261005 (words 13) carries "application is transformers that don't saturate with depth by using delta instead of repeating X input each time"
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
-kind:        try (matched: try)
+kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its note, not by a title: asks what "full state" and "layers" mean)
 also named:  3 other window(s) name this paper
-asked by:    This may be good to try on grok benchmark
-ask_key:     1123997-261005
 note:        asks what "full state" and "layers" mean, says the terms are ill defined; application is transformers that don't saturate with depth by using delta instead of repeating X input each time
 entry:       2609.32457 | asks what "full state" and "layers" mean, says the terms are ill defined; application is transformers that don't saturate with depth by using delta instead of repeating X input each time
 carrier:     Synth: Task: https://arxiv.org/abs/2609.32457 what is 'full state' what is 'layers' here Is ill defined Explain in detail the concept

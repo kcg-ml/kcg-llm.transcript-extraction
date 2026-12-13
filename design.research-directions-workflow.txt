@@ -746,3 +746,18 @@ absent from the sentence.
   24 add-task papers still 0 missing, `variant: yes` 2453,
   `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (265008 keys checked)`.
+
+## Round 26: a literal `try <noun phrase>` names its artifact
+
+INTENT: The auditor named 5 entries that state a literal `try X` instruction and
+print `variant: no`, while the same shape prints `yes` for `try the hardened
+agent plugin`.
+
+- `literalTryObjectOf` returns the noun phrase a literal `try` names, so
+  `try the matrix valued llm for groking` names `the matrix valued llm` even
+  when no verb use follows the phrase. `try it` names a pronoun and `try that`
+  names 1 word, so both still name no artifact.
+- Measured at this round: `variant: yes` 2453 -> 2456.
+- Still open: the 5 entries the auditor named still print `variant: no`, because
+  the label of a `head | note` entry is decided by a second path, not by
+  `artifactTextOf` alone.

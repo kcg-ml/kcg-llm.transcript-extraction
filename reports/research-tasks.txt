@@ -33522,7 +33522,7 @@ window_id:   summary-window-of-10-messages-00011 (2025-11)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a lot of different designs
+artifact:    lot of different designs
 entry:       build a simulator to try a lot of different designs | none
 carrier:     Synth: samsung did asic simulator to try alot of different designs
 context:
@@ -33576,10 +33576,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000019 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    one matmul
+kind:        task
 entry:       take one layer, one matmul, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -33600,7 +33597,7 @@ window_id:   summary-window-of-10-messages-00013 (2025-11)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the best sparse representation
+artifact:    best sparse representation
 entry:       take the input/output of 2 layers, 3 layers, etc and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -33891,7 +33888,7 @@ window_id:   summary-window-of-10-messages-00019 (2025-11)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    continuous changes
+artifact:    +1
 entry:       set weights to -1, 0, +1 instead of continuous changes | none
 carrier:     Synth: tip: also the changes to weights does not need to be continious can set weights to -1,0,+1 or generate/test/sample sparse weights for delta
 context:
@@ -34574,7 +34571,7 @@ window_id:   summary-window-of-10-messages-00047 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a gabor type activation function
+artifact:    gabor type activation function
 entry:       try a gabor type activation function | none
 carrier:     Synth: and try gabor type activation function
 context:
@@ -34595,7 +34592,7 @@ window_id:   summary-window-of-10-messages-00047 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    experiment again
 entry:       try the experiment again | none
 carrier:     Synth: and try experiment again
 context:
@@ -35066,7 +35063,7 @@ window_id:   summary-window-of-10-messages-00071 (2025-12)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    the weights
+artifact:    weights
 entry:       take a sparse weight matrix and don't modify the weights | none
 carrier:     Synth: take sparse weight matrix
 context:
@@ -36216,10 +36213,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000161 --
 message_key: 716709-260128 (words 3)
 window_id:   summary-window-of-10-messages-00147 (2026-01)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    the others and randomly choose
+kind:        task
 entry:       try the others and randomly choose | none
 carrier:     Synth: use Mora, not Lora; and try the others; and randomly choose
 context:
@@ -38165,7 +38159,7 @@ window_id:   summary-window-of-10-messages-00248 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the inference speed for granite nano
+artifact:    inference speed for granite nano
 entry:       try the inference speed for granite nano | none
 carrier:     Synth: and try the inference speed for that granite nano
 context:
@@ -38463,7 +38457,7 @@ window_id:   summary-window-of-10-messages-00259 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the AstrillVPN login now
+artifact:    AstrillVPN login now
 entry:       Try the AstrillVPN login now | none
 carrier:     Synth: AstrillVPN iosysio_001@proton.me pw12345678
 context:
@@ -38823,7 +38817,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000301 --
 message_key: 751385-260213 (weak 1)
 window_id:   summary-window-of-10-messages-00271 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    account
 entry:       try this account | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 context:
@@ -39481,7 +39478,7 @@ window_id:   summary-window-of-10-messages-00297 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the adult version now
+artifact:    adult version now
 entry:       try the adult version now | none
 carrier:     Vlad [russia][ml]: Oh! Thanks, I didn't notice! I'll try the adult version now.
 context:
@@ -40937,7 +40934,7 @@ window_id:   summary-window-of-10-messages-00362 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a more compact dataset
+artifact:    more compact dataset
 entry:       try a more compact dataset, like TinyShakespeare | so the network could be considered over-parameterized
 carrier:     Vlad [russia][ml]: We'll also need to lower the compute capability to that of a 3090. I've already done this for my own research, but it would be better to repeat it with Claude Code; a single card isn't an issue. However, I think the dataset is too large and the network is too small for grokking to occur. It would be better to try a more compact dataset, like TinyShakespeare, so the network could be considered over-parameterized, even if it's a stretch.
 context:
@@ -41234,7 +41231,7 @@ window_id:   summary-window-of-10-messages-00366 (2026-02)
 kind:        variant (matched: remove)
 variant:     yes
 matched:     remove
-artifact:    the blue light
+artifact:    blue light
 entry:       remove the blue light; do night mode; turn the blue light off | if your eyesight is going from screen use
 carrier:     Synth: remove the blue light; do night mode; turn the blue light off
 carrier:     Vlad [russia][ml]: It's fun, for sure, but my eyesight is already starting to go even from using a tablet, let alone a phone. I think I'll pass on such "useful" features, at least as long as I'm not traveling anywhere far. :)
@@ -43862,7 +43859,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000573 --
 message_key: 769238-260224 (exact)
 window_id:   summary-window-of-10-messages-00430 (2026-02)
-kind:        task
+kind:        variant (matched: modify)
+variant:     yes
+matched:     modify
+artifact:    experiments
 entry:       run, get real numbers, and have docker so I can modify for experiments | none
 carrier:     Synth: Run. Get real numbers. And have docker. I can modify for experiments.
 context:
@@ -45868,7 +45868,7 @@ window_id:   summary-window-of-10-messages-00482 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the GA periodically
+artifact:    GA periodically
 entry:       try the GA periodically, 128 created, self top 8, keep training, periodically or on a rolling basis | none
 carrier:     Synth: 1. Do 4x or 8x - trained - then order weights (or not) - merge with GA 2. Try the GA peridically - 128 created, self top 8 - keep training - do periodicly - or on rolling basis
 context:
@@ -48703,10 +48703,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000835 --
 message_key: 796107-260310 (words 2)
 window_id:   summary-window-of-10-messages-00554 (2026-03)
-kind:        variant (matched: rather than)
-variant:     yes
-matched:     rather than
-artifact:    one
+kind:        task
 entry:       first move to 4 tasks, then try the same with several possible mods rather than one, and only then add more complexity | when complicating the grokking task
 carrier:     Vlad [russia][ml]: So far, grokking has only been observed in strictly deterministic tasks. Even a small amount of non-determinism, where the same conditions can correspond to several different answers, already significantly hinders it. I wrote a separate post about this: https://t.me/GradientWitnesses/290 One could try to significantly complicate the task, for example, by feeding not 3-4 tokens, but 3 tokens for the main task without the operation sign, and another four tokens, again without the sign—but this time with the answer, as an example of the same task. But this is clearly not the first item on the list of complications. First, the transition to 4 tasks, which is already planned, then an attempt to d ...
 context:
@@ -49081,7 +49078,7 @@ window_id:   summary-window-of-10-messages-00557 (2026-03)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the forward pass
+artifact:    forward pass
 entry:       replace the forward pass by BLAS | subtask of the benchmark environment task
 carrier:     Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fast ...
 context:
@@ -49590,7 +49587,7 @@ window_id:   summary-window-of-10-messages-00572 (2026-03)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the outer product matrix
+artifact:    outer product matrix
 entry:       replace the outer product matrix for linear attention/fast weight transformers for some gain | none
 carrier:     Synth: i think matrix collapse wont happen OR if it does. look for the prematrices. - the outer product matrix - and the two input matrices forming the outer product matrix that is where degeneracy may occur HOWEVER they will never be sparse outer product for matrix is bad, for sparsity -+- it means replacing the outer product matrix for linear attention/fast weight transformers can get us some gain no one has ever looked at this
 context:
@@ -49736,10 +49733,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000891 --
 message_key: 799922-260312 (words 6)
 window_id:   summary-window-of-10-messages-00574 (2026-03)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    main
+kind:        task
 entry:       split a monolithic skill into sub-skills so a general skill can call a different sub-skill, e.g. merge into the feature branch instead of main | when already in a feature branch and needing a subtask for the main task
 carrier:     Vlad [russia][ml]: Downgrade GeneralAI to Code Monkey. :) Teach the model to operate in a limited environment using a set of skills. You can have one large skill, like the execute_task we have in our repository. It contains many different kinds of strictly deterministic steps; for example, it clearly spells out how to work in a branch. But if I'm already in a feature branch and need a subtask for the main task, execute_task breaks everything because it tries to merge into main. If this skill wasn't just one solid block of text—for instance, if checking for all mandatory steps in the plan was a separate sub-skill, and merging was another separate sub-skill—the general execute_task skill could call some of its s ...
 context:
@@ -50503,10 +50497,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000932 --
 message_key: 802623-260313 (words 4)
 window_id:   summary-window-of-10-messages-00597 (2026-03)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    one operation (the transformer)
+kind:        task
 entry:       if you wanted to replace one operation (the transformer), force 'solve this problem, but only use these 40 operations' | you want to replace the transformer
 carrier:     Synth: but if you wanted to replace, one operation (the transformer) and force, 'solve this problem, but only use these 40 operations' then you get ... same thing... but it looks like a program instead of transformer
 context:
@@ -50824,7 +50815,7 @@ window_id:   summary-window-of-10-messages-00604 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the loss-range method on integer arithmetic
+artifact:    loss-range method on integer arithmetic
 entry:       try the loss-range method on integer arithmetic | none
 carrier:     Vlad [russia][ml]: I've already run a similar experiment on ImageNet because I'm sure it should work. The Exploration/Exploitation trade-off, and so on. The thing is, to figure out that the network is failing on a specific example, you have to run it through the network first, which takes about as long as a normal run. So, to quickly test the idea, it's easier to pass all the gradients through but not accumulate them into a single scalar, instead leaving them as a matrix of size (batch_size, 1). After that, you look at all the losses and take advantage of the fact that for classification, loss is not monotonically related to accuracy. I take the highest loss where the argmax is correct and the lowest loss wher ...
 context:
@@ -50907,7 +50898,7 @@ window_id:   summary-window-of-10-messages-00610 (2026-03)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the 1/x softmax
+artifact:    1/x softmax
 entry:       replace the 1/x softmax with 1/(1+x) and test grokking, on byte tokenizer and gpt2 tokenizer | none
 carrier:     Synth: add task kcg ml llm research groking test replace the 1/x softmax with 1/(1+x) and test groking - byte tokenizer - gpt2 tokenizer
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In pra ...
@@ -50929,7 +50920,7 @@ window_id:   summary-window-of-10-messages-00611 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the 1/(1+x) replacement in attention
+artifact:    1/(1+x) replacement in attention
 entry:       also try the 1/(1+x) replacement in attention | none
 carrier:     Synth: maybe also in attention
 context:
@@ -51258,7 +51249,7 @@ window_id:   summary-window-of-10-messages-00617 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    claude
+artifact:    glm5 all
 entry:       run the loop 16 times and let gemini, claude, and glm5 all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 context:
@@ -51808,7 +51799,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001001 --
 message_key: 807568-260316 (exact)
 window_id:   summary-window-of-10-messages-00627 (2026-03)
-kind:        task
+kind:        variant (matched: change)
+variant:     yes
+matched:     change
+artifact:    during the grokking phase transition
 entry:       test DynamicTanh in grokking experiments (#1127) | to see whether massive activations appear or change during the grokking phase transition
 carrier:     Synth: Task #1140 created — The Spike, the Sparse and the Sink Paper: Sun, Canziani, LeCun, Zhu (NYU/Meta, arXiv 2603.05498, 2026-03-05) Key finding: Massive activations and attention sinks are NOT a functional package deal — they are an incidental math bug in pre-norm architecture. DynamicTanh normalization completely eradicates massive activations without performance loss (validated at 7B scale from scratch). Two phenomena decoupled: • Massive activations: extreme outlier values in specific hidden channels — actually implicit global parameters stored by early FFN blocks in the residual stream. Pre-norm allows unbounded accumulation. • Attention sinks: tokens (BOS, first token) absorbing dispropor ...
 context:
@@ -52234,7 +52228,7 @@ window_id:   summary-window-of-10-messages-00634 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the artificial slingshot when the angular metric reaches a threshold above 90
+artifact:    artificial slingshot when the angular metric reaches a threshold above 90
 entry:       try the artificial slingshot when the angular metric reaches a threshold above 90, slightly below 90, or at earlier moments, and compare effectiveness | none
 carrier:     Vlad [russia][ml]: One of the experiments I planned last week was artificial slingshots. As far as I understand their nature, it's enough to increase the learning rate several times for a single step at the right moment. I planned to try this either when the angular metric reaches a certain threshold above 90, or when it reaches, for example, a level slightly below 90 degrees, or at earlier moments, and then compare the effectiveness. The normalized network will provide a good baseline for this.
 context:
@@ -52437,7 +52431,7 @@ window_id:   summary-window-of-10-messages-00640 (2026-03)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    the softmax function to see if instability can be removed while grokking is kept
+artifact:    softmax function to see if instability can be removed while grokking is kept
 entry:       change the softmax function to see if instability can be removed while grokking is kept | none
 carrier:     Synth: add task kcg-ml-llm research 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking Add tasks, growing research/sub-tasks --- > In light of the results in this paper, we believe that slingshots could lead to generalization because they prevent full SC. Nanda et al. (2023) pointed out that something like SC could be responsible for these slingshots. <-- bal bla bla bla bla --- > Additionally SC prevents grokking whereas slingshots can lead to it.
 context:
@@ -53272,7 +53266,7 @@ window_id:   summary-window-of-10-messages-00651 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    a literature search on "directional descent" or sign descent
+artifact:    literature search on "directional descent" or sign descent
 entry:       do a literature search on "directional descent" or sign descent instead of gradient based, using only sign | if it is actually immune to class imbalance, unlike gradient descent
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
@@ -53312,7 +53306,7 @@ window_id:   summary-window-of-10-messages-00652 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the Lion optimizer
+artifact:    Lion optimizer
 entry:       try the Lion optimizer | on grokking vs AdamW vs SGD
 carrier:     Synth: trying this "lion optimizer"
 carrier:     Synth: on groking vs adamw vs SGD
@@ -55022,7 +55016,7 @@ window_id:   summary-window-of-10-messages-00698 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the matrix valued llm for groking and report
+artifact:    matrix valued llm for groking and report
 entry:       try the matrix valued llm for groking and report | none
 carrier:     Synth: can you please try the matrix valued llm for groking
 context:
@@ -55248,7 +55242,10 @@ context:
 message_key: 823418-260327 (words 7)
 message_key: 823419-260327 (exact) carries "none"
 window_id:   summary-window-of-10-messages-00702 (2026-03)
-kind:        task
+kind:        variant (matched: change)
+variant:     yes
+matched:     change
+artifact:    memorization to generalization
 entry:       look for rank drops at slingshots and rank change from memorization to generalization | none
 carrier:     Synth: Created in project.kcg-ml-llm/: Task 1334 — Research: Jacobian Rank & Singular Points in Deep Networks (HIGH priority) What the Jacobian is in a deep net — 5 types: 1. Input-output Jacobian J_io [C × D] — ∂f(x)/∂x at fixed weights. Rank = how many input directions affect output. Rank-deficient = network is blind to some input directions. 2. Parameter Jacobian J_W [C × P] — ∂f(x)/∂W at fixed input. Rank-deficient = model is stuck on a singular point, some output directions can't be changed by ANY parameter change. 3. Loss Jacobian — just the gradient vector (rank trivially ≤ 1, not useful for rank analysis). 4. Batch Jacobian J_batch [B × P] — per-sample gradients stacked. Rank = number of li ...
 carrier:     Synth: Task 1333 — Experiment: SGD vs AdamW on Grokking (HIGH priority, project.kcg-ml-llm/) Baseline: mod addition, 2-layer transformer, dim=128 ─── EXPERIMENT A: OPTIMIZER COMPARISON (5 runs) | # | Optimizer | Weight Decay | Momentum | | --- | --------- | ------------------ | ------------ | | A1 | AdamW | yes (full network) | Adam default | | A2 | SGD | yes (full network) | none | | A3 | SGD | yes (full network) | 0.9 | | A4 | SGD | none | none | | A5 | AdamW | none | Adam default | ─── EXPERIMENT B: LEARNING RATE SWEEP For each of AdamW, SGD, SGD+momentum: sweep LR to find if grokking occurs at any LR. Report grokking time vs LR curve. ─── EXPERIMENT C: PIECEWISE WEIGHT DECAY ABLATION (32 runs)  ...
@@ -56066,7 +56063,7 @@ window_id:   summary-window-of-10-messages-00723 (2026-04)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the hierarchical autoregressive transformer (HAT) architecture too
+artifact:    hierarchical autoregressive transformer (HAT) architecture too
 entry:       try the hierarchical autoregressive transformer (HAT) architecture too | none
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 context:
@@ -57842,7 +57839,7 @@ window_id:   summary-window-of-10-messages-00767 (2026-04)
 kind:        variant (matched: drop)
 variant:     yes
 matched:     drop
-artifact:    the rest
+artifact:    improve the networks that make sense
 entry:       after the comparison, improve the networks that make sense and drop the rest | once a comparison of agents and networks exists
 carrier:     Vlad [russia][ml]: First, we need to understand what we are aiming for. You suggested I look into autoresearch; I did some digging, realized a few important things, and created a benchmark based on this prompt. Now I propose: 1) Studying autoresearch, initially using this benchmark as an example so we can have comparable results. 2) Comparing different agents and different networks based on this benchmark to figure out which ones can be used for this kind of work. 3) Once we have a comparison of the agents and networks, it will become clear which ones make sense to improve further and which ones are just a waste of effort, 4) then we can try modifying the autoresearch script. We can do this both manually and b ...
 context:
@@ -57881,7 +57878,7 @@ window_id:   summary-window-of-10-messages-00767 (2026-04)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    the autoresearch script manually and by prompting the best networks
+artifact:    autoresearch script manually and by prompting the best networks
 entry:       modify the autoresearch script manually and by prompting the best networks | after the comparison
 carrier:     Vlad [russia][ml]: First, we need to understand what we are aiming for. You suggested I look into autoresearch; I did some digging, realized a few important things, and created a benchmark based on this prompt. Now I propose: 1) Studying autoresearch, initially using this benchmark as an example so we can have comparable results. 2) Comparing different agents and different networks based on this benchmark to figure out which ones can be used for this kind of work. 3) Once we have a comparison of the agents and networks, it will become clear which ones make sense to improve further and which ones are just a waste of effort, 4) then we can try modifying the autoresearch script. We can do this both manually and b ...
 context:
@@ -58587,7 +58584,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001364 --
 message_key: 863818-260415 (weak 1)
 window_id:   summary-window-of-10-messages-00787 (2026-04)
-kind:        task
+kind:        variant (matched: modify)
+variant:     yes
+matched:     modify
+artifact:    speed
 entry:       modify for speed, groking, etc | none
 carrier:     Synth: for speed, groking, etc
 context:
@@ -60886,7 +60886,7 @@ window_id:   summary-window-of-10-messages-00911 (2026-09)
 kind:        variant (matched: drop)
 variant:     yes
 matched:     drop
-artifact:    the gradient and use the closed formula
+artifact:    gradient and use the closed formula
 entry:       drop the gradient and use the closed formula | none
 carrier:     Synth: you dont need adamw there is closed formula you dont even actually need a gradient either
 context:
@@ -61036,7 +61036,7 @@ window_id:   summary-window-of-10-messages-00920 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the lol byte model
+artifact:    lol byte model
 entry:       try the lol byte model | none
 carrier:     Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token-ceiling-distilling Code: N/A Model: N/A ЧТО сделали: Авторы провели масштабное теоретическое и эмпирическое исследование овертрейнинга dense-трансформеров с архитектурой decoder-only на стыке двух осей: парадигмы токенизации (BPE-токены против сырых байтов UTF-8) и функции потерь (supervised cross-entropy против дистилляции знаний). Чтобы переносить зна ...
 context:
@@ -61129,7 +61129,7 @@ window_id:   summary-window-of-10-messages-00921 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    some GA or test or generate on these LLM endpoints
+artifact:    GA or test or generate on these LLM endpoints
 entry:       try some GA or test or generate on these LLM endpoints | none
 carrier:     Synth: I have these llm endpoints so you should try some GA or test or generate. Idk
 context:
@@ -61244,7 +61244,7 @@ window_id:   summary-window-of-10-messages-00927 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the documented 4-node pipeline with the attached prompts
+artifact:    documented 4-node pipeline with the attached prompts
 entry:       try the documented 4-node pipeline with the attached prompts | none
 carrier:     Synth: And for the process, the entire 4-node pipeline logic (Python) handling the state-passing and I/O is fully documented in this repo: https://github.com/johnwang3301-wjm/ast-microagent-pipeline, batch_micro_agent_pipeline.py
 context:
@@ -61421,7 +61421,7 @@ window_id:   summary-window-of-10-messages-00935 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the literal-English standard approach
+artifact:    literal-English standard approach
 entry:       Try the literal-English standard approach | Vlad's Russian is far from it
 carrier:     Synth: The russian proprogranda overseas keeps blaming the british
 context:
@@ -61550,7 +61550,7 @@ window_id:   summary-window-of-10-messages-00946 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the game
+artifact:    game
 entry:       Try the game | none
 carrier:     Synth: Wasm game will be very big soon
 context:
@@ -61589,7 +61589,7 @@ window_id:   summary-window-of-10-messages-00948 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the delta approach on grok benchmark
+artifact:    delta approach on grok benchmark
 entry:       try the delta approach on grok benchmark | none
 carrier:     Synth: This may be good to try on grok benchmark
 context:
@@ -61739,7 +61739,7 @@ window_id:   summary-window-of-10-messages-00960 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experimental hardened
+artifact:    experimental hardened
 entry:       try the experimental hardened, long-running, durable agent plugin | none
 carrier:     Synth: Try experimental hardened, long running, durable agent plugin
 context:
@@ -61973,7 +61973,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001545 --
 message_key: 1128621-261008 (exact)
 window_id:   summary-window-of-10-messages-00968 (2026-10)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    iosys llm endpoint
 entry:       try with iosys llm endpoint | none
 carrier:     Synth: Use Wezterm Wsl if not on limux Herdr Pi-durable And try with iosys llm endpoint
 context:
@@ -62503,7 +62506,7 @@ window_id:   summary-window-of-10-messages-01010 (2026-10)
 kind:        variant (matched: drop)
 variant:     yes
 matched:     drop
-artifact:    the tokenizer for bytes
+artifact:    tokenizer for bytes
 entry:       drop the tokenizer for bytes | none
 carrier:     Synth: to drop tokenizer for bytes lol
 context:
@@ -62838,7 +62841,7 @@ window_id:   summary-window-of-10-messages-01025 (2026-11)
 kind:        variant (matched: remove)
 variant:     yes
 matched:     remove
-artifact:    the softmax and test it
+artifact:    softmax and test it
 entry:       remove the softmax and test it | none
 carrier:     Synth: Told you I told you to remove the softmax and that lol and test
 context:
@@ -62877,7 +62880,7 @@ window_id:   summary-window-of-10-messages-01026 (2026-11)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    just train with noise and GA
+artifact:    with noise and GA
 entry:       just train with noise and GA instead of backprop | none
 carrier:     Synth: Lmao. I had huge fight with gwen about this I said the backprop wasnt even doing anything and to just train with noise and GA lol. Random jumps might work better even
 context:
@@ -63081,7 +63084,7 @@ window_id:   summary-window-of-10-messages-01033 (2026-11)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the 5 gradient-normalization variants on groking and send benchmark
+artifact:    5 gradient-normalization variants on groking and send benchmark
 entry:       try the 5 gradient-normalization variants on groking and send benchmark | none
 carrier:     Synth: 1. normalize gradient across model - normal training 2. normalize gradient for attention/mlp seperately - and test exclusive self attention on/off 3. alternating attention only training (zero and normalize mlp) and mlp only training <— alternate 4. separate gradient normalization for - weights for activations - FC matrix activations 5. adding noise to attention weights/on off <— important —- Try this on groking and send benchmark
 context:
@@ -63474,10 +63477,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001624 --
 message_key: 594385-251116 (words 8)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    one mat mult
+kind:        task
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -63501,7 +63501,7 @@ window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the best sparse representation
+artifact:    best sparse representation
 entry:       take the input/output of 2, 3, etc. layers and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -64063,7 +64063,7 @@ window_id:   summary-window-of-100-messages-00004 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a gabor type activation function
+artifact:    gabor type activation function
 entry:       try a gabor type activation function | none
 carrier:     Synth: and try gabor type activation function
 context:
@@ -64500,7 +64500,7 @@ window_id:   summary-window-of-100-messages-00007 (2025-12)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    the weights
+artifact:    weights
 entry:       take a sparse weight matrix and do not modify the weights, rotate the matrix from one sparse weight matrix to another | none
 carrier:     Synth: take sparse weight matrix
 carrier:     Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
@@ -65328,7 +65328,7 @@ window_id:   summary-window-of-100-messages-00013 (2026-01)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    an infrastructure team and gpus
+artifact:    infrastructure team and gpus
 entry:       use heavy automation, an automation pipeline, 10,000 experiments/hour, an infrastructure team and gpus instead of one-manning everything | none
 carrier:     Synth: but have tasks/workers implemented, and heavy, heavy automation
 carrier:     Synth: you are not using heavy automation; you dont have automation pipeline; you are not doing 10,000 experiments/hour; and you dont have infrastructure team or gpus, etc and are one manning everything
@@ -65490,7 +65490,7 @@ window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    Shakespeare or Wikipedia datasets
+artifact:    modulo addition
 entry:       set up simple tasks like selective copy, copy, and modulo addition instead of Shakespeare or Wikipedia datasets | none
 carrier:     Synth: selective copy task
 carrier:     Synth: modulo addition is x + y mod z etc 3+5 mod 3
@@ -65599,10 +65599,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001712 --
 message_key: 716709-260128 (exact)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    the others
+kind:        task
 entry:       use MoRA, not LoRA, and try the others, and randomly choose | none
 carrier:     Synth: use Mora, not Lora; and try the others; and randomly choose
 context:
@@ -67151,7 +67148,7 @@ window_id:   summary-window-of-100-messages-00024 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the inference speed for granite nano
+artifact:    inference speed for granite nano
 entry:       try the inference speed for granite nano | on the dev server
 carrier:     Synth: and try the inference speed for that granite nano
 carrier:     Synth: when using claude, always use same server
@@ -67410,7 +67407,7 @@ window_id:   summary-window-of-100-messages-00025 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a stacked autoencoder
+artifact:    stacked autoencoder
 entry:       try a stacked autoencoder | none
 carrier:     Synth: we should try stacked autoencoder
 carrier:     Synth: they are trying to stop a slavic general from taking over and seizing assets of foreign companies and seizing assets of the oligarchs; none of who are even russian
@@ -67448,7 +67445,7 @@ window_id:   summary-window-of-100-messages-00025 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the AstrillVPN credentials now
+artifact:    AstrillVPN credentials now
 entry:       try the AstrillVPN credentials now | none
 carrier:     Vlad [russia][ml]: I solved the first problem - I restored the drivers. I'm moving on to the VPN war. Please check the iosysio_001 account because I couldn't log in to either proton or AstrillVPN with it.
 carrier:     Synth: they are trying to stop a slavic general from taking over and seizing assets of foreign companies and seizing assets of the oligarchs; none of who are even russian
@@ -68005,7 +68002,10 @@ context:
 message_key: 751385-260213 (words 4)
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    email/password (worker.opentext@gmail.com) but its not as good as Astrill for using C ...
 entry:       try this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he su ...
@@ -68761,7 +68761,7 @@ window_id:   summary-window-of-100-messages-00030 (2026-02)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    going to the internet
+artifact:    your own database
 entry:       keep data on NAS, files on LAN, and your own database instead of going to the internet | none
 carrier:     Vlad [russia][ml]: The famous Deepseek moment occurred after a coordinated wave of press coverage about the exaggerated cheapness of training this model, and almost no one noticed that both the deepseek itself and the article describing how and for how much money they trained it had been published a month earlier. Even more so, no one noticed that this happened two days after Trump signed off on the Stargate project, promising an unprecedented half-trillion dollars for data centers.
 carrier:     Synth: but you need to have "offline" ; data on NAS, files on lan, own database; not "go to internet"
@@ -69057,7 +69057,7 @@ window_id:   summary-window-of-100-messages-00032 (2026-02)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    an LLM for behavior
+artifact:    behavior monitoring
 entry:       use an LLM for behavior change and behavior monitoring | when scaling to 10,000 persons
 carrier:     Synth: and LLM is good for "Behavior change", "Behavior monitoring" etc and you need this
 carrier:     Synth: when scaling to 10,000 persons
@@ -69969,7 +69969,7 @@ window_id:   summary-window-of-100-messages-00036 (2026-02)
 kind:        variant (matched: remove)
 variant:     yes
 matched:     remove
-artifact:    the blue light
+artifact:    blue light
 entry:       remove the blue light, do night mode, turn the blue light off | none
 carrier:     Synth: remove the blue light; do night mode; turn the blue light off
 context:
@@ -72561,7 +72561,7 @@ window_id:   summary-window-of-100-messages-00048 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the GA periodically
+artifact:    GA periodically
 entry:       Try the GA periodically, 128 created self top 8, keep training, periodically or on a rolling basis | none
 carrier:     Synth: 1. Do 4x or 8x - trained - then order weights (or not) - merge with GA 2. Try the GA peridically - 128 created, self top 8 - keep training - do periodicly - or on rolling basis
 context:
@@ -73791,7 +73791,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002044 --
 message_key: 789331-260307 (words 6)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    KV
 entry:       replace KV with hidden state for 4096x speedup | eventually, do not worry about now
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -74449,7 +74452,7 @@ window_id:   summary-window-of-100-messages-00055 (2026-03)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the forward and backward pass
+artifact:    forward and backward pass
 entry:       replace the forward and backward pass by BLAS operations layer by layer, confirm accuracy, measure speed, optimize | none
 carrier:     Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fast ...
 carrier:     Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
@@ -75758,7 +75761,7 @@ window_id:   summary-window-of-100-messages-00060 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the loss-selection idea on integer arithmetic
+artifact:    loss-selection idea on integer arithmetic
 entry:       try the loss-selection idea on integer arithmetic | none
 carrier:     Vlad [russia][ml]: I've already run a similar experiment on ImageNet because I'm sure it should work. The Exploration/Exploitation trade-off, and so on. The thing is, to figure out that the network is failing on a specific example, you have to run it through the network first, which takes about as long as a normal run. So, to quickly test the idea, it's easier to pass all the gradients through but not accumulate them into a single scalar, instead leaving them as a matrix of size (batch_size, 1). After that, you look at all the losses and take advantage of the fact that for classification, loss is not monotonically related to accuracy. I take the highest loss where the argmax is correct and the lowest loss wher ...
 carrier:     Synth: and then none were ever fixed
@@ -75990,7 +75993,10 @@ message_key: 805227-260315 (words 4)
 message_key: 804972-260315 (weak 1) carries "throw it out"
 message_key: 804191-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00061 (2026-03)
-kind:        task
+kind:        variant (matched: modify)
+variant:     yes
+matched:     modify
+artifact:    working
 entry:       always take a working baseline, then modify, then test working; one change at a time, one line at a time; if it breaks, throw it out | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 carrier:     Synth: Task: Do this 1. Do 16 layers <-- module 1 2. Do 16 layers <-- module 2 - ex. KV lookup, then 3 delta; nets; etc; doesnt matter; or kv every 2 layers; -- kv is 2 layers -- fn is 2 layers <-- so each "transformer" is 4 layers <-- 16 layers is 4x transformer "Applications" --- For module 1 <-- this is our "Routing module" For module 2 <-- this is our "task module" --- So train module 1 + 2 on task a,b,c,d,e <-- grok for 5 tasks THEN - throw out module 1 - throw out the weights Then - train new module 1 on task a,b - see how fast it groks <-- for module A to be "task selection module" <-- module B is "Task performance module" --- Some operations -- if highly brancing/conditional, CANNOT be perf ...
@@ -76280,7 +76286,7 @@ window_id:   summary-window-of-100-messages-00061 (2026-03)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the 1/x softmax
+artifact:    1/x softmax
 entry:       replace the 1/x softmax with 1/(1+x) and test grokking with byte tokenizer and GPT-2 tokenizer | none
 carrier:     Synth: Task created. Task #1031 — project.kcg-ml-llm/260314.task-1031.test-grokking-replace-softmax-normalization-1-over-1-plus-x/ Replace standard softmax normalization with 1/(1+x): • Standard: exp(x_i) / Σ exp(x_j) — probabilities sum to 1 • Replacement: exp(x_i) / (1 + Σ exp(x_j)) — probabilities sum to < 1, creates "null" option Test grokking dynamics with: • Byte tokenizer (V=256) — small vocab, no bottleneck when D ≥ 256 • GPT-2 tokenizer (V=50,257) — large vocab, bottleneck present 4 configurations (2 normalizations × 2 tokenizers), modular arithmetic tasks, measuring grokking onset, delay, and representation dynamics. Status: QUEUED.
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In pra ...
@@ -76345,7 +76351,7 @@ window_id:   summary-window-of-100-messages-00061 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    Gemini
+artifact:    Claude all
 entry:       use best of 16: run the loop 16 times and let GLM 5.0, Gemini, and Claude all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In pra ...
@@ -77126,7 +77132,7 @@ window_id:   summary-window-of-100-messages-00064 (2026-03)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    the softmax function
+artifact:    softmax function
 entry:       change the softmax function, see if you can remove instability and keep groking | none
 carrier:     Synth: 1. they claim "Slingshot is essential for groking" 2. slingshot is caused by softmax instability 3. change softmax function - see if can remove instability - keep groking
 context:
@@ -77569,7 +77575,7 @@ window_id:   summary-window-of-100-messages-00065 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    a literature search on "directional descent" or sign descent
+artifact:    literature search on "directional descent" or sign descent
 entry:       do a literature search on "directional descent" or sign descent instead of gradient based, using only the sign, and check if it is immune to class imbalance | none
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
@@ -77664,7 +77670,7 @@ window_id:   summary-window-of-100-messages-00065 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the Lion optimizer on grokking vs AdamW vs SGD
+artifact:    Lion optimizer on grokking vs AdamW vs SGD
 entry:       try the Lion optimizer on grokking vs AdamW vs SGD | none
 carrier:     Synth: trying this "lion optimizer"
 context:
@@ -78584,7 +78590,7 @@ window_id:   summary-window-of-100-messages-00069 (2026-03)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the matrix-valued LLM for grokking and report
+artifact:    matrix-valued LLM for grokking and report
 entry:       try the matrix-valued LLM for grokking and report | none
 carrier:     Synth: >It turns out that to achieve grokking on our baseline, it's enough to apply weight_decay not to the entire network, but only to both the K+V+Q matrices. Everything else just helps and stabilizes the result, but without these matrices, nothing works. And the slinging only happens in this matrix; the others, apparently, are unaffected. LOL
 context:
@@ -79396,7 +79402,7 @@ window_id:   summary-window-of-100-messages-00072 (2026-04)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the HAT architecture too
+artifact:    HAT architecture too
 entry:       try the HAT architecture too | none
 carrier:     Synth: add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggre ...
 context:
@@ -79538,7 +79544,10 @@ context:
 message_key: 840720-260406 (words 3)
 message_key: 840721-260406 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    weight reordering
 entry:       try with and without weight reordering | none
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been ...
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experim ...
@@ -80434,7 +80443,7 @@ window_id:   summary-window-of-100-messages-00076 (2026-04)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    the autoresearch script
+artifact:    autoresearch script
 entry:       give the network the ability to modify the autoresearch script | none
 carrier:     Vlad [russia][ml]: First, we need to understand what we are aiming for. You suggested I look into autoresearch; I did some digging, realized a few important things, and created a benchmark based on this prompt. Now I propose: 1) Studying autoresearch, initially using this benchmark as an example so we can have comparable results. 2) Comparing different agents and different networks based on this benchmark to figure out which ones can be used for this kind of work. 3) Once we have a comparison of the agents and networks, it will become clear which ones make sense to improve further and which ones are just a waste of effort, 4) then we can try modifying the autoresearch script. We can do this both manually and b ...
 context:
@@ -80552,7 +80561,7 @@ window_id:   summary-window-of-100-messages-00076 (2026-04)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    the autoresearch script
+artifact:    autoresearch script
 entry:       study autoresearch using the benchmark for comparable results, compare agents and networks on it, then modify the autoresearch script | none
 carrier:     Vlad [russia][ml]: First, we need to understand what we are aiming for. You suggested I look into autoresearch; I did some digging, realized a few important things, and created a benchmark based on this prompt. Now I propose: 1) Studying autoresearch, initially using this benchmark as an example so we can have comparable results. 2) Comparing different agents and different networks based on this benchmark to figure out which ones can be used for this kind of work. 3) Once we have a comparison of the agents and networks, it will become clear which ones make sense to improve further and which ones are just a waste of effort, 4) then we can try modifying the autoresearch script. We can do this both manually and b ...
 carrier:     Vlad [russia][ml]: Half a year ago I discussed this issue with Oseledets - the academic advisor of that paper on secret linearity, it is in a sense a computational artifact. If the model modifies one certain part of the context at any given moment, and does not touch the rest, then on activations that include the entire context it will look as if almost nothing is being done to the data, but in reality the only important thing you need to watch is the place where it is non-linear. Imagine that you are transforming some large mathematical expression. The entire line is rewritten without changes, except for one place where you replaced one variable with some transformation of it, if you just compare the two line ...
@@ -80898,10 +80907,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002308 --
 message_key: 860721-260414 (words 2)
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    the other endpoint for Qwen 3.5 27B
+kind:        task
 entry:       try the other endpoint for Qwen 3.5 27B | none
 carrier:     Synth: we have another endpoint for qwen 3.5 27 B
 context:
@@ -82557,7 +82563,7 @@ window_id:   summary-window-of-100-messages-00089 (2026-08)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the harness blog post
+artifact:    harness blog post
 entry:       try the harness blog post | none
 carrier:     Synth: https://scott-fryxell.github.io/blog/the-harness-is-the-thing/
 context:
@@ -83177,7 +83183,7 @@ window_id:   summary-window-of-100-messages-00092 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    some GA or test or generate on the llm endpoints
+artifact:    GA or test or generate on the llm endpoints
 entry:       try some GA or test or generate on the llm endpoints | none
 carrier:     Synth: I have these llm endpoints so you should try some GA or test or generate. Idk
 context:
@@ -83201,7 +83207,7 @@ window_id:   summary-window-of-100-messages-00092 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the ast-microagent-pipeline for the pipeline for papers
+artifact:    ast-microagent-pipeline for the pipeline for papers
 entry:       try the ast-microagent-pipeline for the pipeline for papers | none
 carrier:     Synth: And for the process, the entire 4-node pipeline logic (Python) handling the state-passing and I/O is fully documented in this repo: https://github.com/johnwang3301-wjm/ast-microagent-pipeline, batch_micro_agent_pipeline.py
 context:
@@ -83225,7 +83231,7 @@ window_id:   summary-window-of-100-messages-00092 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the lol byte model
+artifact:    lol byte model
 entry:       try the lol byte model | none
 carrier:     Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token-ceiling-distilling Code: N/A Model: N/A ЧТО сделали: Авторы провели масштабное теоретическое и эмпирическое исследование овертрейнинга dense-трансформеров с архитектурой decoder-only на стыке двух осей: парадигмы токенизации (BPE-токены против сырых байтов UTF-8) и функции потерь (supervised cross-entropy против дистилляции знаний). Чтобы переносить зна ...
 context:
@@ -83457,7 +83463,7 @@ window_id:   summary-window-of-100-messages-00094 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the Wasm game at tropical.virtualmatter.games
+artifact:    Wasm game at tropical.virtualmatter.games
 entry:       Try the Wasm game at tropical.virtualmatter.games | none
 carrier:     Synth: https://tropical.virtualmatter.games
 context:
@@ -83481,7 +83487,7 @@ window_id:   summary-window-of-100-messages-00094 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the delta-instead-of-repeated-X Transformer on the grok benchmark
+artifact:    delta-instead-of-repeated-X Transformer on the grok benchmark
 entry:       Try the delta-instead-of-repeated-X Transformer on the grok benchmark | none
 carrier:     Synth: Application: Transformers that dont saturate with depth By using delta, instead of repeating X input each time
 context:
@@ -83753,7 +83759,7 @@ window_id:   summary-window-of-100-messages-00096 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experimental hardened
+artifact:    experimental hardened
 entry:       try the experimental hardened, long running, durable agent plugin | none
 carrier:     Synth: Try experimental hardened, long running, durable agent plugin
 context:
@@ -83815,7 +83821,10 @@ message_key: 1128621-261008 (weak 1)
 message_key: 1127244-261007 (exact) carries "Herdr"
 message_key: 1127257-261007 (exact) carries "Pi-durable"
 window_id:   summary-window-of-100-messages-00096 (2026-10)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    iosys llm endpoint
 entry:       use Wezterm, WSL if not on Linux, Herdr, Pi-durable, and try with iosys llm endpoint | none
 carrier:     Synth: Use Wezterm Wsl if not on limux Herdr Pi-durable And try with iosys llm endpoint
 carrier:     Synth: Herdr
@@ -84345,7 +84354,7 @@ window_id:   summary-window-of-100-messages-00101 (2026-10)
 kind:        variant (matched: drop)
 variant:     yes
 matched:     drop
-artifact:    the tokenizer for bytes
+artifact:    tokenizer for bytes
 entry:       drop the tokenizer for bytes | none
 carrier:     Synth: to drop tokenizer for bytes lol
 context:
@@ -84592,7 +84601,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002462 --
 message_key: 1172741-261106 (weak 1)
 window_id:   summary-window-of-100-messages-00101 (2026-10)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    fp64
 entry:       try fp64, 32, 16, 8, 4, down to 1 bit | none
 carrier:     Synth: you have to do ablations; dropping normalization layers, and softmax layers; and test with and without; because they are numerically bugged and try at fp64,32,16,8, 4, etc down to 1 bit
 context:
@@ -84745,7 +84757,7 @@ window_id:   summary-window-of-100-messages-00102 (2026-11)
 kind:        variant (matched: remove)
 variant:     yes
 matched:     remove
-artifact:    the softmax and test
+artifact:    softmax and test
 entry:       remove the softmax and test | none
 carrier:     Synth: Told you I told you to remove the softmax and that lol and test
 context:
@@ -84951,7 +84963,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002478 --
 message_key: 1183325-261112 (exact)
 window_id:   summary-window-of-100-messages-00103 (2026-11)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    groking and send benchmark
 entry:       try this on groking and send benchmark | none
 carrier:     Synth: 1. normalize gradient across model - normal training 2. normalize gradient for attention/mlp seperately - and test exclusive self attention on/off 3. alternating attention only training (zero and normalize mlp) and mlp only training <— alternate 4. separate gradient normalization for - weights for activations - FC matrix activations 5. adding noise to attention weights/on off <— important —- Try this on groking and send benchmark
 context:
@@ -85392,7 +85407,7 @@ window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    the best sparse representation
+artifact:    best sparse representation
 entry:       take input/output of 2 layers, 3 layers, etc, and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -85413,10 +85428,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002498 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    one mat mult
+kind:        task
 entry:       take one layer, one mat mult, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -86051,7 +86063,7 @@ window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a gabor type activation function
+artifact:    gabor type activation function
 entry:       try a gabor type activation function | none
 carrier:     Synth: and try gabor type activation function
 carrier:     Synth: and NONE of them ever get implemented or applied; because no time/people and LOL
@@ -86189,7 +86201,7 @@ window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    experiment again
 entry:       use fp8 and a sin function for activation, or int8, or fp16 with sin activation, and try the experiment again | none
 carrier:     Synth: use fp8 and use sin function for activation
 carrier:     Synth: or int8
@@ -86625,7 +86637,7 @@ window_id:   summary-window-of-one-month-2026-02 (2026-02)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    the loss to sum(m_i - log...) with m_i a 1/0 mask per token set to 0 for impossible next t ...
+artifact:    loss to sum(m_i - log...) with m_i a 1/0 mask per token set to 0 for impossible next t ...
 entry:       change the loss to sum(m_i - log...) with m_i a 1/0 mask per token set to 0 for impossible next tokens | to eliminate gradient noise for those tokens
 carrier:     Vlad [russia][ml]: > you have to break permutational symmetry, or you get N! (permutation, faster than exponential) networks that are permutations of each other; with different weights and it causes massive noise Why fight permutational complexity if, in a deterministic process, initial values that are identical up to a permutation yield results that are also identical up to a permutation? You could just sort the initial state of the network by any feature, for example, by swapping the columns of a matrix in ascending order of their norm. This is an identity transformation if you simultaneously permute the rows of the next matrix in the same way. This doesn't change the network or the training process at all a ...
 carrier:     Synth: and it will eliminate gradient noise for those tokens
@@ -88511,7 +88523,7 @@ window_id:   summary-window-of-one-month-2026-04 (2026-04)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the hierarchical autoregressive transformer (HAT) architecture
+artifact:    hierarchical autoregressive transformer (HAT) architecture
 entry:       try the hierarchical autoregressive transformer (HAT) architecture | none
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experim ...
@@ -88688,7 +88700,7 @@ window_id:   summary-window-of-one-month-2026-05 (2026-05)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    a much larger LR on the one matrix that needs additional decay weight
+artifact:    much larger LR on the one matrix that needs additional decay weight
 entry:       try a much larger LR on the one matrix that needs additional decay weight, leaving the others alone | after the conference, in a week and a half
 carrier:     Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it in a week and a half after the conference. I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical. Well, at least Claude knows, but for now, our experiments will be included in his train dataset. :)
 context:
@@ -89467,7 +89479,7 @@ window_id:   summary-window-of-one-month-2026-08 (2026-08)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the "harness is the thing" blog post
+artifact:    "harness is the thing" blog post
 entry:       try the "harness is the thing" blog post | none
 carrier:     Synth: https://scott-fryxell.github.io/blog/the-harness-is-the-thing/
 context:
@@ -89827,7 +89839,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the LLM endpoint
+artifact:    LLM endpoint
 entry:       send performance metrics and guides and report errors | if you want to try the LLM endpoint
 carrier:     Synth: but have to send performance metrics and guides
 carrier:     Synth: you want to try our llm endpoint?
@@ -89980,7 +89992,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    on embedding
+artifact:    only on generation
 entry:       try decode only, not encode, and train only on generation instead of on embedding | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -90022,7 +90034,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the ast-microagent-pipeline for the paper pipeline but use a statically typed schema with ...
+artifact:    ast-microagent-pipeline for the paper pipeline but use a statically typed schema with ...
 entry:       try the ast-microagent-pipeline for the paper pipeline but use a statically typed schema with named fields | none
 carrier:     Synth: but use a staticly typed schema with named fields
 carrier:     Synth: Kerimov has to kill Putin To 'make deal' and put in Puppet. And make deal with west, so they dont kill him. And they spent 10 years counter infiltrating Kerimovs group. None of the people were arrested. They were recruited. And even people in moscow under political asylum. To avoid arrest. Are catch and go operations. And they did baiting operations. Kushners were allowed to he compromised. Allowed to be bribed 2 billion, from Russian beneficial owner. And the CI unit, hid transfers from Congress. And threw people in prison for whistleblowing. And HIA ran counter infiltration op. And even Elon Musk had his balls twisted.
@@ -90060,7 +90072,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the byte model for the grok test
+artifact:    byte model for the grok test
 entry:       try the byte model for the grok test | none
 carrier:     Synth: Дистилляция в байтовые модели открывает новые законы скейлинга. Breaking the Token Ceiling: Distilling Smaller, Stronger Byte Models Kalyani Marathe, Artidoro Pagnoni, Tomasz Limisiewicz, Margaret Li, Mike Lewis, Luke Zettlemoyer, Srinivasan Iyer Paper: https://arxiv.org/abs/2609.12303 Review: https://arxiviq.substack.com/p/breaking-the-token-ceiling-distilling Code: N/A Model: N/A ЧТО сделали: Авторы провели масштабное теоретическое и эмпирическое исследование овертрейнинга dense-трансформеров с архитектурой decoder-only на стыке двух осей: парадигмы токенизации (BPE-токены против сырых байтов UTF-8) и функции потерь (supervised cross-entropy против дистилляции знаний). Чтобы переносить зна ...
 carrier:     Synth: Kerimov has to kill Putin To 'make deal' and put in Puppet. And make deal with west, so they dont kill him. And they spent 10 years counter infiltrating Kerimovs group. None of the people were arrested. They were recruited. And even people in moscow under political asylum. To avoid arrest. Are catch and go operations. And they did baiting operations. Kushners were allowed to he compromised. Allowed to be bribed 2 billion, from Russian beneficial owner. And the CI unit, hid transfers from Congress. And threw people in prison for whistleblowing. And HIA ran counter infiltration op. And even Elon Musk had his balls twisted.
@@ -90412,7 +90424,7 @@ window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the experimental hardened long-running durable agent plugin
+artifact:    experimental hardened long-running durable agent plugin
 entry:       try the experimental hardened long-running durable agent plugin | none
 carrier:     Synth: Try experimental hardened, long running, durable agent plugin
 context:
@@ -90440,7 +90452,7 @@ window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the files sent
+artifact:    files sent
 entry:       try the files sent, make a schema, make N schema types, shove a paper into the schema, extract the paper into the schema | none
 carrier:     Synth: The files I sent
 carrier:     Synth: Make schema
@@ -90473,7 +90485,7 @@ window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    the wasm game at tropical.virtualmatter.games
+artifact:    wasm game at tropical.virtualmatter.games
 entry:       try the wasm game at tropical.virtualmatter.games | none
 carrier:     Synth: https://tropical.virtualmatter.games
 context:
@@ -90635,7 +90647,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002661 --
 message_key: 1172741-261106 (words 5)
 window_id:   summary-window-of-one-month-2026-11 (2026-11)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    fp64
 entry:       do ablations dropping normalization layers and softmax layers, and test with and without, because they are numerically bugged; try fp64, 32, 16, 8, 4 down to 1 bit | none
 carrier:     Synth: you have to do ablations; dropping normalization layers, and softmax layers; and test with and without; because they are numerically bugged and try at fp64,32,16,8, 4, etc down to 1 bit
 context:

@@ -549,6 +549,12 @@ var paperAskPastNonActionPattern = regexp.MustCompile(
 	`(?i)\b(?:haven'?t|hasn'?t|hadn'?t|didn'?t|did not|never)\s+(?:\w+\s+)?` +
 		`(?:reproduced|replicated|tried|read|ran|implemented|checked)\b`)
 
+// paperAskBulletPattern matches a bullet line, which is a paste, not an ask:
+// `- To implement artificial slingshots and see if they can accelerate
+// grokking` names no paper. The 1 exception is a checklist line that names a
+// paper action, which `paperAskChecklistAskPattern` matches.
+var paperAskBulletPattern = regexp.MustCompile(`(?i)^\s*[-*]\s`)
+
 // paperAskTaskPastePattern matches a message that pastes a task status, so no
 // line of it asks for a paper: `Done. Task #1122 ... Status: QUEUED`.
 var paperAskTaskPastePattern = regexp.MustCompile(
@@ -2690,6 +2696,10 @@ func paperAskTaskListPasteTextOf(sentenceText string) string {
 		!paperAskChecklistAskPattern.MatchString(sentenceText) {
 		return "checklist line"
 	}
+	if paperAskBulletPattern.MatchString(sentenceText) &&
+		!paperAskChecklistAskPattern.MatchString(sentenceText) {
+		return "bullet line"
+	}
 	return ""
 }
 
@@ -3363,6 +3373,8 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 					paperAskCritiquePattern.MatchString(sentenceText) ||
 					(paperAskChecklistPattern.MatchString(sentenceText) &&
 						!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
+					(paperAskBulletPattern.MatchString(sentenceText) &&
+						!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
 					paperAskPastReportPattern.MatchString(sentenceText) ||
 					paperAskPastNonActionPattern.MatchString(sentenceText) ||
 					paperAskTaskPastePattern.MatchString(messageRow["text"]) ||
@@ -3428,6 +3440,8 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				paperAskMusingPattern.MatchString(sentenceText) ||
 				paperAskCritiquePattern.MatchString(sentenceText) ||
 				(paperAskChecklistPattern.MatchString(sentenceText) &&
+					!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
+				(paperAskBulletPattern.MatchString(sentenceText) &&
 					!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
 				paperAskPastNonActionPattern.MatchString(sentenceText) ||
 				paperAskTaskPastePattern.MatchString(messageRow["text"]) ||

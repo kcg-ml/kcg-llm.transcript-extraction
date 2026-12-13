@@ -46477,10 +46477,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000678 --
 message_key: 775717-260227 (exact)
 window_id:   summary-window-of-10-messages-00476 (2026-02)
-kind:        variant (matched: train)
-variant:     yes
-matched:     train
-artifact:    merge
+kind:        task
 entry:       do a pool of 16*1024 experts, then do GA, train, merge, mix, eval | none
 carrier:     Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
 context:
@@ -53512,10 +53509,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001029 --
 message_key: 808447-260317 (exact)
 window_id:   summary-window-of-10-messages-00637 (2026-03)
-kind:        variant (matched: keep)
-variant:     yes
-matched:     keep
-artifact:    evaluate
+kind:        task
 entry:       save checkpoint, induce spike, evaluate, keep if improved, rollback if not | hypothesis B: sample-and-discard
 carrier:     Synth: Done. Task #1122: Research — Loss Spikes, Curvature, and LLAS Structure • Location: project.kcg-ml-llm/260317.task-1122.research-loss-spikes-curvature-llas-structure/ • Paper: "Loss Spike in Training Neural Networks" (Li, Xu, Zhang — arXiv 2305.12133v2) • Status: QUEUED Key concept — LLAS (Lower-Loss-As-Sharper): • In some loss landscape regions, lower loss = sharper curvature • Training enters LLAS → loss decreases → sharpness increases → exceeds stability threshold → loss exponentially increases (the spike) • Spike catapults to flat region → rapid descent driven by low-frequency components • lambda_max is good for sharpness but NOT for generalization (challenges flat=generalizes narrative) • Condensation: loss spikes cause input weights to align into same direction 4 subtasks: 1. Document LLAS paper — formal definitions, frequency analysis, condensation 2. Apply LLAS to grokking — does lambda_max increase before Kraidiky's slingshots? Does condensation correlate with grokking? 3. Implement LLAS detection — 8 new grok.* metrics: • grok.ckpt.hessian_lambda_max, grok.ckpt.llas_detected, grok.ckpt.stability_ratio, grok.ckpt.condensation_metric • grok.run.llas_region_count, grok.run.llas_total_steps, grok.run.stability_ratio_max, grok.run.condensation_terminal 4. Intentional spike induction — 3 hypotheses: • A: Universally better — always helps → test: induce spikes at regular intervals • B: Sample-and-discard — sometimes helps → save checkpoint, induce spike, evaluate, keep if improved, rollback if not • C: Not reliably better — spikes are symptom not cause → compare natural vs induced condensation 5 induction methods: lr spike (10x), gradient noise, curvature ascent (step toward v_max), anti-gradient, weight perturbation
 context:
@@ -55351,10 +55345,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001121 --
 message_key: 817717-260324 (exact)
 window_id:   summary-window-of-10-messages-00678 (2026-03)
-kind:        variant (matched: test)
-variant:     yes
-matched:     test
-artifact:    verify
+kind:        task
 entry:       test and verify | none
 carrier:     Synth: but certainly test and verify
 context:
@@ -59181,10 +59172,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001316 --
 message_key: 857973-260413 (weak 1)
 window_id:   summary-window-of-10-messages-00765 (2026-04)
-kind:        variant (matched: rather than)
-variant:     yes
-matched:     rather than
-artifact:    verify
+kind:        task
 entry:       verify rather than assume | none
 carrier:     Synth: Attention sink always exists task: - test padding 0, 4, 8 no-op tokens before output And if it effects benchmark performance Same model. Same weights Useless no opt tokens Verify
 context:

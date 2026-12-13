@@ -523,7 +523,9 @@ var paperAskListAskPattern = regexp.MustCompile(
 // asks no reader to act: `Still, it would be interesting to try, of course` and
 // `You could try using it as a model task for a recurrent transformer`.
 var paperAskMusingPattern = regexp.MustCompile(
-	`(?i)\b(?:would be interesting|interesting to try|worth trying|` +
+	// `worth trying to reproduce` recommends the paper, so `worth trying` is
+	// not in this set: it asks a reader to act.
+	`(?i)\b(?:would be interesting|interesting to try|` +
 		`could try|might try|could be interesting)\b`)
 
 // paperAskCritiquePattern matches a sentence that criticises a premise, which
@@ -645,6 +647,11 @@ asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
 checklist line that names no paper action, a bullet line, and a line of a pasted
 task list ask for no paper, so a paper no message asks for is never marked try.
+A recommendation is an ask, not a musing: "And this work on replaceMe is
+definitely worth trying to reproduce" asks a reader to reproduce that paper, and
+"worth trying" is not in the musing set. A "mention only" row prints a near miss
+only when that sentence repeats no word of the title, names no other paper, and
+is no other row's ask.
 The sentence repeats a content word of the title or carries the arXiv id of the
 paper, except on 2 paths: a deictic ask ("Look at the paper") asks for the paper
 the next message posts, and a line of the message that names the paper asks for
@@ -777,9 +784,11 @@ func Run(projectFolderPath string) error {
 	for _, entryRecord := range entryRecordListByFieldName["suggestions"] {
 		matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
 		artifactText := variantArtifactTextOf(entryRecord.EntryText, matchedPhrase)
-		if artifactText == noArtifactText {
+		if artifactText == noArtifactText || artifactTextIsBareVerbOf(artifactText) {
 			// A block that states no artifact contradicts the label it carries,
 			// so an entry whose artifact the stage cannot name marks no variant.
+			// A bare change verb is no artifact either: `matched: train` with
+			// `artifact: merge` names no object to change.
 			matchedPhrase = ""
 		}
 		entryRecord.VariantYes = matchedPhrase != ""
@@ -911,7 +920,7 @@ func buildVariantSectionRecordList(
 		for _, entryRecord := range fieldEntryRecordList {
 			matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
 			artifactText := variantArtifactTextOf(entryRecord.EntryText, matchedPhrase)
-			if artifactText == noArtifactText {
+			if artifactText == noArtifactText || artifactTextIsBareVerbOf(artifactText) {
 				matchedPhrase = ""
 			}
 			entryRecord.VariantYes = matchedPhrase != ""
@@ -1836,6 +1845,23 @@ func lastNounClauseOf(candidateText string) string {
 // noArtifactText states that the entry names no artifact.
 const noArtifactText = "(the entry names no artifact)"
 
+// artifactTextIsBareVerbOf reports whether 1 artifact text is a change verb on
+// its own, which names no object: `matched: train` with `artifact: merge`, and
+// `matched: retrieve` with `artifact: index`.
+func artifactTextIsBareVerbOf(artifactText string) bool {
+	wordList := strings.Fields(artifactText)
+	if len(wordList) != 1 {
+		return false
+	}
+	lowerText := strings.ToLower(wordList[0])
+	for _, phraseText := range variantPhraseList {
+		if strings.ToLower(phraseText) == lowerText {
+			return true
+		}
+	}
+	return artifactChangeVerbSet[lowerText]
+}
+
 // lastClauseOf returns the clause after the last `,` or `|`, so the artifact of
 // `use 8 heads instead of 12` is `8 heads` and not the whole sentence.
 func lastClauseOf(candidateText string) string {
@@ -2490,7 +2516,8 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			if askPhrase != "" {
 				reasonText = "the summary states an ask, the chat states no sentence that names this paper"
 			}
-			if nearSentenceText, nearKeyText := nearMissAskSentenceOf(windowMessageRowList); nearSentenceText != "" {
+			if nearSentenceText, nearKeyText := nearMissAskSentenceOf(windowMessageRowList,
+				titleText); nearSentenceText != "" {
 				nearText, _ := cutRuneSafeOf(nearSentenceText, 160)
 				// The row states which of the 2 tests the sentence failed, so it
 				// never prints a reason the stage has not checked.
@@ -2511,8 +2538,31 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			paperKeyCount[paperKeyOfEntryRecord(entryRecordList[entryIndex])] - 1
 	}
 	statePaperIdentifierConflictOf(entryRecordList, inputTables.PaperRowList)
+	// 1 sentence is never both the ask of 1 paper and the near miss of another:
+	// `And this work on replaceMe is definitely worth trying to reproduce` asks
+	// for the replaceMe paper, so no other row prints it as its rejection.
+	askSentenceSet := make(map[string]bool, len(entryRecordList))
+	for _, entryRecord := range entryRecordList {
+		if !strings.HasPrefix(entryRecord.KindText, "try") {
+			continue
+		}
+		askSentenceSet[strings.Join(strings.Fields(entryRecord.AskedByText), " ")] = true
+	}
+	for rowIndex, entryRecord := range entryRecordList {
+		matchTextList := nearMissKindTextPattern.FindStringSubmatch(entryRecord.KindText)
+		if matchTextList == nil {
+			continue
+		}
+		if !askSentenceSet[strings.Join(strings.Fields(matchTextList[1]), " ")] {
+			continue
+		}
+		entryRecordList[rowIndex].KindText = "mention only (the chat asks for no action)"
+	}
 	return entryRecordList
 }
+
+// nearMissKindTextPattern reads the sentence a near-miss kind line quotes.
+var nearMissKindTextPattern = regexp.MustCompile(`the chat states \S+ "(.*)", but`)
 
 // paperIdentifierInTextPattern matches the arXiv id a report row prints, so the
 // conflict pass groups the rows by it.
@@ -2611,6 +2661,13 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 		}
 		for _, rowIndex := range rowIndexListById[identifierText] {
 			if rowIndex == keeperIndex {
+				continue
+			}
+			// The row's own title spells the id, so the row names that paper and
+			// the note about 2 titles is not this row's business:
+			// `Child-Tuning (2109.05687v1)` and `(2410.01131)`.
+			if bareArxivIdTextOfTitle(entryRecordList[rowIndex].TitleText) == identifierText {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
 				continue
 			}
 			if tableTitleText != "" {
@@ -3282,7 +3339,9 @@ func tableArxivIdOfTitle(paperRowList []map[string]string, titleText string) str
 	return ""
 }
 
-func nearMissAskSentenceOf(messageRowList []map[string]string) (string, string) {
+func nearMissAskSentenceOf(messageRowList []map[string]string,
+	titleText string) (string, string) {
+	titleWordSet := contentWordSetOf(titleText)
 	for _, messageRow := range messageRowList {
 		if paperAskMessagePastePattern.MatchString(messageRow["text"]) {
 			continue
@@ -3294,7 +3353,15 @@ func nearMissAskSentenceOf(messageRowList []map[string]string) (string, string) 
 				paperAskPastReportPattern.MatchString(sentenceText) ||
 				paperAskComplaintPattern.MatchString(sentenceText) ||
 				paperAskReportPattern.MatchString(sentenceText) ||
-				paperAskPhraseIndexCharOf(sentenceText, askPhraseText) > paperAskPhraseCharCap {
+				paperAskPhraseIndexCharOf(sentenceText, askPhraseText) > paperAskPhraseCharCap ||
+				paperAskBulletPattern.MatchString(sentenceText) ||
+				// The row prints `repeats no word of the title` as its reason, so
+				// the sentence it prints must repeat no word of the title, and it
+				// must name no other paper: `And this work on replaceMe is
+				// definitely worth trying to reproduce` is no near miss for the
+				// `secret linearity paper`.
+				sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText)) > 0 ||
+				sentenceNamesOtherPaperTitleOf(sentenceText, titleText) {
 				continue
 			}
 			return strings.Join(strings.Fields(sentenceText), " "), messageRow["message_key"]

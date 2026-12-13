@@ -28,11 +28,9 @@ const (
 
 // The caps of the context, of the quotes, and of a compact line.
 const (
-	ContextHeadCount    = 10
-	ContextTailCount    = 10
-	ContextAroundCount  = 5
-	QuoteCharCap        = 700
-	CompactEntryCharCap = 200
+	ContextHeadCount   = 10
+	ContextTailCount   = 10
+	ContextAroundCount = 5
 )
 
 // variantPhraseList holds the phrases that mark a change to an artifact that
@@ -684,7 +682,7 @@ func carrierRecordListOfEmptyEntry(
 	messageRow := windowMessageRowList[0]
 	return []CarrierRecord{{
 		MessageKey: messageRow["message_key"], From: messageRow["from"],
-		Text: quoteTextOf(messageRow["text"], QuoteCharCap), Note: "window",
+		Text: quoteTextOf(messageRow["text"]), Note: "window",
 	}}
 }
 
@@ -737,7 +735,7 @@ func carrierRecordOfPartText(partText string,
 func carrierRecordOfMessageRow(messageRow map[string]string, noteText string,
 	partText string) CarrierRecord {
 	return CarrierRecord{MessageKey: messageRow["message_key"], From: messageRow["from"],
-		Text: quoteTextOf(messageRow["text"], QuoteCharCap), Note: noteText,
+		Text: quoteTextOf(messageRow["text"]), Note: noteText,
 		PartText: partText}
 }
 
@@ -852,9 +850,6 @@ func contextTextOfWindow(windowMessageRowList []map[string]string,
 // contextLineTextOf renders 1 message as `<message_key> <from>: <text>`.
 func contextLineTextOf(messageRow map[string]string) string {
 	messageText := strings.Join(strings.Fields(messageRow["text"]), " ")
-	if cutText, cutFound := cutRuneSafeOf(messageText, 400); cutFound {
-		messageText = cutText + " ..."
-	}
 	return fmt.Sprintf("   %s %s: %s\n", messageRow["message_key"], messageRow["from"],
 		messageText)
 }
@@ -1311,9 +1306,6 @@ func cutArtifactText(artifactText string) string {
 		if separatorIndex := strings.Index(artifactText, separator); separatorIndex > 0 {
 			artifactText = artifactText[:separatorIndex]
 		}
-	}
-	if cutText, cutFound := cutRuneSafeOf(artifactText, 90); cutFound {
-		artifactText = cutText + " ..."
 	}
 	return strings.TrimSpace(artifactText)
 }
@@ -1931,9 +1923,6 @@ func splitSentenceListOf(messageText string) []string {
 
 // cutAskedByText cuts an ask sentence to 500 characters.
 func cutAskedByText(askedByText string) string {
-	if cutText, cutFound := cutRuneSafeOf(askedByText, 500); cutFound {
-		return cutText + " ..."
-	}
 	return askedByText
 }
 
@@ -2021,9 +2010,6 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 func writeCompactEntryLine(textBuilder *strings.Builder, entryIndex int,
 	entryRecord ReportEntryRecord) {
 	entryText := strings.Join(strings.Fields(entryRecord.EntryText), " ")
-	if cutText, cutFound := cutRuneSafeOf(entryText, CompactEntryCharCap); cutFound {
-		entryText = cutText + " ..."
-	}
 	fmt.Fprintf(textBuilder, "\n   %s variant: no  %s\n", carrierKeyTextOf(entryRecord),
 		entryText)
 }

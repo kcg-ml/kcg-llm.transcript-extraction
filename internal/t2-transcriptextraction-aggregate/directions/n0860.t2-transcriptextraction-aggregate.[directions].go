@@ -26,8 +26,6 @@ var companionFieldNameList = []string{"reasons", "causal", "experiments", "sugge
 
 // The caps of 1 rendered block.
 const (
-	ItemQuoteCharCap      = 700
-	ItemCompanionCharCap  = 400
 	ItemCompanionCountCap = 4
 	ItemContextLineCap    = 2
 )
@@ -161,7 +159,7 @@ func buildResearchItemRecord(itemIndex int, fieldName string, entryText string,
 		ItemWordCount:     len(itemWordSet),
 		CarrierMessageKey: carrierMessageRow["message_key"],
 		CarrierFromText:   carrierMessageRow["from"],
-		CarrierQuoteText:  quoteTextOf(carrierMessageRow["text"], ItemQuoteCharCap),
+		CarrierQuoteText:  quoteTextOf(carrierMessageRow["text"]),
 	}
 	carrierIndex := messageIndexOfKey(carrierMessageRow["message_key"], windowMessageRowList)
 	if carrierIndex > 0 {
@@ -303,12 +301,8 @@ func messageIndexOfKey(messageKey string, windowMessageRowList []map[string]stri
 }
 
 // quoteTextOf collapses the whitespace of a message and cuts it at the cap.
-func quoteTextOf(messageText string, charCap int) string {
-	quoteText := strings.Join(strings.Fields(messageText), " ")
-	if cutText, cutFound := cutRuneSafeOf(quoteText, charCap); cutFound {
-		quoteText = cutText + " ..."
-	}
-	return quoteText
+func quoteTextOf(messageText string) string {
+	return strings.Join(strings.Fields(messageText), " ")
 }
 
 // countGrounding counts the items by how well their carrier message grounds them.
@@ -373,7 +367,7 @@ func renderResearchItemText(researchItemRecordList []ResearchItemRecord) string 
 				}
 				fmt.Fprintf(textBuilder, "%-10s [%s] %s\n",
 					strings.ToUpper(companionRecord.FieldName)+":", companionRecord.MessageKey,
-					quoteTextOf(companionRecord.EntryText, ItemCompanionCharCap))
+					quoteTextOf(companionRecord.EntryText))
 			}
 		}
 		fmt.Fprintf(textBuilder, "GROUNDED:  %s\n", GroundedNoteOf(researchItemRecord))

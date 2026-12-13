@@ -144,8 +144,10 @@ research-items`, and `transcriptextraction check-reports`.
     or a tool call is a paste, not an ask. A misspelled request counts
     (`replicafte the compression paper` asks to `replicate`).
 
-    A sentence asks for a paper only when it names it as a paper (`paper`,
-    `article`, `work`, `arxiv`, `link`, `pdf`), because an instruction such as
+    A sentence asks for a paper in 1 of 3 ways, and the Round 20 section states
+    the 3: it names the paper as a paper (`paper`, `article`, `work`, `arxiv`,
+    `link`, `pdf`), it repeats the words of the title, or it sits beside the
+    message that posts the paper. An instruction such as
     `And try positive semi definite, symmetric matrix only` asks for an
     experiment and shares its words with the title by chance. A title of 3
     content words or more needs 3 of them in the sentence, and a title the chat
@@ -307,9 +309,9 @@ research-items`, and `transcriptextraction check-reports`.
     phrase as well.
 
     The ask sentence comes from a message that carries the entry first, then
-    from the rest of the window. The sentence must name the paper: a known title
-    needs 2 of its content words, or all of them when the title holds 2, and an
-    unknown title needs a word that names a written work or a code base. A
+    from the rest of the window. The sentence must name the paper: a title of 2
+    content words needs both, a title of 3 or more needs 3, and an unknown title
+    needs 4 words of the entry text. A
     question (`did you read papers on X`), a report of a past action (`I also
     ran the first simple experiment to reproduce ...`), a tool call or a pasted
     block, and a `try` with a pronoun (`try it on baselines`) name no paper to
@@ -613,6 +615,13 @@ This round closes both.
   it does. `reports/papers-to-try.txt` holds no row that prints both clauses.
 - A speaker's own reading plan states no ask, including `I even became too lazy
   to read fresh articles` (`paperAskSelfIntentionPattern`).
+- The shipped rule holds 3 tests, and `askSentenceOfMessageListOf` applies them
+  in this order. A sentence asks for 1 paper when (1) it names a paper
+  (`paper`, `article`, `work`, `arxiv`, `link`, `pdf`) and shares the title
+  words — both for a title of 2, 3 for a title of 3 or more, 4 for a title the
+  chat never states — or (2) it sits in the carrier message of the row, or (3)
+  it sits in the message right after the message that posts 1 paper. Tests 2 and
+  3 need no paper noun. The 2 older statements above defer to this one.
 - Measured at this round: `try` rows 31 -> 46 over 28 distinct papers,
   `variant: yes` 2453, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (264996 keys checked)`.

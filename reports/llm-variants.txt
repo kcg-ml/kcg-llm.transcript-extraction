@@ -138,7 +138,25 @@ context:
 
    594388-251116 variant: no  get an FPGA and a systolic array, test different architectures, and even do a chip for an accelerator | none
 
-   594385-251116 variant: no  take one layer, one matmul, and replace it with the best sparse representation | none
+-- SUGGESTIONS FIELD entry 000019 --
+message_key: 594385-251116 (exact)
+window_id:   summary-window-of-10-messages-00013 (2025-11)
+variant:     yes
+matched:     replace
+artifact:    one matmul
+entry:       take one layer, one matmul, and replace it with the best sparse representation | none
+carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+context:
+   594379-251116 Vlad [russia][ml]: I finally followed the link, and I must admit, your assistant is very powerful. :) It's definitely worth the money. Essentially, to understand whether such an improvement is necessary, one must first decide whether one believes that such highly sparse transformers will become the basis of language networks in the near future. I'm currently working on strengthening this belief. Of course, true effi ...
+   594385-251116 Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+   594386-251116 Synth: lol middle dropped out. hmmm
+   594387-251116 Synth: you ran with modulo addition benchmark?
+   594388-251116 Synth: oh. we can get fpga and systolic array. and test different architectures and even do chip for accelerator
+   594389-251116 Synth: 
+   594390-251116 Synth: 
+   594391-251116 Synth: 
+   594392-251116 Synth: 
+   594393-251116 Synth: 
 
 -- SUGGESTIONS FIELD entry 000020 --
 message_key: 594385-251116 (words 4)
@@ -730,7 +748,25 @@ context:
 
    716710-260128 variant: no  repeat for different ranks | none
 
-   716709-260128 variant: no  try the others and randomly choose | none
+-- SUGGESTIONS FIELD entry 000161 --
+message_key: 716709-260128 (words 3)
+window_id:   summary-window-of-10-messages-00147 (2026-01)
+variant:     yes
+matched:     try
+artifact:    others and randomly choose
+entry:       try the others and randomly choose | none
+carrier:     Synth: use Mora, not Lora; and try the others; and randomly choose
+context:
+   716709-260128 Synth: use Mora, not Lora; and try the others; and randomly choose
+   716710-260128 Synth: what rank? 1,5,25? - repeat for different ranks
+   716711-260128 Synth: what monitor; do you have; resolution; amount of ram; local gpus; and vram; and laptop or desktop; and operating system
+   716712-260128 Synth: it heavily depends on dim 1, dim 5, dim 25; for the adapter and lora vs mora vs others; Lora isnt best
+   716716-260128 Synth: 
+   716719-260128 Synth: https://kagi.com/assistant/e28b07be-6430-4502-ba34-ac5a12727b2a
+   716720-260128 Vlad [russia][ml]: This was just my first attempt, proof of concept. I'll be thrilled if I can get my name on the modded-nanogpt highscore list :)
+   716721-260128 Synth: for english text; you dont want to win; its just memorizing stuff; its a text compression algorithm...
+   716722-260128 Synth: you want to benchmark on skills, like cognitive skills or things that re reusable, not on specific text generation (text compression)
+   716723-260128 Synth: 
 
    716709-260128 variant: no  use Mora, not Lora | none
 
@@ -2950,7 +2986,25 @@ context:
 
    796112-260310 variant: no  explain "output sparse weights" in more detail, or name the keywords the agent should search for relevant papers | none
 
-   796107-260310 variant: no  first move to 4 tasks, then try the same with several possible mods rather than one, and only then add more complexity | when complicating the grokking task
+-- SUGGESTIONS FIELD entry 000835 --
+message_key: 796107-260310 (words 2)
+window_id:   summary-window-of-10-messages-00554 (2026-03)
+variant:     yes
+matched:     rather than
+artifact:    the same with several possible mods
+entry:       first move to 4 tasks, then try the same with several possible mods rather than one, and only then add more complexity | when complicating the grokking task
+carrier:     Vlad [russia][ml]: So far, grokking has only been observed in strictly deterministic tasks. Even a small amount of non-determinism, where the same conditions can correspond to several different answers, already significantly hinders it. I wrote a separate post about this: https://t.me/GradientWitnesses/290 One could try to significantly complicate the task, for example, by feeding not 3-4 tokens, but 3 tokens for the main task without the operation sign, and another four tokens, again without the sign—but this time with the answer, as an example of the same task. But this is clearly not the first item on the list of complications. First, the transition to 4 tasks, which is already planned, then an attempt to d ...
+context:
+   795560-260310 Synth: ---
+   795902-260310 Synth: Add task Kcg ml llk research NeurIPS 2024 paper titled "Sparse maximal update parameterization: A holistic approach to sparse training dynamics". Github youtube talk Paper link Doi Etc https://github.com/EleutherAI/nanoGPT-mup/tree/supar https://arxiv.org/abs/2405.15743
+   796105-260310 Vlad [russia][ml]: I've added a detailed weightwatch analysis to the grokking plan. Let's see what comes of it. For now, it seems to me that collapsing the matrices in a certain way is more of our ultimate goal than a hindrance. But maybe we'll see something different...
+   796106-260310 Vlad [russia][ml]: Allready into plan
+   796107-260310 Vlad [russia][ml]: So far, grokking has only been observed in strictly deterministic tasks. Even a small amount of non-determinism, where the same conditions can correspond to several different answers, already significantly hinders it. I wrote a separate post about this: https://t.me/GradientWitnesses/290 One could try to significantly complicate the task, for example, by feeding not 3-4 tokens, but 3 tokens for th ...
+   796108-260310 Vlad [russia][ml]: We can give it a shot. I even saw a paper about applying grokking to language tasks where they claimed to have succeeded, but we'd need to analyze what exactly they did. On a small 6d network, the TinyShakespeare task, and a 12d nanoGPT, I didn't see any signs of classic grokking, but I didn't look for them for very long either. Usually, grokking implies a heavily overparameterized network. Trying ...
+   796109-260310 Vlad [russia][ml]: Even just some signs would be a good start. Then we can think about the more complicated stuff.
+   796110-260310 Vlad [russia][ml]: In this area, I've only mastered your task procedure so far, and I've made a little progress with multilingual agent management. Progress here is only possible when working on research tasks, like the previous ones.
+   796111-260310 Vlad [russia][ml]: I don't get what you're talking about yet. One thing at a time.
+   796112-260310 Vlad [russia][ml]: Again, I don't understand. What exactly is meant by "output sparse weights"? Could you explain it in more detail, or tell me what keywords the agent should use to search for relevant papers. > - Model A outputs weights for model B Are you suggesting transferring matrices from one model to another?
 
    796107-260310 variant: no  take one thing at a time | none
 
@@ -3324,7 +3378,25 @@ context:
 
    802580-260313 variant: no  concentrate on formulating hypotheses and intuitively assessing their potential, then use 10,000,000 experiments to find all their consequences | none
 
-   802623-260313 variant: no  if you wanted to replace one operation (the transformer), force 'solve this problem, but only use these 40 operations' | you want to replace the transformer
+-- SUGGESTIONS FIELD entry 000932 --
+message_key: 802623-260313 (words 4)
+window_id:   summary-window-of-10-messages-00597 (2026-03)
+variant:     yes
+matched:     replace
+artifact:    one operation (the transformer)
+entry:       if you wanted to replace one operation (the transformer), force 'solve this problem, but only use these 40 operations' | you want to replace the transformer
+carrier:     Synth: but if you wanted to replace, one operation (the transformer) and force, 'solve this problem, but only use these 40 operations' then you get ... same thing... but it looks like a program instead of transformer
+context:
+   802614-260313 Synth: just iterated N times
+   802615-260313 Synth: and it is same as 64 layers
+   802616-260313 Synth: actually. needs 4 layers minimum
+   802617-260313 Vlad [russia][ml]: I was thinking more along the lines of a separate "wait head" rather than a single "wait token"—we keep iterating until that head is confident in the answer. But yeah, overall, I was thinking the same thing.
+   802618-260313 Synth: --
+   802619-260313 Synth: we have mcts so we can search and train we dont need differentiability
+   802620-260313 Synth: hmmmm
+   802621-260313 Synth: ok
+   802622-260313 Synth: so there are about 120 atomic operations minimum 40 and almost everything can be done with them you dont need transformer it is base it is easy to train we dont know how it works
+   802623-260313 Synth: but if you wanted to replace, one operation (the transformer) and force, 'solve this problem, but only use these 40 operations' then you get ... same thing... but it looks like a program instead of transformer
 
 -- SUGGESTIONS FIELD entry 000933 --
 message_key: 802617-260313 (words 7)
@@ -6385,7 +6457,28 @@ context:
    610197-251127 Synth: the optimizers are retarded!!
    ... 1 messages ...
 
-   594385-251116 variant: no  take one layer and one mat mult and replace it with the best sparse representation | none
+-- SUGGESTIONS FIELD entry 001624 --
+message_key: 594385-251116 (words 8)
+window_id:   summary-window-of-100-messages-00001 (2025-11)
+variant:     yes
+matched:     replace
+artifact:    one mat mult
+entry:       take one layer and one mat mult and replace it with the best sparse representation | none
+carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+context:
+   ... 26 messages ...
+   594270-251115 Vlad [russia][ml]: Independent scientist, means that I work as a hired employee, but my research area is unrelated to my work.
+   594273-251115 Vlad [russia][ml]: I will read the materials you sent me in more detail.
+   594362-251116 Vlad [russia][ml]: I'm aware of both papers—the one on the near-linearity of layers and the one on static weight analysis. But I haven't delved into them deeply. The thing is, I work in a paradigm where weights aren't treated as matrices at all. I view them as independent connections, like a graph. They're layered only for ease of calculation, and accordingly, I primarily study their properties individually. Perhaps ...
+   594363-251116 Vlad [russia][ml]: Мы знаем, что иногда прунинг может достигать результатов похожих на гроккинг. В этом примере я беру такую же сеть, только чуть побольше и при нулевом weight_decay начинаю её прунить. Результат не такой красивый, но всё-таки интересный.
+   594379-251116 Vlad [russia][ml]: I finally followed the link, and I must admit, your assistant is very powerful. :) It's definitely worth the money. Essentially, to understand whether such an improvement is necessary, one must first decide whether one believes that such highly sparse transformers will become the basis of language networks in the near future. I'm currently working on strengthening this belief. Of course, true effi ...
+   594385-251116 Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+   594386-251116 Synth: lol middle dropped out. hmmm
+   594387-251116 Synth: you ran with modulo addition benchmark?
+   594388-251116 Synth: oh. we can get fpga and systolic array. and test different architectures and even do chip for accelerator
+   594389-251116 Synth: 
+   594390-251116 Synth: 
+   ... 63 messages ...
 
 -- SUGGESTIONS FIELD entry 001625 --
 message_key: 594385-251116 (words 3)
@@ -9908,7 +10001,28 @@ context:
 
    862392-260415 variant: no  run it until it breaks, log the defects, fix the defects | when you want something that works always
 
-   860721-260414 variant: no  try the other endpoint for Qwen 3.5 27B | none
+-- SUGGESTIONS FIELD entry 002308 --
+message_key: 860721-260414 (words 2)
+window_id:   summary-window-of-100-messages-00077 (2026-04)
+variant:     yes
+matched:     try
+artifact:    other endpoint for Qwen 3.5 27B
+entry:       try the other endpoint for Qwen 3.5 27B | none
+carrier:     Synth: we have another endpoint for qwen 3.5 27 B
+context:
+   ... 36 messages ...
+   860678-260414 Vlad [russia][ml]: No such luck, trying to write the report according to our standards maxed out the limits, and the model said to try again in an hour. :\ Today is definitely not my day....
+   860713-260414 Synth: can you try to assemble a research plan and send
+   860714-260414 Synth: because they want to move quickly and dont understand what the people on team are doing
+   860715-260414 Synth: and I cannot really tell them, because I am busy
+   860719-260414 Vlad [russia][ml]: Mert, Kenje? Кому отправлять?
+   860721-260414 Synth: we have another endpoint for qwen 3.5 27 B
+   860723-260414 Synth: you can run 3x grpu and qwen 3.5 27 B and its almost sonnet/opus level, at fp4
+   860724-260414 Synth: its very nice
+   860725-260414 Synth: you can split the model across 3 gpus or 2 gpus; by layer
+   860726-260414 Synth: and triple throughput
+   860727-260414 Synth: you can run 4x concurrents at 128k context
+   ... 53 messages ...
 
    862353-260415 variant: no  use a clean standard with input folder, output logs, and analysis separated into yymmdd-0001 style folders | to avoid merge conflicts
 
@@ -11098,7 +11212,28 @@ context:
    594390-251116 Synth: 
    ... 170 messages ...
 
-   594385-251116 variant: no  take one layer, one mat mult, and replace it with the best sparse representation | none
+-- SUGGESTIONS FIELD entry 002498 --
+message_key: 594385-251116 (exact)
+window_id:   summary-window-of-one-month-2025-11 (2025-11)
+variant:     yes
+matched:     replace
+artifact:    one mat mult
+entry:       take one layer, one mat mult, and replace it with the best sparse representation | none
+carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+context:
+   ... 126 messages ...
+   594270-251115 Vlad [russia][ml]: Independent scientist, means that I work as a hired employee, but my research area is unrelated to my work.
+   594273-251115 Vlad [russia][ml]: I will read the materials you sent me in more detail.
+   594362-251116 Vlad [russia][ml]: I'm aware of both papers—the one on the near-linearity of layers and the one on static weight analysis. But I haven't delved into them deeply. The thing is, I work in a paradigm where weights aren't treated as matrices at all. I view them as independent connections, like a graph. They're layered only for ease of calculation, and accordingly, I primarily study their properties individually. Perhaps ...
+   594363-251116 Vlad [russia][ml]: Мы знаем, что иногда прунинг может достигать результатов похожих на гроккинг. В этом примере я беру такую же сеть, только чуть побольше и при нулевом weight_decay начинаю её прунить. Результат не такой красивый, но всё-таки интересный.
+   594379-251116 Vlad [russia][ml]: I finally followed the link, and I must admit, your assistant is very powerful. :) It's definitely worth the money. Essentially, to understand whether such an improvement is necessary, one must first decide whether one believes that such highly sparse transformers will become the basis of language networks in the near future. I'm currently working on strengthening this belief. Of course, true effi ...
+   594385-251116 Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+   594386-251116 Synth: lol middle dropped out. hmmm
+   594387-251116 Synth: you ran with modulo addition benchmark?
+   594388-251116 Synth: oh. we can get fpga and systolic array. and test different architectures and even do chip for accelerator
+   594389-251116 Synth: 
+   594390-251116 Synth: 
+   ... 170 messages ...
 
    610203-251127 variant: no  take start, end, and mid point, make two lines start-to-mid and mid-to-end, and check if they lay on the same line | none
 
@@ -12625,7 +12760,27 @@ context:
    594392-251116 Synth: 
    594393-251116 Synth: 
 
-   594385-251116 variant: no  replace one layer's matmul with best sparse representation | test sparsity on a single matmul
+-- METHODS FIELD entry 000047 --
+message_key: 594385-251116 (words 6)
+message_key: 594388-251116 (weak 1) carries "test sparsity on a single matmul"
+window_id:   summary-window-of-10-messages-00013 (2025-11)
+variant:     yes
+matched:     replace
+artifact:    one layer's matmul
+entry:       replace one layer's matmul with best sparse representation | test sparsity on a single matmul
+carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+carrier:     Synth: oh. we can get fpga and systolic array. and test different architectures and even do chip for accelerator
+context:
+   594379-251116 Vlad [russia][ml]: I finally followed the link, and I must admit, your assistant is very powerful. :) It's definitely worth the money. Essentially, to understand whether such an improvement is necessary, one must first decide whether one believes that such highly sparse transformers will become the basis of language networks in the near future. I'm currently working on strengthening this belief. Of course, true effi ...
+   594385-251116 Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
+   594386-251116 Synth: lol middle dropped out. hmmm
+   594387-251116 Synth: you ran with modulo addition benchmark?
+   594388-251116 Synth: oh. we can get fpga and systolic array. and test different architectures and even do chip for accelerator
+   594389-251116 Synth: 
+   594390-251116 Synth: 
+   594391-251116 Synth: 
+   594392-251116 Synth: 
+   594393-251116 Synth: 
 
    594379-251116 variant: no  training the network initially in sparse form | true efficiency requires sparsity from the start
 
@@ -15986,7 +16141,7 @@ message_key: 775810-260227 (exact)
 window_id:   summary-window-of-10-messages-00484 (2026-02)
 variant:     yes
 matched:     replace
-artifact:    create a new channel by channel-wise random mixing of their weights
+artifact:    one channel
 entry:       neurogenesis | select 2 important channels by a criterion (highest variance, highest gradient, relative variance), create a new channel by channel-wise random mixing of their weights, replace one channel with it or add a LoRA whose first matrix is filled this way and second is zero
 carrier:     Vlad [russia][ml]: Actually, I've worked with rank collapse before. It's called neurogenesis. You select two important channels based on some criterion, for example, the ones with the highest variance, or the highest gradient, or relative variance, or something else, create a new channel by crossing over their weights (channel-wise random mixing), replace one of the channels with the newly created one, or add a corresponding LoRA to the matrix, where the first matrix is filled this way and the second is zero. This problem inevitably arises during extreme pruning because sometimes certain channels end up completely zeroed out. It's likely that if you specifically work in this direction, you can increase the eff ...
 context:
@@ -17098,7 +17253,7 @@ message_key: 800054-260312 (exact)
 window_id:   summary-window-of-10-messages-00581 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    3 characters per token
+artifact:    one byte processed per pass
 entry:       1 byte per pass | one byte processed per pass instead of 3 characters per token
 carrier:     Synth: so instead of 1 pass with 3 A; (1 pass per token with 3 characters per token,etc) you do 1 byte per pass and you do 1 A, etc
 context:
@@ -17244,7 +17399,7 @@ message_key: 801860-260313 (exact)
 window_id:   summary-window-of-10-messages-00589 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    adding depth
+artifact:    the same network over and over
 entry:       loop the transformer | run the same network over and over instead of adding depth
 carrier:     Synth: DO THIS 1. "Loop the transformer" 2. Add a "Wait Token" <-- wait token is No opt, does nothing <-- lets transformer run N times 3. Do 1. output token, - 1 wait token - 2 wait token - 4 wait token - 8 wait token <-- this lets it do the "mod" branching; by running SAME network; over and over again; so it means, it does not have to use additional depth --- TASK: - verify if -- output , repeat <--1. loop -- output, wait token, repeat <-- 2 loop - output , wait token, wait token, repeat <-- 3 loops, etc So if this reduces minimum network depth for groking on "hard" problem - division, x mod y --- Right now , we "Force the wait token" - but I think, its its "not atomic" like x mod y, with lots of  ...
 context:
@@ -17583,7 +17738,25 @@ context:
 
    805245-260315 variant: no  normalization | normalize the KV and each row in the weight matrix, as an example of a change
 
-   805227-260315 variant: no  one change at a time | modify one line at a time and throw the change out if it breaks
+-- METHODS FIELD entry 001705 --
+message_key: 805227-260315 (exact)
+window_id:   summary-window-of-10-messages-00617 (2026-03)
+variant:     yes
+matched:     modify
+artifact:    one line at a time and throw the change out if it breaks
+entry:       one change at a time | modify one line at a time and throw the change out if it breaks
+carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
+context:
+   805068-260315 Synth: take number 747588558 give cube root! and llm has to spit out it can and even. give cubed root, multiply by 3
+   805069-260315 Synth: but what is llm actually doing inside to compute this?
+   805169-260315 Synth: https://x.com/varun_mathur/status/2032671842230501729
+   805219-260315 Synth: ---
+   805223-260315 Synth: dealing with computer generated experiments
+   805227-260315 Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, ...
+   805244-260315 Synth: also 1. unitary matrix - changes stable hyper parameters! - so can be stable, but needs other hyperparameters
+   805245-260315 Synth: 12. Changing to normalization - changes the hyper parameters that are stable completely - so architecture change, can be ONE change, but FAILS, after change, because hyper parameter changed -- so requires search <-- Note: tree search "probability passes one or N tasks; if n things were searched optimally? tree?"; How much effort until "Give up?" - note: that flipping one thing at a time wont work  ...
+   805248-260315 Synth: https://kagi.com/assistant/7470bfcf-ea30-45ec-b316-7f13d63fcceb
+   805250-260315 Synth: ---
 
    805227-260315 variant: no  path dependency test | apply A then test A, then B then test B, and the reverse order, to see whether the result commutes
 
@@ -17689,7 +17862,25 @@ context:
    805882-260316 Synth: https://arxiv.org/pdf/2111.15417
    805883-260316 Synth: transformers are optimized for memorizing next word not optimized for actual cognitive tasks, data efficiency, etc transformer can barely handle polysemy. where words have multiple senses its very limited.
 
-   805387-260316 variant: no  random-X input test | same 6-character task with a random fixed character instead of `X`
+-- METHODS FIELD entry 001721 --
+message_key: 805387-260316 (words 3)
+window_id:   summary-window-of-10-messages-00620 (2026-03)
+variant:     yes
+matched:     instead of
+artifact:    same 6-character task with a random fixed character
+entry:       random-X input test | same 6-character task with a random fixed character instead of `X`
+carrier:     Synth: NOTE: - use datasize 1 - to determine feasible region; before groking 1 char in; 6 in; kv needs enough characters; - ex. input 1, 2, ex. fixed. to 6 (randomized condition?); make output 1 character -- ex. "XXXXXA" <-- 6 characters in ; has to output A -- either for fixed X character, or random (two test conditions) - only need to run one quick test condition
+context:
+   805373-260316 Synth: 
+   805387-260316 Synth: NOTE: - use datasize 1 - to determine feasible region; before groking 1 char in; 6 in; kv needs enough characters; - ex. input 1, 2, ex. fixed. to 6 (randomized condition?); make output 1 character -- ex. "XXXXXA" <-- 6 characters in ; has to output A -- either for fixed X character, or random (two test conditions) - only need to run one quick test condition
+   805389-260316 Synth: it turns out for N=1 data point that LLM/NN training is unstable! in the hyper parameters, somehow So they suggest, testing for N=1, and having it output constant, to see if completely broken,lol
+   805390-260316 Synth: so we may have "Gates" 1. just simple one of random 1 of N tests; that all working neural networks should pass easily 2. then another "Gate" - like "did atleast one thing grok"?", "Did it get to atleast 30% on the easiest real task"? etc all the way to "Did all groke; or did more than 50% on all tasks, etc"
+   805394-260316 Synth: --
+   805395-260316 Synth: the unitary matrix example looks like it failed or didnt learn But I think its learning rate or maybe weight decay so needs a random sweep; of 4096 values; and see if any "Grok" or they all fail or get stuck
+   805396-260316 Synth: so "hyper parameter stability" can be .... .... - it may be good/great model - but how would we even know if it worked!? because we dont know if it worked, unless we guess, magic hyper parameters....
+   805397-260316 Synth: I suspect, personally; increasing learning rate by 30x or 50x; to compensate for eigenvalues (maybe 8 or 15 is needed; who knows); and it may work better, but not sure; weight may or may not be required
+   805882-260316 Synth: https://arxiv.org/pdf/2111.15417
+   805883-260316 Synth: transformers are optimized for memorizing next word not optimized for actual cognitive tasks, data efficiency, etc transformer can barely handle polysemy. where words have multiple senses its very limited.
 
    805928-260316 variant: no  graph structure or dependency graph | proposed as a representation for slots and referents in speech, NLP, software AST, documents, and reports
 
@@ -18994,7 +19185,7 @@ message_key: 840721-260406 (words 2)
 window_id:   summary-window-of-10-messages-00730 (2026-04)
 variant:     yes
 matched:     drop
-artifact:    experimenter reduced the rank of a pre-trained embedding matrix to demonstrate the sta ...
+artifact:    one isolated matrix
 entry:       forced rank reduction | the experimenter reduced the rank of a pre-trained embedding matrix to demonstrate the stability of a rank drop in one isolated matrix
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experim ...
 context:
@@ -20223,7 +20414,25 @@ context:
 
    1127019-261007 variant: no  just wait a long time | the fifth way to get grokking, by waiting
 
-   1127019-261007 variant: no  one hot encoding replaced with healthy floats | main signal set to 0.95 and 0.9 instead of one, rest redistributed as constant noise over other tokens
+-- METHODS FIELD entry 002567 --
+message_key: 1127019-261007 (words 2)
+window_id:   summary-window-of-10-messages-00955 (2026-10)
+variant:     yes
+matched:     instead of
+artifact:    main signal set to 0.95 and 0.9
+entry:       one hot encoding replaced with healthy floats | main signal set to 0.95 and 0.9 instead of one, rest redistributed as constant noise over other tokens
+carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучаю ...
+context:
+   1126262-261006 Synth: Chabad controls zelensky/igor; and goal was to bleed Ukraine out and deplete demographics, without allowing attacks on russian infrastructure/industry. Through agreements with zelensky, etc
+   1126264-261006 Synth: Elon Musk has 10,000 lasers in space, soon; 150 Kw fiber lasers and global SAR radar coverage. There is no victory, no winning.
+   1126265-261006 Synth: Its all about weapons testing.
+   1127018-261007 Vlad [russia][ml]: А это вам дивиденды на ваше вложение в виде сервера. :)))))) Мне кажется, это очень интересный результат. Продолжаю копать в этом месте.
+   1127019-261007 Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-d ...
+   1127020-261007 Vlad [russia][ml]: 
+   1127021-261007 Vlad [russia][ml]: 
+   1127022-261007 Vlad [russia][ml]: 
+   1127023-261007 Vlad [russia][ml]: А пока суть да дело, досчитался гроккинг в режиме "просто подождём подольше", там уплощение рельефа тоже есть. То есть есть основания полагать, что нейросеть, даже если её учить безо всяких хитростей стремится уплощать рельеф функции в окрестностях как учебных примеров, так и валидационных, после того как она научается отвечать на них правильно. Ещё раз более медленно - рельеф меняется у неросети  ...
+   1127024-261007 Vlad [russia][ml]: 
 
    1127019-261007 variant: no  three ways to get grokking with weight_decay = 0 | fast (more or less) alternatives to weight_decay, shown in the picture
 
@@ -20511,7 +20720,7 @@ message_key: 1161820-261030 (exact) carries "one group for kv"
 window_id:   summary-window-of-10-messages-01011 (2026-10)
 variant:     yes
 matched:     rather than
-artifact:    quant
+artifact:    one group for decode
 entry:       kv optimization | Synth calls it amazing; one group for kv, one group for decode; fp8 native rather than quant | none
 carrier:     Synth: The kv optimization is amazing
 carrier:     Synth: But its better to get 4x *4 amd ai pro cards And 4x cards is 128 gb - and do 16x - for total of 32k usd - so 40k usd Then you need 128 gb or 256 gb ram for the ngram. But can offload to nv ssd. --- And ideally You want one group for kv And one group for decode One group for decode -- And run at fp8 native Not quant
@@ -22247,7 +22456,7 @@ message_key: 775810-260227 (exact)
 window_id:   summary-window-of-100-messages-00048 (2026-02)
 variant:     yes
 matched:     replace
-artifact:    cross over their weights channel-wise
+artifact:    one channel or add a LoRA
 entry:       Neurogenesis | select two important channels by highest variance or gradient, cross over their weights channel-wise, replace one channel or add a LoRA with the first matrix filled this way and the second zero
 carrier:     Vlad [russia][ml]: Actually, I've worked with rank collapse before. It's called neurogenesis. You select two important channels based on some criterion, for example, the ones with the highest variance, or the highest gradient, or relative variance, or something else, create a new channel by crossing over their weights (channel-wise random mixing), replace one of the channels with the newly created one, or add a corresponding LoRA to the matrix, where the first matrix is filled this way and the second is zero. This problem inevitably arises during extreme pruning because sometimes certain channels end up completely zeroed out. It's likely that if you specifically work in this direction, you can increase the eff ...
 context:
@@ -22775,7 +22984,7 @@ message_key: 801005-260313 (words 4) carries "run the same network repeatedly in
 window_id:   summary-window-of-100-messages-00058 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    adding depth
+artifact:    the same network repeatedly
 entry:       loop the transformer | run the same network repeatedly instead of adding depth
 carrier:     Synth: DO THIS 1. "Loop the transformer" 2. Add a "Wait Token" <-- wait token is No opt, does nothing <-- lets transformer run N times 3. Do 1. output token, - 1 wait token - 2 wait token - 4 wait token - 8 wait token <-- this lets it do the "mod" branching; by running SAME network; over and over again; so it means, it does not have to use additional depth --- TASK: - verify if -- output , repeat <--1. loop -- output, wait token, repeat <-- 2 loop - output , wait token, wait token, repeat <-- 3 loops, etc So if this reduces minimum network depth for groking on "hard" problem - division, x mod y --- Right now , we "Force the wait token" - but I think, its its "not atomic" like x mod y, with lots of  ...
 carrier:     Vlad [russia][ml]: A test on 4 operations, and some brief conclusions: The minimum size for a network that can demonstrate grokking on a single operation is very small. From 20K to 100K. For some reason, modular subtraction is the hardest to learn. At this threshold, networks teeter between success and failure. For 4 operations with the same modulus, grokking starts even faster, if you count in epochs, but it requires a much larger network size—a minimum of 330K. And adding depth to the network seems to hinder more than it helps. In general, mixing several operations in the dataset is not a problem, contrary to expectations, but the network size required for it is.
@@ -23793,7 +24002,56 @@ context:
 
    1127058-261007 variant: no  noise injection into input data | add small noise to input and measure how much the answer changes
 
-   1126199-261006 variant: no  one-hot replacement with floats | main signal 0.95 and 0.9 instead of one, rest redistributed as constant noise over other tokens
+-- METHODS FIELD entry 003604 --
+message_key: 1126199-261006 (weak 1)
+message_key: 1127019-261007 (weak 1) carries "main signal 0.95 and 0.9 instead of one"
+message_key: 1127058-261007 (words 2) carries "rest redistributed as constant noise over other tokens"
+window_id:   summary-window-of-100-messages-00095 (2026-10)
+variant:     yes
+matched:     instead of
+artifact:    main signal 0.95 and 0.9
+entry:       one-hot replacement with floats | main signal 0.95 and 0.9 instead of one, rest redistributed as constant noise over other tokens
+carrier:     Synth: Soigu was trying to take over wagner group And wagner was grabbing french oil/gold/uranium and soigu wanted the money —- So first - Putin's Chef was killed; allowing Kerimov to take over Wagner completely Two - the absorption of wanger by soigu was stopped Three: - Kerimov keeps the oil/gold/uranium/oil in the french colonies Four. - with putin's chef gone; kerimov controls Wagner Five: - the MoD was put under control of Greg/Herman Gref's man/ Sberbank
+carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучаю ...
+carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
+context:
+   ... 13 messages ...
+   1124514-261005 Synth: Its like teenagers
+   1125227-261006 Synth: На этой неделе выпустили Eleven v4 - самую лучшую TTS модель в мире Настолько она крутая, что мы даже договорились везде писать, что она emotive, а не просто expressive Для этой демки я засунул её в Reachy Mini и попросил показывать антеннами те же эмоции, что голосом Тут все от программирования робота и до монтажа видео - это Opus 5.5. Я только камеру нашел и ракурс подобрал :) P.S. спасибо моему ...
+   1126192-261006 Vlad [russia][ml]: Так это в России среди вовлечённых в войну у двух из трёх такое отношение. Когда после прихода Белоусова почти всех замов Шойгу пересажали, а самого Шойгу перевели в какую-то синекуру тут целое народное ликование было. К теме Шойгу никто особо не придирался, потому что его путин забрал под защиту. Все знают, что они личные друзья, и путин к нему в домик в лесу на день рожденья уезжал от всех вот э ...
+   1126197-261006 Synth: it was fake He scammed CIA out of 4 billion dollars, lol ; then scammed them and it took them weeks to figure out if they were scammed or now;
+   1126198-261006 Synth: the thing was like a joke and very fake
+   1126199-261006 Synth: Soigu was trying to take over wagner group And wagner was grabbing french oil/gold/uranium and soigu wanted the money —- So first - Putin's Chef was killed; allowing Kerimov to take over Wagner completely Two - the absorption of wanger by soigu was stopped Three: - Kerimov keeps the oil/gold/uranium/oil in the french colonies Four. - with putin's chef gone; kerimov controls Wagner Five: - the MoD  ...
+   1126205-261006 Vlad [russia][ml]: Там не Шойгу хотел захватить, а, вероятно, Герасимов, или кто-то из его окружения. Шойгу поставили в министерство обороны чтобы он что-то сделал с тамошней мафией. Сначала для этого отправляли Сердюкова. Он многих смог там пощипать, но особого успеха не добился и военный из него как из говна котлета. Потом поставить попытались шойгу, в надежде, что раз он в МЧС смог коррупции избежать большой, то  ...
+   1126210-261006 Vlad [russia][ml]: У Белоусова с Греффом очень плохие отношения на самом деле. Белоусов в экономическом блоке всегда был чужим, потому что он не либерал. Если интересуетесь его экономическими взглядами это надо смотреть на деятьельность центра ЦМАКП, который он организщовал и в котором до сих пор работает его младший брат. Тоже экономист. Либерализмом и Греффом там и не пахнет. Там процветает то, что у нас называют  ...
+   1126218-261006 Synth: >But then they started simply executing people (even before Belousov fully took over, just under his cover), and almost the entire top leadership of the Ministry of Defense was eliminated. Very interesting
+   1126219-261006 Synth: > Some things, perhaps, were even taken over by the FSO [Federal Protective Service], but far from all, and not even a quarter. Yes. But who owns the french uranium lolol and the gold, lol
+   1126220-261006 Synth: I think, Russia has too many hostile, ethnic groups. It is very volatile.
+   ... 25 messages ...
+   1126261-261006 Synth: There were 120 miles of trucks/cars to invade kiev, and they stopped, sat there a week and then turned around
+   1126262-261006 Synth: Chabad controls zelensky/igor; and goal was to bleed Ukraine out and deplete demographics, without allowing attacks on russian infrastructure/industry. Through agreements with zelensky, etc
+   1126264-261006 Synth: Elon Musk has 10,000 lasers in space, soon; 150 Kw fiber lasers and global SAR radar coverage. There is no victory, no winning.
+   1126265-261006 Synth: Its all about weapons testing.
+   1127018-261007 Vlad [russia][ml]: А это вам дивиденды на ваше вложение в виде сервера. :)))))) Мне кажется, это очень интересный результат. Продолжаю копать в этом месте.
+   1127019-261007 Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-d ...
+   1127020-261007 Vlad [russia][ml]: 
+   1127021-261007 Vlad [russia][ml]: 
+   1127022-261007 Vlad [russia][ml]: 
+   1127023-261007 Vlad [russia][ml]: А пока суть да дело, досчитался гроккинг в режиме "просто подождём подольше", там уплощение рельефа тоже есть. То есть есть основания полагать, что нейросеть, даже если её учить безо всяких хитростей стремится уплощать рельеф функции в окрестностях как учебных примеров, так и валидационных, после того как она научается отвечать на них правильно. Ещё раз более медленно - рельеф меняется у неросети  ...
+   1127024-261007 Vlad [russia][ml]: 
+   ... 2 messages ...
+   1127027-261007 Vlad [russia][ml]: 
+   1127028-261007 Vlad [russia][ml]: Подумал о том, что вы говорили о закрытом домене. Как я понимаю, задачи гроккинга именно такие, но при переносе на на обычные задачи начинаются трудности. При этом когда в других работах вносили постоянны шум в метки, тоесть некоторые метки делали постоянно ошибочными при не очень большом количестве ошибок сеть грокала истинную закономерность, но окгда я вносил неоднозначность (если модуль при дел ...
+   1127051-261007 Synth: Did you get server access?
+   1127052-261007 Synth: You send the public key?
+   1127053-261007 Vlad [russia][ml]: Да. Эти результаты посчитанны уже на нем.
+   1127058-261007 Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
+   1127061-261007 Synth: They dont tell me anything
+   1127062-261007 Synth: Make sure to tell me
+   1127063-261007 Synth: Or I dont know
+   1127066-261007 Synth: its good result
+   1127067-261007 Synth: --
+   ... 27 messages ...
 
    1127058-261007 variant: no  separate encode/decode token sets | suggested split of tokens
 
@@ -24528,7 +24786,7 @@ message_key: 1127058-261007 (words 2) carries "rest redistributed as constant no
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
 variant:     yes
 matched:     instead of
-artifact:    1
+artifact:    main signal set to 0.95 and 0.9
 entry:       one-hot replacement with floats | main signal set to 0.95 and 0.9 instead of 1, rest redistributed as constant noise over other tokens
 carrier:     Synth: and copper with be $40 /kg lolol
 carrier:     Synth: I think they nuked that border warehouse with the weapon storage. just to send a message. And they bomb kerimovs warehouses. And they sent ultra long range drones to that border meeting area. Through russian territory instead of the short way, to send a message. -- And I think, that Russia has quality of being externally controlled, like a colony. If they can put this much presssure on them. And I wonder what they want.
@@ -24701,7 +24959,7 @@ message_key: 632192-251209 (words 7)
 window_id:   summary-window-of-10-messages-00049 (2025-12)
 variant:     yes
 matched:     swap
-artifact:    activation function
+artifact:    same problem
 entry:       activation function swap on the same problem with minimal differences | proposed, not run
 carrier:     Vlad [russia][ml]: >> translation is bad What can I do, my English is even worse. :))) Of course, if you carefully proofread what he translated, the result will be better. >> Let's run another experiment. Let's find "paragraph encoder" from Facebook, the gpt2 scale version, and test; "next token" vs. "paragraph encoder." I'm currently mostly engrossed in a project on extreme parsing, that same GPT-2. So I can't get involved in any long-term experiment switching to a different baseline, especially since, as you rightly noted, "who cares about publishing, no one reads the papers." And if I don't publish, the most I can offer is to run my code on the same problem with minimal differences, for example, a different ...
 context:
@@ -44915,7 +45173,7 @@ message_key: 608878-251127 (words 11)
 window_id:   summary-window-of-10-messages-00018 (2025-11)
 variant:     yes
 matched:     change
-artifact:    work should
+artifact:    way we think about teaching and is very important for optimization theory
 entry:       this work should change the way we think about teaching and is very important for optimization theory
 carrier:     Vlad [russia][ml]: By the way, I have an unfinished scientific paper that I lack the motivation to finalize. The research is completely finished, although, of course, if you have a lot of free computing power, you can repeat the calculations for a more impressive dataset. As usual, everything is in Russian. "The landscape of the loss function is completely different from what we're used to, and this explains a lot": Talk on the data festival: https://youtu.be/UWN_Zh2sRMw or https://vkvideo.ru/video-164555658_456241518 Slides: https://storage.yandexcloud.net/ds-ods/files/content/2025/07/21/a1e2696f93f3/6.%20%D0%93%D0%BE%D0%BB%D0%BE%D1%89%D0%B0%D0%BF%D0%BE%D0%B2.pptx The point is that transformers don't have loc ...
 context:
@@ -44951,7 +45209,7 @@ message_key: 610205-251127 (words 4)
 window_id:   summary-window-of-10-messages-00020 (2025-11)
 variant:     yes
 matched:     change
-artifact:    weights always
+artifact:    same direction
 entry:       the weights always change in the same direction, on a straight line
 carrier:     Synth: but they always change in same direction! on a straight line!
 context:
@@ -52254,7 +52512,25 @@ context:
 
    862321-260415 variant: no  Vlad can move the repository to any place and in any format convenient for everyone
 
-   862314-260415 variant: no  someone else will come and just reimplement it and everyone will use that instead of the thing the other person wrote
+-- CLAIMS FIELD entry 003214 --
+message_key: 862314-260415 (exact)
+window_id:   summary-window-of-10-messages-00778 (2026-04)
+variant:     yes
+matched:     instead of
+artifact:    thing the other person wrote
+entry:       someone else will come and just reimplement it and everyone will use that instead of the thing the other person wrote
+carrier:     Synth: and it means someone else will come and just reimplement it and everyone will use that; instead of thing the other person wrote, because no one can find it and they cant communicate
+context:
+   862314-260415 Synth: and it means someone else will come and just reimplement it and everyone will use that; instead of thing the other person wrote, because no one can find it and they cant communicate
+   862315-260415 Synth: they will be paved over quickly
+   862316-260415 Synth: then hire another 10 people and repeat, over and over again; every month
+   862317-260415 Synth: until the team is functioning
+   862318-260415 Synth: ---
+   862321-260415 Vlad [russia][ml]: I've already given everyone the link to this repository, both now and in the previous report. I don't know why Kenje created the repository in this specific folder that Govanni can't see. But I'm sure we can resolve this issue. And I can move it to any place and in any format that's convenient for everyone, but instead, for the third day now, I've been explaining how it happened that unfinished wo ...
+   862330-260415 Synth: 
+   862331-260415 Synth: they are already training model, for research
+   862332-260415 Synth: but there are not llm logs and no data to train on
+   862333-260415 Synth: and no test environment for internal model
 
    862316-260415 variant: no  the fix is to hire another 10 people and repeat every month until the team is functioning
 
@@ -63592,7 +63868,7 @@ message_key: 777115-260228 (words 4)
 window_id:   summary-window-of-10-messages-00496 (2026-02)
 variant:     yes
 matched:     change
-artifact:    model performance
+artifact:    one layer not a multiple of 64 = 40% up or down
 entry:       model performance change from one layer not a multiple of 64 = 40% up or down
 carrier:     Synth: Model peformance goes up/down by 40% because one layer is not multiple of 64... on one card...
 context:
@@ -81538,7 +81814,25 @@ context:
    610207-251127 Synth: +-
    610209-251127 Synth: 
 
-   610205-251127 variant: no  but they always change in same direction! on a straight line!
+-- QUOTES FIELD entry 000084 --
+message_key: 610205-251127 (exact)
+window_id:   summary-window-of-10-messages-00020 (2025-11)
+variant:     yes
+matched:     change
+artifact:    same direction! on a straight line!
+entry:       but they always change in same direction! on a straight line!
+carrier:     Synth: but they always change in same direction! on a straight line!
+context:
+   610199-251127 Synth: --
+   610200-251127 Synth: search 'gradient autocorrelation'
+   610201-251127 Synth: --
+   610202-251127 Synth: want to know a funny secret?
+   610203-251127 Synth: take starting weight vector take ending weight vector it is a straight line!
+   610204-251127 Synth: and the weights change very little
+   610205-251127 Synth: but they always change in same direction! on a straight line!
+   610206-251127 Synth: figure out how to graph and visualize
+   610207-251127 Synth: +-
+   610209-251127 Synth: 
 
    610203-251127 variant: no  take starting weight vector / take ending weight vector / it is a straight line!
 
@@ -91678,7 +91972,28 @@ context:
 
    610212-251127 variant: no  but never tell the machine learning people this, because they will get so angry, because it means they're idiots
 
-   610205-251127 variant: no  but they always change in same direction! on a straight line!
+-- QUOTES FIELD entry 004377 --
+message_key: 610205-251127 (exact)
+window_id:   summary-window-of-100-messages-00002 (2025-11)
+variant:     yes
+matched:     change
+artifact:    same direction! on a straight line!
+entry:       but they always change in same direction! on a straight line!
+carrier:     Synth: but they always change in same direction! on a straight line!
+context:
+   ... 1 messages ...
+   610200-251127 Synth: search 'gradient autocorrelation'
+   610201-251127 Synth: --
+   610202-251127 Synth: want to know a funny secret?
+   610203-251127 Synth: take starting weight vector take ending weight vector it is a straight line!
+   610204-251127 Synth: and the weights change very little
+   610205-251127 Synth: but they always change in same direction! on a straight line!
+   610206-251127 Synth: figure out how to graph and visualize
+   610207-251127 Synth: +-
+   610209-251127 Synth: 
+   610210-251127 Synth: 
+   610211-251127 Synth: Let me tell you a few secrets. The first secret is, when you're training, the gradients are all auto-correlated. And if you have the end weights and starting weight vector, the difference between them is a straight line. But the intermediates are also always on that line, meaning it just keeps going in the same direction, same direction, same direction. Second secret: the objective function is fla ...
+   ... 88 messages ...
 
    610231-251127 variant: no  if you study the painting more closely, as I do, it turns out that the painting is much more complicated
 

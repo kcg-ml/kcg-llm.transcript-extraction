@@ -170,7 +170,11 @@ research-items`, and `transcriptextraction check-reports`.
     A name of 2 letters is an artifact when it holds a digit (`fp64`) or is all
     capitals (`KV`), so `replace KV with hidden state for 4096x speedup` names
     `KV`. A word that names no artifact on its own (`rest`, `test`, `main`,
-    `thing`) is no artifact. An artifact never opens with a clause word
+    `thing`) is no artifact, but it spoils no specific one: `try the other
+    endpoint for Qwen 3.5 27B` names `other endpoint for Qwen 3.5 27B` and
+    `replace one layer's matmul with best sparse representation` names
+    `one layer's matmul`. A `try to <verb>` names an attempt, so it is no
+    variant: `try to understand`, `try to order the weight matrix`. An artifact never opens with a clause word
     (`then`, `but`, `if`) or a pronoun (`something must change`), and it never
     ends with a conjunction (`train 16 models and` names `16 models`). A phrase whose artifact the stage cannot name marks no variant,
     because a block that states no artifact would contradict its own label.

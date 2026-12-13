@@ -4621,8 +4621,76 @@ func CheckReports(projectFolderPath string) error {
 	if countError := checkCountTable(projectFolderPath); countError != nil {
 		return countError
 	}
+	if askedByError := checkAskedByText(projectFolderPath); askedByError != nil {
+		return askedByError
+	}
 	return checkMessageKey(projectFolderPath)
 }
+
+// checkAskedByText checks that every try row of the paper report prints an ask
+// sentence the message at its ask_key states, so the row never prints an ask
+// the chat does not carry.
+func checkAskedByText(projectFolderPath string) error {
+	messageTable, messageError := table.ReadTable(
+		filepath.Join(projectFolderPath, "data", "messages.csv"))
+	if messageError != nil {
+		return messageError
+	}
+	messageTextByKey := make(map[string]string, len(messageTable.RowList))
+	for _, messageRow := range messageTable.RowList {
+		messageTextByKey[messageRow["message_key"]] =
+			strings.Join(strings.Fields(messageRow["text"]), " ")
+	}
+	reportText, readError := os.ReadFile(
+		filepath.Join(projectFolderPath, ReportFolderName, ReportPaperFileName))
+	if readError != nil {
+		return fmt.Errorf("cannot read %s: %w", ReportPaperFileName, readError)
+	}
+	checkedRowCount := 0
+	missingCount := 0
+	exampleList := make([]string, 0, 5)
+	for _, blockText := range strings.Split(string(reportText), "-- PAPERS entry ")[1:] {
+		entryIdText := strings.TrimSpace(strings.SplitN(blockText, " --", 2)[0])
+		kindMatch := reportKindLinePattern.FindStringSubmatch(blockText)
+		if kindMatch == nil || !strings.HasPrefix(kindMatch[1], "try") {
+			continue
+		}
+		askedByMatch := reportAskedByLinePattern.FindStringSubmatch(blockText)
+		askKeyMatch := reportAskKeyLinePattern.FindStringSubmatch(blockText)
+		if askedByMatch == nil || askKeyMatch == nil {
+			missingCount++
+			if len(exampleList) < 5 {
+				exampleList = append(exampleList, entryIdText+" states no asked by line or no ask_key")
+			}
+			continue
+		}
+		checkedRowCount++
+		askedByText := strings.Join(strings.Fields(askedByMatch[1]), " ")
+		if strings.Contains(messageTextByKey[askKeyMatch[1]], askedByText) {
+			continue
+		}
+		missingCount++
+		if len(exampleList) < 5 {
+			exampleList = append(exampleList, entryIdText+" "+askKeyMatch[1])
+		}
+	}
+	if missingCount > 0 {
+		return fmt.Errorf("%d asks that the message does not state over %d try rows: %s",
+			missingCount, checkedRowCount, strings.Join(exampleList, ", "))
+	}
+	fmt.Printf("%d asks that the message does not state over %d try rows\n",
+		missingCount, checkedRowCount)
+	return nil
+}
+
+// reportKindLinePattern matches the kind line of 1 paper report row.
+var reportKindLinePattern = regexp.MustCompile(`(?m)^kind:\s+(.*)$`)
+
+// reportAskedByLinePattern matches the asked by line of 1 paper report row.
+var reportAskedByLinePattern = regexp.MustCompile(`(?m)^asked by:\s+(.*)$`)
+
+// reportAskKeyLinePattern matches the ask_key line of 1 paper report row.
+var reportAskKeyLinePattern = regexp.MustCompile(`(?m)^ask_key:\s+([0-9]{6,7}-[0-9]{6})`)
 
 // reportFileNameListOf returns the 6 report files.
 func reportFileNameListOf() []string {

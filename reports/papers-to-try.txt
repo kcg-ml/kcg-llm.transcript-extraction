@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 62 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 71 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -1614,9 +1614,11 @@ context:
 -- PAPERS entry 000070 --
 message_key: 748818-260212 (exact)
 window_id:   summary-window-of-10-messages-00253 (2026-02)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking paper")
 title:       Lee's grokking paper
+asked by:    - [ ] Implement linearity and power law analysis
+ask_key:     748818-260212
 note:        Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
 entry:       Lee's grokking paper | Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
 carrier:     Synth: - [ ] Create block analysis report Grokking and Linearity Analysis: - [ ] Research Lee's grokking paper - [ ] Find paper on arXiv - [ ] Research first layer concentration analysis - [ ] Research transfer learning with pruning - [ ] Research linearity analysis methods - [ ] Research power law spectrum analysis - [ ] Research intrinsic dimensionality measurement - [ ] Create grokking and linearity documentation - [ ] Design first layer concentration experiments - [ ] Implement linearity and power law analysis - [ ] Create grokking and linearity report Test/Inference Framework: - [ ] Research unified test infrastructure design - [ ] Research automated benchmark collection - [ ] Research performance measurement tools - [ ] Research result aggregation and reporting - [ ] Create framework documentation - [ ] Design unified test infrastructure - [ ] Implement automated benchmark collection - [ ] Implement performance measurement - [ ] Create framework report Transformer Pruning and Retention: - [ ] Research block-wise pruning methods - [ ] Research head pruning strategies - [ ] Research pruning with regularization - [ ] Research retention strategies for different blocks - [ ] Create pruning and retention documentation - [ ] Design pruning and retention experiments - [ ] Implement pruning and retention analysis - [ ] Create pruning and retention report LLM Implementation: - [ ] Research MLX model loading - [ ] Research PyTorch model loading - [ ] Research layer-wise activation extraction tools - [ ] Implement model loading in MLX - [ ] Implement layer-wise activation extraction - [ ] Implement weight norm and activation visualization - [ ] Create model implementation report Grokking and Linearity: - [ ] Research Lee's grokking paper - [ ] Find paper on arXiv - [ ] Research first layer concentration analysis - [ ] Research transfer learning with pruning - [ ] Research linearity analysis methods - [ ] Research power law spectrum analysis - [ ] Research intrinsic dimensionality measurement - [ ] Create grokking and linearity documentation - [ ] Design first layer concentration experiments - [ ] Implement linearity and power law analysis - [ ] Create grokking and linearity report NEURAL NETWORK PRUNING AND LLM ANALYSIS FRAMEWORK ================================================ Research Focus: - Extreme unstructured pruning (weight transfer, retention, loss compensation) - Dropout and sparsification (performance-optimized dropout, adaptive strategies) - Layer-wise sensitivity analysis (intrinsic dimension, eigenvalue spectrum, gradient flow) - Deterministic testing (hash verification, reproducibility, seed control) - LLM analysis infrastructure (PyTorch, MLX, layer-wise activation extraction) - Transformer block analysis (first vs second block retention, weight distribution) - Grokking and linearity (first layer concentration, linearity analysis, power law spectrum) - Test/inference framework (unified infrastructure, automated benchmarking) Total Tasks: 250+ across 8 research areas STATUS ======= Project: 260211-p0009-llm-pruning-research Documentation: Comprehensive README.txt Task List: 250+ tasks Ready to Begin: Unstructured pruning research, layer-wise sensitivity analysis, deterministic testing, LLM infrastructure implementation NEXT STEPS =========== 1. Begin with simple projects (unstructured pruning) 2. Progress to medium complexity projects (layer-wise analysis, LLM infrastructure) 3. Tackle large complex projects (transformer analysis, grokking research) 4. Use subagent workflow for parallel task execution 5. Maintain task tracking and documentation updates This project provides a structured framework for comprehensive neural network analysis, LLM instrumentation, and transformer research. End of Documentation ============= </arg_value><arg_key>file_path</arg_key><arg_value>/Users/cb/.openclaw/workspace/260211-p0009-llm-pruning-research/README.txt</arg_value></tool_call>
@@ -1870,10 +1872,12 @@ message_key: 755308-260216 (exact)
 message_key: 755309-260216 (words 2) carries "Synth calls it very good and proposes replicating it"
 message_key: 755312-260216 (words 4) carries "saying it could speed up training 100 times"
 window_id:   summary-window-of-10-messages-00297 (2026-02)
-kind:        mention only (the chat states 755243-260216 "I'll try the adult version now", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model")
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
 also named:  3 other window(s) name this paper
+asked by:    And another task to replicate
+ask_key:     755308-260216
 note:        Synth calls it very good and proposes replicating it, saying it could speed up training 100 times
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model | Synth calls it very good and proposes replicating it, saying it could speed up training 100 times
 carrier:     Synth: kcg-ml Add task Summary. Download. Track >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model And another task to replicate And task for And monthly reminder - test small model, ex. Unet - grok, double weights - show transfer
@@ -2139,10 +2143,12 @@ context:
 -- PAPERS entry 000093 --
 message_key: 755977-260217 (identifier)
 window_id:   summary-window-of-10-messages-00327 (2026-02)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  arXiv:2408.14774
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
+asked by:    Summarize paper. How to replicate
+ask_key:     755977-260217
 note:        A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, cited by 23, builds high quality SFT data for instruction-following in two stages each leveraging an existing powerful LLM, stage 1 is skill extraction
 entry:       2408.14774 | A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, cited by 23, builds high quality SFT data for instruction-following in two stages each leveraging an existing powerful LLM, stage 1 is skill extraction
 carrier:     Synth: Summarize LLM Instruction Tuning Paper A Powerful Pipeline for LLM Instruction Tuning https://www.arxiv.org/pdf/2408.14774 by S Kaur · 2024 · Cited by 23 — high quality SFT data for instruction-following. The pipeline involves two stages, each leveraging an existing powerful LLM: (1) Skill extraction: uses the Summarize paper. How to replicate https://kagi.com/assistant/b0ef6803-1308-4cc3-b302-7aa86b2936b9
@@ -2815,9 +2821,11 @@ context:
 -- PAPERS entry 000123 --
 message_key: 765123-260222 (exact)
 window_id:   summary-window-of-10-messages-00417 (2026-02)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "1701.05369v3")
 title:       1701.05369v3
+asked by:    Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100
+ask_key:     765123-260222
 note:        "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017; achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss
 entry:       1701.05369v3 | "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017; achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss
 carrier:     Synth: Task created. Summary: Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100 Location: project.kcg-ml-concepts/260222.task-058.replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov. ICML 2017. arXiv 1701.05369v3. Achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss. Official repo: bayesgroup/variational-dropout-sparsifies-dnn. 9 files created (3 mandatory stage files + 6 subtask files): | Phase | Sub | File | Description | | ----- | --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | | 0 | S1 | subtask-document-paper | Extract VD method: ELBO, KL approx, log-alpha, ARD, training procedure | | 0 | S2 | subtask-extract-ground-concepts | Ground 6 core concepts (VD, unbounded log-alpha, KL approx, additive noise reparam, ARD, ELBO) to code | | 1 | S3 | subtask-replication-plan | Architecture selection (VGG-like), training schedule, 12-step implementation order | | 2 | S4 | subtask-replicate-cifar10 | Train dense baseline (~93%), then VD sparse (~91% at >50% sparsity), threshold sweep | | 3 | S5 | subtask-replicate-cifar100 | Train dense baseline (~73%), then VD sparse (~70% at >30% sparsity), threshold sweep | | 4 | S6 | subtask-analysis-comparison-report | Cross-dataset comparison: accuracy-sparsity curves, per-layer sparsity, log-alpha distributions | Dependency chain: S1 -> S2 -> S3 -> {S4, S5 in parallel} -> S6 Cross-reference: task-056 (CIFAR-10 dataset download may already be done) Sources: • arXiv paper • Official GitHub repo Usage: 14 in / 14k out
@@ -3098,7 +3106,7 @@ kind:        try (matched: look at)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Recursive Language Model")
 title:       Recursive Language Model
 also named:  1 other window(s) name this paper
-asked by:    Look at the paper Recursive Language Model
+asked by:    Look at the paper
 ask_key:     777148-260228
 note:        Synth points Vlad to this paper as the source of a new, fast LLM structure
 entry:       Recursive Language Model | Synth points Vlad to this paper as the source of a new, fast LLM structure
@@ -3843,7 +3851,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: cited as an alternative to the no-op token/CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llm research
+asked by:    implement/compare
 ask_key:     791673-260309
 note:        cited as an alternative to the no-op token/CLR token, to implement and compare
 entry:       2306.12929 | cited as an alternative to the no-op token/CLR token, to implement and compare
@@ -5741,7 +5749,7 @@ window_id:   summary-window-of-10-messages-00637 (2026-03)
 kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2305.12133v2")
 title:       2305.12133v2
-asked by:    Implement LLAS detection — 8 new grok
+asked by:    3. Implement LLAS detection — 8 new grok.* metrics:
 ask_key:     808447-260317
 note:        "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 entry:       2305.12133v2 | "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
@@ -6474,7 +6482,7 @@ kind:        try (matched: replicate)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    Replicate benchmarks 5
+asked by:    4. Replicate benchmarks
 ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
@@ -6903,10 +6911,12 @@ context:
 -- PAPERS entry 000304 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-10-messages-00730 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        try (matched: implement)
 identifier:  arXiv:2106.15013
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that adding noise to the gradient during normal training prevents rank collapse, but the noise itself interferes with training
 entry:       2106.15013 | Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that adding noise to the gradient during normal training prevents rank collapse, but the noise itself interferes with training
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -10769,10 +10779,12 @@ context:
 message_key: 755977-260217 (identifier)
 message_key: 755980-260217 (exact) carries "SFT only"
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        try (matched: replicate)
 identifier:  arXiv:2408.14774
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
+asked by:    Summarize paper. How to replicate
+ask_key:     755977-260217
 note:        A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, two-stage pipeline using an existing powerful LLM, stage 1 is skill extraction, high quality SFT data for instruction-following, SFT only
 entry:       2408.14774 | A Powerful Pipeline for LLM Instruction Tuning by S Kaur 2024, two-stage pipeline using an existing powerful LLM, stage 1 is skill extraction, high quality SFT data for instruction-following, SFT only
 carrier:     Synth: Summarize LLM Instruction Tuning Paper A Powerful Pipeline for LLM Instruction Tuning https://www.arxiv.org/pdf/2408.14774 by S Kaur · 2024 · Cited by 23 — high quality SFT data for instruction-following. The pipeline involves two stages, each leveraging an existing powerful LLM: (1) Skill extraction: uses the Summarize paper. How to replicate https://kagi.com/assistant/b0ef6803-1308-4cc3-b302-7aa86b2936b9
@@ -11498,9 +11510,11 @@ message_key: 759237-260219 (weak 1) carries "wants download"
 message_key: 759671-260219 (weak 1) carries "port to pytorch"
 message_key: 759238-260219 (words 2) carries "summary of method and author improvements"
 window_id:   summary-window-of-100-messages-00037 (2026-02)
-kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "variational-dropout-sparsifies-dnn paper (bayesgroup" where the title belongs)
 title:       variational-dropout-sparsifies-dnn paper (bayesgroup)
+asked by:    replicate; document process, and steps for replication
+ask_key:     759671-260219
 note:        Synth calls it "crazy"; wants download, replication, port to pytorch, summary of method and author improvements
 entry:       variational-dropout-sparsifies-dnn paper (bayesgroup) | Synth calls it "crazy"; wants download, replication, port to pytorch, summary of method and author improvements
 carrier:     Synth: add task; kcg-ml-research research all sparisifcation papers/methods for neural networks, deep learning And timeline, results, effects; dataaset ex. minist, transformer, llm/nanogpt, etc ex. https://github.com/bayesgroup/variational-dropout-sparsifies-dnn And make timeline of major research, persons, results, papers; and look for "Awesome sparsification" and for companies, hardware, etc
@@ -11823,9 +11837,11 @@ context:
 -- PAPERS entry 000494 --
 message_key: 765123-260222 (identifier)
 window_id:   summary-window-of-100-messages-00041 (2026-02)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  arXiv:1701.05369
 title:       (the chat names this paper by its note, not by a title: "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov)
+asked by:    Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100
+ask_key:     765123-260222
 note:        "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 entry:       1701.05369 | "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 carrier:     Synth: Task created. Summary: Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100 Location: project.kcg-ml-concepts/260222.task-058.replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov. ICML 2017. arXiv 1701.05369v3. Achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss. Official repo: bayesgroup/variational-dropout-sparsifies-dnn. 9 files created (3 mandatory stage files + 6 subtask files): | Phase | Sub | File | Description | | ----- | --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------ | | 0 | S1 | subtask-document-paper | Extract VD method: ELBO, KL approx, log-alpha, ARD, training procedure | | 0 | S2 | subtask-extract-ground-concepts | Ground 6 core concepts (VD, unbounded log-alpha, KL approx, additive noise reparam, ARD, ELBO) to code | | 1 | S3 | subtask-replication-plan | Architecture selection (VGG-like), training schedule, 12-step implementation order | | 2 | S4 | subtask-replicate-cifar10 | Train dense baseline (~93%), then VD sparse (~91% at >50% sparsity), threshold sweep | | 3 | S5 | subtask-replicate-cifar100 | Train dense baseline (~73%), then VD sparse (~70% at >30% sparsity), threshold sweep | | 4 | S6 | subtask-analysis-comparison-report | Cross-dataset comparison: accuracy-sparsity curves, per-layer sparsity, log-alpha distributions | Dependency chain: S1 -> S2 -> S3 -> {S4, S5 in parallel} -> S6 Cross-reference: task-056 (CIFAR-10 dataset download may already be done) Sources: • arXiv paper • Official GitHub repo Usage: 14 in / 14k out
@@ -12214,7 +12230,7 @@ kind:        try (matched: look at)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Recursive Language Model")
 title:       Recursive Language Model
 also named:  1 other window(s) name this paper
-asked by:    Look at the paper Recursive Language Model
+asked by:    Look at the paper
 ask_key:     777148-260228
 note:        a new-structure LLM paper Synth points to
 entry:       Recursive Language Model | a new-structure LLM paper Synth points to
@@ -13132,7 +13148,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: alternative to no-op token / CLR token)
 also named:  1 other window(s) name this paper
-asked by:    Add task Kcg ml llm research
+asked by:    implement/compare
 ask_key:     791673-260309
 note:        alternative to no-op token / CLR token, to implement and compare
 entry:       2306.12929 | alternative to no-op token / CLR token, to implement and compare
@@ -14534,7 +14550,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2305.12133
 title:       (the chat names this paper by its note, not by a title: Loss Spike in Training Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    Implement LLAS detection — 8 new grok
+asked by:    3. Implement LLAS detection — 8 new grok.* metrics:
 ask_key:     808447-260317
 note:        Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 entry:       2305.12133 | Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
@@ -15877,7 +15893,7 @@ kind:        try (matched: replicate)
 identifier:  arXiv:2211.11052
 title:       (the chat names this paper by its note, not by a title: added as a task with concepts)
 also named:  1 other window(s) name this paper
-asked by:    Replicate benchmarks 5
+asked by:    4. Replicate benchmarks
 ask_key:     817676-260324
 note:        added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
 entry:       2211.11052 | added as a task with concepts; the forwarded text compares convex vs nonconvex training on modular division mod 97, convex reaches 99% test accuracy substantially faster and with lower test loss, and the authors conjecture grokking is largely due to the highly nonlinear and nonconvex structure of standard transformers
@@ -15909,7 +15925,7 @@ kind:        try (matched: replicate)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    Replicate benchmarks 5
+asked by:    4. Replicate benchmarks
 ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
@@ -16391,10 +16407,12 @@ context:
 -- PAPERS entry 000654 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        try (matched: implement)
 identifier:  arXiv:2106.15013
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
+ask_key:     840720-260406
 note:        Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that noise added to the gradient stops rank collapse, but the noise itself interferes with training
 entry:       2106.15013 | Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that noise added to the gradient stops rank collapse, but the noise itself interferes with training
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
@@ -19247,7 +19265,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2112.15545
 title:       (the chat names this paper by its note, not by a title: linked by Synth as a possible fix for task interference)
 also named:  2 other window(s) name this paper
-asked by:    -- CLS-kv-start -- CLS-generation-start -- CLS-read-start - vs - CLS-generic etc
+asked by:    -- start of input (yes/no) (llm read)
 ask_key:     790585-260308
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference

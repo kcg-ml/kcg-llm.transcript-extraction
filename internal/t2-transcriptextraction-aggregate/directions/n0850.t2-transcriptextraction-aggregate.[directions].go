@@ -2269,7 +2269,8 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			identifierText, fieldRecord.CarrierRecordList)
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
 			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText,
-			arxivIdTextOfIdentifierText(identifierText), inputTables.MessageRowList)
+			arxivIdTextOfIdentifierText(identifierText), identifierText,
+			inputTables.MessageRowList)
 		entryRecord := fieldRecord
 		entryRecord.TitleText = titleText
 		entryRecord.NoteText = noteText
@@ -2653,7 +2654,7 @@ func paperIdentifierTextOf(paperRow map[string]string) string {
 // window and never writes one: a paper no message asks for returns no text and
 // no key, so it is never marked as a paper to try.
 func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[string]bool,
-	entryText string, titleText string, arxivIdText string,
+	entryText string, titleText string, arxivIdText string, identifierText string,
 	chatMessageRowList []map[string]string) (string, string) {
 	// The carrier messages come first, because the summary was written from
 	// them, so an ask sentence there is the sentence the entry describes.
@@ -2663,12 +2664,38 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 			carrierMessageRowList = append(carrierMessageRowList, messageRow)
 		}
 	}
+	// A carrier message that names the paper and tells a reader what to do with
+	// it asks for that paper even when the message pastes links and bullets:
+	// `>Let Me Grok for You: Accelerating Grokking …` then `And another task to
+	// replicate`.
+	noteTitleWordSet := contentWordSetOf(titleText + " " + identifierText)
+	if len(noteTitleWordSet) > 0 {
+		for _, messageRow := range carrierMessageRowList {
+			messageText := messageRow["text"]
+			phraseText := matchedPaperAskPhraseOf(messageText)
+			if phraseText == "" {
+				continue
+			}
+			if sharedWordCountOf(noteTitleWordSet, contentWordSetOf(messageText)) < 4 {
+				continue
+			}
+			// The directive is 1 short line, so a line that pastes a link or a
+			// table of work asks for no paper.
+			phraseLineText := phraseLineTextOf(messageText, phraseText)
+			if len(strings.Fields(phraseLineText)) > 10 ||
+				strings.Contains(phraseLineText, "http") ||
+				paperAskMessagePastePattern.MatchString(phraseLineText) {
+				continue
+			}
+			return cutAskedByText(phraseLineText), messageRow["message_key"]
+		}
+	}
 	if sentenceText, messageKey := askSentenceOfMessageListOf(carrierMessageRowList,
-		carrierKeySet, entryText, titleText, arxivIdText); messageKey != "" {
+		carrierKeySet, entryText, titleText, arxivIdText, identifierText); messageKey != "" {
 		return cutAskedByText(sentenceText), messageKey
 	}
 	if sentenceText, messageKey := askSentenceOfMessageListOf(windowMessageRowList,
-		carrierKeySet, entryText, titleText, arxivIdText); messageKey != "" {
+		carrierKeySet, entryText, titleText, arxivIdText, identifierText); messageKey != "" {
 		return sentenceText, messageKey
 	}
 	// The chat names the paper by its identifier only, so an ask beside the
@@ -2869,6 +2896,18 @@ func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
 // reader to do something without naming a paper of its own. A mention-only row
 // prints it with its key and the reason it was not counted, so the row never
 // claims that the chat states no sentence when the chat does state one.
+// phraseLineTextOf returns the line of 1 message that holds 1 ask phrase, or
+// the whole message when no line holds it.
+func phraseLineTextOf(messageText string, phraseText string) string {
+	phrasePattern := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(phraseText) + `\b`)
+	for _, lineText := range strings.Split(messageText, "\n") {
+		if phrasePattern.MatchString(lineText) {
+			return strings.TrimSpace(lineText)
+		}
+	}
+	return strings.TrimSpace(messageText)
+}
+
 // tableArxivIdOfTitle returns the arXiv id that data/papers.csv states for 1
 // title, or "" when the table holds none.
 func tableArxivIdOfTitle(paperRowList []map[string]string, titleText string) string {
@@ -2911,7 +2950,7 @@ func nearMissAskSentenceOf(messageRowList []map[string]string) (string, string) 
 
 func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	carrierKeySet map[string]bool, entryText string, titleText string,
-	arxivIdText string) (string, string) {
+	arxivIdText string, identifierText string) (string, string) {
 	titleWordSet := contentWordSetOf(titleText)
 	// The window names 1 paper by its identifier only, so a deictic ask in that
 	// window asks for that paper and for no other.
@@ -3075,11 +3114,16 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			if !titleKnown {
 				// A note title states the paper's own words, so the message that
 				// repeats 3 of them names the paper.
-				messageTitleWordSet = contentWordSetOf(titleText)
+				// A row with no title states the paper's own words in its
+				// identifier note, so the words of both lines name the paper.
+				messageTitleWordSet = contentWordSetOf(titleText + " " + identifierText)
 				messageTitleWordCount = 3
 			}
-			messageNamesTitle := len(messageTitleWordSet) > 0 &&
-				messageIndexIsCarrierOf(messageIndex, carrierIndexList) &&
+			// The carrier set is keyed by message key, because the carrier list
+			// and the window list hold different lengths.
+			messageNamesTitle := len(messageTitleWordSet) > 0 && messageIndex >= 0 &&
+				messageIndex < len(messageRowList) &&
+				carrierKeySet[messageRowList[messageIndex]["message_key"]] &&
 				messageIndexNamesTitleOf(messageRowList, messageIndex, messageTitleWordSet,
 					messageTitleWordCount)
 			if messageFollowsIdMessage || messageNamesTitle ||

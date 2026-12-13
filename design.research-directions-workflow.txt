@@ -1167,3 +1167,35 @@ ask.
   the stage print `error: 1 asks that the message does not state over 143 try
   rows: 000683 1069583-260827`, and a fresh `directions` run restores the report
   byte for byte.
+
+## Round 43
+
+A message that lists several papers lent its first arXiv id to every title in the
+list, so 38 rows printed an id that belongs to another paper.
+
+- **`arxivIdOnTitleLineOf` reads the id from the line that states the most content
+  words of the title**, so a list states 1 paper per line and each line lends its
+  own id. A reading list that states the title on 1 line and the id on 1 of the 3
+  lines below it still lends its id, and a line that names another paper's title
+  ends the search. `doiOnTitleLineOf` reads a DOI the same way.
+- **`stateSharedIdentifierOf` fills a gap from another row of the same paper**,
+  so `Going Beyond Linear Transformers with Recurrent Fast Weight Programmers`
+  prints `arXiv:2106.06295` instead of a gap the chat does not have.
+- **`statePaperIdentifierConflictOf` counts the maximal title word sets**, keeps
+  the row whose title spells the id, and treats a nickname of 2 words, a shared
+  file name, and a near-identical title as 1 paper, so a note the chat does not
+  state is never printed.
+- **`checkPaperIdentifier` enforces the promise**: no arXiv id may name 2 papers,
+  and every conflict note must be one the chat states. `check-reports` prints
+  `0 ids that name more than 1 paper over 45 ids, and 2 conflict notes the chat
+  states`.
+- **`artifactNoteTestIntentionPattern`**: a note that states the speaker's own
+  test of the head names the change that test makes, so `sparsification block |
+  Synth wants to test it: take an LLM, take N layers, replace them with the
+  block` is a variant.
+
+Measured: identifiers `arXiv:` 472 -> 494, `doi:` 2 -> 2, gap 316 -> 304 of 799
+rows; ids that name more than 1 paper 38 -> 0; `try` 143 -> 142 and `mention
+only` 656 -> 657, because row `000191` had borrowed `2202.05780` and with it that
+paper's `1. Read paper` sentence; `variant: yes` 2581 -> 2633, with 1 entry added
+and 0 lost.

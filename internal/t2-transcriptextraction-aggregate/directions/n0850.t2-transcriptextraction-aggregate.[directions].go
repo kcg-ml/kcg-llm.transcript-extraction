@@ -2291,8 +2291,14 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			}
 			if nearSentenceText, nearKeyText := nearMissAskSentenceOf(windowMessageRowList); nearSentenceText != "" {
 				nearText, _ := cutRuneSafeOf(nearSentenceText, 160)
+				// The row states which of the 2 tests the sentence failed, so it
+				// never prints a reason the stage has not checked.
+				missText := "names no paper"
+				if paperNounPattern.MatchString(nearSentenceText) {
+					missText = "repeats no word of the title"
+				}
 				reasonText = "the chat states " + nearKeyText + ` "` + nearText +
-					`", but that sentence names no paper and repeats no word of the title`
+					`", but that sentence ` + missText
 			}
 			entryRecord.KindText = "mention only (" + reasonText + ")"
 		}
@@ -2816,6 +2822,26 @@ func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
 // asks for it: a known title needs 2 of its content words, or all of them when
 // the title holds 2, and an unknown title needs a word that names a paper. A
 // question and a report of a past action ask for nothing, so both are dropped.
+// messageIndexFollowsIdMessageOf reports whether 1 message sits at most 2
+// messages after a message that posts 1 paper. A message that lists several
+// papers posts a table of them, so no directive beside it asks for 1 of them:
+// `Implement LLAS detection — 8 new grok` sits beside 31 links.
+func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
+	messageIndex int, arxivIdText string) bool {
+	for back := messageIndex - 1; back >= 0 && back >= messageIndex-2; back-- {
+		idMessageText := messageRowList[back]["text"]
+		if !strings.Contains(idMessageText, arxivIdText) {
+			continue
+		}
+		if len(paperArxivIdPattern.FindAllString(idMessageText, -1)) != 1 ||
+			paperAskMessagePastePattern.MatchString(idMessageText) {
+			return false
+		}
+		return true
+	}
+	return false
+}
+
 // nearMissAskSentenceOf returns the first sentence of 1 window that tells a
 // reader to do something without naming a paper of its own. A mention-only row
 // prints it with its key and the reason it was not counted, so the row never
@@ -2940,9 +2966,6 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				!paperAskVerbUseOf(sentenceText, askPhraseText) {
 				continue
 			}
-			if !titleKnown && !paperNounPattern.MatchString(sentenceText) {
-				continue
-			}
 			// `and look at - quanta theory - skillsmix paper, - etc` names the
 			// skillsmix paper, so it asks for that paper and not for `RLM paper`.
 			if sentenceNamesOtherPaperTitleOf(sentenceText, titleText) {
@@ -2987,10 +3010,19 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// paper and repeats no word of the title: `task replicate gradient
 			// formula and graphs for layer width scaling` and `Remember I said
 			// to try lol byte model`.
-			if wordMatchCount >= wantedWordCount &&
-				(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
-				(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
-				(titleKnown || messageIdCount <= 1) {
+			// A paper is posted and the next message tells a reader what to do
+			// with it, so that directive asks for that paper: `arXiv 2001.04878`
+			// then `task replicate gradient formula and graphs for layer width
+			// scaling`, and `Byte Models` then `Remember I said to try lol byte
+			// model`.
+			messageFollowsIdMessage := arxivIdText != "" && messageIdCount <= 1 &&
+				!strings.HasPrefix(strings.TrimSpace(sentenceText), "--") &&
+				messageIndexFollowsIdMessageOf(messageRowList, messageIndex, arxivIdText)
+			if messageFollowsIdMessage ||
+				(wordMatchCount >= wantedWordCount &&
+					(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
+					(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
+					(titleKnown || messageIdCount <= 1)) {
 				askRank = 2
 			} else if !titleKnown && sentenceNamesPaper && deicticAsk &&
 				windowNamesOnlyId {
@@ -3083,7 +3115,7 @@ var paperArxivIdVersionedPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}(?:
 // paperAskSelfIntentionPattern matches a speaker's own plan, which tells no
 // reader to read anything: `I'll have to read the article carefully`.
 var paperAskSelfIntentionPattern = regexp.MustCompile(
-	`(?i)^\s*i(?:'ll| will| have to| need to| should| must| want to)\b`)
+	`(?i)^\s*i(?:\s+\w+)?\s+(?:'ll|will|have to|need to|should|must|want to|became|was|am)\b|(?i)too lazy`)
 
 // paperAskMessagePastePattern matches a message that pastes a task folder, so
 // no line of it asks for a paper.

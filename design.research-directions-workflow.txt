@@ -489,8 +489,9 @@ not name. This round closes the 3, and it states the measured counts.
   word of that row's title, so the task list of arXiv 2202.05780 never marks
   arXiv 2112.15545. A line that is only a URL is a paste and states no ask.
 - A message that opens with `add task:` prints its own opening as the ask
-  (`paperAddTaskTextOf`), so the row reads `add task: One task for each:` and
-  never a bare link.
+  (`paperAddTaskTextOf`) only when that opening names the link or the arXiv id
+  the paper has, so a `One task for each` line asks for none of the papers its
+  later lines list and the row never reads a bare link.
 - Measured at this round: `variant: yes` 2256 -> 2381, rows that open with a
   change verb and stay `variant: no` 200 -> 162, `instead of` rows marked
   `variant: no` 109, `try` rows 27 over 13 distinct messages, entry texts
@@ -639,8 +640,9 @@ stated it. This round closes 4 of the 5.
   `you want to try our llm endpoint`, and `TEST/Subtask: - Byte Tranformer` ask
   for no paper. An endpoint question (`paperAskEndpointPattern`) and a pasted
   task list (`paperAskTaskListPattern`) ask for none.
-- `add task:` on its own line keeps the next non-empty line, so `asked by` states
-  `add task: One task for each: …` and never the fragment `add task:`.
+- `add task:` on its own line keeps the next non-empty line, so `asked by` never
+  states the fragment `add task:`. A line that opens `One task for each` asks for
+  no paper, so the 13 rows it used to mark are `mention only`.
 - A row whose identifier is the gap text takes the arXiv id that
   `data/papers.csv` states for the same title (`tableArxivIdOfTitle`), so 7 rows
   print an id the chat gave instead of a gap the chat does not have.
@@ -880,3 +882,36 @@ rows that claimed no DOI although a carrier message posts a DOI link.
   143 -> 144, `variant: yes` 2487, causal 7298 blocks,
   `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (266119 keys checked)`.
+
+## Round 33: the sentence that is not an ask
+
+INTENT: The auditor found 26 `try` rows whose printed sentence is a question, a
+musing, a critique, a past non-action, a checklist line, a bullet line, or a line
+of a pasted task list, so the header promised a guarantee the stage did not keep.
+
+- `paperAskMusingPattern` rejects a speaker who wonders (`it would be
+  interesting to try`, `you could try using it as a model task`).
+- `paperAskCritiquePattern` rejects a critique of a premise (`You check the
+  initial premises, and it's even bigger crap`).
+- `paperAskPastNonActionPattern` rejects what was never done (`I haven't
+  reproduced it on this baseline yet`), and `paperAskPastReportPattern` accepts
+  `haven't`/`hasn't`/`didn't`/`never` as its opening.
+- `paperAskQuestionPattern` accepts `the question is`, so a question stated
+  without a `?` is still a question.
+- `paperAskChecklistPattern` rejects a checklist line, and
+  `paperAskChecklistAskPattern` keeps the 1 line that names a paper action
+  (`- [ ] Research Lee's grokking paper`).
+- `paperAskBulletPattern` rejects a bullet line (`- To implement artificial
+  slingshots and see if they can accelerate grokking`), with the same checklist
+  exception, so row 000556 `Weight Watcher` is `mention only`.
+- `paperAskTaskPastePattern` rejects a message that pastes a task status.
+- `paperAskTaskListPasteTextOf` vetoes a pasted task list at the point where the
+  label is decided, so no path marks a paper `try` on such a line.
+- An `add task` line that opens `One task for each` asks for none of the papers
+  its later lines list.
+- The own-id path states the same 8 tests as the loop, so a numbered paste line
+  does not ride on the id it carries.
+- The header states the rejections, so a reader is promised only what the stage
+  does.
+- Measured: `try` rows 144 -> 119, gap rows 273, the 26 auditor-named rows
+  -> 0, the 24 add-task papers still all `try`.

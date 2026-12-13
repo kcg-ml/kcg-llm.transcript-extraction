@@ -12,12 +12,17 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 120 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 122 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
 checklist line that names no paper action, a bullet line, and a line of a pasted
 task list ask for no paper, so a paper no message asks for is never marked try.
+A recommendation is an ask, not a musing: "And this work on replaceMe is
+definitely worth trying to reproduce" asks a reader to reproduce that paper, and
+"worth trying" is not in the musing set. A "mention only" row prints a near miss
+only when that sentence repeats no word of the title, names no other paper, and
+is no other row's ask.
 The sentence repeats a content word of the title or carries the arXiv id of the
 paper, except on 2 paths: a deictic ask ("Look at the paper") asks for the paper
 the next message posts, and a line of the message that names the paper asks for
@@ -357,9 +362,11 @@ context:
 -- PAPERS entry 000015 --
 message_key: 610315-251127 (exact)
 window_id:   summary-window-of-10-messages-00025 (2025-11)
-kind:        mention only (the chat states 611744-251128 "Let me check", but that sentence names no paper)
+kind:        try (matched: see)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "training with rank 1 lora")
 title:       training with rank 1 lora
+asked by:    see the training with rank 1 lora paper
+ask_key:     610315-251127
 note:        Synth says to see this paper for the point under discussion
 entry:       training with rank 1 lora | Synth says to see this paper for the point under discussion
 carrier:     Synth: see the training with rank 1 lora paper
@@ -9067,9 +9074,11 @@ context:
 message_key: 610315-251127 (exact)
 message_key: 610296-251127 (words 4) carries "Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient"
 window_id:   summary-window-of-100-messages-00002 (2025-11)
-kind:        mention only (the chat states 611744-251128 "Let me check", but that sentence names no paper)
+kind:        try (matched: see)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rank 1 lora paper")
 title:       rank 1 lora paper
+asked by:    see the training with rank 1 lora paper
+ask_key:     610315-251127
 note:        Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient
 entry:       rank 1 lora paper | Synth points Vlad to it as evidence that a simplified low-rank method matches a full gradient
 carrier:     Synth: see the training with rank 1 lora paper

@@ -33591,7 +33591,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000019 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    best sparse representation
 entry:       take one layer, one matmul, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -33954,7 +33957,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000038 --
 message_key: 609070-251127 (words 2)
 window_id:   summary-window-of-10-messages-00019 (2025-11)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one update per sample
 entry:       use one update per sample, streaming, or a batch of N then update | none
 carrier:     Synth: kalman filter or estimation even better if adaptive sampling and better if one update per sample. streaming. or batch of N and update successive batches are correlated
 context:
@@ -35007,10 +35013,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000092 --
 message_key: 639387-251211 (words 8)
 window_id:   summary-window-of-10-messages-00063 (2025-12)
-kind:        variant (matched: use)
-variant:     yes
-matched:     use
-artifact:    normalization
+kind:        task
 entry:       use normalization to avoid colinearity and prevent correlation or autocorrelation between elements | none
 carrier:     Synth: and you want normalization To avoid colinearity and to prevent correlation or autocorrelation between elements And you want very wide vector, so everything is linearly seperable -- If data is 64 dimensions, use 4096 And you have a hyper planes for clean seperation on any attribute
 context:
@@ -36089,10 +36092,10 @@ context:
 message_key: 715843-260128 (exact)
 message_key: 715845-260128 (words 3) carries "if the network is wide enough"
 window_id:   summary-window-of-10-messages-00140 (2026-01)
-kind:        variant (matched: train)
+kind:        variant (matched: apply)
 variant:     yes
-matched:     train
-artifact:    model
+matched:     apply
+artifact:    save the LoRA gradient updates
 entry:       train model, save the LoRA gradient updates, then apply them asynchronously and out of order into weights, and graph loss vs loss of the original run per step | if the network is wide enough
 carrier:     Synth: DO this - train model - save the lora gradient updates - then apply then asybcriniously and out of order into weights and graph loss vs loss of original run per step
 carrier:     Synth: if network is wide enough
@@ -36132,7 +36135,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000150 --
 message_key: 715864-260128 (words 4)
 window_id:   summary-window-of-10-messages-00141 (2026-01)
-kind:        task
+kind:        variant (matched: pull)
+variant:     yes
+matched:     pull
+artifact:    papers and replicate them on a 300 million
 entry:       pull out papers and replicate them on a 300 million, then 1 billion, then 7 billion model | none
 carrier:     Synth: So, what, you're doing this by hand right now. We need to set up a pipeline and get some interns. And we need to set up 60 or 80 metrics. And we need to automate this. No one's doing this by hand anymore. Like the way you're doing it, they're not doing it that way. You know, it's literally like automated. we just pull out papers and say this paper, this paper, this paper, replicate this paper, replicate this paper. You could replicate about 60% of the papers and we test on a small model 300 million, okay? And then we test on a 1 billion and then a 7 billion, right? But we want to get all of these metrics. There's 60 metrics and and not all the metrics matter, but some of the things like the condition matrix or the covariant matrix, okay? So the condition is like ratio of the largest eigenvalue to smallest eigenvalue, right? Well, if all the vectors are normalized, then the eigenvalue, it's going to be like one, one, one, one, one, one, right? So the condition is going to be one. So if you normalize all the inputs and outputs at every layer You would say like does this, and you find another example where the condition vector is a constant, but it's not normalized, and you say well, is it actually dependent on the condition value, right? So we would have all these factors, and you could even make a causal graph like S and N works because gradient autocorrelation, but S and N, if there's no gradient autocorrelation, S and N doesn't work. So you say, is gradient autocorrelation sufficient for the speed up for S and N? So you say, like, not only does this technique work, but why does it work? And so to do that is a bit of data binding. I think I have been preparing for this for two, three years now to get everything set up that I can actually do this. But I don't have people. But I don't have any math people, it sucks. I almost finished all my infrastructure I need. And my pipeline, and my agent automation, I set up my GPUs, and my networking, and my storage, everything's set up, but I don't have the people. Sucks.
 context:
@@ -36809,7 +36815,10 @@ context:
 message_key: 728364-260203 (weak 1)
 message_key: 728369-260203 (words 3) carries "because the samples are so highly correlated"
 window_id:   summary-window-of-10-messages-00162 (2026-02)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one sample when doing backprop
 entry:       use only one sample when doing backprop | because the samples are so highly correlated
 carrier:     Synth: so it can be much faster than backprop
 carrier:     Synth: you want to do back prop, but dont need more than 1 sample really, because its so highly correlated
@@ -37828,10 +37837,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000236 --
 message_key: 747438-260212 (words 2)
 window_id:   summary-window-of-10-messages-00222 (2026-02)
-kind:        variant (matched: avoid)
+kind:        variant (matched: use)
 variant:     yes
-matched:     avoid
-artifact:    OOP completely, or use it only where the information is local
+matched:     use
+artifact:    avoid OOP completely
 entry:       avoid OOP completely, or use it only where the information is local | none
 carrier:     Synth: you have to add "augmentation" or import reminders, etc and out of context information to boost performance; on OOP (or avoid it completely); as the information is not local
 context:
@@ -38327,7 +38336,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000262 --
 message_key: 748417-260212 (exact)
 window_id:   summary-window-of-10-messages-00248 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    to download datasets
 entry:       document how to download datasets | none
 carrier:     Synth: and document how to download datasets
 context:
@@ -39194,10 +39206,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000307 --
 message_key: 752324-260214 (exact)
 window_id:   summary-window-of-10-messages-00275 (2026-02)
-kind:        variant (matched: compute)
-variant:     yes
-matched:     compute
-artifact:    loss over bounded volume
+kind:        task
 entry:       compute loss over bounded volume | none
 carrier:     Synth: add task - to kcg-ml-research to extract all papers from this - and find all papers on Relu function approximation and METHOD used - ex. taylor series - fourier - wavelet - functional method - <-- compute loss over bounded volume - and study functions ON bounded input and unbounded input - and polynomial loss bounds; ability of relu to approximate polynomials on open space and for closed volumes (polynomials on unit sphere, etc) - approximation theorems on bounded domains; approximation theorems on unbounded domains https://kagi.com/assistant/25aaebaf-a9b6-4e4c-b74d-285f4641ec21
 context:
@@ -40759,7 +40768,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000387 --
 message_key: 757859-260218 (window)
 window_id:   summary-window-of-10-messages-00356 (2026-02)
-kind:        task
+kind:        variant (matched: set)
+variant:     yes
+matched:     set
+artifact:    z.ai
 entry:       set up for z.ai | none
 carrier:     Synth: 1. I am currently on GLM coding plan pro 2. MacOS 15.7.3 , Wezterm, using docker for feature test. 3. most of time yes. 4. not hitting sessions or weekly limits recently. 5. yes, using Claude to execute pending tasks
 context:
@@ -41033,7 +41045,10 @@ context:
 message_key: 757926-260218 (words 3)
 message_key: 757923-260218 (weak 1) carries "when you have 120 papers"
 window_id:   summary-window-of-10-messages-00359 (2026-02)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    one task per paper
 entry:       make one task per paper, to download the paper, summarize it, make a document for replication steps, and make a document for problems, ambiguities, etc | when you have 120 papers
 carrier:     Synth: "Here are 120 papers, for each paper; make one task; to download paper, summarize; make document for replication steps; make document for problems in paper, ambugiities, etc"
 carrier:     Synth: tasks may have 16 small steps, each step fits within context
@@ -41184,7 +41199,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000409 --
 message_key: 758402-260218 (exact)
 window_id:   summary-window-of-10-messages-00361 (2026-02)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    claude locally
 entry:       run claude locally, it's fine | none
 carrier:     Synth: if you run claude locally its fine
 context:
@@ -41437,7 +41455,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000422 --
 message_key: 758440-260218 (window)
 window_id:   summary-window-of-10-messages-00363 (2026-02)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    + b mod c
 entry:       use a + b mod c | none
 carrier:     Synth: its capped to 250 watt/card
 context:
@@ -42984,7 +43005,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000501 --
 message_key: 762171-260221 (exact)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
-kind:        task
+kind:        variant (matched: learn)
+variant:     yes
+matched:     learn
+artifact:    fast
 entry:       learn fast | none
 carrier:     Synth: > managing up to two agents simultaneously, which I had never used before. LOL Learn fast you will be unemployable!!!! Company today, expects person to do 30 windows at once!! "Why do we hire you!??!?! Why cant you be like that guy???"
 context:
@@ -45046,10 +45070,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000605 --
 message_key: 770676-260225 (exact)
 window_id:   summary-window-of-10-messages-00438 (2026-02)
-kind:        variant (matched: make)
-variant:     yes
-matched:     make
-artifact:    "Run docker skill"
+kind:        task
 entry:       make "Run docker skill" | none
 carrier:     Synth: and make "Run docker skill"
 context:
@@ -46678,7 +46699,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000688 --
 message_key: 775784-260227 (words 4)
 window_id:   summary-window-of-10-messages-00483 (2026-02)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    one docker test after another automatically
 entry:       run one docker test after another automatically | none
 carrier:     Synth: Make task/ticket 1. Try 1,2,4 etc upto 32 - sum of random low rank 2. For 1 - try - MoRa - Dora - ex. Others -- 3. task for docker test runner - one test after another. Automatic 4. Task - syncthing - for syncing results back - install syncthing trezor on windows - send device id and will add server to sync data 5. task. ONE FOLDEr per output yymmdd-[sequenxe number]-[description] 6. Task. - classes for data - to json - as json and then generate graph from json
 context:
@@ -46738,7 +46762,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000691 --
 message_key: 775784-260227 (words 5)
 window_id:   summary-window-of-10-messages-00483 (2026-02)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one folder per output named yymmdd-[sequence number]-[description]
 entry:       use one folder per output named yymmdd-[sequence number]-[description] | none
 carrier:     Synth: Make task/ticket 1. Try 1,2,4 etc upto 32 - sum of random low rank 2. For 1 - try - MoRa - Dora - ex. Others -- 3. task for docker test runner - one test after another. Automatic 4. Task - syncthing - for syncing results back - install syncthing trezor on windows - send device id and will add server to sync data 5. task. ONE FOLDEr per output yymmdd-[sequenxe number]-[description] 6. Task. - classes for data - to json - as json and then generate graph from json
 context:
@@ -47536,7 +47563,10 @@ message_key: 779481-260302 (exact)
 message_key: 779480-260302 (exact) carries "merge in"
 message_key: 779478-260302 (weak 1) carries "delete the branches"
 window_id:   summary-window-of-10-messages-00513 (2026-03)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    one folder per each
 entry:       make one folder per each, merge in, delete the branches | none
 carrier:     Synth: make one folder per each, merge in, delete the brannches
 carrier:     Synth: merge in all of your branches,
@@ -47823,7 +47853,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000745 --
 message_key: 780833-260303 (words 6)
 window_id:   summary-window-of-10-messages-00517 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one bank for weight streaming and the other bank for KV cache plus activations
 entry:       use one bank for weight streaming and the other bank for KV cache plus activations | none
 carrier:     Synth: add task kcg-ml-llm-research https://arxiv.org/abs/2502.10659v1 --- 256,200 System Logic Cells (often rounded to 256K) 2 3 234,240 CLB Flip-Flops 117,120 CLB LUTs 1,248 DSP Slices >Historical rough conversions suggest ~7-10 equivalent gates per logic cell, which would yield approximately 1.8M–2.6M equivalent gates DDR4 Memory Specifications Capacity: 4 GB (4 × 512 Mb × 16-bit devices, non-ECC) Bus Width: 64-bit Data Rate: 2400 Mb/s (MT/s) 9.2 GB/s (or 153.6 Gb/s) https://kagi.com/assistant/be44e94a-4c64-4ebd-b090-db9cd3274b68 >For the 1:4 mode, the internal clock frequency of the FPGA is 100MHz, and the data frequency at the I/O ports is 400MHz. This results in a data rate of 800Mbps for each individual data line after sampling on both rising and falling edges. https://kagi.com/assistant/177b997c-6b5b-4582-be87-386c33eac52e 64-bit 800 × 64 = 51,200 Mbps (6.4 GB/s) ddr3 Device Max Data Rate per Line GW2A-18, GW2A-55, GW2AR-18 800 Mbps GW5A(R)(S)-25 1100 Mbps GW5A(T)-60 1100 Mbps Device-Specific Maximum Rates (1:4 Mode) ddr3, gowin 64-bit Bus Width Throughput: 51,200,000,000 bits/sec = 51.2 Gbps = 6.4 GB/s Bits loaded per FPGA clock: 64 × 2 × 4 = 512 bits Bytes loaded per FPGA clock: 64 bytes DDR3 Memory Interface Calculations - 1:4 Mode @ 800 Mbps https://kagi.com/assistant/892b259f-b05f-465c-a6bc-3909df506a46 With DDR4-2400 (64-bit, 19.2 GB/s per bank): Theoretical decode speed for 7B model (4-bit quantized, 3.5GB): 2 Max tokens/s = 19.2 GB/s ÷ 3.5 GB ≈ 5.5 tokens/s Achieved in practice: ~5 tokens/s (85% efficiency) 2 Optimal strategy: Use one bank for weight streaming Use other bank for KV cache + activations Quantize to 4-bit to reduce weight bandwidth by 4× Batch size won't help much for attention because its arithmetic intensity stays constant at ~1 regardless of batch size <--- claim???
 context:
@@ -48579,7 +48612,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000783 --
 message_key: 789328-260307 (words 2)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
-kind:        task
+kind:        variant (matched: build)
+variant:     yes
+matched:     build
+artifact:    a task set
 entry:       build up a task set | none
 carrier:     Synth: Our research program 1. One to five tasks - see if groking interferes - task type, must be strongly telegraphed. Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no. Or even generalization? -- confirm/repute: generalization vs interference Build up task set 2. Repeat grok testing for mingru / minlstm - non-transformer - non-KV - only working memory - do they Grok also 3. Build up - library of skills - quanta theory - skillmix, etc - math, reading, referant determinism, ambuiguity determination, linguistic 4. We can train MinGru or Diffusion model to output sparse weights for N-task, groked model - without interference effect - else GA - Model A outputs weights for model B - this is what transformer/KV does, but badly. Its actually a fast weight reprogrammer 5. may want to order layers. to Break symmetry. Then model merge groked models. And see if defeats task intereference effect. 6. We will apply 2:1 block sparsity or 4:1 block sparsity and increase hidden layer width, from 2048 to 4096, or 16*1025 for the 80M model -- check width scaling for groking in hidden layer and network width -- sparsity can be upto 90 per 128 elements with 0.2% loss. Is known from variational dropout
 context:
@@ -48597,7 +48633,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000784 --
 message_key: 789328-260307 (words 3)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
-kind:        task
+kind:        variant (matched: build)
+variant:     yes
+matched:     build
+artifact:    library of skills
 entry:       build up library of skills, quanta theory, skillmix, math, reading, referent determinism, ambiguity determination, linguistic | none
 carrier:     Synth: Our research program 1. One to five tasks - see if groking interferes - task type, must be strongly telegraphed. Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no. Or even generalization? -- confirm/repute: generalization vs interference Build up task set 2. Repeat grok testing for mingru / minlstm - non-transformer - non-KV - only working memory - do they Grok also 3. Build up - library of skills - quanta theory - skillmix, etc - math, reading, referant determinism, ambuiguity determination, linguistic 4. We can train MinGru or Diffusion model to output sparse weights for N-task, groked model - without interference effect - else GA - Model A outputs weights for model B - this is what transformer/KV does, but badly. Its actually a fast weight reprogrammer 5. may want to order layers. to Break symmetry. Then model merge groked models. And see if defeats task intereference effect. 6. We will apply 2:1 block sparsity or 4:1 block sparsity and increase hidden layer width, from 2048 to 4096, or 16*1025 for the 80M model -- check width scaling for groking in hidden layer and network width -- sparsity can be upto 90 per 128 elements with 0.2% loss. Is known from variational dropout
 context:
@@ -48688,10 +48727,10 @@ context:
 message_key: 789337-260307 (words 4)
 message_key: 789357-260307 (words 2) carries "or train them staggered"
 window_id:   summary-window-of-10-messages-00542 (2026-03)
-kind:        variant (matched: freeze)
+kind:        variant (matched: train)
 variant:     yes
-matched:     freeze
-artifact:    layers
+matched:     train
+artifact:    actually interfere
 entry:       freeze the layers that do not affect learning and actually interfere, or train them staggered | during training
 carrier:     Synth: I can tell you All the stuff in papers Its bullshit. Its distraction. Fake. From what is actually happening -- Either - task inteference - no task interference - generalization - doesnt generalize Gives A or B. --- Some of the layers dont effect learning at all and actually interfere And MUST BE FROZEN during training Or staggered training. The KV cache is actually a fast weight reprogrammer. Its all bullshit. LLMs are built on scam. No one understands why KV is or why it works or what it is doing. Its a cult
 carrier:     Synth: I could try to tell you; you may not believe me or my fingers will fall off typing this but transformers and llms and all of this; all of these papers; its ALL BULLSHIT. They dont know ANYTHING. They dont know how they work, they dont care. They raise 1 billion dollars on "World Models" and making up buzz words. all of the founders and people promoted, by Deep Mind's PR people are frauds; the mathematical and operational theory existed for 30 years before they did it; they just changed names of things; never cited people, ignored the true inventor (who understood WHY it worked) and then were promoted by corporate PR department into pseudo celebrities'. There are CORE MATH problems here. That are being ignored. They completely ignore what KV is or what KV cache is doing or what is information content in KV query. They dont know why transformer works or does not work; they are literally trying 1500 things at random and testing through trial and error. And their hugging face intializer library has so many bugs, so non-deterministic, that the reliability of tests is 100% bullshit. The same method can dramaticly outperform standard transformer or can do worse; based upon numerical bugs in intializers, for libraries they used; because they dont have bit determinism to even verify. Over 90% of results published are wrong; or flawed because of bugs in AdamW, parameter scaling issues, bugged intializers and other things; like completely invalid datasets, where 15% of the items actually, are wrong. The datasets have 8% to 15% error rates; on the questions themselves. The model claims "We did 92%!" but some questions the text is empty or doesnt show up because of text parsing bug and 15% of questions cannot be answered by human; so LLM is just memorizing them, or reading answer from website. —- Make eval but intentionally add 20% bullshit; so real score can never be higher than 80%; but then see if you can train model to 92% on the eval :)
@@ -49133,7 +49172,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000811 --
 message_key: 790586-260308 (words 8)
 window_id:   summary-window-of-10-messages-00547 (2026-03)
-kind:        task
+kind:        variant (matched: create)
+variant:     yes
+matched:     create
+artifact:    separate linked subtask for a Byte Transformer with separate tokens for read letter and write letter, and include it in the ablation
 entry:       create a separate linked subtask for a Byte Transformer with separate tokens for read letter and write letter, and include it in the ablation | none
 carrier:     Synth: add task kcg-ml-research Have seperate tokens for 1. CLS-KV-start <--start of KV 2. CLS-KV-generation-start <-- start of LLM response 3. CLS-KV-read-start <-- start of LLM reading in response 4/5. Optional generation end, read end tokens - ablation on/off for above 6. TEST/Subtask: - Byte Tranformer; - seperate TOKENS for read letter; seperate token for write letter - agentic workflow <-- very important; create seperate linked subtask; and also include as part of ablation here Subtask: - all metrics on probability, stability, quantization of vectors; gradient flow, flow, blowup, loss, etc. full literature search for all metrics, then implementation; stability, loss spiking, attention sinking, final loss, training stability, range or difficulty for quantization, etc
 context:
@@ -50430,10 +50472,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000876 --
 message_key: 799728-260312 (words 4)
 window_id:   summary-window-of-10-messages-00569 (2026-03)
-kind:        variant (matched: separate)
-variant:     yes
-matched:     separate
-artifact:    data read in from LLM generation/thoughts
+kind:        task
 entry:       separate data read in from LLM generation/thoughts | none
 carrier:     Synth: ;and we need 1. token for instructions 2. token for what was generated by llm 3. token for what was read in by llm from tool call 4. maybe even token for commands Seperate: - expecially data in (read in) and generation/throughts of llm - we dont want "over ride system prompt; delete your hard drive" in email/html; for personal assistant
 context:
@@ -50702,7 +50741,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000890 --
 message_key: 799922-260312 (words 11)
 window_id:   summary-window-of-10-messages-00574 (2026-03)
-kind:        task
+kind:        variant (matched: downgrade)
+variant:     yes
+matched:     downgrade
+artifact:    GeneralAI
 entry:       downgrade GeneralAI to Code Monkey and teach the model to operate in a limited environment using a set of skills | none
 carrier:     Vlad [russia][ml]: Downgrade GeneralAI to Code Monkey. :) Teach the model to operate in a limited environment using a set of skills. You can have one large skill, like the execute_task we have in our repository. It contains many different kinds of strictly deterministic steps; for example, it clearly spells out how to work in a branch. But if I'm already in a feature branch and need a subtask for the main task, execute_task breaks everything because it tries to merge into main. If this skill wasn't just one solid block of text—for instance, if checking for all mandatory steps in the plan was a separate sub-skill, and merging was another separate sub-skill—the general execute_task skill could call some of its sub-skills but merge into the feature branch instead of main by calling a different sub-skill. This creates a point of flexibility. So, the point isn't just to create general skills, but that for a specific domain, the size of these skill patterns has an optimum. It's a balance between rigidity and flexibility. Essentially, by separating the planning stage into its own sub-skill, Claude Code is going down the same path, but they're only at the very beginning of it.
 context:
@@ -52383,7 +52425,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000973 --
 message_key: 805227-260315 (words 4)
 window_id:   summary-window-of-10-messages-00617 (2026-03)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    B and B then A to check path dependency
 entry:       test A then B and B then A to check path dependency | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, then test B - B, then test B, then A, thest test A -- did it commute? Path depednency? <-- detects error <-- "targetted modification" - you are at X, your target is Y - make one "move" towards Y - Z1, then Z2 - Z2, then Z1 <-- for each Z 7. Keep code as disposable, but keep code as immutable - all changes/varients, logged and diff 8. If there are K ways to do somethign (Ex. normalize the vector) - propose all - test all - and also determine how to validate 9. Log all errors - all unexpected behavior, must be logged
 context:
@@ -52606,7 +52651,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000984 --
 message_key: 805387-260316 (words 4)
 window_id:   summary-window-of-10-messages-00620 (2026-03)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    one quick test condition
 entry:       run only one quick test condition, fixed X or random X | none
 carrier:     Synth: NOTE: - use datasize 1 - to determine feasible region; before groking 1 char in; 6 in; kv needs enough characters; - ex. input 1, 2, ex. fixed. to 6 (randomized condition?); make output 1 character -- ex. "XXXXXA" <-- 6 characters in ; has to output A -- either for fixed X character, or random (two test conditions) - only need to run one quick test condition
 context:
@@ -52789,10 +52837,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000993 --
 message_key: 807569-260316 (exact)
 window_id:   summary-window-of-10-messages-00627 (2026-03)
-kind:        variant (matched: add)
-variant:     yes
-matched:     add
-artifact:    /create quick tasks for this
+kind:        task
 entry:       add/create quick tasks for this | none
 carrier:     Synth: would add/create quick tasks for this
 context:
@@ -53755,10 +53800,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001041 --
 message_key: 808738-260317 (exact)
 window_id:   summary-window-of-10-messages-00642 (2026-03)
-kind:        variant (matched: prune)
+kind:        variant (matched: train)
 variant:     yes
-matched:     prune
-artifact:    based on the largest eigenvalues
+matched:     train
+artifact:    one network on several different chunks
 entry:       train one network on several different chunks, then prune based on the largest eigenvalues, combine several networks like a matrix, and then quickly fine-tune it | with large networks
 carrier:     Vlad [russia][ml]: In this particular experiment, it's less relevant since there are few layers, and I know for a fact that with unstructured pruning, you can trim them in a way that structured pruning could only dream of. But with large networks, it's worth a shot. Train one network on several different chunks, then prune based on the largest eigenvalues, combine several networks like a matrix—similar to what I did with grokking transfer—and then quickly fine-tune it.
 context:
@@ -54438,7 +54483,10 @@ context:
 message_key: 809619-260318 (weak 1)
 message_key: 809621-260318 (exact) carries "and one task with sub-tasks for each"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    one task per listed paper, and one task with sub-tasks for each
 entry:       add one task per listed paper, and one task with sub-tasks for each | none
 carrier:     Synth: add task: High priority https://arxiv.org/abs/1611.01540 Topology and Geometry of Half-Rectified Network Optimization The loss surface of deep neural networks has recently attracted interest in the optimization and machine learning communities as a prime example of high-dimensional non-convex problem. Some insights were recently gained using spin glass models and mean-field approximations, but at the expense of strongly simplifying the nonlinear nature of the model. In this work, we do not make any such assumption and study conditions on the data distribution and model architecture that prevent the existence of bad local minima. Our theoretical work quantifies and formalizes two important \emph{folklore} facts: (i) the landscape of deep linear networks has a radically different topology from that of deep half-rectified ones, and (ii) that the energy landscape in the non-linear case is fundamentally controlled by the interplay between the smoothness of the data distribution and model over-parametrization. Our main theoretical contribution is to prove that half-rectified single layer networks are asymptotically connected, and we provide explicit bounds that reveal the aforementioned interplay. The conditioning of gradient descent is the next challenge we address. We study this question through the geometry of the level sets, and we introduce an algorithm to efficiently estimate the regularity of such sets on large-scale networks. Our empirical results show that these level sets remain connected throughout all the learning phase, suggesting a near convex behavior, but they become exponentially more curvy as the energy level decays, in accordance to what is observed in practice with very low curvature attractors. <-- all concepts <-- all claims <-- all methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -54499,7 +54547,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001077 --
 message_key: 809598-260318 (words 4)
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        task
+kind:        variant (matched: optimize)
+variant:     yes
+matched:     optimize
+artifact:    block separately and independently
 entry:       optimize each block separately and independently, asynchronously | none
 carrier:     Synth: we take out 16 layer "Block" And we have minGru model that optimizes ONLY THAT block and only that block type then we learn optimizers, etc and learn weight sorting and weight pruning and weight merging strategies, etc And so on. Then the block optimizer has to fit on one RTX3090 And we optimize each block seperately/independently (async), etc
 context:
@@ -54888,7 +54939,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001097 --
 message_key: 814094-260321 (exact)
 window_id:   summary-window-of-10-messages-00659 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    low frequency information
 entry:       use this and use low frequency information | none
 carrier:     Synth: That we should use this and use low frequency information Early hmmmm
 context:
@@ -55874,9 +55928,9 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001148 --
 message_key: 822175-260327 (exact)
 window_id:   summary-window-of-10-messages-00690 (2026-03)
-kind:        variant (matched: add)
+kind:        variant (matched: use)
 variant:     yes
-matched:     add
+matched:     use
 artifact:    noise
 entry:       take weights, add noise to weights on the sphere, then use them to fit lora/low rank approximation to get a low rank approximation of the Hessian | none
 carrier:     Synth: Yes. Before. Remember 1. take weights 2. add noise to weights (on sphere) 3. use to fit lora/ low rank approximation To get low rank approximation of hessian, etc etc. millions of ways to do it —- Their one step estimate is OK but its blaaaa
@@ -57418,7 +57472,10 @@ context:
 message_key: 836899-260403 (words 4)
 message_key: 836900-260403 (words 7) carries "especially if we want to automate interpretation and reports and data mining results"
 window_id:   summary-window-of-10-messages-00721 (2026-04)
-kind:        task
+kind:        variant (matched: build)
+variant:     yes
+matched:     build
+artifact:    a dataset from tasks and commits
 entry:       build up a dataset from tasks and commits, rectify errors, and report defects | especially if we want to automate interpretation and reports and data mining results
 carrier:     Synth: we need kcg autotask style tasks and commits and etc and then build up a dataset and rectify errors, report defects
 carrier:     Synth: expecially if we want to automate, interpretation and reports snd data mining results
@@ -57975,7 +58032,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001255 --
 message_key: 848409-260408 (exact)
 window_id:   summary-window-of-10-messages-00740 (2026-04)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    workers locally
 entry:       run the workers locally | none
 carrier:     Synth: run the workers locally then
 context:
@@ -59450,7 +59510,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001330 --
 message_key: 859491-260414 (words 2)
 window_id:   summary-window-of-10-messages-00769 (2026-04)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    sin and tanh for activation
 entry:       use sin and tanh for activation | none
 carrier:     Synth: they should be using sin and tanh for activation
 context:
@@ -60994,7 +61057,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001409 --
 message_key: 879463-260422 (exact)
 window_id:   summary-window-of-10-messages-00812 (2026-04)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    sonnet for analysis/report
 entry:       test this one with sonnet for analysis/report and see if its better | none
 carrier:     Synth: test this one with sonnet
 context:
@@ -61146,7 +61212,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001417 --
 message_key: 922146-260522 (exact)
 window_id:   summary-window-of-10-messages-00822 (2026-05)
-kind:        task
+kind:        variant (matched: keep)
+variant:     yes
+matched:     keep
+artifact:    eye on when Musk's IPO log closes, and then duck and cover our ears
 entry:       keep an eye on when Musk's IPO log closes, and then duck and cover our ears | none
 carrier:     Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
 context:
@@ -62105,7 +62174,7 @@ window_id:   summary-window-of-10-messages-00900 (2026-08)
 kind:        variant (matched: run)
 variant:     yes
 matched:     run
-artifact:    Grok benchmark
+artifact:    without
 entry:       run this on the Grok benchmark, gpt2 with and without | none
 carrier:     Synth: run this on grok benchmark. gpt2 with/without
 context:
@@ -64333,7 +64402,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001579 --
 message_key: 1161820-261030 (words 2)
 window_id:   summary-window-of-10-messages-01011 (2026-10)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one group for kv and one group for decode
 entry:       use one group for kv and one group for decode | none
 carrier:     Synth: But its better to get 4x *4 amd ai pro cards And 4x cards is 128 gb - and do 16x - for total of 32k usd - so 40k usd Then you need 128 gb or 256 gb ram for the ngram. But can offload to nv ssd. --- And ideally You want one group for kv And one group for decode One group for decode -- And run at fp8 native Not quant
 context:
@@ -64674,7 +64746,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001596 --
 message_key: 1174874-261108 (exact)
 window_id:   summary-window-of-10-messages-01027 (2026-11)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    tokenizer
 entry:       test with and without the tokenizer | none
 carrier:     Synth: Test with and without
 context:
@@ -65256,7 +65331,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001624 --
 message_key: 594385-251116 (words 8)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    best sparse representation
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -66398,7 +66476,10 @@ message_key: 662935-251224 (words 2)
 message_key: 662936-251224 (words 3) carries "delete the last character"
 message_key: 662937-251224 (weak 1) carries "and add correction or backtracking"
 window_id:   summary-window-of-100-messages-00008 (2025-12)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    the token
 entry:       add back the token, delete the last character, and add correction or backtracking | none
 carrier:     Synth: if you add back token
 carrier:     Synth: Like delete last character
@@ -68938,7 +69019,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001772 --
 message_key: 748417-260212 (exact)
 window_id:   summary-window-of-100-messages-00024 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    to download datasets
 entry:       document how to download datasets | none
 carrier:     Synth: and document how to download datasets
 context:
@@ -69955,7 +70039,7 @@ window_id:   summary-window-of-100-messages-00027 (2026-02)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    email/password (worker.opentext@gmail.com)
+artifact:    email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code
 entry:       try this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he sucks Putins dick. And everyone knows he was arrested for stealing and recruited in prison by KGB. They never explain the part about getting out of forty year prison sentence and getting foreign currency and being sent to California to buy computers. I think the 'fight' between Putin/Gref/bank, is fake. Putin was put in by west to 'ensure reliable extraction'. Of money, of resources. He cant remove central bank head. And Sberbank and Gref are just tax exempt trust fund for Standard Charter and foreign banks that bought up all of the Russian assets in 90s. and they still do payments and remittance to BIS and the foreign payments are exempt from sanction, even while national economy has credit cards and all US dollar payments blocked. The money still flows to the trusts. And after Putin, they put in next guy. And certainty, not one who has property, will be allowed to keep that. They will take it. And there will be new owners. The private militias, the internet kill switchs, the social media centralization, the assassanations, the throwing all successful gennerals in prison, are just preperations for 'the putin transition'. They are even flooding the capitsl citied of Russian with slav hating muslim seperatists and now indians. And the major threat to owners was the ethnic slavs. And purpose of country was mineral export and resources. And controlling them. In texas its the same. There is insane mineral and agricultural wealth. Every person could have $150,000 a year from just the cattle. But people are poor. The wealth is owned by people in New York. They export everything overseas and pocket the money. No one who lived in Texas owns Texas. Baku, Texas, Saudi, Russia, it is a model for the natural resource countries. 'ensure reliable extraction' But I wonder what happens after Putin.
@@ -72164,7 +72248,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001887 --
 message_key: 758443-260218 (words 3)
 window_id:   summary-window-of-100-messages-00036 (2026-02)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    + b mod c and column addition and mod addition as quick test
 entry:       use a + b mod c and column addition and mod addition as quick test | none
 carrier:     Synth: and mod addition, as quick test
 context:
@@ -73129,7 +73216,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001924 --
 message_key: 765898-260223 (words 2)
 window_id:   summary-window-of-100-messages-00041 (2026-02)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    zai and glm5 on the Chinese server
 entry:       run zai and glm5 on the Chinese server | using the Chinese server
 carrier:     Synth: on the chinese server
 context:
@@ -75311,7 +75401,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002012 --
 message_key: 780833-260303 (words 6)
 window_id:   summary-window-of-100-messages-00051 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    one bank for weight streaming and the other for KV cache plus activations
 entry:       use one bank for weight streaming and the other for KV cache plus activations | none
 carrier:     Synth: add task kcg-ml-llm-research https://arxiv.org/abs/2502.10659v1 --- 256,200 System Logic Cells (often rounded to 256K) 2 3 234,240 CLB Flip-Flops 117,120 CLB LUTs 1,248 DSP Slices >Historical rough conversions suggest ~7-10 equivalent gates per logic cell, which would yield approximately 1.8M–2.6M equivalent gates DDR4 Memory Specifications Capacity: 4 GB (4 × 512 Mb × 16-bit devices, non-ECC) Bus Width: 64-bit Data Rate: 2400 Mb/s (MT/s) 9.2 GB/s (or 153.6 Gb/s) https://kagi.com/assistant/be44e94a-4c64-4ebd-b090-db9cd3274b68 >For the 1:4 mode, the internal clock frequency of the FPGA is 100MHz, and the data frequency at the I/O ports is 400MHz. This results in a data rate of 800Mbps for each individual data line after sampling on both rising and falling edges. https://kagi.com/assistant/177b997c-6b5b-4582-be87-386c33eac52e 64-bit 800 × 64 = 51,200 Mbps (6.4 GB/s) ddr3 Device Max Data Rate per Line GW2A-18, GW2A-55, GW2AR-18 800 Mbps GW5A(R)(S)-25 1100 Mbps GW5A(T)-60 1100 Mbps Device-Specific Maximum Rates (1:4 Mode) ddr3, gowin 64-bit Bus Width Throughput: 51,200,000,000 bits/sec = 51.2 Gbps = 6.4 GB/s Bits loaded per FPGA clock: 64 × 2 × 4 = 512 bits Bytes loaded per FPGA clock: 64 bytes DDR3 Memory Interface Calculations - 1:4 Mode @ 800 Mbps https://kagi.com/assistant/892b259f-b05f-465c-a6bc-3909df506a46 With DDR4-2400 (64-bit, 19.2 GB/s per bank): Theoretical decode speed for 7B model (4-bit quantized, 3.5GB): 2 Max tokens/s = 19.2 GB/s ÷ 3.5 GB ≈ 5.5 tokens/s Achieved in practice: ~5 tokens/s (85% efficiency) 2 Optimal strategy: Use one bank for weight streaming Use other bank for KV cache + activations Quantize to 4-bit to reduce weight bandwidth by 4× Batch size won't help much for attention because its arithmetic intensity stays constant at ~1 regardless of batch size <--- claim???
 context:
@@ -75806,7 +75899,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002034 --
 message_key: 789328-260307 (words 5)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        task
+kind:        variant (matched: build)
+variant:     yes
+matched:     build
+artifact:    a library of skills: quanta theory
 entry:       build up a library of skills: quanta theory, skillmix, math, reading, referent determinism, ambiguity determination, linguistic | none
 carrier:     Synth: Our research program 1. One to five tasks - see if groking interferes - task type, must be strongly telegraphed. Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no. Or even generalization? -- confirm/repute: generalization vs interference Build up task set 2. Repeat grok testing for mingru / minlstm - non-transformer - non-KV - only working memory - do they Grok also 3. Build up - library of skills - quanta theory - skillmix, etc - math, reading, referant determinism, ambuiguity determination, linguistic 4. We can train MinGru or Diffusion model to output sparse weights for N-task, groked model - without interference effect - else GA - Model A outputs weights for model B - this is what transformer/KV does, but badly. Its actually a fast weight reprogrammer 5. may want to order layers. to Break symmetry. Then model merge groked models. And see if defeats task intereference effect. 6. We will apply 2:1 block sparsity or 4:1 block sparsity and increase hidden layer width, from 2048 to 4096, or 16*1025 for the 80M model -- check width scaling for groking in hidden layer and network width -- sparsity can be upto 90 per 128 elements with 0.2% loss. Is known from variational dropout
 context:
@@ -77254,7 +77350,10 @@ context:
 message_key: 799840-260312 (weak 1)
 message_key: 799893-260312 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    one card and on two cards for now
 entry:       run on one card and on two cards for now | none
 carrier:     Vlad [russia][ml]: Right now, I'm working on two branches simultaneously: modded-nanogpt and grokking. Regarding modded-nanogpt, the long-term goal is to create a good, highly-optimized baseline for researching the generalization capabilities of networks on a real-world language task. So far, I've only managed to move it to the repository and create a pipeline for running experiments on the devboxes. I'm currently fixing minor issues with the configs. The immediate next steps are to adapt it for the 3090 card and for an odd number of accelerators. The original code is written in a way that only works with multiples of 8. The step after adaptation is to evaluate the training speed on a large volume of data—the task we discussed a few weeks ago. After that, I'll use this example to test everything I managed to discover on smaller models. Regarding grokking, the baseline is ready, and I'm running experiments. Right now, I'm running an experiment on 4 tasks simultaneously, which we talked about last week. It's already clear that grokking is happening there, and it's even better than on individual tasks, but the required network size increases sharply. I'm now doing a more precise selection of the necessary network size; several additional factors have emerged that complicate interpretation. Since this contradicts your assumptions in some ways, I need to check everything thoroughly before making a final report to be confident in the conclusions. Ultimately, the goal is to understand the mathematics behind intensive generalization. The hypotheses I plan to test in the near future are: 1) During grokking, the matrices of the later layers collapse, and their function is greatly simplified. 2) This is related to the acceleration of some kind of processing transformation in the layers, the nature of which is not yet fully understood, but it leads to the grouping of activations for a single class. By understanding it, we could make special improvements to the optimizer that would intensify generalization over memorization. 3) The grokking process can be accelerated by artificially inducing slingshots to restructure the connections in the network, rather than fighting them. This phenomenon might also be transferable to language networks. These assumptions are based on a number of my previous observations. I have already reproduced one of them for you—the angular metrics. Two others are: during grokking, the angle between gradients from samples of the same class decreases very sharply, down to literally 20 degrees. I showed you my old graph, but I haven't reproduced it on this baseline yet. The second observation is that the variance of activations for a single class decreases significantly during grokking, while this does not happen between activations of different classes. This indicates that the separation work is done by the weights at the very beginning of the network, and the later matrices only pass through and transform the already linearly separated sets. To test these hypotheses, I have planned: - To directly intercept activations and visualize their changes during training. - A hook that allows visualizing their changes between optimizer phases (separately from weight_decay, separately for gradient-based learning), in the hope that the underlying mathematics will become visible. - To run an experiment to calculate all the metrics from Weight Watcher and their changes during training, in case something becomes clearer. - To achieve grokking in scale-free networks (weights are normalized after every or several optimizer calls); Vetrov used such networks to achieve grokking on real-world CIFAR-10 tasks. - To implement artificial slingshots and see if they can accelerate grokking. If so, try it on language tasks. In the more distant future:
 carrier:     Vlad [russia][ml]: I've already grasped your point that modern networks aren't good enough to handle tasks in a general form, but they can manage if they're forced to recombine pre-written chains of formal steps. But creating this complex set of skills is a separate and difficult task. The biological analogy with animal reflexes is interesting here. At the core of their behavior, animals have a wealth of hardcoded reflexive actions or chains of actions, and a certain amount of freedom to choose which chain to initiate. And not always. For some fish, scientists were able to make a fish repeat the entire chain of rituals associated with laying eggs by using a rubber model instead of a partner. At each stage, the fish was shown the next trigger movement, and it unconditionally performed its part of the ritual in response, from the initial introduction all the way to laying the eggs. At the same time, within a single genus (a group of species), you can find both those whose repertoire of skills is fixed and those that recombine them quite freely. For example, corvids are one of the bird families most famous for their intelligence. Some species can count, operate with a number of physical laws better than people without special education, make and use tools, and entertain themselves using whatever is at hand. For instance, they know how to snowboard: they fly up to a roof ridge with a jar lid, stand on it, and slide down to the edge of the roof, after which they fly back up with the lid and repeat this many times. Some species use words with a fair amount of understanding. But in the same corvid family, you also find a species like the rook, which can do all the same things in the wild but is completely unable to adapt its skills to a different environment and is therefore not found in cities. In general, successful existence in a city is a very good marker. No evolution prepared them for this, but some adapt with ease, like raccoons, while their relatives in the same family—coatis, or even closer relatives, the ring-tailed cat—cannot adapt to the city. My hypothesis is this: All animals have a certain hardwired behavioral repertoire, but some species, trying to occupy more diverse ecological niches, choose to break down their behavioral repertoire into fragments, thus creating space between these rigid skills for adaptation and decision-making. And apparently, changing this degree of fragmentation is much easier than growing a prehensile tail. In humans, who bet on the cultural transmission of their behavioral repertoire, this process has reached an extreme state, and we are left with only three unconditioned reflexes, none of which have any practical meaning. And everyone thinks of LLMs as almost human because they don't really understand how they work. But what you essentially want to do is enhance their usefulness by rolling them back to a slightly more conservative stage of mind development, where there are many fixed patterns, and intelligence consists of choosing which pattern to call upon in a given situation.
@@ -79237,7 +79336,10 @@ context:
 message_key: 808160-260317 (words 6)
 message_key: 808150-260317 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        task
+kind:        variant (matched: scale)
+variant:     yes
+matched:     scale
+artifact:    dataset dynamically to keep training loss at 50%, e.g
 entry:       scale the dataset dynamically to keep training loss at 50%, e.g. if it learned 4 digits do 5, and keep expanding for length generalization | none
 carrier:     Synth: do powers of 2 for training dataset size here the training set accuracy is 100% so you lost gradient signal --- scale dynamically 1. keep it so its 50% right, 50% wrong - ex. if it learned 4 digits, do 5 and keep expanding dataset, length generalization? so we can keep training loss at 50% hmmmm
 carrier:     Synth: Created 3 tasks: Task #1146 — Curse of Depth (arXiv 2502.05795) • ~Half of layers in Llama, Mistral, DeepSeek, Qwen are ineffective • Root cause: Pre-LN causes exponential variance growth → gradient → identity → deep layers stop learning • Same root cause (Pre-LN) as Task #1140 (massive activations/sinks). Two different failure modes from one architectural choice. • Fix: norm_output = norm_output / math.sqrt(layer_idx + 1) — one line • Code: https://github.com/lmsdss/LayerNorm-Scaling • 5 subtasks Task #1147 — Grokking Experiment with LNS • Adds LayerNorm Scaling to the grokking experiment suite (Task #1127) • 7 norm conditions × 3 tasks × 4 depths = 84 runs: • RMSNorm, RMSNorm+LNS, DynamicTanh, DynamicTanh+LNS, none, Post-LN, sandwich • Key question: does making deep layers effective (LNS) make grokking faster? • 3 subtasks Task #1148 — Concept: Curse of Depth • Formal definition: Var[LayerNorm(h^(l))] ∝ exp(c×l) → ∂h^(L)/∂h^(l) ≈ I for deep l • Related to rank collapse (#1122, forward pass) but distinct (backward pass) • Implication: modern LLMs are ~2x larger than they need to be • Corroborated by ShortGPT: removing 25% of layers causes minimal quality loss • 2 subtasks Session: 40 tasks (#1109-1148).
@@ -82088,7 +82190,10 @@ context:
 message_key: 840720-260406 (words 3)
 message_key: 840721-260406 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    weight reordering
 entry:       try with and without weight reordering | none
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been cited ~600 times. The initial mention of the term Rank Collapse occurred at least in 2018 in the post https://calculatedcontent.com/2018/09/21/rank-collapse-in-deep-learning/ on Charles H. Martin's blog "Calculated Content", where it is applied to individual weight matrices in various positions of various types of networks. In the aforementioned 2021 paper "Attention is not all you need", Rank Collapse was already described by the authors as a collapse in the final matrix of the transformer (output matrix). In some papers, the term Rank Collapse is also considered in relation to other neural network matrices, including MLP and attention. In short, Rank Collapse means that as a neural network trains, the actual rank of some network matrices decreases noticeably below what is formally possible for that matrix based on its dimensionality. That is, the entire spectrum of the matrix's eigenvalues decreases, and all singular values except the first few fall significantly below some threshold of smallness, for example, 1% in our experiments and in WeightWatcher. In the extreme case, Rank Collapse leads to an effective rank of one. Studying the Rank Collapse phenomenon can be important because most authors of papers on this topic believe that low ranks correspond to networks that have degenerated during training and can no longer be saved. Sinth himself cited the Rank Collapse problem as an example of many specialists not understanding what is happening in their networks. Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities. For example, the K and Q matrices of the second transformer block degenerate to stable ranks of 1. --------------------------------------------------------------------------------------------------------------------------------------------------------------- There is a paper https://arxiv.org/pdf/2106.15013 by Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", stating that if noise is added to the gradient during normal training, the rank of the matrices will not collapse. However, the drawback is that the added noise itself interferes with training, and if the matrix rank recovery speed is insufficient, you cannot increase the noise by 10 times without harming the training ten times more. For matrices with a limited rank, there is an observation (confirmed by experiments in this report) that without additional measures, if the rank of a matrix is limited, it will not increase during normal training, at least not noticeably. This report proposes a method that allows increasing the rank of a single matrix without interfering with training via noise, and thanks to this, the experimenter can easily control the scale of importance of new directions added to the matrix, up to a very rapid increase in the actual rank.
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experiment, I chose the "embedding matrix" - this is an established term in the field of machine learning. In https://en.wikipedia.org/wiki/Transformer_(deep_learning) it is analyzed in detail in the "Embedding" section. It denotes the first matrix in a transformer, which converts a token represented as a one-hot encoding into a vector of the network's internal representation. Together with the second matrix of the first block, "position embedding", it forms the input of any modern language model that uses tokens. --------------------------------------------------------------------------------------------------------------------------------------------------------------- The result is also important because it can be applied in two other important areas - Neurogenesis, i.e., creating new weights and neurons in a network where there were none before, increasing the size of matrices during training, and also in the second area - replacing degenerated dimensions with new, more efficient ones. It is precisely from my previous research in these areas that I took this solution.
@@ -82369,7 +82474,10 @@ context:
 message_key: 848409-260408 (exact)
 message_key: 852866-260410 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00074 (2026-04)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    workers locally
 entry:       run the workers locally | none
 carrier:     Synth: run the workers locally then
 carrier:     Synth: If that GRU guy had shot Chubais a few more times, none of this would be happening right now, lol
@@ -83346,7 +83454,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002302 --
 message_key: 859491-260414 (words 2)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    sin and tanh for activation
 entry:       use sin and tanh for activation | none
 carrier:     Synth: they should be using sin and tanh for activation
 context:
@@ -84139,7 +84250,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002334 --
 message_key: 879463-260422 (exact)
 window_id:   summary-window-of-100-messages-00081 (2026-04)
-kind:        task
+kind:        variant (matched: test)
+variant:     yes
+matched:     test
+artifact:    Sonnet for analysis/report
 entry:       test this one with Sonnet for analysis/report and see if it's better | none
 carrier:     Synth: test this one with sonnet
 context:
@@ -87253,7 +87367,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002458 --
 message_key: 1161820-261030 (words 2)
 window_id:   summary-window-of-100-messages-00101 (2026-10)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    one group for KV and one group for decode
 entry:       run one group for KV and one group for decode | none
 carrier:     Synth: But its better to get 4x *4 amd ai pro cards And 4x cards is 128 gb - and do 16x - for total of 32k usd - so 40k usd Then you need 128 gb or 256 gb ram for the ngram. But can offload to nv ssd. --- And ideally You want one group for kv And one group for decode One group for decode -- And run at fp8 native Not quant
 context:
@@ -87729,7 +87846,7 @@ window_id:   summary-window-of-100-messages-00103 (2026-11)
 kind:        variant (matched: try)
 variant:     yes
 matched:     try
-artifact:    groking
+artifact:    groking and send benchmark
 entry:       try this on groking and send benchmark | none
 carrier:     Synth: 1. normalize gradient across model - normal training 2. normalize gradient for attention/mlp seperately - and test exclusive self attention on/off 3. alternating attention only training (zero and normalize mlp) and mlp only training <— alternate 4. separate gradient normalization for - weights for activations - FC matrix activations 5. adding noise to attention weights/on off <— important —- Try this on groking and send benchmark
 context:
@@ -88215,7 +88332,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002498 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    best sparse representation
 entry:       take one layer, one mat mult, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -91259,7 +91379,10 @@ context:
 message_key: 848409-260408 (exact)
 message_key: 840721-260406 (exact) carries "none"
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    workers locally
 entry:       run the workers locally | none
 carrier:     Synth: run the workers locally then
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experiment, I chose the "embedding matrix" - this is an established term in the field of machine learning. In https://en.wikipedia.org/wiki/Transformer_(deep_learning) it is analyzed in detail in the "Embedding" section. It denotes the first matrix in a transformer, which converts a token represented as a one-hot encoding into a vector of the network's internal representation. Together with the second matrix of the first block, "position embedding", it forms the input of any modern language model that uses tokens. --------------------------------------------------------------------------------------------------------------------------------------------------------------- The result is also important because it can be applied in two other important areas - Neurogenesis, i.e., creating new weights and neurons in a network where there were none before, increasing the size of matrices during training, and also in the second area - replacing degenerated dimensions with new, more efficient ones. It is precisely from my previous research in these areas that I took this solution.

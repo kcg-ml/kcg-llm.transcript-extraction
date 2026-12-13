@@ -190,6 +190,10 @@ research-items`, and `transcriptextraction check-reports`.
         keep, apply, train, sample, store, compute, merge, split, load, mask,
         initialize, quantize, prune, switch, encode, measure
 
+    A verb outside that list still names a change when it opens the entry: the
+    stage holds 142 such verbs in `artifactChangeVerbSet` (`reduce`, `delete`,
+    `downgrade`, `feed`, `learn`, `stream`, `collect`, `batch`, ...), so
+    `downgrade GeneralAI to Code Monkey and teach the model` names `GeneralAI`.
     The last 19 phrases are imperative change verbs, so `set m_i to 0 for
     tokens that cannot occur in next position` and `encode bytes instead of a
     32,000-token vocabulary` name a change. Such a phrase names a change only
@@ -197,8 +201,9 @@ research-items`, and `transcriptextraction check-reports`.
     different designs` reports what a company already did. Filler, a modal, and
     a subject pronoun may stand before it (`you can use X`), and `had to` does
     not, because it states a past obligation. A phrase that opens a compound
-    noun names no change either, so `sample output`, `train data`, and
-    `train/val split` name a kind of output, not a change.
+    noun names no change either, so `sample output`, `train data`,
+    `train/val split`, `batch normalization penalty`, and `rank collapse` name a
+    kind of output or a kind of failure, not a change.
 
     The list holds 4 phrases that are not base forms, because each names the
     change it makes and no attempt: `switch from`, `replaced with`, `replacing`,
@@ -231,7 +236,7 @@ research-items`, and `transcriptextraction check-reports`.
     capitals (`KV`), so `replace KV with hidden state for 4096x speedup` names
     `KV`. A word that names no artifact on its own (`rest`, `test`, `main`,
     `thing`) is no artifact, but it spoils no specific one: `try the other
-    endpoint for Qwen 3.5 27B` names `other endpoint for Qwen 3.5 27B` and
+    endpoint for Qwen 3.5 27B` names `the other endpoint` and
     `replace one layer's matmul with best sparse representation` names
     `one layer's matmul`. A `try to <verb>` names an attempt, so it is no
     variant: `try to understand`, `try to order the weight matrix`. An artifact never opens with a clause word
@@ -249,8 +254,14 @@ research-items`, and `transcriptextraction check-reports`.
 
     The artifact sits before `instead of`, `rather than`, and `in place of`,
     because the phrase names the alternative, and after the other phrases. The
-    artifact of `replace X with Y` is `X`, so the stage takes the first side and
-    falls back to the other side when the first names nothing. An artifact that
+    artifact of `replace X with Y` is `X`, so the stage takes the first side,
+    falls back to the other side when the first names nothing, and takes the
+    text after `with` when the first side is a pronoun: `replace it with the
+    best sparse representation` names `best sparse representation`. An entry
+    that opens with a change verb names the rest of its clause, so
+    `use sin and tanh for activation` names `sin and tanh for activation` and
+    `add back the token, delete the last character, and add correction or
+    backtracking` names `the token`. An artifact that
     is a pronoun, a filler word (`a lot`, `none`, `etc`), or a question
     (`why X`) names nothing, so no block states one: the stage marks no variant
     instead. A candidate that is a fragment names no artifact either, so the
@@ -956,3 +967,33 @@ test, and a block marked `variant: yes` must name an object.
   index`), so `variant: yes` went 2487 to 2474 and no block names a bare verb.
 - A row whose own title spells the arXiv id takes that id instead of the
   conflict note: row 000567 prints `arXiv:2410.01131`. Conflict notes 53 to 36.
+
+## Round 36: the variant rule and the code agree
+
+INTENT: The auditor read the 6 examples this file states, probed the matcher,
+and found the file and the code disagree, so each example below is the value the
+stage returns now.
+
+- `use sin and tanh for activation` -> `matched: use`, `artifact: sin and tanh
+  for activation`, because an entry that opens with a change verb names the rest
+  of its clause.
+- `add back the token, delete the last character, and add correction or
+  backtracking` -> `matched: add`, `artifact: the token`, because the particle
+  of a phrasal verb is no part of the artifact.
+- `use one bank for weight streaming and the other bank for KV cache plus
+  activations` -> `matched: use`, `artifact: one bank for weight streaming and
+  the other bank for KV cache plus activations`.
+- `take one layer, one matmul, and replace it with the best sparse
+  representation` and `replace it with the best sparse representation` ->
+  `matched: replace`, `artifact: best sparse representation`, because the
+  first side is a pronoun and the `with` side names the thing put in place.
+- `downgrade GeneralAI to Code Monkey and teach the model` -> `matched:
+  downgrade`, `artifact: GeneralAI`, through the 142-verb set.
+- `batch normalization penalty for auto-correlation in the sparse
+  representation` and `rank collapse wont happen if you have ensemble or
+  population` -> no variant, because a verb that opens a noun compound names a
+  kind, not a change.
+- `see the training with rank 1 lora paper` asks for that paper: `see` asks
+  only when it opens the sentence and the sentence names a paper, so
+  `you can see that some of the batch norm layer weights ...` asks for none.
+- Measured: `variant: yes` 2448, `try` rows 122.

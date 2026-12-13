@@ -123,6 +123,10 @@ var variantQuestionEndPattern = regexp.MustCompile(`\?\s*$`)
 
 // paperAskPhraseList holds the phrases that ask a reader to read, try, or
 // reproduce a paper.
+// paperAskSeePattern matches a sentence that opens with `see` and names a paper.
+var paperAskSeePattern = regexp.MustCompile(
+	`(?i)^\s*see\s+.{0,80}?\b(?:paper|papers|arxiv|preprint|work|repo)\b`)
+
 var paperAskPhraseList = []string{
 	"read", "try", "reproduce", "replicate", "implement", "check out",
 	"check", "look at", "worth reading",
@@ -226,7 +230,9 @@ func matchedVariantPhraseOf(entryText string) string {
 	// names no artifact: `make one change at a time`.
 	compoundRejected := phraseNamesCompoundOf(entryText, verbIndex+len(verbText))
 	if verbIndex == 0 {
-		compoundRejected = artifactChangeWordObjectPattern.MatchString(
+		// `batch normalization penalty` and `rank collapse` open with a noun
+		// that is also a verb, so the compound test runs here too.
+		compoundRejected = compoundRejected || artifactChangeWordObjectPattern.MatchString(
 			entryText[len(verbText):])
 	}
 	if verbText == "" || variantNegationGuardsOf(entryText, verbIndex) ||
@@ -333,7 +339,14 @@ func phraseOpensClauseOf(entryText string, phraseStartIndex int) bool {
 // artifactCompoundWordSet holds the nouns that follow a change verb as its
 // object only when a determiner stands before them, so `sample output` and
 // `train data` name a kind of output and no change.
-var artifactCompoundWordSet = map[string]bool{"output": true, "data": true,
+// artifactPhrasalParticleSet holds the particles that follow a phrasal verb, so
+// `add back the token` names `the token`.
+var artifactPhrasalParticleSet = map[string]bool{"back": true, "up": true,
+	"out": true, "off": true, "down": true, "over": true, "around": true}
+
+var artifactCompoundWordSet = map[string]bool{"normalization": true,
+	"collapse": true, "norm": true, "layernorm": true, "rmsnorm": true,
+	"output": true, "data": true,
 	"split": true, "set": true, "size": true, "time": true, "rate": true,
 	"loss": true, "error": true, "speed": true, "count": true,
 	"ratio": true, "budget": true, "schedule": true, "step": true,
@@ -600,6 +613,13 @@ func firstPhraseMatchOf(phrasePatternRecordList []PhrasePatternRecord,
 // A phrase the chat negates, as in `hard to read`, asks for no action, so it
 // does not count.
 func matchedPaperAskPhraseOf(entryText string) string {
+	// `see the training with rank 1 lora paper` tells a reader to read that
+	// paper, while `you can see that some of the batch norm layer weights ...`
+	// states what a reader notices, so `see` asks only when it opens the
+	// sentence and the sentence names a paper.
+	if paperAskSeePattern.MatchString(entryText) {
+		return "see"
+	}
 	for _, phrasePatternRecord := range paperAskPhrasePatternRecordList {
 		for _, matchIndexList := range phrasePatternRecord.PhrasePattern.
 			FindAllStringIndex(entryText, -1) {
@@ -1481,6 +1501,9 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
 	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
+	// `replace it with the best sparse representation` keeps the whole text
+	// that follows the phrase, because the object cut below stops at `it`.
+	fullAfterText := afterText
 	// `set up 60 metrics` names the metrics, so the particle of a phrasal verb
 	// is no part of the object.
 	if strings.ToLower(matchedPhrase) == "set" && strings.HasPrefix(strings.ToLower(afterText), "up ") {
@@ -1505,11 +1528,11 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	// verb-use test belongs to a change phrase only.
 	if variantObjectPhraseSet[matchedPhrase] &&
 		!artifactContrastPhraseSet[matchedPhrase] &&
-		!variantVerbUseOf(beforeText, afterText) {
+		!variantVerbUseOf(beforeText, fullAfterText) {
 		// `try decode only, not encode` names the thing to try, so a literal
 		// `try <noun phrase>` names its artifact even when the entry opens with
 		// the phrase and no verb use follows it.
-		if literalTryObjectText := literalTryObjectOf(matchedPhrase, afterText); literalTryObjectText != "" {
+		if literalTryObjectText := literalTryObjectOf(matchedPhrase, fullAfterText); literalTryObjectText != "" {
 			return literalTryObjectText
 		}
 		return noArtifactText
@@ -1563,8 +1586,19 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	firstSideText, secondSideText := afterText, lastClauseOf(beforeText)
 	// `replace it with X` names the artifact before the phrase, because `it`
 	// names a thing the entry already named.
-	if artifactTextIsPronounOnlyOf(firstSideText) {
+	firstWordList := strings.Fields(strings.ToLower(firstSideText))
+	if artifactTextIsPronounOnlyOf(firstSideText) ||
+		(len(firstWordList) > 0 && artifactPronounSet[firstWordList[0]]) {
 		firstSideText = lastNounClauseOf(beforeText)
+		// `replace it with the best sparse representation` puts X in place of a
+		// thing the entry named before, so X is the artifact.
+		leadingWordList := strings.Fields(strings.ToLower(firstSideText))
+		if strings.TrimSpace(firstSideText) == "" || artifactTextIsBrokenOf(firstSideText) ||
+			(len(leadingWordList) > 0 && artifactPronounSet[leadingWordList[0]]) {
+			if withIndex := strings.Index(strings.ToLower(fullAfterText), " with "); withIndex >= 0 {
+				firstSideText = strings.TrimSpace(fullAfterText[withIndex+6:])
+			}
+		}
 	}
 	if artifactBeforePhraseSet[matchedPhrase] {
 		firstSideText, secondSideText = secondSideText, afterText
@@ -1637,6 +1671,25 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 			return strings.TrimRight(candidateText, ",.;:!?")
 		}
 	}
+	// An imperative that opens the entry names the rest of its clause, so `use
+	// sin and tanh for activation` names `sin and tanh for activation` and
+	// `add back the token, delete the last character, and add correction` names
+	// `back the token, delete the last character, and add correction`. The
+	// subordinate cut is skipped here, because `and` joins a list of objects in
+	// `sin and tanh` and a clause in `train it and it fails`.
+	if strings.TrimSpace(beforeText) == "" &&
+		artifactChangeVerbSet[strings.ToLower(matchedPhrase)] {
+		imperativeText := trimArtifactFillerOf(cutArtifactText(afterText))
+		// `add back the token` names `the token`, so the particle of the
+		// phrasal verb is no part of the artifact.
+		imperativeWordList := strings.Fields(imperativeText)
+		if len(imperativeWordList) > 1 && artifactPhrasalParticleSet[strings.ToLower(imperativeWordList[0])] {
+			imperativeText = strings.Join(imperativeWordList[1:], " ")
+		}
+		if artifactTextIsRealOf(imperativeText) {
+			return strings.TrimRight(imperativeText, ",.;:!?")
+		}
+	}
 	return noArtifactText
 }
 
@@ -1677,7 +1730,8 @@ var artifactChangeVerbSet = map[string]bool{"set": true, "use": true,
 	"cache": true, "precompute": true, "vectorize": true,
 	"parallelize": true, "batch": true, "chunk": true, "truncate": true,
 	"pad": true, "shuffle": true, "normalize": true, "scale": true,
-	"clip": true, "average": true, "interpolate": true, "extend": true,
+	"downgrade": true,
+	"clip":      true, "average": true, "interpolate": true, "extend": true,
 	"expand": true, "shrink": true, "shorten": true, "restructure": true,
 	"refactor": true, "rewrite": true, "rename": true, "move": true,
 	"group": true, "cluster": true, "sort": true, "filter": true,

@@ -260,12 +260,19 @@ research-items`, and `transcriptextraction check-reports`.
     subordinator between them, so `use synchronous batching instead of
     continuous batching, when latency does not matter` keeps its change and
     `training on the full gradient ... doesn't significantly hinder grokking`
-    loses it. A contrast phrase names a change only when the entry proposes
-    one, so `use X instead of Y` does and `the field is driven by fads and
-    marketing rather than mathematics` does not. A clause with a finite
-    past-tense verb names a result and no artifact (`investments went through
-    government loan guarantees`), and so does a change verb followed only by an
-    adverb (`the weights change little`).
+    loses it. A negation inside the artifact only restricts it, so `set m_i to
+    0 for tokens that cannot occur in next position` names an artifact.
+    A contrast phrase names a change only when the clause before it proposes
+    one, so `feed bytes instead of tokens` does and `the field is driven by
+    fads and marketing rather than mathematics` does not. That clause ends at
+    the phrase, so a passive or a past action in a later subclause states a
+    condition: `support raw SQL as actor operations instead of ... unless ...
+    can't be expressed`. A finite past-tense verb names a result and no
+    artifact (`investments went through government loan guarantees`), and so
+    does a change verb followed only by an adverb (`the weights change
+    little`). An `-ed` word after a determiner or inside a hyphenated word
+    names a property, so `a mixed dataset` and `fine-grained graphs` propose a
+    change.
 
     The stage scans 14 fields in this order: suggestions, methods, experiments,
     causal, reasons, claims, code, results, open, topics, papers, models, talks,
@@ -314,7 +321,13 @@ research-items`, and `transcriptextraction check-reports`.
 
     A message that opens with `add task:` names work to do, so it asks for the
     paper whose arXiv id it carries: the 6-link message asks for all 6 papers,
-    and 1 line of that message prints as the ask. A sentence that names another
+    and 1 line of that message prints as the ask. The sentence must state a
+    content word of the row's title, and the word `paper` states no title, so
+    `The paper itself — theoretically reproducible` asks for no paper of its
+    own. A row whose title is a note states its paper through its identifier
+    and needs no title word. A sentence that names a paper by a description
+    (`that paper on calculating the minimum required network size`) asks for
+    the paper the description names. A sentence that names another
     paper by a nickname names that paper and no other, so `and look at - quanta
     theory - skillsmix paper, - etc` asks for the skillsmix paper and not for
     `RLM paper`; a sentence that names this row's title asks for this row's

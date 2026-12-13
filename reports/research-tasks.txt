@@ -35102,7 +35102,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000098 --
 message_key: 640244-251212 (words 6)
 window_id:   summary-window-of-10-messages-00071 (2025-12)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    bake sparsity in for generation and modification
 entry:       bake sparsity in for generation and modification instead of doing weight clipping and weight dropout | none
 carrier:     Synth: You dont have to do the weight clipping and weight dropout But should bake in, for generation and modification.
 context:
@@ -35932,7 +35935,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000142 --
 message_key: 714988-260128 (words 4)
 window_id:   summary-window-of-10-messages-00134 (2026-01)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    look at inference hardware for money
 entry:       look at inference hardware for money rather than competing on main LLM | none
 carrier:     Synth: publishing some papers about LLM is nice; and good and to meet people; and etc; its great for math research But if you intend to go into LLM area, you will be torn to pieces; there is no profit; you have 12 companies with billions of dollars, who will steal everything from everyone; who will lose money for 20 years; and no one cares; There is no chance for "frontier lab" to make money on llm; at all But "inference hardware" :) there is some money. But if you try to compete on main LLM, ....
 context:
@@ -36780,7 +36786,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000186 --
 message_key: 729811-260204 (exact)
 window_id:   summary-window-of-10-messages-00165 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    putting in L2 loss
 entry:       think about what your network is actually doing instead of just putting in L2 loss | none
 carrier:     Synth: but then you have to think about what your network is actually doing and not just put in L2 loss
 context:
@@ -37082,7 +37091,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000202 --
 message_key: 736770-260207 (exact)
 window_id:   summary-window-of-10-messages-00181 (2026-02)
-kind:        task
+kind:        variant (matched: set)
+variant:     yes
+matched:     set
+artifact:    m_i to 0 for tokens that cannot occur in next position
 entry:       set m_i to 0 for tokens that cannot occur in next position | none
 carrier:     Synth: and set m_i to 0 for tokens that cannot occur in next position
 context:
@@ -37201,7 +37213,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000208 --
 message_key: 737322-260207 (words 9)
 window_id:   summary-window-of-10-messages-00190 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    masking all tokens except the desired output token at each step and see if the LLM still converges
 entry:       try masking all tokens except the desired output token at each step and see if the LLM still converges | none
 carrier:     Synth: Try to mask ALL tokens, except the desired output token. At each step. And see if LLM still converges.
 context:
@@ -39836,7 +39851,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000347 --
 message_key: 755662-260216 (words 2)
 window_id:   summary-window-of-10-messages-00320 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    effective"
 entry:       teach interns "management", "organization", "Being effective" instead of "random behavior" | none
 carrier:     Synth: and I want to teach them "management", "organization", "Being effective" instead of "random behavior"
 context:
@@ -42047,7 +42065,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000465 --
 message_key: 760163-260219 (words 3)
 window_id:   summary-window-of-10-messages-00380 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    copy the nanogpt code into our repo
 entry:       copy the nanogpt code into our repo instead of forking | none
 carrier:     Synth: Copy into our repo
 context:
@@ -42696,7 +42717,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000500 --
 message_key: 761887-260220 (words 9)
 window_id:   summary-window-of-10-messages-00395 (2026-02)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    look at weight norms for individual layers
 entry:       look at weight norms for individual layers rather than mixed on linear axes, to avoid misreading the embedding layer's decay | when replicating the Goldilocks hypothesis
 carrier:     Vlad [russia][ml]: Regarding the replication of various papers, and specifically the Goldilocks hypothesis, which states that the norm of a network's weights must fall into a particular zone. If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually increases. Meanwhile, the norms of the first embedding layer fall monotonically before, during, and after grokking, decaying exponentially at a constant rate determined by weight decay. If you view this on a graph with linear axes mixed with other layers, you can easily misinterpret it. With that, we can cross off one of the popular hypotheses. With a baseline in place, the experiment debunking a popular paper with 270 citations on Google Scholar took less than an hour.
 context:
@@ -44333,7 +44357,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000586 --
 message_key: 769709-260225 (words 7)
 window_id:   summary-window-of-10-messages-00433 (2026-02)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    watch the first-order correlation/covariance between activation elements
 entry:       watch the first-order correlation/covariance between activation elements rather than their mean | none
 carrier:     Synth: mean value of activations does not matter at all for gradient noise But correlation between elements is BAD (first order correlation/covariance)
 context:
@@ -47950,7 +47977,7 @@ window_id:   summary-window-of-10-messages-00537 (2026-03)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    language skills
+artifact:    start by making a mixed dataset from the 2 and 4 modular operations
 entry:       start by making a mixed dataset from the 2 and 4 modular operations instead of language skills | none
 carrier:     Vlad [russia][ml]: It seems to me it's still too early for language skills. I'll try to start by making a mixed dataset from the 2 and 4 modular operations, which will result in 2x to 4x more mixed data. I'll give it a shot. Then I'll write code that shows in detail which parameter range achieves grokking, and how quickly and well, so I'm not just relying on single experiments. After that, I'll run it on the quadrupled dataset. I'm almost certain a larger transformer will be needed, but how much larger—and how stable the grokking will be—is an interesting question. I'm absolutely sure that some generalizations from certain operations can be useful for others, because all four operations are symmetrical in a way. And the network definitely picks up on that. I tried giving it only half the data, which was missing the other mirror-image half. Grokking did occur, but it took four times longer. We'll see.
 context:
@@ -48750,7 +48777,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000817 --
 message_key: 790914-260308 (exact)
 window_id:   summary-window-of-10-messages-00548 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    NoOp start generation tokens
 entry:       see if NoOp start read, NoOp start generation tokens instead of anchored tokens fix the sliding window problem | none
 carrier:     Synth: Add task Kcg-ml-llm-research https://hanlab.mit.edu/blog/streamingllm - sliding KV attention - why it fails -- see if NoOp start read, NoOp start generation, tokens, instead of anchored tokens, fix problem Train LLM with sliding window - or periodicly sliding window - test -- Note: - for sliding window, the first token doesnt matter. Should be disabled - and instead use noop text input start, nopt text output start tokens - and have llm take in long text, by calling tool, to read in 4096 characters, etc - and 'interogation' (see other tasks), for next word, next letter, next paragraph, contiuation -- try nanogpt -- try mingru -- try minlstn -- try scaled mingru Look at metrics and failures for sliding window KV -- Subtasks for each
 context:
@@ -50732,7 +50762,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000921 --
 message_key: 801946-260313 (weak 1)
 window_id:   summary-window-of-10-messages-00590 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    skipping to range
 entry:       include 1 digit, 2 digit, etc. examples instead of skipping to range | none
 carrier:     Synth: maybe its because of samples 1. sample scaling - how many examples - what size because you omited - 1 digit examples - 2 digit examples - etc and skipped to range
 context:
@@ -55379,7 +55412,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001160 --
 message_key: 822692-260327 (words 6)
 window_id:   summary-window-of-10-messages-00692 (2026-03)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    extract the features independently
 entry:       extract the features independently rather than by one combined network | none
 carrier:     Synth: Remember The world on synthetic gradients And how it was ignored --- We need that curvature estimate result. Basicly We know that groking is not from gradient. The gradient never hits zero The gradient never decreases in magnitude with training. The gradient is never minimized. --- Adamw is doing signed descent. Only sign matters and direction, not magnitude --- The model goes in straight line As it trains. Then it changes direction --- The direction change, the edge Where curvature increases These are actually... if you take random point, random vector and project to data manifold The high curvature area will be majority of probability mass. Projection never lands at flat region of manifold. What it means, is these edges on manifold are, the 'features' And they are rank degenerate subspaces. Low rank. Dont know word for this. --- Anyways it means two things 1. We can extract them without the neural network 2. They 'features' are parrallel and should be extracted independently. Not by one combined network 3. Synthetic gradients are much easier to compute, when we only care about sign and direction than magnitude of gradient 4. The data manifold, is destroyed by normal AdamW, even if we start with a perfectly grokked model - meaning we need hard/soft margin approach - only change weights on error, if works, dont destroy manifold 5. Ensembling models - combine/recombine, etc - MoE is ensembling - training N models, will continue improving when even single model has stalled - ensemble performance increases, even when individual model performance has stopped improving 6. -- take 2 models, wipe out 3/4 of weights of A and B. Combine. So that A+B is on average, more sparse than inputs. Make population of 256 children. Then rank, throw out all children worse than parent. Then select randomly from set. -- compare to selecting from top 1 -- compare to selecting from top 90% - ensures successive sparsification
 context:
@@ -55840,7 +55876,10 @@ context:
 message_key: 823416-260327 (words 4)
 message_key: 823419-260327 (exact) carries "none"
 window_id:   summary-window-of-10-messages-00702 (2026-03)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    dig deeper into the paper's formula
 entry:       dig deeper into the paper's formula rather than accepting its reported metric | none
 carrier:     Synth: Added to Task 1324 notes. The observation captures two problems: 1. The paper itself — theoretically reproducible metric, but dig deeper: formula assumes SGD (actual optimizer is AdamW), "curvature" is 80-90% gradient magnitude, values 10-53x too large given λ_max ≈ 18. Initial premises are fundamentally flawed. 2. LLM report bias — Claude's report highlighted what aligns with the paper's narrative (regime transitions, slingshot correlations) and glossed over what contradicts it (scale error, SGD/AdamW mismatch, metric doesn't measure curvature). These discrepancies were filed as "limitations" and "caveats" instead of being the CENTRAL FINDING. The things that don't fit the picture are the most important parts of the research. LLMs trained to be agreeable systematically de-emphasize contradictions.
 carrier:     Synth: Task 1333 — Experiment: SGD vs AdamW on Grokking (HIGH priority, project.kcg-ml-llm/) Baseline: mod addition, 2-layer transformer, dim=128 ─── EXPERIMENT A: OPTIMIZER COMPARISON (5 runs) | # | Optimizer | Weight Decay | Momentum | | --- | --------- | ------------------ | ------------ | | A1 | AdamW | yes (full network) | Adam default | | A2 | SGD | yes (full network) | none | | A3 | SGD | yes (full network) | 0.9 | | A4 | SGD | none | none | | A5 | AdamW | none | Adam default | ─── EXPERIMENT B: LEARNING RATE SWEEP For each of AdamW, SGD, SGD+momentum: sweep LR to find if grokking occurs at any LR. Report grokking time vs LR curve. ─── EXPERIMENT C: PIECEWISE WEIGHT DECAY ABLATION (32 runs) Each configuration run under BOTH SGD and AdamW = 2× everything below. Singles (7 configs × 2 optimizers = 14 runs): | # | WD applied to | | --- | ---------------------- | | C1 | V only | | C2 | K only | | C3 | Q only | | C4 | MLP only | | C5 | Embedding only | | C6 | Output projection only | | C7 | Layer norm only | Pairs (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------- | | C8 | K+V | | C9 | K+Q | | C10 | V+Q | Triple (1 config × 2 optimizers = 2 runs): | # | WD applied to | | --- | ------------- | | C11 | K+V+Q | Attention + other (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------------ | | C12 | K+V+Q+MLP | | C13 | K+V+Q+Embedding | | C14 | All (full network) | Controls (2 configs × 2 optimizers = 4 runs): | # | WD applied to | | --- | ------------- | | C15 | None | | C16 | All | Total Experiment C: 16 configs × 2 optimizers = 32 runs For each run, classify each component as: • SUFFICIENT: grokking occurs with WD on this component alone • NECESSARY: grokking fails when this component is excluded • IRRELEVANT: no change when included/excluded • SYNERGISTIC: pair produces effect neither single produces • INHIBITORY: adding this component prevents grokking Cross-compare: does V-sufficiency hold under SGD? Does K+V+Q necessity hold under SGD? Are classifications the same across optimizers? ─── EXPERIMENT D: SIGNED SGD (3 runs) | # | Optimizer | Weight Decay | Momentum | | --- | -------------------------------- | ------------------ | -------- | | D1 | SignSGD (update = -lr × sign(g)) | none | none | | D2 | SignSGD | yes (full network) | none | | D3 | SignSGD | yes (full network) | 0.9 | If SignSGD produces similar grokking dynamics to AdamW, confirms the signed-descent hypothesis (Task 1326). ─── MEASUREMENTS (all runs): • Train loss curve • Test accuracy curve • Grokking time (steps to 99% test accuracy, or "no grokking") • Slingshot detection (weight norm jumps per matrix: K, V, Q, MLP, embedding) • Fourier coefficient evolution • Gradient magnitude distribution • Cosine angle between consecutive gradients • Weight matrix rank evolution (especially V matrix) TOTAL RUNS: 5 (A) + LR sweep + 32 (C) + 3 (D) = 40+ runs
@@ -58344,7 +58383,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001316 --
 message_key: 857973-260413 (weak 1)
 window_id:   summary-window-of-10-messages-00765 (2026-04)
-kind:        task
+kind:        variant (matched: rather than)
+variant:     yes
+matched:     rather than
+artifact:    verify
 entry:       verify rather than assume | none
 carrier:     Synth: Attention sink always exists task: - test padding 0, 4, 8 no-op tokens before output And if it effects benchmark performance Same model. Same weights Useless no opt tokens Verify
 context:
@@ -59241,10 +59283,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001363 --
 message_key: 863866-260415 (words 5)
 window_id:   summary-window-of-10-messages-00787 (2026-04)
-kind:        variant (matched: measure)
+kind:        variant (matched: rather than)
 variant:     yes
-matched:     measure
-artifact:    autoresearch itself rather than something else
+matched:     rather than
+artifact:    measure autoresearch itself
 entry:       measure autoresearch itself rather than something else | if you ultimately want to achieve autoresearch
 carrier:     Vlad [russia][ml]: Okay, I'm trying to explain how to tell if your changes made things better or worse in a more complex environment. For example, your loss improved a little bit, but you don't know if the network became more or less suitable for autoresearch. Nobody knows. For example, you want to try the hermes + qwen 3.5 local combination and you want to know if this combination is suitable for the most basic level of autoresearch. How much the local version (27B q4) differs from the non-local one (Max), how much worse it is than Claude Code + Opus, whether it's worth trying to use z.ai or Qwen—my benchmark answers these kinds of questions with a single number. Because no one can truly improve what they can't measure. And if you ultimately want to achieve autoresearch, then you need to measure autoresearch, not something else. Оккей, я пытаюсь объяснить, что для того чтобы понять стало ли лучше или хуже от ваших изменений на более сложной среде. Например, у вас чуть-чуть улучшился loss, но вы не знаете стало ли сеть более пригодной для авторессёрча или менее пригодна? Никто не знает. Например вы хотите попробовать с комбинацией hermes + qwen 3.5 local и вы хотите понять, пригодна ли эта комбинация для авторесёрча самого базового уровня? На сколько версия local (27B q4) отличается от не local (Max), на сколько она хуже сем Claude Code + Opus, стоит ли попытаться применять z.ai или Qwen, Мой бенчмарк даёт ответы на такие вопросы в виде одного числа. Потому что никто не может по настоящему улучшать то, чего он не может измерять. И если в конечном счёте вы хотите добиться autoresearch то и измерять надо autoresearch, а не что-нибудь другое.
 context:
@@ -59567,7 +59609,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001380 --
 message_key: 864267-260415 (exact)
 window_id:   summary-window-of-10-messages-00796 (2026-04)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    Telegram Desktop and not Telegram Web
 entry:       use Telegram Desktop and not Telegram Web | none
 carrier:     Synth: type "use report skill xxx", "open in subl", "open report folder in finder" then drag the reports into channel in telegram desktop; make sure to use telegram desktop and not telegram web
 context:
@@ -60085,7 +60130,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001408 --
 message_key: 877306-260422 (window)
 window_id:   summary-window-of-10-messages-00812 (2026-04)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    cron reminder every half hour that it can't stop
 entry:       add a cron reminder every half hour that it can't stop | when testing the model again
 carrier:     Synth: it costs $150,000 in GPUs for 12x RTX 6000 pros, to run it....
 context:
@@ -62768,7 +62816,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001548 --
 message_key: 1128476-261008 (window)
 window_id:   summary-window-of-10-messages-00968 (2026-10)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    WSL if not on Linux
 entry:       use WSL if not on Linux | if not on Linux
 carrier:     Synth: No normalize
 context:
@@ -65148,7 +65199,10 @@ context:
 message_key: 640244-251212 (words 6)
 message_key: 640359-251212 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00007 (2025-12)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    bake the matrix property in for generation and modification
 entry:       bake the matrix property in for generation and modification instead of doing weight clipping and weight dropout | none
 carrier:     Synth: You dont have to do the weight clipping and weight dropout But should bake in, for generation and modification.
 carrier:     Synth: and NONE of them ever get implemented or applied; because no time/people and LOL
@@ -66502,10 +66556,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001715 --
 message_key: 715865-260128 (words 3)
 window_id:   summary-window-of-100-messages-00014 (2026-01)
-kind:        variant (matched: instead of)
+kind:        variant (matched: use)
 variant:     yes
-matched:     instead of
-artifact:    stacked architecture
+matched:     use
+artifact:    stacked architecture instead of the current way of building networks
 entry:       use stacked architecture instead of the current way of building networks | none
 carrier:     Synth: And another thing I can tell you is when we go and we do these metrics, the way that they're doing these networks right now, it's wrong. They should be doing stacked architecture. They should not -- when you actually start looking at the bath, you start looking, like, what is this thing doing? There's a very
 context:
@@ -67013,7 +67067,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001738 --
 message_key: 736770-260207 (exact)
 window_id:   summary-window-of-100-messages-00018 (2026-02)
-kind:        task
+kind:        variant (matched: set)
+variant:     yes
+matched:     set
+artifact:    m_i to 0 for tokens that cannot occur in next position
 entry:       set m_i to 0 for tokens that cannot occur in next position | none
 carrier:     Synth: and set m_i to 0 for tokens that cannot occur in next position
 context:
@@ -67157,7 +67214,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001744 --
 message_key: 737322-260207 (words 10)
 window_id:   summary-window-of-100-messages-00019 (2026-02)
-kind:        task
+kind:        variant (matched: mask)
+variant:     yes
+matched:     mask
+artifact:    tokens except the desired output token at each step and see if the LLM still converges
 entry:       mask all tokens except the desired output token at each step and see if the LLM still converges | none
 carrier:     Synth: Try to mask ALL tokens, except the desired output token. At each step. And see if LLM still converges.
 context:
@@ -68872,7 +68932,10 @@ context:
 message_key: 751385-260213 (words 4)
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code
 entry:       try this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he sucks Putins dick. And everyone knows he was arrested for stealing and recruited in prison by KGB. They never explain the part about getting out of forty year prison sentence and getting foreign currency and being sent to California to buy computers. I think the 'fight' between Putin/Gref/bank, is fake. Putin was put in by west to 'ensure reliable extraction'. Of money, of resources. He cant remove central bank head. And Sberbank and Gref are just tax exempt trust fund for Standard Charter and foreign banks that bought up all of the Russian assets in 90s. and they still do payments and remittance to BIS and the foreign payments are exempt from sanction, even while national economy has credit cards and all US dollar payments blocked. The money still flows to the trusts. And after Putin, they put in next guy. And certainty, not one who has property, will be allowed to keep that. They will take it. And there will be new owners. The private militias, the internet kill switchs, the social media centralization, the assassanations, the throwing all successful gennerals in prison, are just preperations for 'the putin transition'. They are even flooding the capitsl citied of Russian with slav hating muslim seperatists and now indians. And the major threat to owners was the ethnic slavs. And purpose of country was mineral export and resources. And controlling them. In texas its the same. There is insane mineral and agricultural wealth. Every person could have $150,000 a year from just the cattle. But people are poor. The wealth is owned by people in New York. They export everything overseas and pocket the money. No one who lived in Texas owns Texas. Baku, Texas, Saudi, Russia, it is a model for the natural resource countries. 'ensure reliable extraction' But I wonder what happens after Putin.
@@ -71311,7 +71374,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001897 --
 message_key: 760043-260219 (words 3)
 window_id:   summary-window-of-100-messages-00038 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    copy nanogpt into our repo
 entry:       copy nanogpt into our repo instead of forking the original | none
 carrier:     Vlad [russia][ml]: Into nanogpt repository You mean? ok, I will start this task, for this one fork original repository required, should I ask the guys about it (Marko or Luiz)? I will do some changes to work with compute cap for 3090 after that.
 context:
@@ -72784,7 +72850,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001959 --
 message_key: 773163-260226 (exact)
 window_id:   summary-window-of-100-messages-00045 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    Pull a fresh Debian image
 entry:       Pull a fresh Debian image instead of an NVIDIA image | none
 carrier:     Synth: pull a fresh debian
 context:
@@ -78276,7 +78345,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002162 --
 message_key: 808515-260317 (words 10)
 window_id:   summary-window-of-100-messages-00064 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    pull the network with regularization towards a random point with roughly the same norm
 entry:       pull the network with regularization towards a random point with roughly the same norm instead of 0 | none
 carrier:     Vlad [russia][ml]: This isn't strange - it's expected behavior during grokking. Remember that the true loss landscape is an extremely narrow canyon. Weight decay pushes the network against one of the canyon walls, and it slides along it in a direction probably orthogonal to the gradient's direction, until it ends up in a spot that's too narrow, which is where the slingshot happens. There are some reasonable hypotheses about what's going on there, but a complete understanding doesn't exist yet. Specifically, another experiment that suggests itself is to pull the network with regularization not towards 0, but towards some random point in a region with roughly the same norm as the network itself. Would this also lead to grokking, or would it be different? I really want to understand what grokking is and how to control it, in order to later apply this understanding to language tasks.
 context:
@@ -78350,7 +78422,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002165 --
 message_key: 809076-260317 (exact)
 window_id:   summary-window-of-100-messages-00064 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    signs but not direction
 entry:       use signs but not direction, superior when there is class imbalance | none
 carrier:     Synth: add task add concept: This proves that GD convergence strongly depends on class frequencies π k , while sign descent (proxy for Adam) is independent of class frequencies. 1 <-- gradient descent https://arxiv.org/abs/2402.19449 Add sub-task: implications? use signs but not direction <-- supperior when there is class inbalance?
 context:
@@ -81956,7 +82031,10 @@ context:
 message_key: 860596-260414 (words 5)
 message_key: 860587-260414 (words 2) carries "instead of relying on wall clock timing"
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    relying on wall clock timing
 entry:       collect cycle time metrics and a histogram and show the histogram | instead of relying on wall clock timing
 carrier:     Synth: get cycle time metrics and histogram and show historgram
 carrier:     Synth: you can calculate the time per cycle, wall clock
@@ -88176,7 +88254,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002545 --
 message_key: 735504-260206 (words 9)
 window_id:   summary-window-of-one-month-2026-02 (2026-02)
-kind:        task
+kind:        variant (matched: mask)
+variant:     yes
+matched:     mask
+artifact:    tokens that cannot occur as next token and clamp their output probability to zero
 entry:       mask tokens that cannot occur as next token and clamp their output probability to zero | to reduce gradient noise and get a speed boost
 carrier:     Synth: 1. if a token CANNOT occur as next token - ex. unicode, weird, unused - (better stick to ascii and strip your data, I recomend and benchmark again) 2. Then - zero out output probability - clamp to zero - VERY important - the gradient noise will slow your training down alot if you do that, it will give you some speed boost.
 context:
@@ -88400,7 +88481,10 @@ context:
 message_key: 737322-260207 (words 9)
 message_key: 734756-260206 (exact) carries "none"
 window_id:   summary-window-of-one-month-2026-02 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    masking ALL tokens except the desired output token at each step and see if the LLM still converges
 entry:       try masking ALL tokens except the desired output token at each step and see if the LLM still converges | none
 carrier:     Synth: Try to mask ALL tokens, except the desired output token. At each step. And see if LLM still converges.
 carrier:     Synth: soon we will have SSD and have trillion parameter sparse MoE; on SSD and PCI 5.0; streaming m.2 ssd to GPU, without going to GPU; at 32 GB/second per m.2; and none of the weights will need to be stored; and we will have 256 GB LPDDR5 memory
@@ -91976,10 +92060,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002661 --
 message_key: 1172741-261106 (words 5)
 window_id:   summary-window-of-one-month-2026-11 (2026-11)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    fp64
+kind:        task
 entry:       do ablations dropping normalization layers and softmax layers, and test with and without, because they are numerically bugged; try fp64, 32, 16, 8, 4 down to 1 bit | none
 carrier:     Synth: you have to do ablations; dropping normalization layers, and softmax layers; and test with and without; because they are numerically bugged and try at fp64,32,16,8, 4, etc down to 1 bit
 context:

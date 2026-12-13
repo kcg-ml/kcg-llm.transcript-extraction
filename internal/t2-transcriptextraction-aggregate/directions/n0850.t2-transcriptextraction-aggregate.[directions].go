@@ -643,8 +643,13 @@ reader to read, try, or reproduce: %d of the %d rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
-checklist line that names no paper action, and a line of a pasted task list ask
-for no paper, so a paper no message asks for is never marked try.
+checklist line that names no paper action, a bullet line, and a line of a pasted
+task list ask for no paper, so a paper no message asks for is never marked try.
+The sentence repeats a content word of the title or carries the arXiv id of the
+paper, except on 2 paths: a deictic ask ("Look at the paper") asks for the paper
+the next message posts, and a line of the message that names the paper asks for
+that paper. The "carrier:" lines below show the message that names the paper, so
+a reader checks the ask against the message that carries it.
 
 The chat names no arXiv id and no DOI for %d of the %d rows, and no title for
 %d of them, so those rows state the gap instead of borrowing another paper's

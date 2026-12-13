@@ -915,3 +915,24 @@ of a pasted task list, so the header promised a guarantee the stage did not keep
   does.
 - Measured: `try` rows 144 -> 119, gap rows 273, the 26 auditor-named rows
   -> 0, the 24 add-task papers still all `try`.
+
+## Round 34: the ask that names no title word, measured
+
+INTENT: A reader of `reports/papers-to-try.txt` must be able to check the ask
+sentence against the paper, so the report states which of the 2 paths a `try`
+row takes when its sentence repeats no content word of the title.
+
+- Measured over the 119 `try` rows: 112 repeat a content word of the title or
+  carry the arXiv id of the paper; 5 print a deictic ask (`Look at the paper`)
+  whose next message posts the title (`"Your transformer is secretly linear"`);
+  2 print a line of the message that names the paper (`And another task to
+  replicate` in the message that holds `Let Me Grok for You: Accelerating
+  Grokking via Embedding Transfer from a Weaker Model`, and `replicate; document
+  process, and steps for replication` in the message that posts
+  `https://github.com/bayesgroup/variational-dropout-sparsifies-dnn`).
+- The header of the report states those 2 paths and points the reader at the
+  `carrier:` lines, which show the message that names the paper.
+- A `- ` bullet line asks for no paper (`paperAskBulletPattern`), and a
+  checklist line asks only when it names a paper action
+  (`paperAskChecklistAskPattern`).
+- Measured at this round: `try` rows 119, gap rows 272, DOI rows 16.

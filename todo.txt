@@ -62,4 +62,5 @@
 - DONE 261203 43 M the versioned arXiv id is an id, the ask never prints the fragment `05687v1) — download`, and a DOI the chat gives is printed; gap rows 290 -> 272, DOI rows 0 -> 16, try rows 143 -> 144
 - DONE 261203 44 M a question, a musing, a critique, a past report, a past non-action, a checklist line, and a pasted task list ask for no paper; try rows 144 -> 120, the 26 auditor-named rows -> 0, the 24 add-task papers still try
 - DONE 261203 45 M a bullet line asks for no paper, so row 000556 `Weight Watcher` is `mention only`; try rows 120 -> 119, 0 `asked by` lines open with a bullet, design file Round 33 records the 8 rejections
+- DONE 261203 46 M the report header states the 2 paths a `try` row takes when its sentence repeats no title word (deictic 5 rows, carrier line 2 rows); 112 of 119 repeat a title word or carry the id
 

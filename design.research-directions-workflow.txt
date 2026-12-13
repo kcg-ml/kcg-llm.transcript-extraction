@@ -588,3 +588,31 @@ a paper with a sentence that asks for a different paper.
 - Measured at this round: `try` rows 30 -> 31 over 20 distinct papers,
   `variant: yes` 2453, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (264996 keys checked)`.
+
+## Round 20: the directive beside a posted paper asks for it
+
+INTENT: The 19th auditor found 2 papers the chat plainly tells a reader to try
+still `mention only`, and each row printed a reason the stage had not checked.
+This round closes both.
+
+- A directive in the message right after the message that posts 1 paper asks for
+  that paper (`messageIndexFollowsIdMessageOf`): `arXiv 2001.04878` then `task
+  replicate gradient formula and graphs for layer width scaling` makes
+  `arXiv:2001.04878` a `try` row with `ask_key: 817781-260324`, and `Byte
+  Models` then `Remember I said to try lol byte model` makes `arXiv:2609.12303`
+  a `try` row with `ask_key: 1104990-260921`.
+- The posted message must post 1 paper: a message that lists several links is a
+  table, so no directive beside it asks for 1 of them. I measured the rule
+  without that guard: it paired 31 papers with `Implement LLAS detection — 8 new
+  grok`.
+- The 1 test that rejected a directive for naming no paper is gone, because the
+  2 rank tests that follow it already require a paper noun or the neighbour rule.
+- A mention-only row states the test its sentence failed and never a claim the
+  stage has not checked: `but that sentence names no paper` when the sentence
+  holds no paper noun, and `but that sentence repeats no word of the title` when
+  it does. `reports/papers-to-try.txt` holds no row that prints both clauses.
+- A speaker's own reading plan states no ask, including `I even became too lazy
+  to read fresh articles` (`paperAskSelfIntentionPattern`).
+- Measured at this round: `try` rows 31 -> 46 over 28 distinct papers,
+  `variant: yes` 2453, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (264996 keys checked)`.

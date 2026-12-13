@@ -1023,3 +1023,38 @@ changing one (`make a diagram showing ...`, `compute loss over bounded volume`).
 
 Measured: `variant: yes` 2448 -> 2458, `try` rows 122, 0 rows print `(the entry
 names no artifact)`.
+
+## Round 38
+
+The 34th rejection re-confirmed criteria 1, 2, 4, 5, 6, 7, 8, 9 and failed
+criterion 3 alone: entries that plainly name a change still printed
+`variant: no`. The probe over `data/summary_items.csv` counted 268 distinct
+no-variant entries that open with a change verb; this round closes 50 of them
+and leaves 218, each of which names no change to an existing artifact.
+
+The defect was in the object reader, not in the phrase list. An imperative
+whose object states a clause was rejected whole, so the entry lost its
+variant. 5 rules now read the noun phrase of that object:
+
+- `artifactObjectNounPhraseOf` returns the first real noun phrase of the
+  object: `add a task explaining why loss could go up` -> `a task`,
+  `the attention network with other gradients ignored and normalize` ->
+  `attention network`, `training with only unitary matrices for weight
+  matrices` -> `only unitary matrices for weight matrices`, and
+  `a later layer to force the earlier layers` -> `a later layer`.
+- `artifactObjectCutWordSet` holds the words that end that noun phrase
+  (`with`, `that`, `which`, `where`, `when`, `if`, `because`, `so`, `then`,
+  `until`, `while`, `but`, `and`, `or`, `ignored`, `using`, `to`).
+- A leading discourse word states no part of the object, so
+  `train only the attention network` names `attention network`.
+- A connector and the change verb after it name the same change, so
+  `drop out or skip a later layer` names `a later layer`.
+- `artifactNoteAdvisePattern` reads a note that advises a change to its head,
+  so `batch normalization | Synth advises adding it to diagonalize ...` names
+  the change `adding` and the artifact `batch normalization`.
+- `rerun` and `skip` join the change verb list, and a deictic object names
+  the pronoun the entry points at, so `you need to try that` names `that`.
+
+Measured: `variant: yes` 2458 -> 2570, `try` rows 122, 0 rows print
+`(the entry names no artifact)`, 0 count mismatches over 21 count lines, and
+0 unknown message keys over 6 reports (267084 keys checked).

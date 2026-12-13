@@ -477,14 +477,15 @@ var paperTryToPattern = regexp.MustCompile(`(?i)^try to [a-z]+`)
 // `did you read papers on X` asks whether Vlad read X, so it is no directive to
 // a reader, and the stage never marks a paper to try from it.
 var paperAskQuestionPattern = regexp.MustCompile(
-	`(?i)^\s*(?:did|do|does|have|has|had|can|could|would|should|will|are|is|` +
-		`was|were|why|how|what|when|which|who|where)\b`)
+	`(?i)^\s*(?:the question is|did|do|does|have|has|had|can|could|would|` +
+		`should|will|are|is|was|were|why|how|what|when|which|who|where)\b`)
 
 // paperAskPastReportPattern matches a sentence that reports what the speaker
 // already did, as in `I also ran the first simple experiment to reproduce a
 // well-known paper`. The report states a result, not a paper to try.
 var paperAskPastReportPattern = regexp.MustCompile(
-	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+|have\s+|had\s+|'ve\s+)?` +
+	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+|have\s+|had\s+|'ve\s+|` +
+		`haven'?t\s+|hasn'?t\s+|didn'?t\s+|did not\s+|never\s+)?` +
 		`(?:also\s+|just\s+|already\s+)?(?:ran|tried|` +
 		`replicated|reproduced|read|did|made|built|implemented|started|` +
 		`finished|completed)\b|(?i)\b(?:didn't|did not|don't|do not)\s+` +
@@ -517,6 +518,41 @@ var paperAskPastePattern = regexp.MustCompile(
 // paper, so `3. Replicate paper.` names an ask even inside a pasted plan.
 var paperAskListAskPattern = regexp.MustCompile(
 	`(?i)^\s*\d+\.\s*(?:replicate|reproduce|try|read|look at)\b.*\b(?:paper|work|article)\b`)
+
+// paperAskMusingPattern matches a speaker who wonders about a possibility, which
+// asks no reader to act: `Still, it would be interesting to try, of course` and
+// `You could try using it as a model task for a recurrent transformer`.
+var paperAskMusingPattern = regexp.MustCompile(
+	`(?i)\b(?:would be interesting|interesting to try|worth trying|` +
+		`could try|might try|could be interesting)\b`)
+
+// paperAskCritiquePattern matches a sentence that criticises a premise, which
+// names no paper to work on: `You check the initial premises, and it's even
+// bigger crap`.
+var paperAskCritiquePattern = regexp.MustCompile(`(?i)^\s*you check\b`)
+
+// paperAskChecklistPattern matches a checklist line, which is a paste: `- [ ]
+// Implement linearity and power law analysis`.
+var paperAskChecklistPattern = regexp.MustCompile(`(?i)^\s*[-*]\s*\[[ xX]\]`)
+
+// paperAskChecklistAskPattern matches the checklist line that names the paper
+// action, so that line asks and its sibling lines do not: `- [ ] Research Lee's
+// grokking paper` asks, `- [ ] Implement linearity and power law analysis` does
+// not.
+var paperAskChecklistAskPattern = regexp.MustCompile(
+	`(?i)^\s*[-*]\s*\[[ xX]\]\s*(?:research|read|replicate|reproduce|try|look at)\b`)
+
+// paperAskPastNonActionPattern matches a speaker who states what was never done,
+// which asks no reader to act: `I showed you my old graph, but I haven't
+// reproduced it on this baseline yet`.
+var paperAskPastNonActionPattern = regexp.MustCompile(
+	`(?i)\b(?:haven'?t|hasn'?t|hadn'?t|didn'?t|did not|never)\s+(?:\w+\s+)?` +
+		`(?:reproduced|replicated|tried|read|ran|implemented|checked)\b`)
+
+// paperAskTaskPastePattern matches a message that pastes a task status, so no
+// line of it asks for a paper: `Done. Task #1122 ... Status: QUEUED`.
+var paperAskTaskPastePattern = regexp.MustCompile(
+	`(?i)\bstatus:\s*(?:queued|done|running)\b|^\s*done\.\s+task\b`)
 
 // paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
 // runes. A directive puts its verb near the start, while a pasted description
@@ -599,8 +635,10 @@ func paperHeaderNoteTextOf(entryRecordList []ReportEntryRecord) string {
 	return fmt.Sprintf(`A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
 reader to read, try, or reproduce: %d of the %d rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
-asks for it and the message key of that sentence, and a paper no message asks
-for is never marked try.
+asks for it and the message key of that sentence. A question, a musing ("it
+would be interesting to try"), a critique, a past report, a past non-action, a
+checklist line that names no paper action, and a line of a pasted task list ask
+for no paper, so a paper no message asks for is never marked try.
 
 The chat names no arXiv id and no DOI for %d of the %d rows, and no title for
 %d of them, so those rows state the gap instead of borrowing another paper's
@@ -2392,6 +2430,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			askCarrierKeySet, fieldRecord.EntryText, titleText,
 			arxivIdTextOfIdentifierText(identifierText), identifierText,
 			inputTables.MessageRowList)
+		// A pasted task list asks for no paper, whatever path found the sentence,
+		// so the veto sits where the label is decided.
+		if askedByKey != "" && paperAskTaskListPasteTextOf(askedByText) != "" {
+			askedByKey = ""
+			askedByText = ""
+		}
 		entryRecord := fieldRecord
 		entryRecord.TitleText = titleText
 		entryRecord.NoteText = noteText
@@ -2412,10 +2456,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 				askPhrase = askPhraseText
 			}
 		}
-		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") {
-			// The message names the work to do and the paper it points at, so
-			// the phrase is the message's own opening: `add task kcg-ml-llm
-			// research paper workflow https://arxiv.org/abs/2407.05872`.
+		// An `add task` line names the work to do and the paper it points at, so
+		// a line that opens `One task for each` asks for none of the papers its
+		// later lines list: `add task: One task for each: - and one task with
+		// sub-tasks for each` names no paper at all.
+		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") &&
+			!strings.HasPrefix(strings.ToLower(askedByText), "add task: one task for each") {
 			askPhrase = "add task"
 		}
 		if askedByKey != "" && askPhrase == "" {
@@ -2620,7 +2666,8 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 				continue
 			}
 			if doiMatchList := paperDoiPattern.FindStringSubmatch(messageRow["text"]); doiMatchList != nil {
-				return "doi:" + doiMatchList[0]
+				// The `/pdf` tail is a link path, not part of the DOI.
+				return "doi:" + strings.TrimSuffix(doiMatchList[0], "/pdf")
 			}
 		}
 		return noIdentifierText
@@ -2630,6 +2677,21 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 
 // paperDoiPattern matches a DOI a message states, with or without its link.
 var paperDoiPattern = regexp.MustCompile(`10\.[0-9]{4,9}/[^\s"'<>)]+`)
+
+// paperAskTaskListPasteTextOf returns the paste signature of 1 sentence, so a
+// line of a pasted task list never marks a paper as one to try: `One task for
+// each: - and one task with sub-tasks for each` and `- [ ] Implement linearity
+// and power law analysis` name no paper to read.
+func paperAskTaskListPasteTextOf(sentenceText string) string {
+	if strings.Contains(strings.ToLower(sentenceText), "one task for each") {
+		return "one task for each"
+	}
+	if paperAskChecklistPattern.MatchString(sentenceText) &&
+		!paperAskChecklistAskPattern.MatchString(sentenceText) {
+		return "checklist line"
+	}
+	return ""
+}
 
 // noIdentifierText states that the chat names no identifier for 1 paper.
 const noIdentifierText = "(the chat names no arXiv id and no DOI for this paper)"
@@ -3293,6 +3355,21 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				if matchedPaperAskPhraseOf(sentenceText) == "" {
 					continue
 				}
+				// The own-id path states the same tests as the loop, so a
+				// numbered paste line, a question, a musing, a checklist line,
+				// or a past report still asks for nothing.
+				if paperAskQuestionPattern.MatchString(sentenceText) ||
+					paperAskMusingPattern.MatchString(sentenceText) ||
+					paperAskCritiquePattern.MatchString(sentenceText) ||
+					(paperAskChecklistPattern.MatchString(sentenceText) &&
+						!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
+					paperAskPastReportPattern.MatchString(sentenceText) ||
+					paperAskPastNonActionPattern.MatchString(sentenceText) ||
+					paperAskTaskPastePattern.MatchString(messageRow["text"]) ||
+					paperAskNumberedLinePattern.MatchString(sentenceText) ||
+					paperAskMessagePastePattern.MatchString(messageRow["text"]) {
+					continue
+				}
 				ownIdSentenceText = sentenceText
 				ownIdMessageKey = messageRow["message_key"]
 				break
@@ -3348,6 +3425,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				// paper, so `I want to try something` asks for nothing.
 				(paperAskSelfIntentionPattern.MatchString(sentenceText) &&
 					!paperNounPattern.MatchString(sentenceText)) ||
+				paperAskMusingPattern.MatchString(sentenceText) ||
+				paperAskCritiquePattern.MatchString(sentenceText) ||
+				(paperAskChecklistPattern.MatchString(sentenceText) &&
+					!paperAskChecklistAskPattern.MatchString(sentenceText)) ||
+				paperAskPastNonActionPattern.MatchString(sentenceText) ||
+				paperAskTaskPastePattern.MatchString(messageRow["text"]) ||
 				(paperAskPastePattern.MatchString(sentenceText) &&
 					!paperAskListAskPattern.MatchString(sentenceText) &&
 					!sentenceCarriesOwnId) ||

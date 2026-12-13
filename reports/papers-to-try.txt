@@ -12,10 +12,12 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 144 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 120 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
-asks for it and the message key of that sentence, and a paper no message asks
-for is never marked try.
+asks for it and the message key of that sentence. A question, a musing ("it
+would be interesting to try"), a critique, a past report, a past non-action, a
+checklist line that names no paper action, and a line of a pasted task list ask
+for no paper, so a paper no message asks for is never marked try.
 
 The chat names no arXiv id and no DOI for 272 of the 799 rows, and no title for
 420 of them, so those rows state the gap instead of borrowing another paper's
@@ -425,7 +427,7 @@ message_key: 632400-251209 (identifier)
 message_key: 632271-251209 (weak 1) carries "link posted with no comment"
 window_id:   summary-window-of-10-messages-00056 (2025-12)
 kind:        mention only (the chat asks for no action)
-identifier:  doi:10.1209/0295-5075/9/4/003/pdf
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
 note:        link posted with no comment
@@ -913,12 +915,10 @@ context:
 -- PAPERS entry 000039 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-10-messages-00113 (2026-01)
-kind:        try (matched: implement)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
-asked by:    The question is how to implement this
-ask_key:     713833-260127
 note:        cited as evidence that what matters is not the number of weights but how many are potentially possible; a layer width of 250,000 would give a dense 250K x 250K matrix, yet a thousandth of the weights suffices
 entry:       2019 paper on the ReLU algorithm | cited as evidence that what matters is not the number of weights but how many are potentially possible; a layer width of 250,000 would give a dense 250K x 250K matrix, yet a thousandth of the weights suffices
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.
@@ -1622,11 +1622,9 @@ context:
 -- PAPERS entry 000070 --
 message_key: 748818-260212 (exact)
 window_id:   summary-window-of-10-messages-00253 (2026-02)
-kind:        try (matched: implement)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking paper")
 title:       Lee's grokking paper
-asked by:    - [ ] Implement linearity and power law analysis
-ask_key:     748818-260212
 note:        Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
 entry:       Lee's grokking paper | Synth's autotask task list says to research it and find it on arXiv, but no arXiv id or title is given
 carrier:     Synth: - [ ] Create block analysis report Grokking and Linearity Analysis: - [ ] Research Lee's grokking paper - [ ] Find paper on arXiv - [ ] Research first layer concentration analysis - [ ] Research transfer learning with pruning - [ ] Research linearity analysis methods - [ ] Research power law spectrum analysis - [ ] Research intrinsic dimensionality measurement - [ ] Create grokking and linearity documentation - [ ] Design first layer concentration experiments - [ ] Implement linearity and power law analysis - [ ] Create grokking and linearity report Test/Inference Framework: - [ ] Research unified test infrastructure design - [ ] Research automated benchmark collection - [ ] Research performance measurement tools - [ ] Research result aggregation and reporting - [ ] Create framework documentation - [ ] Design unified test infrastructure - [ ] Implement automated benchmark collection - [ ] Implement performance measurement - [ ] Create framework report Transformer Pruning and Retention: - [ ] Research block-wise pruning methods - [ ] Research head pruning strategies - [ ] Research pruning with regularization - [ ] Research retention strategies for different blocks - [ ] Create pruning and retention documentation - [ ] Design pruning and retention experiments - [ ] Implement pruning and retention analysis - [ ] Create pruning and retention report LLM Implementation: - [ ] Research MLX model loading - [ ] Research PyTorch model loading - [ ] Research layer-wise activation extraction tools - [ ] Implement model loading in MLX - [ ] Implement layer-wise activation extraction - [ ] Implement weight norm and activation visualization - [ ] Create model implementation report Grokking and Linearity: - [ ] Research Lee's grokking paper - [ ] Find paper on arXiv - [ ] Research first layer concentration analysis - [ ] Research transfer learning with pruning - [ ] Research linearity analysis methods - [ ] Research power law spectrum analysis - [ ] Research intrinsic dimensionality measurement - [ ] Create grokking and linearity documentation - [ ] Design first layer concentration experiments - [ ] Implement linearity and power law analysis - [ ] Create grokking and linearity report NEURAL NETWORK PRUNING AND LLM ANALYSIS FRAMEWORK ================================================ Research Focus: - Extreme unstructured pruning (weight transfer, retention, loss compensation) - Dropout and sparsification (performance-optimized dropout, adaptive strategies) - Layer-wise sensitivity analysis (intrinsic dimension, eigenvalue spectrum, gradient flow) - Deterministic testing (hash verification, reproducibility, seed control) - LLM analysis infrastructure (PyTorch, MLX, layer-wise activation extraction) - Transformer block analysis (first vs second block retention, weight distribution) - Grokking and linearity (first layer concentration, linearity analysis, power law spectrum) - Test/inference framework (unified infrastructure, automated benchmarking) Total Tasks: 250+ across 8 research areas STATUS ======= Project: 260211-p0009-llm-pruning-research Documentation: Comprehensive README.txt Task List: 250+ tasks Ready to Begin: Unstructured pruning research, layer-wise sensitivity analysis, deterministic testing, LLM infrastructure implementation NEXT STEPS =========== 1. Begin with simple projects (unstructured pruning) 2. Progress to medium complexity projects (layer-wise analysis, LLM infrastructure) 3. Tackle large complex projects (transformer analysis, grokking research) 4. Use subagent workflow for parallel task execution 5. Maintain task tracking and documentation updates This project provides a structured framework for comprehensive neural network analysis, LLM instrumentation, and transformer research. End of Documentation ============= </arg_value><arg_key>file_path</arg_key><arg_value>/Users/cb/.openclaw/workspace/260211-p0009-llm-pruning-research/README.txt</arg_value></tool_call>
@@ -3961,11 +3959,9 @@ context:
 -- PAPERS entry 000172 --
 message_key: 796108-260310 (words 5)
 window_id:   summary-window-of-10-messages-00554 (2026-03)
-kind:        try (matched: try)
+kind:        mention only (the chat states 796108-260310 "Still, it would be interesting to try, of course", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "paper on applying grokking to language tasks")
 title:       paper on applying grokking to language tasks
-asked by:    Still, it would be interesting to try, of course
-ask_key:     796108-260310
 note:        Vlad recalls seeing it and says the authors claimed success, but what exactly they did would need analysis
 entry:       paper on applying grokking to language tasks | Vlad recalls seeing it and says the authors claimed success, but what exactly they did would need analysis
 carrier:     Vlad [russia][ml]: We can give it a shot. I even saw a paper about applying grokking to language tasks where they claimed to have succeeded, but we'd need to analyze what exactly they did. On a small 6d network, the TinyShakespeare task, and a 12d nanoGPT, I didn't see any signs of classic grokking, but I didn't look for them for very long either. Usually, grokking implies a heavily overparameterized network. Trying to find it on a network that is deliberately small for the task, without understanding what we're looking for and only knowing the external signs, means the probability of success isn't high. Still, it would be interesting to try, of course. The only thing I've seen on small tasks is a second type of grokking—as a result of extreme sparsification.
@@ -4510,11 +4506,9 @@ context:
 -- PAPERS entry 000197 --
 message_key: 802563-260313 (words 7)
 window_id:   summary-window-of-10-messages-00592 (2026-03)
-kind:        try (matched: try)
+kind:        mention only (the chat states 802563-260313 "You could try using it as a model task for a recurrent transformer", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "article on teaching an extremely small neural network to add numbers in columns")
 title:       article on teaching an extremely small neural network to add numbers in columns
-asked by:    You could try using it as a model task for a recurrent transformer
-ask_key:     802563-260313
 note:        Vlad says it is an interesting model task, although it is unclear how relevant it is
 entry:       article on teaching an extremely small neural network to add numbers in columns | Vlad says it is an interesting model task, although it is unclear how relevant it is
 carrier:     Vlad [russia][ml]: I'm sure that using reverse Polish notation will allow the transformer to solve fairly large problems. You could try using it as a model task for a recurrent transformer. There was an article recently where they taught some extremely small neural network to add numbers in columns. It's an interesting model task, although it's unclear how relevant it is.
@@ -5778,12 +5772,10 @@ context:
 -- PAPERS entry 000254 --
 message_key: 808447-260317 (identifier)
 window_id:   summary-window-of-10-messages-00637 (2026-03)
-kind:        try (matched: implement)
+kind:        mention only (the chat states 808447-260317 "Implement LLAS detection — 8 new grok", but that sentence names no paper)
 identifier:  arXiv:2305.12133
 title:       (the chat names this paper by its note, not by a title: "Loss Spike in Training Neural Networks" (Li)
 also named:  2 other window(s) name this paper
-asked by:    Implement LLAS detection — 8 new grok
-ask_key:     808447-260317
 note:        "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 entry:       2305.12133v2 | "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 carrier:     Synth: Done. Task #1122: Research — Loss Spikes, Curvature, and LLAS Structure • Location: project.kcg-ml-llm/260317.task-1122.research-loss-spikes-curvature-llas-structure/ • Paper: "Loss Spike in Training Neural Networks" (Li, Xu, Zhang — arXiv 2305.12133v2) • Status: QUEUED Key concept — LLAS (Lower-Loss-As-Sharper): • In some loss landscape regions, lower loss = sharper curvature • Training enters LLAS → loss decreases → sharpness increases → exceeds stability threshold → loss exponentially increases (the spike) • Spike catapults to flat region → rapid descent driven by low-frequency components • lambda_max is good for sharpness but NOT for generalization (challenges flat=generalizes narrative) • Condensation: loss spikes cause input weights to align into same direction 4 subtasks: 1. Document LLAS paper — formal definitions, frequency analysis, condensation 2. Apply LLAS to grokking — does lambda_max increase before Kraidiky's slingshots? Does condensation correlate with grokking? 3. Implement LLAS detection — 8 new grok.* metrics: • grok.ckpt.hessian_lambda_max, grok.ckpt.llas_detected, grok.ckpt.stability_ratio, grok.ckpt.condensation_metric • grok.run.llas_region_count, grok.run.llas_total_steps, grok.run.stability_ratio_max, grok.run.condensation_terminal 4. Intentional spike induction — 3 hypotheses: • A: Universally better — always helps → test: induce spikes at regular intervals • B: Sample-and-discard — sometimes helps → save checkpoint, induce spike, evaluate, keep if improved, rollback if not • C: Not reliably better — spikes are symptom not cause → compare natural vs induced condensation 5 induction methods: lr spike (10x), gradient noise, curvature ascent (step toward v_max), anti-gradient, weight perturbation
@@ -6142,12 +6134,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       1810.10180 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6168,12 +6158,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809623-260318 (words 6) carries "listed as a task to read and as the reference for mass hyper parameter search methods"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: listed as a task to read and as the reference for mass hyper parameter search methods)
 also named:  3 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read and as the reference for mass hyper parameter search methods
 entry:       2002.11887 | listed as a task to read and as the reference for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6194,12 +6182,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2009.11243 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6220,12 +6206,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2101.07367 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6246,12 +6230,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2111.05803 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6272,12 +6254,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2203.11860 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6514,12 +6494,10 @@ context:
 message_key: 817196-260324 (identifier)
 message_key: 817566-260324 (weak 1) carries "linked with no comment"
 window_id:   summary-window-of-10-messages-00675 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: linked with no comment)
 also named:  3 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        linked with no comment, so the chat states nothing about it
 entry:       2002.11887 | linked with no comment, so the chat states nothing about it
 carrier:     Synth: https://arxiv.org/abs/2002.11887
@@ -7268,12 +7246,10 @@ context:
 -- PAPERS entry 000317 --
 message_key: 857871-260413 (exact)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat states 857871-260413 "And this work on replaceMe is definitely worth trying to reproduce", but that sentence repeats no word of the title)
 identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "replaceMe" where the title belongs)
 title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
-asked by:    And this work on replaceMe is definitely worth trying to reproduce
-ask_key:     857871-260413
 note:        worth trying to reproduce; her advisor is Zagoruyko
 entry:       replaceMe | worth trying to reproduce; her advisor is Zagoruyko
 carrier:     Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки воспроизводства. Забавно, что её научный руководитель - Загоруйко, мой первые доклад на ODS был посвящен изучению ошибки, допущенной в torch.opt.SGD после его решения, которая существует до сих пор и очевидно не будет исправлена никогда по причинам обратной совместимости. :)
@@ -9219,7 +9195,7 @@ message_key: 632400-251209 (identifier)
 message_key: 632205-251209 (weak 1) carries "Synth posts the link with no comment"
 window_id:   summary-window-of-100-messages-00005 (2025-12)
 kind:        mention only (the chat states 632210-251209 "try tanh", but that sentence names no paper)
-identifier:  doi:10.1209/0295-5075/9/4/003/pdf
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
 note:        Synth posts the link with no comment
@@ -9763,12 +9739,10 @@ context:
 -- PAPERS entry 000416 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-100-messages-00011 (2026-01)
-kind:        try (matched: implement)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
-asked by:    The question is how to implement this
-ask_key:     713833-260127
 note:        Vlad says it shows that what matters is not the number of weights but how many are potentially possible; a layer of width 250,000 would need a 250K x 250K dense matrix, yet a thousandth of the weights suffices
 entry:       2019 paper on the ReLU algorithm | Vlad says it shows that what matters is not the number of weights but how many are potentially possible; a layer of width 250,000 would need a 250K x 250K dense matrix, yet a thousandth of the weights suffices
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.
@@ -13782,10 +13756,10 @@ context:
 -- PAPERS entry 000556 --
 message_key: 799840-260312 (exact)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        try (matched: replicate)
+kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Weight Watcher")
 title:       Weight Watcher
-asked by:    I showed you my old graph, but I haven't reproduced it on this baseline yet
+asked by:    - To implement artificial slingshots and see if they can accelerate grokking
 ask_key:     799840-260312
 note:        metrics to be computed during training to see if grokking structure becomes visible
 entry:       Weight Watcher | metrics to be computed during training to see if grokking structure becomes visible
@@ -14645,12 +14619,10 @@ context:
 message_key: 808417-260317 (identifier)
 message_key: 808447-260317 (words 8) carries "Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper)"
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        try (matched: implement)
+kind:        mention only (the chat states 808321-260317 "Created the additional task: Task #1111: Implement Generalization Bias Metrics • Location: project", but that sentence names no paper)
 identifier:  arXiv:2305.12133
 title:       (the chat names this paper by its note, not by a title: Loss Spike in Training Neural Networks)
 also named:  2 other window(s) name this paper
-asked by:    Implement LLAS detection — 8 new grok
-ask_key:     808447-260317
 note:        Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 entry:       2305.12133 | Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 carrier:     Synth: https://arxiv.org/html/2305.12133v2#:~:text=3%20Loss%20spike,2%20%28a%2C%20d%2C
@@ -15564,12 +15536,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       1810.10180 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15606,12 +15576,10 @@ message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 message_key: 809623-260318 (words 5) carries "also cited for mass hyper parameter search methods"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  3 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks, also cited for mass hyper parameter search methods
 entry:       2002.11887 | one of 6 papers to turn into tasks, also cited for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15649,12 +15617,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2009.11243 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15690,12 +15656,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2101.07367 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15731,12 +15695,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2111.05803 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -15772,12 +15734,10 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 811825-260319 (words 2) carries "one of 6 papers to turn into tasks"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: one of 6 papers to turn into tasks)
 also named:  1 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        one of 6 papers to turn into tasks
 entry:       2203.11860 | one of 6 papers to turn into tasks
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -16000,12 +15960,10 @@ context:
 -- PAPERS entry 000635 --
 message_key: 817196-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        try (matched: add task)
+kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: posted as a bare link)
 also named:  3 other window(s) name this paper
-asked by:    add task: One task for each: - and one task with sub-tasks for each
-ask_key:     809621-260318
 note:        posted as a bare link, no comment
 entry:       2002.11887 | posted as a bare link, no comment
 carrier:     Synth: https://arxiv.org/abs/2002.11887
@@ -16236,11 +16194,9 @@ context:
 -- PAPERS entry 000643 --
 message_key: 823389-260327 (exact)
 window_id:   summary-window-of-100-messages-00070 (2026-03)
-kind:        try (matched: check)
+kind:        mention only (the chat states 823389-260327 "You check the initial premises, and it's even bigger crap", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "the article about curvature")
 title:       the article about curvature
-asked by:    You check the initial premises, and it's even bigger crap
-ask_key:     823389-260327
 note:        Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
 entry:       the article about curvature | Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
 carrier:     Vlad [russia][ml]: Well, the article about curvature is a typical example. Theoretically reproducible, and it even provides some kind of metric. You dig deeper, and it's crap. You check the initial premises, and it's even bigger crap. What's more, if you get Claude to write a report, it highlights whatever aligns with the general consensus or the text of the article, and glosses over the aspects that don't fit the picture, even though those are the most important parts of the research. :(
@@ -18892,7 +18848,7 @@ message_key: 632400-251209 (identifier)
 message_key: 625339-251205 (weak 1) carries "IOP paper Synth links on 2025-12-09"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        mention only (the chat states 625219-251205 "now I can try google translate", but that sentence names no paper)
-identifier:  doi:10.1209/0295-5075/9/4/003/pdf
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
 note:        IOP paper Synth links on 2025-12-09
@@ -19141,12 +19097,10 @@ context:
 -- PAPERS entry 000734 --
 message_key: 713833-260127 (exact)
 window_id:   summary-window-of-one-month-2026-01 (2026-01)
-kind:        try (matched: implement)
+kind:        mention only (the chat states 711570-260126 "you also have to try groking on hyper sphere, one second", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2019 paper on the ReLU algorithm")
 title:       2019 paper on the ReLU algorithm
 also named:  2 other window(s) name this paper
-asked by:    The question is how to implement this
-ask_key:     713833-260127
 note:        Vlad cites it for the point that how many weights are potentially possible matters more than how many weights there are
 entry:       2019 paper on the ReLU algorithm | Vlad cites it for the point that how many weights are potentially possible matters more than how many weights there are
 carrier:     Vlad [russia][ml]: Here's an interesting point, related both to my work and directly evident, for example, in the 2019 paper on the ReLU algorithm. It's not so much the number of weights that matters, but how many are potentially possible. The layer width could be 250,000, and a dense matrix would occupy 250K x 250K, but in reality, a thousandth of all these weights is sufficient. The question is how to implement this. It could be similar to LoRA adapters and low-order gradients. Perhaps in a version where all the weights are present but we don't learn them, but instead tweak them, as you suggested. Or perhaps in a highly parsed matrix, where some connections are occasionally included and others are disabled, as I suggest. Essentially, these are all different attempts to solve the same problem. In the first and last approaches, the covariance matrix won't interfere because, despite its large formal dimension, it will be quite low-rank. For now, I think the goal is parsing, and the way to make it commercially attractive is highly parsed distillations for local launch. But we're still a long way from an MVP on this path.

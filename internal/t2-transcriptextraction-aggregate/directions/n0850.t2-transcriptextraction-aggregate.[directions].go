@@ -2258,6 +2258,13 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 				carrierKeySet, messageWordSetByKey)
 		}
 		identifierText = paperNicknameGapTextOf(titleText, identifierText)
+		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
+			// Another row of the same paper states the id the chat gave, so the
+			// row prints that id and never a gap the chat does not have.
+			if tableArxivIdText := tableArxivIdOfTitle(inputTables.PaperRowList, titleText); tableArxivIdText != "" {
+				identifierText = "arXiv:" + tableArxivIdText
+			}
+		}
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
@@ -2822,6 +2829,17 @@ func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
 // asks for it: a known title needs 2 of its content words, or all of them when
 // the title holds 2, and an unknown title needs a word that names a paper. A
 // question and a report of a past action ask for nothing, so both are dropped.
+// messageIndexNamesTitleOf reports whether 1 message repeats enough words of 1
+// title to name it.
+func messageIndexNamesTitleOf(messageRowList []map[string]string, messageIndex int,
+	titleWordSet map[string]bool, wantedWordCount int) bool {
+	if messageIndex < 0 || messageIndex >= len(messageRowList) || wantedWordCount < 1 {
+		return false
+	}
+	return sharedWordCountOf(titleWordSet,
+		contentWordSetOf(messageRowList[messageIndex]["text"])) >= wantedWordCount
+}
+
 // messageIndexFollowsIdMessageOf reports whether 1 message sits at most 2
 // messages after a message that posts 1 paper. A message that lists several
 // papers posts a table of them, so no directive beside it asks for 1 of them:
@@ -2846,6 +2864,25 @@ func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
 // reader to do something without naming a paper of its own. A mention-only row
 // prints it with its key and the reason it was not counted, so the row never
 // claims that the chat states no sentence when the chat does state one.
+// tableArxivIdOfTitle returns the arXiv id that data/papers.csv states for 1
+// title, or "" when the table holds none.
+func tableArxivIdOfTitle(paperRowList []map[string]string, titleText string) string {
+	titleWordSet := contentWordSetOf(titleText)
+	if len(titleWordSet) == 0 {
+		return ""
+	}
+	for _, paperRow := range paperRowList {
+		arxivIdText := strings.TrimSpace(paperRow["arxiv_id"])
+		if arxivIdText == "" {
+			continue
+		}
+		if sharedWordCountOf(titleWordSet, contentWordSetOf(paperRow["title"])) >= 3 {
+			return arxivIdText
+		}
+	}
+	return ""
+}
+
 func nearMissAskSentenceOf(messageRowList []map[string]string) (string, string) {
 	for _, messageRow := range messageRowList {
 		if paperAskMessagePastePattern.MatchString(messageRow["text"]) {
@@ -3015,10 +3052,32 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// then `task replicate gradient formula and graphs for layer width
 			// scaling`, and `Byte Models` then `Remember I said to try lol byte
 			// model`.
+			// The directive must repeat 1 word of the paper, so a sentence about
+			// something else beside a link asks for no paper: `KV cache
+			// check/query, is function etc 3`, `you want to try our llm
+			// endpoint`, and `TEST/Subtask: - Byte Tranformer` name none.
 			messageFollowsIdMessage := arxivIdText != "" && messageIdCount <= 1 &&
+				wordMatchCount >= 1 &&
+				!paperAskEndpointPattern.MatchString(sentenceText) &&
+				!paperAskTaskListPattern.MatchString(sentenceText) &&
 				!strings.HasPrefix(strings.TrimSpace(sentenceText), "--") &&
 				messageIndexFollowsIdMessageOf(messageRowList, messageIndex, arxivIdText)
-			if messageFollowsIdMessage ||
+			// The message names the paper and tells a reader what to do with it,
+			// so the directive asks for that paper: `And another task to
+			// replicate … Let Me Grok for You: Accelerating Grokking …`.
+			messageTitleWordSet := titleWordSet
+			messageTitleWordCount := wantedWordCount
+			if !titleKnown {
+				// A note title states the paper's own words, so the message that
+				// repeats 3 of them names the paper.
+				messageTitleWordSet = contentWordSetOf(titleText)
+				messageTitleWordCount = 3
+			}
+			messageNamesTitle := len(messageTitleWordSet) > 0 &&
+				messageIndexIsCarrierOf(messageIndex, carrierIndexList) &&
+				messageIndexNamesTitleOf(messageRowList, messageIndex, messageTitleWordSet,
+					messageTitleWordCount)
+			if messageFollowsIdMessage || messageNamesTitle ||
 				(wordMatchCount >= wantedWordCount &&
 					(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
 					(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
@@ -3098,12 +3157,14 @@ func paperAddTaskTextOf(messageText string) string {
 	for _, lineText := range lineList {
 		trimmedLine := strings.TrimSpace(lineText)
 		if trimmedLine == "" {
-			if len(keptLineList) > 0 {
-				break
-			}
+			// `add task:` sits on its own line, and the work to do is the next
+			// non-empty line, so a blank line does not end the ask.
 			continue
 		}
 		keptLineList = append(keptLineList, trimmedLine)
+		if len(keptLineList) >= 2 {
+			break
+		}
 	}
 	return strings.Join(keptLineList, " ")
 }
@@ -3111,6 +3172,15 @@ func paperAddTaskTextOf(messageText string) string {
 // paperArxivIdVersionedPattern matches an arXiv id that carries its version
 // suffix, as in `arxiv.org/abs/2604.07569v1`.
 var paperArxivIdVersionedPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?\b`)
+
+// paperAskEndpointPattern matches a question about a service, which asks for no
+// paper: `you want to try our llm endpoint`.
+var paperAskEndpointPattern = regexp.MustCompile(
+	`(?i)\b(?:endpoint|api key|api\b|server|localhost|port)\b`)
+
+// paperAskTaskListPattern matches a pasted task list, which asks for no paper:
+// `TEST/Subtask: - Byte Tranformer; - seperate TOKENS for read letter`.
+var paperAskTaskListPattern = regexp.MustCompile(`(?i)^\s*(?:test|todo|subtask)\b`)
 
 // paperAskSelfIntentionPattern matches a speaker's own plan, which tells no
 // reader to read anything: `I'll have to read the article carefully`.

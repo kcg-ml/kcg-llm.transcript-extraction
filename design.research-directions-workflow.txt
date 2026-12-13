@@ -1153,3 +1153,17 @@ Measured: `try` 142 -> 143, `mention only` 657 -> 656, 0 asks that hold
 `subtask-`, 0 unbalanced nicknames over 799 rows, 0 rows that print the old
 reason text, and 0 of the 317 rows that quote a near miss quote another row's
 ask.
+
+## Round 42
+
+`check-reports` now enforces criterion 4's promise instead of only measuring it.
+
+- **`checkAskedByText` reads every `try` row of `reports/papers-to-try.txt`** and
+  fails the stage when the row's `asked by` text does not appear, whitespace
+  normalised, in the message its `ask_key` names. A row that states no
+  `asked by` line or no `ask_key` also fails.
+- Measured: `0 asks that the message does not state over 143 try rows`. A
+  tampered ask line (`asked by: look at this paper now` in row `000683`) makes
+  the stage print `error: 1 asks that the message does not state over 143 try
+  rows: 000683 1069583-260827`, and a fresh `directions` run restores the report
+  byte for byte.

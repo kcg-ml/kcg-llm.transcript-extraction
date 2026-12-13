@@ -60,4 +60,5 @@
 
 - DONE 261203 41 M `try decode only, not encode` is `variant: yes` with artifact `decode only` (`only` joined `artifactDiscourseWordSet`), and `collect` joined `artifactChangeVerbSet`; variant yes 2480 -> 2487, try 141 -> 143
 - DONE 261203 43 M the versioned arXiv id is an id, the ask never prints the fragment `05687v1) — download`, and a DOI the chat gives is printed; gap rows 290 -> 272, DOI rows 0 -> 16, try rows 143 -> 144
+- DONE 261203 44 M a question, a musing, a critique, a past report, a past non-action, a checklist line, and a pasted task list ask for no paper; try rows 144 -> 120, the 26 auditor-named rows -> 0, the 24 add-task papers still try
 

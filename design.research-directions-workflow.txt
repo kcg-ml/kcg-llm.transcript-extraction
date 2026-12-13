@@ -162,7 +162,11 @@ research-items`, and `transcriptextraction check-reports`.
     chance`, `was about to`, `Regarding`) name no ask.
 
     When the chat names a paper only in the note of its entry, the title line
-    states the gap instead of printing the note as a title.
+    states the gap instead of printing the note as a title. When the chat names
+    a paper by a nickname and no message gives its id, the identifier line names
+    the nickname, so a reader sees which name the chat uses and why no id
+    follows: `(the chat names no arXiv id and no DOI for this paper: it calls it
+    "skillsmix paper")`.
 
     When the chat gives 1 arXiv id to more than 1 title, the row whose title
     shares the most words with the title `data/papers.csv` holds for that id

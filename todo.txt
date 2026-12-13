@@ -57,4 +57,5 @@
 - OPEN 261203 39 M the `from zero` row states `repeats no word of the title` although the sentence repeats both title words, and the capitalized duplicate row is `try`
 - OPEN 261203 40 M `causal-reasons.txt` holds no pair written outside the `causal` field: `hessian large -> step size small` sits in `results`
 - DONE 261203 42 M `literalTryObjectOf` strips a trailing discourse word before the broken test and runs inside the verb-use guard too; measured variant yes 2475 -> 2480
+- DONE 261203 40 M `buildPairEntryRecordList` lists every entry of every other field that states `->` in `causal-reasons.txt` under `PAIRS OUTSIDE THE CAUSAL FIELD`, and that section states no count line because no field holds its count; measured 7242 -> 7298 blocks
 

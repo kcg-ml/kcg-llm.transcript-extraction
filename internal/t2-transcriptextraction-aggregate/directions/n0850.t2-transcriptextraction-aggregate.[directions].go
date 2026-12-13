@@ -662,6 +662,10 @@ type ReportSectionRecord struct {
 	EntryRecordList []ReportEntryRecord
 	SourceCount     int
 	Compact         bool
+	// PairSection marks a section of pairs the stage selects by their own text
+	// rather than by a field of data/summary_items.csv, so the section states no
+	// count line: no field holds the count it prints.
+	PairSection bool
 }
 
 // Run writes the 5 reports under reports/ at the project root.
@@ -780,11 +784,18 @@ func Run(projectFolderPath string) error {
 	}
 
 	causalRecordList := entryRecordListByFieldName["causal"]
+	// A pair written outside the causal field is still a cause and an effect:
+	// `hessian large -> step size small` sits in `results`, so the report lists
+	// every entry of every other field that states `->`.
+	pairEntryRecordList := buildPairEntryRecordList(entryRecordListByFieldName)
 	writeError = writeReportFile(projectFolderPath, ReportCausalFileName,
 		"the causal pairs and the reasons a speaker gives", "",
 		[]ReportSectionRecord{
 			{SectionTitle: "CAUSAL", FieldName: "causal", EntryRecordList: causalRecordList,
 				SourceCount: summaryFieldCount["causal"]},
+			{SectionTitle: "PAIRS OUTSIDE THE CAUSAL FIELD", FieldName: "causal",
+				EntryRecordList: pairEntryRecordList, SourceCount: len(pairEntryRecordList),
+				PairSection: true},
 			{SectionTitle: "REASONS", FieldName: "reasons",
 				EntryRecordList: entryRecordListByFieldName["reasons"],
 				SourceCount:     summaryFieldCount["reasons"]},
@@ -806,6 +817,33 @@ func Run(projectFolderPath string) error {
 		len(causalRecordList), len(entryRecordListByFieldName["reasons"]))
 	fmt.Printf("carrier notes: %s\n", carrierNoteCountTextOf(entryRecordListByFieldName))
 	return nil
+}
+
+// buildPairEntryRecordList returns every entry of a field other than `causal`
+// whose text states a `<cause> -> <effect>` pair, so the causal report holds
+// every pair the chat states, not only the pairs of 1 field.
+func buildPairEntryRecordList(
+	entryRecordListByFieldName map[string][]ReportEntryRecord) []ReportEntryRecord {
+	pairEntryRecordList := make([]ReportEntryRecord, 0, 32)
+	for fieldName, fieldEntryRecordList := range entryRecordListByFieldName {
+		if fieldName == "causal" {
+			continue
+		}
+		for _, entryRecord := range fieldEntryRecordList {
+			if !strings.Contains(entryRecord.EntryText, "->") {
+				continue
+			}
+			entryRecord.CauseText, entryRecord.EffectText = causalSplitOf(entryRecord.EntryText)
+			pairEntryRecordList = append(pairEntryRecordList, entryRecord)
+		}
+	}
+	sort.SliceStable(pairEntryRecordList, func(leftIndex, rightIndex int) bool {
+		if pairEntryRecordList[leftIndex].WindowId != pairEntryRecordList[rightIndex].WindowId {
+			return pairEntryRecordList[leftIndex].WindowId < pairEntryRecordList[rightIndex].WindowId
+		}
+		return pairEntryRecordList[leftIndex].EntryText < pairEntryRecordList[rightIndex].EntryText
+	})
+	return pairEntryRecordList
 }
 
 // buildVariantSectionRecordList returns 1 section per field, holding every row
@@ -3305,7 +3343,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				(wordMatchCount >= wantedWordCount &&
 					(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
 					(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
-					(titleKnown || messageIdCount <= 1)) {
+					// A sentence that repeats every content word of the title
+					// names that paper, so the row asks for it even when the
+					// window names other papers too: `I want to replicate the
+					// from zero; paper`.
+					(titleKnown || messageIdCount <= 1 ||
+						wordMatchCount >= len(titleWordSet))) {
 				askRank = 2
 			} else if !titleKnown && sentenceNamesPaper && deicticAsk &&
 				windowNamesOnlyId {
@@ -3607,6 +3650,9 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 	fmt.Fprintf(textBuilder, "   %-52s %8s %8s  %s\n", "section", "in file", "in source",
 		"field counted")
 	for _, sectionRecord := range sectionRecordList {
+		if sectionRecord.PairSection {
+			continue
+		}
 		entryCount := len(sectionRecord.EntryRecordList)
 		if entryCount != sectionRecord.SourceCount {
 			return fmt.Errorf("%s: section %s holds %d entries and field %s holds %d",

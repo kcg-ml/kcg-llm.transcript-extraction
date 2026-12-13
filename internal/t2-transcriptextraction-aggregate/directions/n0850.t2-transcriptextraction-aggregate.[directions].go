@@ -2283,6 +2283,15 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			carrierRecordList)
 		// A paper is a paper to try only when a message of the chat asks for it,
 		// so every `try` row states the sentence and the key it came from.
+		if askedByKey != "" {
+			// The phrase the row prints is the phrase of the sentence that asks,
+			// so `matched` never states a phrase of another sentence.
+			if askPhraseText := matchedPaperAskPhraseOf(askedByText); askPhraseText != "" {
+				askPhrase = askPhraseText
+			} else if askPhraseText, _ := paperAskPrefixOf(askedByText); askPhraseText != "" {
+				askPhrase = askPhraseText
+			}
+		}
 		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") {
 			// The message names the work to do and the paper it points at, so
 			// the phrase is the message's own opening: `add task kcg-ml-llm
@@ -2707,9 +2716,10 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 			// The directive is 1 short line, so a line that pastes a link or a
 			// table of work asks for no paper.
 			phraseLineText := phraseLineTextOf(messageText, phraseText)
-			if len(strings.Fields(phraseLineText)) > 10 ||
+			if phraseLineText == "" || len(strings.Fields(phraseLineText)) > 10 ||
 				strings.Contains(phraseLineText, "http") ||
-				paperAskMessagePastePattern.MatchString(phraseLineText) {
+				paperAskMessagePastePattern.MatchString(phraseLineText) ||
+				!askPhraseIsDirectiveOf(phraseText, phraseLineText, noteTitleWordSet) {
 				continue
 			}
 			return cutAskedByText(phraseLineText), messageRow["message_key"]
@@ -2927,6 +2937,23 @@ func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
 func askPhraseIsDirectiveOf(askPhraseText string, sentenceText string,
 	titleWordSet map[string]bool) bool {
 	lowerText := strings.ToLower(sentenceText)
+	trimmedText := strings.TrimSpace(sentenceText)
+	// A claim about a paper states no ask: `Theoretically reproducible, and it
+	// even provides some kind of metric`.
+	if paperAskClaimPattern.MatchString(sentenceText) {
+		return false
+	}
+	// A line that opens with a bullet marker is a pasted list: `-- start of
+	// input (yes/no) (llm read)`.
+	if strings.HasPrefix(trimmedText, "--") || strings.HasPrefix(trimmedText, "•") {
+		return false
+	}
+	// `Replicate benchmarks 5` names a count of runs, not a paper.
+	if lastWordText := lastWordOf(sentenceText); lastWordText != "" &&
+		paperAskCountWordPattern.MatchString(lastWordText) &&
+		!paperNounPattern.MatchString(sentenceText) {
+		return false
+	}
 	phraseIndex := strings.Index(lowerText, strings.ToLower(askPhraseText))
 	if phraseIndex < 0 {
 		return true
@@ -2950,19 +2977,30 @@ func askPhraseIsDirectiveOf(askPhraseText string, sentenceText string,
 	if askPhraseText == "look at" && !paperNounPattern.MatchString(sentenceText) {
 		return false
 	}
-	// `4. Replicate benchmarks` names work only when it repeats a title word.
+	// `4. Replicate benchmarks` names work only when it repeats a title word and
+	// names the paper as a paper.
 	if paperAskNumberedLinePattern.MatchString(sentenceText) &&
-		sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText)) < 1 {
+		(sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText)) < 1 ||
+			!paperNounPattern.MatchString(sentenceText)) {
 		return false
 	}
 	return true
 }
 
+// paperAskCountWordPattern matches a bare count, which names no paper.
+var paperAskCountWordPattern = regexp.MustCompile(`^\d+$`)
+
+// paperAskClaimPattern matches a claim about a paper, which asks for nothing.
+var paperAskClaimPattern = regexp.MustCompile(
+	`(?i)^\s*(?:theoretically|practically|actually|probably|likely)\b`)
+
 // paperAskNumberedLinePattern matches a line of a numbered list.
 var paperAskNumberedLinePattern = regexp.MustCompile(`(?m)^\s*\d+\.\s`)
 
-// phraseLineTextOf returns the line of 1 message that holds 1 ask phrase, or
-// the whole message when no line holds it.
+// phraseLineTextOf returns the line of 1 message that holds 1 ask phrase, or ""
+// when no line holds it, so the row never prints a line that states another
+// sentence: `Theoretically reproducible, and it even provides some kind of
+// metric` holds no `replicate`.
 func phraseLineTextOf(messageText string, phraseText string) string {
 	phrasePattern := regexp.MustCompile(`(?i)\b` + regexp.QuoteMeta(phraseText) + `\b`)
 	for _, lineText := range strings.Split(messageText, "\n") {
@@ -2970,7 +3008,7 @@ func phraseLineTextOf(messageText string, phraseText string) string {
 			return strings.TrimSpace(lineText)
 		}
 	}
-	return strings.TrimSpace(messageText)
+	return ""
 }
 
 // tableArxivIdOfTitle returns the arXiv id that data/papers.csv states for 1

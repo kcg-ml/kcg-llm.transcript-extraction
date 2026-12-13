@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 27 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 30 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -1523,12 +1523,10 @@ context:
 -- PAPERS entry 000066 --
 message_key: 747479-260212 (exact)
 window_id:   summary-window-of-10-messages-00224 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the summary states an ask, the chat states no sentence)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "from zero")
 title:       from zero
 also named:  3 other window(s) name this paper
-asked by:    I want to replicate the from zero; paper
-ask_key:     747479-260212
 note:        Synth wants to replicate the "from zero" paper
 entry:       from zero | Synth wants to replicate the "from zero" paper
 carrier:     Synth: I want to replicate the from zero; paper
@@ -3514,10 +3512,12 @@ context:
 -- PAPERS entry 000154 --
 message_key: 787894-260306 (identifier)
 window_id:   summary-window-of-10-messages-00538 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  arXiv:2602.22617
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
+asked by:    Replicate paper
+ask_key:     789339-260307
 note:        a study about the geometric properties of neural networks, not quite what Vlad thought inside, but a great fit for Synth
 entry:       2602.22617 | a study about the geometric properties of neural networks, not quite what Vlad thought inside, but a great fit for Synth
 carrier:     Vlad [russia][ml]: https://arxiv.org/abs/2602.22617 That study I mentioned, it's about the geometric properties of neural networks in a way. It turned out to be not quite what I thought on the inside, but I think it'll be a great fit for you.
@@ -7473,10 +7473,12 @@ context:
 message_key: 955739-260612 (identifier)
 message_key: 957628-260612 (words 4) carries "Synth calls it a critical paper that argues LLMs are already optimal and there is no more improvement in LLMs"
 window_id:   summary-window-of-10-messages-00831 (2026-06)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: look at)
 identifier:  arXiv:2604.07569
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    look at paper
+ask_key:     958302-260613
 note:        Synth calls it a critical paper that argues LLMs are already optimal and there is no more improvement in LLMs
 entry:       2604.07569 | Synth calls it a critical paper that argues LLMs are already optimal and there is no more improvement in LLMs
 carrier:     Synth: https://arxiv.org/abs/2604.07569v1
@@ -10343,12 +10345,10 @@ context:
 -- PAPERS entry 000442 --
 message_key: 747479-260212 (exact)
 window_id:   summary-window-of-100-messages-00022 (2026-02)
-kind:        try (matched: replicate)
+kind:        mention only (the summary states an ask, the chat states no sentence)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "from zero")
 title:       from zero
 also named:  3 other window(s) name this paper
-asked by:    I want to replicate the from zero; paper
-ask_key:     747479-260212
 note:        Synth wants to replicate the "from zero" paper
 entry:       from zero | Synth wants to replicate the "from zero" paper
 carrier:     Synth: I want to replicate the from zero; paper
@@ -12603,10 +12603,12 @@ context:
 -- PAPERS entry 000520 --
 message_key: 787894-260306 (identifier)
 window_id:   summary-window-of-100-messages-00053 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  arXiv:2602.22617
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
+asked by:    Replicate paper
+ask_key:     789339-260307
 note:        Vlad says it is the study he mentioned, about geometric properties of neural networks, not quite what he thought inside but a great fit for Synth
 entry:       2602.22617 | Vlad says it is the study he mentioned, about geometric properties of neural networks, not quite what he thought inside but a great fit for Synth
 carrier:     Vlad [russia][ml]: https://arxiv.org/abs/2602.22617 That study I mentioned, it's about the geometric properties of neural networks in a way. It turned out to be not quite what I thought on the inside, but I think it'll be a great fit for you.
@@ -17011,10 +17013,12 @@ message_key: 957628-260612 (words 4) carries "that there is no more improvement 
 message_key: 957630-260612 (words 4) carries "and that information not relevant to next-token prediction is lost"
 message_key: 958303-260613 (words 3) carries "Vlad is skeptical of the optimality claim and asks whether the result has a flaw"
 window_id:   summary-window-of-100-messages-00083 (2026-06)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: look at)
 identifier:  arXiv:2604.07569
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    look at paper
+ask_key:     958302-260613
 note:        Synth calls it a critical paper showing LLMs are already optimal for next-token prediction, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost; Vlad is skeptical of the optimality claim and asks whether the result has a flaw
 entry:       arxiv:2604.07569 | Synth calls it a critical paper showing LLMs are already optimal for next-token prediction, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost; Vlad is skeptical of the optimality claim and asks whether the result has a flaw
 carrier:     Synth: https://arxiv.org/abs/2604.07569v1
@@ -19812,10 +19816,12 @@ message_key: 955742-260612 (words 3) carries "Synth calls it a critical paper sh
 message_key: 957628-260612 (words 4) carries "that there is no more improvement in LLMs"
 message_key: 957630-260612 (words 4) carries "and that information not relevant to next-token prediction is lost or memorized"
 window_id:   summary-window-of-one-month-2026-06 (2026-06)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: look at)
 identifier:  arXiv:2604.07569
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    look at paper
+ask_key:     958302-260613
 note:        Synth calls it a critical paper showing LLMs are already optimal, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost or memorized
 entry:       2604.07569 | Synth calls it a critical paper showing LLMs are already optimal, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost or memorized
 carrier:     Synth: https://arxiv.org/abs/2604.07569v1

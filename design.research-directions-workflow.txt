@@ -1316,3 +1316,35 @@ rows; 0 ids that name more than 1 paper over 44 ids; 0 conflict notes; `try` 143
 Measured: identifiers `arXiv:` 488 -> 497, `doi:` 17, gap 294 -> 285 of 799 rows;
 9 rows gained an id and no other row changed; `try` 143, `mention only` 656;
 `variant: yes` 2582 blocks; `papers-to-try.txt` holds 21 201 lines.
+
+## Round 47
+
+- **A generic work noun names no part of a title** (`titleGenericNounWordSet`,
+  `titleWordSetWithoutGenericNounOf`): `research`, `method`, `idea`, `result`,
+  `technique`, `topic`, `approach`, `experiment`, `direction`, and `work` name
+  the kind of the object and not the object, so `universal subspaces research`
+  names `Universal Subspaces ...` and takes its `arXiv:2512.05117`.
+- **A placeholder title names its paper by the nickname its note quotes**
+  (`placeholderNicknameTextOf`): `(the chat names this paper by its note, not by
+  a title: "skill mix paper")` names the paper of `skill mix paper`, so
+  `Skillmix paper`, `skillsmix paper`, and `skill mix paper` print
+  `arXiv:2602.12670`. The words of the note itself name no paper, because the
+  note holds `chat`, which is no part of `ChatDev`.
+- **A 1-word title of 6 letters that joins 2 words of another title names it**
+  (`wordSetJoinsOf`, `wordJoinsNicknameOf`): `skillmix` is `skill` + `mix`.
+- **A stem match needs 5 letters on both sides**: `chat` is the stem of `chatdev`
+  and of `chatgpt`, so a 4-letter word matches no word.
+- **A row that quotes its title names the quoted paper**
+  (`titleQuotedSpanOf`, `reportTitleTextOf`): `Irie, Schlag, Csordás, Schmidhuber
+  (2021) "Going Beyond Linear Transformers ..."` names 1 paper with `Going
+  Beyond Linear Transformers ...`, and the 4 authors and the year name no part of
+  it. `samePaperTitleCountOf` and `checkPaperIdentifier` read the same span.
+- **The keeper of a shared id is the row with the fullest title** when the papers
+  table holds no title for the id, and a non-keeper row that nicknames the keeper
+  keeps the id (`titleWordSetNicknameOf`), so `recurrent transformer paper` and
+  `Going Beyond Linear Transformers ...` both print `arXiv:2106.06295` and no row
+  prints a gap its sibling fills.
+
+Measured: identifiers `arXiv:` 497 -> 506, `doi:` 17, gap 285 -> 276 of 799 rows;
+9 rows gained an id and no other row changed; `try` 143, `mention only` 656;
+`variant: yes` 2582 blocks; `papers-to-try.txt` holds 21 201 lines.

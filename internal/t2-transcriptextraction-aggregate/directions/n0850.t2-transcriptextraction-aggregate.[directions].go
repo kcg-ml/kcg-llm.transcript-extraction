@@ -2733,8 +2733,14 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 				identifierText = "arXiv:" + tableArxivIdText
 			}
 		}
+		// The entry states its own identifier, so that identifier is the one the
+		// chat gives this paper: `doi:10.1209/0295-5075/9/4/003` is this paper,
+		// and the arXiv id of the message that posted the link belongs to another.
+		if entryIdentifierText := identifierStatedByEntryTextOf(fieldRecord.EntryText); entryIdentifierText != "" {
+			identifierText = entryIdentifierText
+		}
 		identifierText = identifierFollowingCarrierIdTextOf(inputTables.MessageRowList,
-			fieldRecord.CarrierRecordList, identifierText)
+			fieldRecord.CarrierRecordList, titleText, identifierText)
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		// The summary's own carrier messages stay in the ask scan, so a row whose
@@ -3060,15 +3066,21 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 					entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
 					continue
 				}
+				// The row names another paper than the one the table gives the
+				// id to, so the id is not this row's and the row states the gap
+				// instead of borrowing it: `ImageNet Classification with Deep
+				// Convolutional Neural Networks` names no paper the chat gives
+				// `2609.07755` to.
 				entryRecordList[rowIndex].IdentifierText =
-					"(the chat gives arXiv id " + identifierText +
-						" to this title; data/papers.csv gives it to \"" +
-						tableTitleText + "\")"
+					paperNicknameGapTextOf(entryRecordList[rowIndex].TitleText,
+						noIdentifierText)
 				continue
 			}
+			// The row names another paper than the keeper names, so the id is
+			// not this row's and the row states the gap instead of borrowing it.
 			entryRecordList[rowIndex].IdentifierText =
-				"(the chat gives arXiv id " + identifierText +
-					" to more than 1 title, so the report cannot tell which paper this row names)"
+				paperNicknameGapTextOf(entryRecordList[rowIndex].TitleText,
+					noIdentifierText)
 		}
 	}
 }
@@ -3147,6 +3159,13 @@ func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
 func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText string,
 	carrierKeySet map[string]bool, messageWordSetByKey map[string]map[string]bool,
 	otherTitleWordSetList []map[string]bool) string {
+	// A placeholder title names no paper, so no message names that paper and no
+	// message lends it an id: `(the chat names this paper by its note, not by a
+	// title: linked by Synth while looking for the paper on Rosenblatt ...)`
+	// names no paper, and the link beside it belongs to another one.
+	if strings.HasPrefix(strings.TrimSpace(titleText), "(") {
+		return noIdentifierText
+	}
 	titleWordSet := contentWordSetOf(titleText)
 	if len(titleWordSet) < 2 || len(carrierKeySet) == 0 {
 		return noIdentifierText
@@ -3217,6 +3236,12 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 			"(the chat names no arXiv id") {
 			continue
 		}
+		// A placeholder title names no paper, so its word set names no paper
+		// either: `(the chat names this paper by its identifier only)` sits on
+		// every row the chat names by an id, and those rows name 15 papers.
+		if strings.HasPrefix(strings.TrimSpace(entryRecordList[entryIndex].TitleText), "(") {
+			continue
+		}
 		ownWordSet := titleWordSetList[entryIndex]
 		if len(ownWordSet) < 3 {
 			continue
@@ -3227,6 +3252,9 @@ func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
 			if otherIndex == entryIndex ||
 				!strings.HasPrefix(otherRecord.IdentifierText, "arXiv:") &&
 					!strings.HasPrefix(otherRecord.IdentifierText, "doi:") {
+				continue
+			}
+			if strings.HasPrefix(strings.TrimSpace(otherRecord.TitleText), "(") {
 				continue
 			}
 			otherWordSet := titleWordSetList[otherIndex]
@@ -3457,12 +3485,36 @@ func paperNicknameGapTextOf(titleText string, identifierText string) string {
 		"it calls it %q)", balancedParenthesisTextOf(trimmedTitle))
 }
 
+// identifierStatedByEntryTextOf returns the identifier 1 summary entry states at
+// its start, so a row whose entry opens with a DOI prints that DOI and never an
+// arXiv id the chat gives another paper: `doi:10.1209/0295-5075/9/4/003 | link
+// posted with no comment` states that DOI.
+func identifierStatedByEntryTextOf(entryText string) string {
+	startText := strings.TrimSpace(entryText)
+	if cutIndex := strings.Index(startText, " | "); cutIndex > 0 {
+		startText = startText[:cutIndex]
+	}
+	lowerStartText := strings.ToLower(startText)
+	if strings.HasPrefix(lowerStartText, "arxiv:") {
+		if idText := paperArxivIdPattern.FindString(startText); idText != "" {
+			return "arXiv:" + bareArxivIdentifierTextOf(idText)
+		}
+	}
+	if doiText := paperDoiPattern.FindString(startText); doiText != "" {
+		return "doi:" + strings.TrimSuffix(doiText, "/pdf")
+	}
+	if idText := bareArxivIdTextOfTitle(startText); idText != "" {
+		return "arXiv:" + idText
+	}
+	return ""
+}
+
 // identifierFollowingCarrierIdTextOf returns the arXiv id the chat posts within
 // the 2 messages after the message that names 1 paper by its title, so
 // `"The Art of Transformer Programming" Author: Yaniv Leviathan` followed by
 // `https://arxiv.org/abs/2602.08857` states that paper's id and no gap.
 func identifierFollowingCarrierIdTextOf(messageRowList []map[string]string,
-	carrierRecordList []CarrierRecord, identifierText string) string {
+	carrierRecordList []CarrierRecord, titleText string, identifierText string) string {
 	if !strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
 		return identifierText
 	}
@@ -3470,8 +3522,20 @@ func identifierFollowingCarrierIdTextOf(messageRowList []map[string]string,
 	for _, carrierRecord := range carrierRecordList {
 		carrierKeySet[carrierRecord.MessageKey] = true
 	}
+	// A placeholder title names no paper, so the message before the link names
+	// no paper for the link to state.
+	if strings.HasPrefix(strings.TrimSpace(titleText), "(") {
+		return identifierText
+	}
 	for messageIndex, messageRow := range messageRowList {
 		if !carrierKeySet[messageRow["message_key"]] {
+			continue
+		}
+		// A link states the paper of the short notice above it, so a long
+		// paragraph that discusses another paper lends no id: Vlad's paragraph
+		// about the Rosenblatt error-correction algorithm sits 7 messages before
+		// the `2305.08891` link of the paper Synth was looking for.
+		if len(strings.Fields(messageRow["text"])) > 60 {
 			continue
 		}
 		for nextIndex := messageIndex + 1; nextIndex <= messageIndex+2 &&
@@ -5050,6 +5114,8 @@ func checkPaperIdentifier(projectFolderPath string) error {
 	noteTitleWordSetListById := make(map[string][]map[string]bool, 128)
 	checkedIdCount := 0
 	noteCount := 0
+	entryIdList := make([]string, 0, 4)
+	placeholderIdList := make([]string, 0, 4)
 	for _, blockText := range strings.Split(string(reportText), "-- PAPERS entry ")[1:] {
 		identifierMatch := reportIdentifierLinePattern.FindStringSubmatch(blockText)
 		titleMatch := reportTitleLinePattern.FindStringSubmatch(blockText)
@@ -5057,6 +5123,19 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			continue
 		}
 		identifierText := identifierMatch[1]
+		// The entry text states the identifier the summary recorded, so a row
+		// that prints another identifier contradicts the table it came from:
+		// `doi:10.1101/2024.07.30.605924v1` is the paper of row 000114, and
+		// `arXiv:2305.08891` is another paper.
+		entryMatch := reportEntryLinePattern.FindStringSubmatch(blockText)
+		if entryMatch != nil {
+			entryIdentifierText := identifierStatedByEntryTextOf(entryMatch[1])
+			if entryIdentifierText != "" && (strings.HasPrefix(identifierText, "arXiv:") ||
+				strings.HasPrefix(identifierText, "doi:")) &&
+				!strings.HasPrefix(identifierText, entryIdentifierText) {
+				entryIdList = append(entryIdList, blockText[:6]+" "+entryIdentifierText)
+			}
+		}
 		noteArxivMatch := reportNoteArxivIdPattern.FindStringSubmatch(identifierText)
 		if noteArxivMatch != nil {
 			if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
@@ -5075,8 +5154,15 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			continue
 		}
 		// A title that starts with `(` is the placeholder the report writes for
-		// a paper the chat names by its note or its id, so it names no title.
+		// a paper the chat names by its note or its id, so it names no title: the
+		// id it prints must be the id its own entry text states, because no
+		// message names that paper and no other row can lend it an id.
 		if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
+			if entryMatch == nil ||
+				!strings.HasPrefix(identifierStatedByEntryTextOf(entryMatch[1]),
+					"arXiv:"+arxivMatch[1]) {
+				placeholderIdList = append(placeholderIdList, arxivMatch[1])
+			}
 			continue
 		}
 		titleWordSet := contentWordSetOf(titleMatch[1])
@@ -5107,14 +5193,21 @@ func checkPaperIdentifier(projectFolderPath string) error {
 			noteIdList = append(noteIdList, arxivIdText)
 		}
 	}
-	if len(badIdList) > 0 || len(noteIdList) > 0 {
+	if len(badIdList) > 0 || len(noteIdList) > 0 || len(entryIdList) > 0 ||
+		len(placeholderIdList) > 0 {
 		return fmt.Errorf("%d ids that name more than 1 paper over %d ids: %s; "+
-			"%d conflict notes the chat does not state: %s",
+			"%d conflict notes the chat does not state: %s; "+
+			"%d identifiers the row's own entry contradicts: %s; "+
+			"%d identifiers a placeholder row borrows: %s",
 			len(badIdList), checkedIdCount, strings.Join(badIdList, ", "),
-			len(noteIdList), strings.Join(noteIdList, ", "))
+			len(noteIdList), strings.Join(noteIdList, ", "),
+			len(entryIdList), strings.Join(entryIdList, ", "),
+			len(placeholderIdList), strings.Join(placeholderIdList, ", "))
 	}
-	fmt.Printf("%d ids that name more than 1 paper over %d ids, and %d conflict notes "+
-		"the chat states\n", len(badIdList), checkedIdCount, noteCount)
+	fmt.Printf("%d ids that name more than 1 paper over %d ids, %d conflict notes "+
+		"the chat states, 0 identifiers the row's own entry contradicts, and "+
+		"0 identifiers a placeholder row borrows\n", len(badIdList), checkedIdCount,
+		noteCount)
 	return nil
 }
 
@@ -5148,6 +5241,10 @@ func paperNameCountOf(titleWordSetList []map[string]bool) int {
 }
 
 // reportIdentifierLinePattern matches the identifier line of 1 paper row.
+// reportEntryLinePattern matches the entry line of 1 report block.
+var reportEntryLinePattern = regexp.MustCompile(`(?m)^entry:\s+(.*)$`)
+
+// reportIdentifierLinePattern matches the identifier line of 1 report block.
 var reportIdentifierLinePattern = regexp.MustCompile(`(?m)^identifier:\s+(.*)$`)
 
 // reportTitleLinePattern matches the title line of 1 paper row.

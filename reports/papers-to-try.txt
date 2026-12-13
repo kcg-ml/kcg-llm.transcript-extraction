@@ -31,7 +31,7 @@ that names the paper asks for that paper. An "add task: One task for each" line
 asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
-The chat names no arXiv id and no DOI for 290 of the 799 rows, and no title for
+The chat names no arXiv id and no DOI for 305 of the 799 rows, and no title for
 420 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
@@ -162,7 +162,7 @@ context:
 message_key: 594454-251116 (exact)
 window_id:   summary-window-of-10-messages-00015 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "generalization beyond overfit")
 title:       generalization beyond overfit
 also named:  1 other window(s) name this paper
 note:        Vlad took a classic synthetic problem from this article for the modulo division task
@@ -187,7 +187,7 @@ window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its identifier only)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Synth posts the pdf and abs links while trying to find the paper Vlad mentions
 entry:       2305.08891 | Synth posts the pdf and abs links while trying to find the paper Vlad mentions
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -208,7 +208,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Generalization beyond overfit")
 title:       Generalization beyond overfit
 also named:  7 other window(s) name this paper
 note:        Vlad cites it for the modula division dataset and the minimum network size for grokking
@@ -252,7 +252,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rigging the lottery (RiGL), 2019")
 title:       rigging the lottery (RiGL), 2019
 also named:  7 other window(s) name this paper
 note:        Vlad cites it as making a similar observation about weights being disabled and re-enabled
@@ -437,13 +437,13 @@ context:
    629335-251207 Synth: is not globally convex
 
 -- PAPERS entry 000018 --
-message_key: 632400-251209 (words 3)
+message_key: 632400-251209 (identifier)
 message_key: 632271-251209 (weak 1) carries "link posted with no comment"
 window_id:   summary-window-of-10-messages-00056 (2025-12)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        link posted with no comment
 entry:       doi:10.1209/0295-5075/9/4/003 | link posted with no comment
 carrier:     Synth: https://iopscience.iop.org/article/10.1209/0295-5075/9/4/003/pdf
@@ -1371,9 +1371,9 @@ context:
 message_key: 738658-260209 (exact)
 window_id:   summary-window-of-10-messages-00193 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "ImageNet Classification with Deep Convolutional Neural Networks")
 title:       ImageNet Classification with Deep Convolutional Neural Networks
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        Krizhevsky et al., 2012 (AlexNet), listed under CNNs / Vision
 entry:       ImageNet Classification with Deep Convolutional Neural Networks | Krizhevsky et al., 2012 (AlexNet), listed under CNNs / Vision
 carrier:     Synth: 🧠 CNNs / Vision 11. ImageNet Classification with Deep Convolutional Neural Networks (https://proceedings.neurips.cc/paper_files/paper/2012/file/c399862d3b9d6b76c8436e924a68c45b-Paper.pdf) — Krizhevsky et al., 2012 (AlexNet) 12. Deep Residual Learning for Image Recognition (https://arxiv.org/abs/1512.03385) — He et al., 2015 (ResNet) 13. Identity Mappings in Deep Residual Networks (https://arxiv.org/abs/1603.05027 — He et al., 2016 (ещё ResNet) Классика, да. Для исторической справедливости добавил бы: *. Highway Networks (https://arxiv.org/abs/1505.00387) — Шмидхубер и ко, 2015 14. Multi-Scale Context Aggregation by Dilated Convolutions (https://arxiv.org/abs/1511.07122 ) — Yu & Koltun, 2015 Я бы к этому добавил про раздельные свёртки от Франсуа Шолле: *. Xception: Deep Learning with Depthwise Separable Convolutions (https://arxiv.org/abs/1610.02357) — Chollet, 2016 А ещё по зрению имхо маст: *. A Neural Algorithm of Artistic Style (https://arxiv.org/abs/1508.06576) от Леона Гатиса, 2015. Если бы не было этой работы, не было бы Призмы и многого другого. И она красивая внутри, до неё я как-то не думал, что для получения лосса можно использовать другие нейросети. 15. CS231n: CNNs for Visual Recognition (http://cs231n.stanford.edu/) — Stanford курс (2017) Да, курс божественный. Более поздний CS224N по NLP тоже того стоит: *. CS224N: Natural Language Processing with Deep Learning (https://web.stanford.edu/class/cs224n/) И конечно надо добавить Vision Transformer, ViT: *. An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (https://arxiv.org/abs/2010.11929) — Лёша Досовицкий и другие, 2020, это мы даже разбирали (https://t.me/gonzo_ML/434)
@@ -2639,13 +2639,12 @@ context:
    761035-260220 Synth: We can now go from 'next token' to 'use skill'
 
 -- PAPERS entry 000114 --
-message_key: 761021-260220 (words 3)
+message_key: 761021-260220 (identifier)
 message_key: 761022-260220 (words 4) carries "bioRxiv preprint titled \"Annotation Vocabulary (Might Be) All You Need\""
 window_id:   summary-window-of-10-messages-00394 (2026-02)
 kind:        mention only (the chat states 761034-260220 "Look at their skills in csv in github", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1101/2024.07.30.605924v1
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
 note:        bioRxiv preprint titled "Annotation Vocabulary (Might Be) All You Need"
 entry:       doi:10.1101/2024.07.30.605924v1 | bioRxiv preprint titled "Annotation Vocabulary (Might Be) All You Need"
 carrier:     Synth: https://www.biorxiv.org/content/10.1101/2024.07.30.605924v1
@@ -3444,12 +3443,12 @@ context:
    782478-260304 Synth: so much progress and pushed limit of open source llm so far
 
 -- PAPERS entry 000149 --
-message_key: 782437-260304 (words 4)
+message_key: 782437-260304 (identifier)
 window_id:   summary-window-of-10-messages-00518 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1162/neco.1997.9.8.1735
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        cited as the standard LSTM recurrent baseline (Hochreiter & Schmidhuber)
 entry:       doi:10.1162/neco.1997.9.8.1735 | cited as the standard LSTM recurrent baseline (Hochreiter & Schmidhuber)
 carrier:     Synth: В качестве рекуррентных бейзлайнов исследователи используют стандартные LSTM (https://doi.org/10.1162/neco.1997.9.8.1735), а также плотные модели пространства состояний (Dense-SSM) с билинейным правилом обновления вида h_t = A_{x_t} h_{t-1}. В такой формулировке матрица переходов A_{x_t} является полностью плотной и зависит от входа. Как было недавно доказано, именно это свойство критически важно для эффективного трекинга состояний в линейных рекуррентных сетях. 🗂 От токенов к состояниям Чтобы проверить, как именно эти архитектуры маршрутизируют информацию, исследователи оценивают их перформанс на синтетических задачах. В их число входит модульное сложение (коммутативная операция над циклической группой Z_m) и композиция перестановок (некоммутативная операция над симметрической группой S_5). Каждая входная последовательность подаётся в пайплайн обучения в одном из трёх форматов супервизии. Возьмём конкретный пример — сложение по модулю 5 для последовательности (2, 1, 0, 3, 4): 1. Outcome Supervision: модель видит только финальный результат 0. 2. CoT (Chain-of-Thought): модель последовательно выдаёт промежуточные частичные суммы в самом конце: 2, 3, 3, 1, 0 (https://arxiv.org/abs/2201.11903). 3. ACoT (Aligned Chain-of-Thought): модель генерирует каждую частичную сумму сразу же, синхронно с соответствующим входным токеном. Выравнивание сигнала супервизии напрямую определяет успех модели. Трансформеры явно предпочитают невыровненный формат CoT, используя авторегрессионную генерацию промежуточных шагов, чтобы, по сути, симулировать более глубокую вычислительную схему. Напротив, RNN строго отдают предпочтение ACoT, поскольку он идеально ложится на временную эволюцию их скрытого состояния. Когда RNN заставляют использовать стандартный CoT, они полностью проваливаются. Они становятся жертвой recall-боттлнека: им приходится разворачивать промежуточные вычисления уже после того, как вся последовательность была обработана. 🔍 Поиск минимального датасета Определение абсолютно минимального размера датасета, необходимого для выучивания задачи, требует строгой методологии. Авторы реализовали гибридный алгоритм бинарно-геометрического поиска, чтобы точно определить критический размер выборки N^*. Для каждого кандидата на размер датасета они обучают множество конфигураций модели — перебирая learning rate и сиды — с использованием оптимизатора Adam при фиксированном бюджете в 250 000 шагов. Размер выборки считается успешным только в том случае, если хотя бы одна конфигурация пробивает жёсткий порог по лоссу на валидации L_val <= 10^-4. Трансформерные бейзлайны представляют собой 6-слойную архитектуру, тогда как рекуррентные сети обходятся однослойной рекуррентной ячейкой с линейной классификационной головой поверх. Во избежание контаминации, обучающая и валидационная выборки строго разнесены. 🧩 Изолированные цепи для разных длин Центральный механистический вывод работы количественно описывается новой метрикой — Sharing Factor (коэффициент совместного использования), обозначаемой как κ. Эта метрика измеряет отношение кумулятивной потребности в данных независимо обученных моделей для конкретных длин последовательностей (сумма N^*_n для n от 2 до L) к потребности в данных одной модели, обученной совместно на всех длинах (N^*_joint). Высокий sharing factor (κ >> 1) указывает на амортизированное обучение, когда данные одной длины ускоряют освоение других за счёт общего алгоритмического механизма. Рекуррентные сети достигают высоких значений этого коэффициента, что доказывает: они выучивают универсальный оператор перехода.
@@ -5997,9 +5996,9 @@ context:
 message_key: 809092-260317 (exact)
 window_id:   summary-window-of-10-messages-00648 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Francazi et al., ICML 2023" where the title belongs)
 title:       Francazi et al., ICML 2023 (Theoretical Learning Dynamics under Class Imbalance)
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        Theorem 4.1 gives per-class convergence condition 1 + cos(α) × C_t > 0; GD cannot guarantee monotonic convergence per class even for convex functions
 entry:       Francazi et al., ICML 2023 (Theoretical Learning Dynamics under Class Imbalance) | Theorem 4.1 gives per-class convergence condition 1 + cos(α) × C_t > 0; GD cannot guarantee monotonic convergence per class even for convex functions
 carrier:     Synth: Done. Task #1151: Research — Theoretical Learning Dynamics under Class Imbalance (Francazi et al., ICML 2023) • Location: project.kcg-ml-llm/260317.task-1151.research-theoretical-learning-dynamics-class-imbalance/ Key result — Theorem 4.1: Per-class convergence condition: 1 + cos(α) × C_t > 0 α = angle between per-class gradients C_t = ||grad_class1|| / ||grad_class0|| (gradient norm ratio) What this means: When two classes have opposed gradients (cos(α) < 0) and imbalanced gradient norms (C_t large), GD cannot guarantee that both classes improve. A step that helps the frequent class actively hurts the rare class. The stronger claim: "GD cannot guarantee monotonic convergence for each class even for CONVEX functions." This is not just "slow on rare classes" (task-1149) — it's "actively makes rare classes WORSE." How badly imbalance breaks things: • C_t = 10: cos(α) must be > -0.1 (almost impossible to satisfy) • C_t = 100: cos(α) must be > -0.01 (nearly all angles violate) • Zipf's law creates extreme C_t → per-class convergence almost never holds for rare tokens Adds Mechanism 8 to loss increase taxonomy (task-1117): class-level gradient interference — total loss decreases but individual class losses increase. NLM connection (task-1126): NLM is the direction where cos(α) = 1 for ALL classes (perfectly aligned, never hurts any class). But it's useless for generalization. The generalization direction MUST violate per-class convergence — rearranging from memorization to generalization requires hurting some class-specific representations. 4 new grok. metrics proposed:* grad_cos_alpha_mean, grad_cos_alpha_min, grad_norm_ratio_max, convergence_condition 5 subtasks: document paper, extract concepts, mechanism 8 formalization, per-class gradient tracking during grokking, NLM alignment analysis.
@@ -7387,16 +7386,14 @@ context:
    877305-260422 Synth: but
 
 -- PAPERS entry 000322 --
-message_key: 884112-260424 (identifier)
-message_key: 883805-260424 (exact) carries "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
+message_key: 883805-260424 (exact)
 window_id:   summary-window-of-10-messages-00815 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2603.19664
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence")
 title:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        forwarded paper from DeepSeek-AI on efficient million-token context intelligence, with paper PDF, code, model collection, and review links
 entry:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | forwarded paper from DeepSeek-AI on efficient million-token context intelligence, with paper PDF, code, model collection, and review links
-carrier:     Synth: https://arxiv.org/abs/2603.19664
 carrier:     Vlad [russia][ml]: Разбор архитектуры свежего DeepSeek-V4. Впечатляет вот это: на контексте в миллион токенов V4 требует всего 27% FLOPs при инференсе одного токена и лишь 10% KV-кэша от объёмов V3.2. DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence DeepSeek-AI Paper: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf Code: https://github.com/deepseek-ai/DeepGEMM Model: https://huggingface.co/collections/deepseek-ai/deepseek-v4 Review: https://arxiviq.substack.com/p/deepseek-v4-towards-highly-efficient # TL;DR ЧТО сделали: DeepSeek-AI представили серию моделей DeepSeek-V4 (включая Pro-версию на 1.6T параметров и Flash на 284B). Авторы разработали новую гибридную архитектуру внимания, внедрили residual connections, ограниченные многообразием, и оптимизатор Muon, чтобы нативно и эффективно поддерживать окно контекста в миллион токенов. ПОЧЕМУ это важно: Квадратичная сложность механизма внимания и линейный рост KV-кэша долгое время оставались главным боттлнеком для длинного контекста. За счёт уменьшения размера KV-кэша на 90% и снижения FLOPs на инференсе на 73% (на отметке в миллион токенов по сравнению с предыдущим поколением), новая архитектура делает масштабный кросс-документный анализ, онлайн-обучение и постоянные агентские рассуждения вычислительно и экономически оправданными. Для практиков: DeepSeek-V4 объединяет недавние достижения в масштабировании MoE, обучении с подкреплением и системной инженерии. Для инженеров и стратегов выход V4 доказывает: барьер для работы с экстремально длинным контекстом больше не упирается исключительно в железо. Его можно планомерно преодолеть с помощью алгоритмической компрессии, специализированных ядер и строгой post-training дистилляции, достигая при этом качества на уровне топовых проприетарных моделей. Глубоко искать здесь: https://t.me/gonzo_ML_podcasts/3324
 context:
    883108-260424 Synth: Gpu doed
@@ -7416,7 +7413,7 @@ window_id:   summary-window-of-10-messages-00815 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.19664
 title:       (the chat names this paper by its identifier only)
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        a bare link with no description
 entry:       arxiv:2603.19664 | a bare link with no description
 carrier:     Synth: https://arxiv.org/abs/2603.19664
@@ -7678,9 +7675,9 @@ context:
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-10-messages-00857 (2026-07)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Du et al., 2018 \"Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations\"")
 title:       Du et al., 2018 "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations"
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Du et al., 2018 "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -7863,7 +7860,7 @@ window_id:   summary-window-of-10-messages-00905 (2026-09)
 kind:        mention only (the chat asks for no action)
 identifier:  doi:10.1103/8bps-t2vq
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, 10.1103/8bps-t2vq)
-also named:  1 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        forwarded abstract: activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; a deterministic regularizer multiplicatively combining weights and activations recapitulates noise-driven modularization; modularized ANNs are more robust to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, 10.1103/8bps-t2vq) | forwarded abstract: activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; a deterministic regularizer multiplicatively combining weights and activations recapitulates noise-driven modularization; modularized ANNs are more robust to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 carrier:     Synth: https://journals.aps.org/prxlife/abstract/10.1103/8bps-t2vq
@@ -8020,7 +8017,7 @@ window_id:   summary-window-of-10-messages-00932 (2026-09)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        paper by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, forwarded with a review link; https://arxiv.org/abs/2609.07755
 entry:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay | paper by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, forwarded with a review link; https://arxiv.org/abs/2609.07755
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -8110,7 +8107,7 @@ window_id:   summary-window-of-10-messages-00955 (2026-10)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; strictly proves, for a very primitive network architecture, that flattening of the landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; strictly proves, for a very primitive network architecture, that flattening of the landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -8732,12 +8729,12 @@ context:
    1194427-261119 Synth: ---
 
 -- PAPERS entry 000381 --
-message_key: 1186955-261115 (exact)
+message_key: 1186955-261115 (identifier)
 window_id:   summary-window-of-10-messages-01037 (2026-11)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.30727/0235-1188-2024-67-1-29-53
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        a paper Synth requested and Science Nexus Bot uploaded
 entry:       doi:10.30727/0235-1188-2024-67-1-29-53 | a paper Synth requested and Science Nexus Bot uploaded
 carrier:     Synth: ⚡️ Someone uploaded doi:10.30727/0235-1188-2024-67-1-29-53 on your request. 🧬 Want to discuss the paper with other researchers? Join Nexus Communities!
@@ -8881,7 +8878,7 @@ context:
 message_key: 594454-251116 (exact)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        mention only (the chat states 593343-251115 "samsung did asic simulator to try alot of different designs", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"Generalization beyond overfit\"")
 title:       "Generalization beyond overfit"
 also named:  1 other window(s) name this paper
 note:        the classic synthetic modulo-division problem Vlad uses for grokking experiments
@@ -8906,7 +8903,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        mention only (the chat states 593343-251115 "samsung did asic simulator to try alot of different designs", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "\"Rigging the Lottery\"" where the title belongs)
 title:       "Rigging the Lottery" (RiGL, 2019)
 also named:  7 other window(s) name this paper
 note:        Vlad cites it for the observation that pruned weights get re-enabled later
@@ -8982,7 +8979,7 @@ window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        mention only (the chat states 593343-251115 "samsung did asic simulator to try alot of different designs", but that sentence names no paper)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its note, not by a title: linked by Synth while looking for the paper on Rosenblatt error-correction convergence)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        linked by Synth while looking for the paper on Rosenblatt error-correction convergence
 entry:       2305.08891 | linked by Synth while looking for the paper on Rosenblatt error-correction convergence
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -9222,13 +9219,13 @@ context:
    639345-251211 Synth: if you see somethign like this, send to me, lmao
 
 -- PAPERS entry 000398 --
-message_key: 632400-251209 (words 3)
+message_key: 632400-251209 (identifier)
 message_key: 632205-251209 (weak 1) carries "Synth posts the link with no comment"
 window_id:   summary-window-of-100-messages-00005 (2025-12)
 kind:        mention only (the chat states 632210-251209 "try tanh", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        Synth posts the link with no comment
 entry:       doi:10.1209/0295-5075/9/4/003 | Synth posts the link with no comment
 carrier:     Synth: https://iopscience.iop.org/article/10.1209/0295-5075/9/4/003/pdf
@@ -12478,13 +12475,13 @@ context:
    ... 38 messages ...
 
 -- PAPERS entry 000512 --
-message_key: 782437-260304 (exact)
+message_key: 782437-260304 (identifier)
 message_key: 779478-260302 (weak 1) carries "cited as the standard LSTM reference"
 window_id:   summary-window-of-100-messages-00051 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1162/neco.1997.9.8.1735
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        cited as the standard LSTM reference
 entry:       10.1162/neco.1997.9.8.1735 | cited as the standard LSTM reference
 carrier:     Synth: В качестве рекуррентных бейзлайнов исследователи используют стандартные LSTM (https://doi.org/10.1162/neco.1997.9.8.1735), а также плотные модели пространства состояний (Dense-SSM) с билинейным правилом обновления вида h_t = A_{x_t} h_{t-1}. В такой формулировке матрица переходов A_{x_t} является полностью плотной и зависит от входа. Как было недавно доказано, именно это свойство критически важно для эффективного трекинга состояний в линейных рекуррентных сетях. 🗂 От токенов к состояниям Чтобы проверить, как именно эти архитектуры маршрутизируют информацию, исследователи оценивают их перформанс на синтетических задачах. В их число входит модульное сложение (коммутативная операция над циклической группой Z_m) и композиция перестановок (некоммутативная операция над симметрической группой S_5). Каждая входная последовательность подаётся в пайплайн обучения в одном из трёх форматов супервизии. Возьмём конкретный пример — сложение по модулю 5 для последовательности (2, 1, 0, 3, 4): 1. Outcome Supervision: модель видит только финальный результат 0. 2. CoT (Chain-of-Thought): модель последовательно выдаёт промежуточные частичные суммы в самом конце: 2, 3, 3, 1, 0 (https://arxiv.org/abs/2201.11903). 3. ACoT (Aligned Chain-of-Thought): модель генерирует каждую частичную сумму сразу же, синхронно с соответствующим входным токеном. Выравнивание сигнала супервизии напрямую определяет успех модели. Трансформеры явно предпочитают невыровненный формат CoT, используя авторегрессионную генерацию промежуточных шагов, чтобы, по сути, симулировать более глубокую вычислительную схему. Напротив, RNN строго отдают предпочтение ACoT, поскольку он идеально ложится на временную эволюцию их скрытого состояния. Когда RNN заставляют использовать стандартный CoT, они полностью проваливаются. Они становятся жертвой recall-боттлнека: им приходится разворачивать промежуточные вычисления уже после того, как вся последовательность была обработана. 🔍 Поиск минимального датасета Определение абсолютно минимального размера датасета, необходимого для выучивания задачи, требует строгой методологии. Авторы реализовали гибридный алгоритм бинарно-геометрического поиска, чтобы точно определить критический размер выборки N^*. Для каждого кандидата на размер датасета они обучают множество конфигураций модели — перебирая learning rate и сиды — с использованием оптимизатора Adam при фиксированном бюджете в 250 000 шагов. Размер выборки считается успешным только в том случае, если хотя бы одна конфигурация пробивает жёсткий порог по лоссу на валидации L_val <= 10^-4. Трансформерные бейзлайны представляют собой 6-слойную архитектуру, тогда как рекуррентные сети обходятся однослойной рекуррентной ячейкой с линейной классификационной головой поверх. Во избежание контаминации, обучающая и валидационная выборки строго разнесены. 🧩 Изолированные цепи для разных длин Центральный механистический вывод работы количественно описывается новой метрикой — Sharing Factor (коэффициент совместного использования), обозначаемой как κ. Эта метрика измеряет отношение кумулятивной потребности в данных независимо обученных моделей для конкретных длин последовательностей (сумма N^*_n для n от 2 до L) к потребности в данных одной модели, обученной совместно на всех длинах (N^*_joint). Высокий sharing factor (κ >> 1) указывает на амортизированное обучение, когда данные одной длины ускоряют освоение других за счёт общего алгоритмического механизма. Рекуррентные сети достигают высоких значений этого коэффициента, что доказывает: они выучивают универсальный оператор перехода.
@@ -13361,12 +13358,11 @@ context:
    ... 92 messages ...
 
 -- PAPERS entry 000542 --
-message_key: 798115-260311 (exact)
+message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1162/neco.1992.4.1.131
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
 note:        Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks", Neural Computation 4(1):131-139 — original fast/slow weight concept, slow network learns to program fast weight matrix
 entry:       10.1162/neco.1992.4.1.131 | Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks", Neural Computation 4(1):131-139 — original fast/slow weight concept, slow network learns to program fast weight matrix
 carrier:     Synth: Fast Weight Programmer Papers — Schlag et al. & Related Core Fast Weight Lineage 1. Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks" Neural Computation 4(1):131-139 DOI: 10.1162/neco.1992.4.1.131 — Original fast/slow weight concept. Slow network learns to program fast weight matrix. 2. Ba, Hinton, Mnih, Leibo, Ionescu (2016) "Using Fast Weights to Attend to the Recent Past" arXiv: https://arxiv.org/abs/1610.06258 | NeurIPS 2016 — Fast weight matrix updated by outer product of hidden states, queried like attention. 3. Schlag, Munkhdalai, Schmidhuber (2020) "Learning Associative Inference Using Fast Weight Memory" arXiv: https://arxiv.org/abs/2011.07831 | ICLR 2021 — Fast weight memory for associative reasoning tasks. 4. Schlag, Irie, Schmidhuber (2021) ← THE KEY PAPER "Linear Transformers Are Secretly Fast Weight Programmers" arXiv: https://arxiv.org/abs/2102.11174 | ICML 2021 Code: https://github.com/ischlag/fast-weight-transformers — Proved linear attention = fast weight programming. The state matrix in linear attention IS a fast weight matrix being programmed by outer-product updates. 5. Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers" arXiv: https://arxiv.org/abs/2106.06295 | NeurIPS 2021 Code: https://github.com/IDSIA/recurrent-fwp — Extends fast weight programmers beyond simple linear attention with recurrent update rules. 6. Irie, Schmidhuber (2022) "Images as Weight Matrices" arXiv: https://arxiv.org/abs/2210.06184 — Images stored/retrieved as weight matrices in fast weight memory. Fast Weight Primer (2025) 7. Fast Weight Programming Primer (2025) arXiv: https://arxiv.org/abs/2508.08435 — Recent primer/tutorial on the fast weight programming framework. DeltaNet Lineage (Modern Successors) 8. Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) arXiv: https://arxiv.org/abs/2406.06484 — Delta rule for linear attention state updates. Parallelizable. Direct descendant of fast weight programming. 9. Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule" arXiv: https://arxiv.org/abs/2412.06464 | ICLR 2025 — Adds gating to DeltaNet. The architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers. Connection Map Schmidhuber 1992 (fast/slow weights) │ ├── Ba, Hinton 2016 (fast weights + outer product) │ │ │ └── Schlag, Irie, Schmidhuber 2021 ← BRIDGE PAPER │ "linear attention = fast weight programming" │ │ │ ├── Irie et al. 2021 (recurrent FWP) │ │ │ └── Yang et al. 2024 (DeltaNet) │ │ │ └── Yang et al. 2024 (Gated DeltaNet) │ │ │ └── Qwen3-Coder-Next / Qwen3.5 │ (linear_attention layers) │ └── Schlag, Munkhdalai 2020 (associative inference) The Schlag 2021 paper is the critical bridge — it proved that the state matrix S in linear attention is mathematically identical to a fast weight matrix being programmed by the input sequence. This means DeltaNet's recurrent state S is a fast weight
@@ -16994,7 +16990,7 @@ window_id:   summary-window-of-100-messages-00081 (2026-04)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
 identifier:  arXiv:2603.19664
 title:       (the chat names this paper by its note, not by a title: link only)
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        link only, no description given
 entry:       2603.19664 | link only, no description given
 carrier:     Synth: https://arxiv.org/abs/2603.19664
@@ -17100,16 +17096,14 @@ context:
    917871-260520 Synth: hmmm
 
 -- PAPERS entry 000670 --
-message_key: 884112-260424 (identifier)
-message_key: 883805-260424 (exact) carries "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
+message_key: 883805-260424 (exact)
 window_id:   summary-window-of-100-messages-00081 (2026-04)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
-identifier:  arXiv:2603.19664
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence")
 title:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence
-also named:  3 other window(s) name this paper
+also named:  1 other window(s) name this paper
 note:        DeepSeek-AI paper on million-token context, with code DeepGEMM and a model collection
 entry:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | DeepSeek-AI paper on million-token context, with code DeepGEMM and a model collection
-carrier:     Synth: https://arxiv.org/abs/2603.19664
 carrier:     Vlad [russia][ml]: Разбор архитектуры свежего DeepSeek-V4. Впечатляет вот это: на контексте в миллион токенов V4 требует всего 27% FLOPs при инференсе одного токена и лишь 10% KV-кэша от объёмов V3.2. DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence DeepSeek-AI Paper: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf Code: https://github.com/deepseek-ai/DeepGEMM Model: https://huggingface.co/collections/deepseek-ai/deepseek-v4 Review: https://arxiviq.substack.com/p/deepseek-v4-towards-highly-efficient # TL;DR ЧТО сделали: DeepSeek-AI представили серию моделей DeepSeek-V4 (включая Pro-версию на 1.6T параметров и Flash на 284B). Авторы разработали новую гибридную архитектуру внимания, внедрили residual connections, ограниченные многообразием, и оптимизатор Muon, чтобы нативно и эффективно поддерживать окно контекста в миллион токенов. ПОЧЕМУ это важно: Квадратичная сложность механизма внимания и линейный рост KV-кэша долгое время оставались главным боттлнеком для длинного контекста. За счёт уменьшения размера KV-кэша на 90% и снижения FLOPs на инференсе на 73% (на отметке в миллион токенов по сравнению с предыдущим поколением), новая архитектура делает масштабный кросс-документный анализ, онлайн-обучение и постоянные агентские рассуждения вычислительно и экономически оправданными. Для практиков: DeepSeek-V4 объединяет недавние достижения в масштабировании MoE, обучении с подкреплением и системной инженерии. Для инженеров и стратегов выход V4 доказывает: барьер для работы с экстремально длинным контекстом больше не упирается исключительно в железо. Его можно планомерно преодолеть с помощью алгоритмической компрессии, специализированных ядер и строгой post-training дистилляции, достигая при этом качества на уровне топовых проприетарных моделей. Глубоко искать здесь: https://t.me/gonzo_ML_podcasts/3324
 context:
    ... 52 messages ...
@@ -17124,8 +17118,7 @@ context:
    884845-260425 Synth: https://x.com/old_sound/status/2047330838530945498
    885792-260426 Synth: 8
    885793-260426 Synth: https://arxiv.org/abs/2603.15953
-   885794-260426 Synth: https://x.com/Aleph__Alpha/status/2038541540071538889
-   ... 36 messages ...
+   ... 37 messages ...
 
 -- PAPERS entry 000671 --
 message_key: 905227-260509 (exact)
@@ -17372,9 +17365,9 @@ context:
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-100-messages-00085 (2026-07)
 kind:        mention only (the chat states 1000311-260714 "Try grok on unit matrix intialization", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" where the title belongs)
 title:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018)
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018) | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -17598,17 +17591,17 @@ context:
    ... 68 messages ...
 
 -- PAPERS entry 000684 --
-message_key: 1082831-260904 (exact)
-message_key: 1082830-260904 (words 3) carries "doi:10.1103/8bps-t2vq)"
+message_key: 1082830-260904 (identifier)
+message_key: 1082831-260904 (exact) carries "Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
 kind:        mention only (the chat states 1075957-260831 "and try only training on generation tokens no training on embedding tokens on/off", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  doi:10.1103/8bps-t2vq
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, doi:10.1103/8bps-t2vq)
-also named:  11 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs show superior robustness to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (Daoyuan Qian; Qiyao Liang; Ila Fiete, PRX Life vol. 4 (3), 2026-06, doi:10.1103/8bps-t2vq) | activity-dependent neural noise plus nonlinear responses drives emergence of modular solutions; noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs show superior robustness to noise and adversarial attacks; a premodularized ANN generalizes and extrapolates beyond training data
-carrier:     Synth: 🔬 Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (2026-06) Daoyuan Qian; Qiyao Liang; Ila Fiete in PRX Life vol. 4 (3) 10.1103/8bps-t2vq ID: id:1xblz41w4tevqsxroho37oofknr9f16j189n1kx8jg0lnmwjzl Publisher: American Physical Society (APS) Circuits in the brain commonly exhibit modular architectures that factorize complex tasks, resulting in the ability to compositionally generalize and reduce catastrophic forgetting. In contrast, artificial neural networks (ANNs) appear to mix all processing, because modular solutions are difficult to find as they are vanishing subspaces in the space of possible solutions. Here we draw inspiration from fault-tolerant computation and the Poisson-like firing of real neurons to show that activity-dependent neural noise, combined with nonlinear neural responses, drives the emergence of solutions that reflect an accurate understanding of modular tasks, corresponding to acquisition of a correct world model. We find that noise-driven modularization can be recapitulated by a deterministic regularizer that multiplicatively combines weights and activations, revealing rich phenomenology not captured in linear networks or by standard regularization methods. We show that modularized ANNs exhibit superior robustness to noise and adversarial attacks. When applied as an architectural constraint, a premodularized ANN acquires the ability to generalize and extrapolate well beyond training data, compared to ANNs without such inductive biases. Together, our work demonstrates a regularizer and architectures that could encourage modularity emergence to yield functional benefits. ㅤ
 carrier:     Synth: https://journals.aps.org/prxlife/abstract/10.1103/8bps-t2vq
+carrier:     Synth: 🔬 Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (2026-06) Daoyuan Qian; Qiyao Liang; Ila Fiete in PRX Life vol. 4 (3) 10.1103/8bps-t2vq ID: id:1xblz41w4tevqsxroho37oofknr9f16j189n1kx8jg0lnmwjzl Publisher: American Physical Society (APS) Circuits in the brain commonly exhibit modular architectures that factorize complex tasks, resulting in the ability to compositionally generalize and reduce catastrophic forgetting. In contrast, artificial neural networks (ANNs) appear to mix all processing, because modular solutions are difficult to find as they are vanishing subspaces in the space of possible solutions. Here we draw inspiration from fault-tolerant computation and the Poisson-like firing of real neurons to show that activity-dependent neural noise, combined with nonlinear neural responses, drives the emergence of solutions that reflect an accurate understanding of modular tasks, corresponding to acquisition of a correct world model. We find that noise-driven modularization can be recapitulated by a deterministic regularizer that multiplicatively combines weights and activations, revealing rich phenomenology not captured in linear networks or by standard regularization methods. We show that modularized ANNs exhibit superior robustness to noise and adversarial attacks. When applied as an architectural constraint, a premodularized ANN acquires the ability to generalize and extrapolate well beyond training data, compared to ANNs without such inductive biases. Together, our work demonstrates a regularizer and architectures that could encourage modularity emergence to yield functional benefits. ㅤ
 context:
    ... 49 messages ...
    1081088-260903 Synth: where as fsb only does things for money and so are easy to understand gangsters. where as these people are demons
@@ -17885,7 +17878,7 @@ window_id:   summary-window-of-100-messages-00093 (2026-09)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay, by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, with a review on arxiviq.substack.com
 entry:       2609.07755 | A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay, by Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin, with a review on arxiviq.substack.com
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -17997,7 +17990,7 @@ window_id:   summary-window-of-100-messages-00095 (2026-10)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive architecture that flattening of the landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive architecture that flattening of the landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -18597,12 +18590,12 @@ context:
    ... 9 messages ...
 
 -- PAPERS entry 000717 --
-message_key: 1186955-261115 (exact)
+message_key: 1186955-261115 (identifier)
 window_id:   summary-window-of-100-messages-00103 (2026-11)
 kind:        mention only (the chat asks for no action)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.30727/0235-1188-2024-67-1-29-53
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        uploaded on request by Science Nexus Bot, no content stated
 entry:       doi:10.30727/0235-1188-2024-67-1-29-53 | uploaded on request by Science Nexus Bot, no content stated
 carrier:     Synth: ⚡️ Someone uploaded doi:10.30727/0235-1188-2024-67-1-29-53 on your request. 🧬 Want to discuss the paper with other researchers? Join Nexus Communities!
@@ -18651,7 +18644,7 @@ message_key: 595031-251116 (identifier)
 message_key: 594454-251116 (exact) carries "\"Generalization beyond overfit\""
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"Generalization beyond overfit\"")
 title:       "Generalization beyond overfit"
 also named:  7 other window(s) name this paper
 note:        source of the modulo division synthetic problem Vlad uses for grokking experiments
@@ -18689,7 +18682,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"Rigging the Lottery\" (RiGL), 2019")
 title:       "Rigging the Lottery" (RiGL), 2019
 also named:  7 other window(s) name this paper
 note:        reports that pruned weights get disabled and later re-enabled, sometimes more than once
@@ -18747,7 +18740,7 @@ window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its note, not by a title: paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions)
-also named:  3 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions
 entry:       2305.08891 | paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -18877,16 +18870,13 @@ context:
    ... 223 messages ...
 
 -- PAPERS entry 000726 --
-message_key: 594993-251116 (identifier)
-message_key: 594986-251116 (words 4) carries "Rosenblatt error-correction algorithm"
+message_key: 594986-251116 (words 4)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Rosenblatt error-correction algorithm")
 title:       Rosenblatt error-correction algorithm
-also named:  3 other window(s) name this paper
 note:        convergence on train has just been proven; Vlad experimented with crossing error correction and back propagation
 entry:       Rosenblatt error-correction algorithm | convergence on train has just been proven; Vlad experimented with crossing error correction and back propagation
-carrier:     Synth: https://arxiv.org/pdf/2305.08891
 carrier:     Vlad [russia][ml]: Yes, I know, unlike the error correction algorithm invented by Rosenblatt, for which convergence on train has just been proven. Year ago, I (like many before me) experimented with various attempts to cross error correction and back propagation. For example, to teach there is only on incorrectly classified examples, or only on examples having loss btween trashholds, not less than the line behind which all are already classified correctly, and not more than the line behind which probably only markup errors and unclassifiable examples appear. I think I, like many others before me, didn't get very promising results, so I put off continuing these experiments.
 context:
    ... 167 messages ...
@@ -18901,18 +18891,16 @@ context:
    594994-251116 Synth: https://arxiv.org/abs/2305.08891
    594995-251116 Synth: trying to find paper
    595031-251116 Vlad [russia][ml]: The idea is certainly relevant, especially in light of the recent release of models with non-quadratic attention: https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning, which is based on last year's development: Titans: Learning to Memorize at Test Time Paper: https://arxiv.org/abs/2501.00663 Review: https://arxiviq.substack.com/p/titans-learning-to-memorize-at-test . But in the context of sparsification, I would not be particularly optimistic. My own experiments show that, firstly, the optimal network sizes vary dramatically at different phases of training, and secondly, it is not so much the actual number of non-zero weights that matters, but rather the number of weights that could potentially be non-zero. In other words, I distinguish between the current number of active weights in the model and the size of the search space, which refers to the number of weights that could potentially be included. I try to find solutions where the actual weights are as small as possible, and the number of possible weights is as large as possible. As an example from my conference talk last year: The same modula division dataset described in "Generalization beyond overfit" is the minimum network size at which the network can handle grokking ~200K dense weights, 2 transformers blocks with 96 embedding size or 1 block with embedding 128 (articles, including authoritative ones, often write, the minimum required is 2 blocks, but this is a mistake), however, the final network size to which you can sparsify the net while maintaining accuacy_train = accuracy_val = 100% is 3490 weights, obviously no network of this size will initially solve the problem. But moreover, if you look closely, you can see that some of the batch norm layer weights have been zeroed, which means that some channels have been completely disabled. If you disconnect these channels from the network before training, it will also be unable to get grokking. Moreover, during the sparsification process, some weights are disabled because they are no longer needed by the network, but they are later re-enabled because they are suddenly required, and sometimes more than once. A similar observation was made in a 2019 article, "rigging the lottery" (RiGL), Based on all of this, I don't even try to find solutions that are equally low-ranking at the beginning and the end of the training.
-   595035-251116 Vlad [russia][ml]: This is a very old book from 1962. https://ru.wikipedia.org/wiki/Метод_коррекции_ошибки (use translator) Or some details into: https://en.wikipedia.org/wiki/Perceptron
-   595069-251116 Synth: lol
-   ... 127 messages ...
+   ... 129 messages ...
 
 -- PAPERS entry 000727 --
-message_key: 632400-251209 (exact)
+message_key: 632400-251209 (identifier)
 message_key: 625339-251205 (weak 1) carries "IOP paper Synth links on 2025-12-09"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        mention only (the chat states 625219-251205 "now I can try google translate", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1209/0295-5075/9/4/003
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        IOP paper Synth links on 2025-12-09
 entry:       10.1209/0295-5075/9/4/003 | IOP paper Synth links on 2025-12-09
 carrier:     Synth: https://iopscience.iop.org/article/10.1209/0295-5075/9/4/003/pdf
@@ -19308,13 +19296,13 @@ context:
    ... 619 messages ...
 
 -- PAPERS entry 000740 --
-message_key: 782437-260304 (exact)
+message_key: 782437-260304 (identifier)
 message_key: 799763-260312 (words 4) carries "standard LSTM recurrent baseline (Hochreiter & Schmidhuber)"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
 kind:        mention only (the chat states 778222-260301 "to replicate the research", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.1162/neco.1997.9.8.1735
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        standard LSTM recurrent baseline (Hochreiter & Schmidhuber)
 entry:       10.1162/neco.1997.9.8.1735 | standard LSTM recurrent baseline (Hochreiter & Schmidhuber)
 carrier:     Synth: В качестве рекуррентных бейзлайнов исследователи используют стандартные LSTM (https://doi.org/10.1162/neco.1997.9.8.1735), а также плотные модели пространства состояний (Dense-SSM) с билинейным правилом обновления вида h_t = A_{x_t} h_{t-1}. В такой формулировке матрица переходов A_{x_t} является полностью плотной и зависит от входа. Как было недавно доказано, именно это свойство критически важно для эффективного трекинга состояний в линейных рекуррентных сетях. 🗂 От токенов к состояниям Чтобы проверить, как именно эти архитектуры маршрутизируют информацию, исследователи оценивают их перформанс на синтетических задачах. В их число входит модульное сложение (коммутативная операция над циклической группой Z_m) и композиция перестановок (некоммутативная операция над симметрической группой S_5). Каждая входная последовательность подаётся в пайплайн обучения в одном из трёх форматов супервизии. Возьмём конкретный пример — сложение по модулю 5 для последовательности (2, 1, 0, 3, 4): 1. Outcome Supervision: модель видит только финальный результат 0. 2. CoT (Chain-of-Thought): модель последовательно выдаёт промежуточные частичные суммы в самом конце: 2, 3, 3, 1, 0 (https://arxiv.org/abs/2201.11903). 3. ACoT (Aligned Chain-of-Thought): модель генерирует каждую частичную сумму сразу же, синхронно с соответствующим входным токеном. Выравнивание сигнала супервизии напрямую определяет успех модели. Трансформеры явно предпочитают невыровненный формат CoT, используя авторегрессионную генерацию промежуточных шагов, чтобы, по сути, симулировать более глубокую вычислительную схему. Напротив, RNN строго отдают предпочтение ACoT, поскольку он идеально ложится на временную эволюцию их скрытого состояния. Когда RNN заставляют использовать стандартный CoT, они полностью проваливаются. Они становятся жертвой recall-боттлнека: им приходится разворачивать промежуточные вычисления уже после того, как вся последовательность была обработана. 🔍 Поиск минимального датасета Определение абсолютно минимального размера датасета, необходимого для выучивания задачи, требует строгой методологии. Авторы реализовали гибридный алгоритм бинарно-геометрического поиска, чтобы точно определить критический размер выборки N^*. Для каждого кандидата на размер датасета они обучают множество конфигураций модели — перебирая learning rate и сиды — с использованием оптимизатора Adam при фиксированном бюджете в 250 000 шагов. Размер выборки считается успешным только в том случае, если хотя бы одна конфигурация пробивает жёсткий порог по лоссу на валидации L_val <= 10^-4. Трансформерные бейзлайны представляют собой 6-слойную архитектуру, тогда как рекуррентные сети обходятся однослойной рекуррентной ячейкой с линейной классификационной головой поверх. Во избежание контаминации, обучающая и валидационная выборки строго разнесены. 🧩 Изолированные цепи для разных длин Центральный механистический вывод работы количественно описывается новой метрикой — Sharing Factor (коэффициент совместного использования), обозначаемой как κ. Эта метрика измеряет отношение кумулятивной потребности в данных независимо обученных моделей для конкретных длин последовательностей (сумма N^*_n для n от 2 до L) к потребности в данных одной модели, обученной совместно на всех длинах (N^*_joint). Высокий sharing factor (κ >> 1) указывает на амортизированное обучение, когда данные одной длины ускоряют освоение других за счёт общего алгоритмического механизма. Рекуррентные сети достигают высоких значений этого коэффициента, что доказывает: они выучивают универсальный оператор перехода.
@@ -20217,9 +20205,9 @@ context:
 message_key: 1000110-260714 (words 9)
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
 kind:        mention only (the chat states 1000311-260714 "Try grok on unit matrix intialization", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "\"Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations\" Du et al., 2018")
 title:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018 | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -20478,7 +20466,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay (2609.07755)
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        forwarded from gonzo-обзоры ML статей, no summary given
 entry:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay (2609.07755) | forwarded from gonzo-обзоры ML статей, no summary given
 carrier:     Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
@@ -20558,7 +20546,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
 identifier:  doi:10.1103/8bps-t2vq
 title:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq)
-also named:  1 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs are more robust to noise and adversarial attacks and extrapolate beyond training data
 entry:       Modular Connectivity in Neural Networks Emerges from Poisson Noise-Motivated Regularization and Promotes Robustness and Compositional Generalization (10.1103/8bps-t2vq) | noise-driven modularization recapitulated by a deterministic regularizer that multiplicatively combines weights and activations; modularized ANNs are more robust to noise and adversarial attacks and extrapolate beyond training data
 carrier:     Synth: https://journals.aps.org/prxlife/abstract/10.1103/8bps-t2vq
@@ -20813,7 +20801,7 @@ window_id:   summary-window-of-one-month-2026-10 (2026-10)
 kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
-also named:  11 other window(s) name this paper
+also named:  10 other window(s) name this paper
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучающих точек, то бишь сначала вносят во входные данные небольшой шум и смотрят на сколько сильно меняется при этом ответ. Ну и я такой, а чё, и правда интересно, на сколько там плоский и не крутой рельеф на самом деле. Поскольку у меня фиксированные токены заменил one hot encoding на здоровые float у которых главный сигнал стал вместо единички 0.95 и 0.9, а остальное перераспрееделено как постоянный шум по другим токенам, и посмотрел вариацию для логитов Но кроме 5 точек из трейновой выборки посмотрел в валидационной ещё 5 точек, на которые сеть успешно отвечает только к отметке 10%, 50% и 95%, чтобы посмотреть как ландшафт меняется для трейна, а как для вала в разных его частях. Фича стенда в том, что кроме традиционных способов гроккинга "Врубить weight_decay на максимум" и "просто долго ждать", есть ещё три способа получать гроккинг при которых weight_decay вообще 0, но они при этом быстрые (ну более или менее быстрые). Они там в статье строго доказывают, правда только очень примитивной архитекутры сети, что уплощение рельефа - прямое следствие weight_decay, Поэтому, соответственно интересно, а без него как все происходт. А вот так, как на картинке. Первое - бейзлайн, потом три моих способа. Послендний - пятый - просто долго ждать. Выложу застра, он ещё до вечера завтра считаться будет. Видно, что уплощение рельефов в окрестностях учебных примеров действительно происходит, но оно же происходит и в окрестностях валидационных примеров после того как они взяты, причём если одни взяты, а другие ещё нет, то вокруг первых рельеф уплощается, причём на порядки, а вокруг вторых, которые сеть пока не осилила - ещё нет. Видно что уплощение вокруг треновых примеров не столько предшествует гроккингу, сколько просто следует за выучиванием, что само по себе очень интересно, на самом деле. Возможно это вообще некоторое фундаметнальное свойство глубокого обучения, которое мы, пока недопонимаем. Ну или только я пока не понимаю, Очень интересно, совершенно бесполезно. На будущее очень интересно, а когда мы учимся только на одной эпохе подобное уплощение тоже идёт? Желающие у кого под рукой есть безлайн обучения языковой сетки и куча вычмощностей могут попробовать проверить.
@@ -21193,12 +21181,12 @@ context:
    ... 79 messages ...
 
 -- PAPERS entry 000799 --
-message_key: 1186955-261115 (exact)
+message_key: 1186955-261115 (identifier)
 window_id:   summary-window-of-one-month-2026-11 (2026-11)
 kind:        mention only (the chat states 1172577-261106 "And did 2x speedup on first try", but that sentence names no paper)
-identifier:  arXiv:2305.08891
+identifier:  doi:10.30727/0235-1188-2024-67-1-29-53
 title:       (the chat names this paper by its identifier only)
-also named:  10 other window(s) name this paper
+also named:  2 other window(s) name this paper
 note:        uploaded on request by Science Nexus Bot
 entry:       doi:10.30727/0235-1188-2024-67-1-29-53 | uploaded on request by Science Nexus Bot
 carrier:     Synth: ⚡️ Someone uploaded doi:10.30727/0235-1188-2024-67-1-29-53 on your request. 🧬 Want to discuss the paper with other researchers? Join Nexus Communities!

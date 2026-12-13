@@ -179,12 +179,24 @@ research-items`, and `transcriptextraction check-reports`.
 5. THE VARIANT RULE
 
     An entry is a variant when its text names a change to an artifact that
-    already exists. The stage tests the entry text against 1 list of 18 phrases
+    already exists. The stage tests the entry text against 1 list of 37 phrases
     with a word boundary on each side:
 
         instead of, rather than, in place of, you need to try, you should try,
         what if we, modify, change, replace, swap, switch to, switch from,
-        replaced with, replacing, instead, remove, drop, try
+        replaced with, replacing, instead, remove, drop, try, set, use, add,
+        keep, apply, train, sample, store, compute, merge, split, load, mask,
+        initialize, quantize, prune, switch, encode, measure
+
+    The last 19 phrases are imperative change verbs, so `set m_i to 0 for
+    tokens that cannot occur in next position` and `encode bytes instead of a
+    32,000-token vocabulary` name a change. Such a phrase names a change only
+    when it opens its clause, so `Samsung built an ASIC simulator to try many
+    different designs` reports what a company already did. Filler, a modal, and
+    a subject pronoun may stand before it (`you can use X`), and `had to` does
+    not, because it states a past obligation. A phrase that opens a compound
+    noun names no change either, so `sample output`, `train data`, and
+    `train/val split` name a kind of output, not a change.
 
     The list holds 4 phrases that are not base forms, because each names the
     change it makes and no attempt: `switch from`, `replaced with`, `replacing`,
@@ -244,6 +256,17 @@ research-items`, and `transcriptextraction check-reports`.
     an example marker (`(e.g`), a remark (`Of course not`, `why`), or a framing
     (`as a specific achievable number`).
 
+    A negation cancels a change only when it follows the phrase with no
+    subordinator between them, so `use synchronous batching instead of
+    continuous batching, when latency does not matter` keeps its change and
+    `training on the full gradient ... doesn't significantly hinder grokking`
+    loses it. A contrast phrase names a change only when the entry proposes
+    one, so `use X instead of Y` does and `the field is driven by fads and
+    marketing rather than mathematics` does not. A clause with a finite
+    past-tense verb names a result and no artifact (`investments went through
+    government loan guarantees`), and so does a change verb followed only by an
+    adverb (`the weights change little`).
+
     The stage scans 14 fields in this order: suggestions, methods, experiments,
     causal, reasons, claims, code, results, open, topics, papers, models, talks,
     quotes. It writes 1 section per field, and the section holds every row of
@@ -288,6 +311,17 @@ research-items`, and `transcriptextraction check-reports`.
     row with no ask phrase, or with no sentence the stage can attribute, keeps
     `kind: mention only` and states which of the 2 it is, so a reader never sees
     a `try` row without the sentence and the key behind it.
+
+    A message that opens with `add task:` names work to do, so it asks for the
+    paper whose arXiv id it carries: the 6-link message asks for all 6 papers,
+    and 1 line of that message prints as the ask. A sentence that names another
+    paper by a nickname names that paper and no other, so `and look at - quanta
+    theory - skillsmix paper, - etc` asks for the skillsmix paper and not for
+    `RLM paper`; a sentence that names this row's title asks for this row's
+    paper whatever nickname follows. A sentence that reports the paper already
+    reproduced (`You can consider this paper roughly reproduced`) is no ask.
+    A task name, a numbered list item, and a tracker paste (`subtask-read-paper`,
+    `Priority: HIGH Status: pending`) name no ask either.
 
     The identifier comes from data/papers.csv, matched on the arXiv id of the
     entry text or on the normalized title, and otherwise from the 1 message

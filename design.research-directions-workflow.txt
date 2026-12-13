@@ -153,7 +153,12 @@ research-items`, and `transcriptextraction check-reports`.
     time`), when a preposition other than `to` follows it (`change at a time`),
     when `=` follows it (`weight change magnitude = ...`), when it ends the
     entry (`2x speedup on first try`), and when `try to <verb>` follows it,
-    because that names an attempt. An artifact never opens with a clause word
+    because that names an attempt. A leading subject and its modal are dropped,
+    so `you have to use adversarial loss instead of L2` names
+    `adversarial loss`. A gerund (`dropping 90% of the weights`) is not in the
+    phrase list: 207 blocks entered the report when the 7 `-ing` forms were
+    tried, and most named an attempt (`trying to find photos`) or a description
+    of a result, so the list holds the base forms only. An artifact never opens with a clause word
     (`then`, `but`, `if`) or a pronoun (`something must change`), and it never
     ends with a conjunction (`train 16 models and` names `16 models`). A phrase whose artifact the stage cannot name marks no variant,
     because a block that states no artifact would contradict its own label.

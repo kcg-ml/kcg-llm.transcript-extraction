@@ -770,7 +770,25 @@ context:
 
    716709-260128 variant: no  use Mora, not Lora | none
 
-   716729-260128 variant: no  you have to use adversarial loss instead of L2 | none
+-- SUGGESTIONS FIELD entry 000163 --
+message_key: 716729-260128 (words 4)
+window_id:   summary-window-of-10-messages-00148 (2026-01)
+variant:     yes
+matched:     instead of
+artifact:    adversarial loss
+entry:       you have to use adversarial loss instead of L2 | none
+carrier:     Synth: you have to use adversarial loss; instead of l2
+context:
+   716724-260128 Synth: another thing
+   716725-260128 Synth: is that l2 norm
+   716726-260128 Synth: cannot represent multi-modal distribution (sum of two gaussians)
+   716727-260128 Vlad [russia][ml]: That's why I researching grokking; I'm interested in the fundamental causes of generalization. modded-nanogpt is just a public hall of fame, not a fundamental discovery. Achivement
+   716728-260128 Synth: so any LLM trained by l2 loss has severe problems; optimal is always memorize input text; but doesnt generalize
+   716729-260128 Synth: you have to use adversarial loss; instead of l2
+   716730-260128 Synth: and byte dance paper proved that; for diffusion models and one gradient student found over 11 fundamental math issues
+   716731-260128 Synth: that will never be fixed, ever, lol
+   716741-260128 Synth: ---
+   716742-260128 Synth: the quanta theory paper
 
    716754-260128 variant: no  look at the per layer alpha values | none
 
@@ -45808,7 +45826,25 @@ context:
 
    716730-260128 variant: no  the over 11 fundamental math issues will never be fixed, ever
 
-   716729-260128 variant: no  you have to use adversarial loss instead of L2
+-- CLAIMS FIELD entry 000598 --
+message_key: 716729-260128 (words 4)
+window_id:   summary-window-of-10-messages-00148 (2026-01)
+variant:     yes
+matched:     instead of
+artifact:    adversarial loss
+entry:       you have to use adversarial loss instead of L2
+carrier:     Synth: you have to use adversarial loss; instead of l2
+context:
+   716724-260128 Synth: another thing
+   716725-260128 Synth: is that l2 norm
+   716726-260128 Synth: cannot represent multi-modal distribution (sum of two gaussians)
+   716727-260128 Vlad [russia][ml]: That's why I researching grokking; I'm interested in the fundamental causes of generalization. modded-nanogpt is just a public hall of fame, not a fundamental discovery. Achivement
+   716728-260128 Synth: so any LLM trained by l2 loss has severe problems; optimal is always memorize input text; but doesnt generalize
+   716729-260128 Synth: you have to use adversarial loss; instead of l2
+   716730-260128 Synth: and byte dance paper proved that; for diffusion models and one gradient student found over 11 fundamental math issues
+   716731-260128 Synth: that will never be fixed, ever, lol
+   716741-260128 Synth: ---
+   716742-260128 Synth: the quanta theory paper
 
    716749-260128 variant: no  diffusion models use GAN on the VAE encoder and some tricks
 
@@ -49115,7 +49151,7 @@ message_key: 786251-260305 (words 4)
 window_id:   summary-window-of-10-messages-00531 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    interference
+artifact:    be lying to claim generalization
 entry:       they may be lying to claim generalization instead of interference
 carrier:     Synth: to claim generalization; instead of interference
 context:
@@ -54331,7 +54367,28 @@ context:
 
    715866-260128 variant: no  you can't train sparse networks with backpropagation
 
-   716729-260128 variant: no  you have to use adversarial loss instead of L2
+-- CLAIMS FIELD entry 004285 --
+message_key: 716729-260128 (words 4)
+window_id:   summary-window-of-100-messages-00014 (2026-01)
+variant:     yes
+matched:     instead of
+artifact:    adversarial loss
+entry:       you have to use adversarial loss instead of L2
+carrier:     Synth: you have to use adversarial loss; instead of l2
+context:
+   ... 80 messages ...
+   716724-260128 Synth: another thing
+   716725-260128 Synth: is that l2 norm
+   716726-260128 Synth: cannot represent multi-modal distribution (sum of two gaussians)
+   716727-260128 Vlad [russia][ml]: That's why I researching grokking; I'm interested in the fundamental causes of generalization. modded-nanogpt is just a public hall of fame, not a fundamental discovery. Achivement
+   716728-260128 Synth: so any LLM trained by l2 loss has severe problems; optimal is always memorize input text; but doesnt generalize
+   716729-260128 Synth: you have to use adversarial loss; instead of l2
+   716730-260128 Synth: and byte dance paper proved that; for diffusion models and one gradient student found over 11 fundamental math issues
+   716731-260128 Synth: that will never be fixed, ever, lol
+   716741-260128 Synth: ---
+   716742-260128 Synth: the quanta theory paper
+   716743-260128 Synth: and skill mix paper (indian at microsoft copied quanta theory paper)
+   ... 9 messages ...
 
    716722-260128 variant: no  you want to benchmark on reusable cognitive skills, not text generation
 

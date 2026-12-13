@@ -1351,7 +1351,15 @@ func literalTryObjectOf(matchedPhrase string, afterText string) string {
 	}
 	objectText = strings.TrimSpace(cutSubordinateClauseOf(objectText))
 	objectText = strings.Trim(objectText, " ,;:.\"'“”‘’")
-	if len(strings.Fields(objectText)) < 2 || artifactTextIsPronounOnlyOf(objectText) ||
+	// `decode only, not encode` names `decode only`, and the discourse word at
+	// its end states no part of the artifact.
+	objectWordList := strings.Fields(objectText)
+	for len(objectWordList) > 2 &&
+		artifactDiscourseWordSet[strings.ToLower(objectWordList[len(objectWordList)-1])] {
+		objectWordList = objectWordList[:len(objectWordList)-1]
+	}
+	objectText = strings.Join(objectWordList, " ")
+	if len(objectWordList) < 2 || artifactTextIsPronounOnlyOf(objectText) ||
 		artifactTextIsBrokenOf(objectText) {
 		return ""
 	}
@@ -1397,6 +1405,12 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if variantObjectPhraseSet[matchedPhrase] &&
 		!artifactContrastPhraseSet[matchedPhrase] &&
 		!variantVerbUseOf(beforeText, afterText) {
+		// `try decode only, not encode` names the thing to try, so a literal
+		// `try <noun phrase>` names its artifact even when the entry opens with
+		// the phrase and no verb use follows it.
+		if literalTryObjectText := literalTryObjectOf(matchedPhrase, afterText); literalTryObjectText != "" {
+			return literalTryObjectText
+		}
 		return noArtifactText
 	}
 	// `the weights change little but always in the same direction` states how

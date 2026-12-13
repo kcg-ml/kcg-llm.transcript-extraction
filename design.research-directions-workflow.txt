@@ -816,3 +816,21 @@ and `reasons` fields.
   although the sentence, the title word set, the shared count, and the directive
   test all pass when called directly, so the rejection sits in a branch of
   `askSentenceOfMessageListOf` this round did not reach.
+
+## Round 30: the intention and the empty window
+
+INTENT: `from zero` prints `mention only` although the carrier message states
+`I want to replicate the from zero; paper`, and the direct calls of the phrase,
+the title word set, the shared count, and the directive test all pass.
+
+- `paperAskVerbUseOf` accepts a subject and a modal before the verb
+  (`I want to replicate …`), because the intention asks a reader to do the same.
+- `askedByTextOf` reads the carrier messages when the window table states no
+  message for the row.
+- Measured at this round: `try` rows 141, `variant: yes` 2480, causal report 7298
+  blocks, so neither change moved a count.
+- Still open: the sentence loop of `askSentenceOfMessageListOf` prints no
+  diagnostic for that title even with 4 probes on its guards, and the window list
+  it receives holds 1 message, so the rejection sits in a guard this round did
+  not name. The next round must print the loop index and the guard name for that
+  title instead of adding another rule.

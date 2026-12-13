@@ -2763,6 +2763,18 @@ func paperIdentifierTextOf(paperRow map[string]string) string {
 func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[string]bool,
 	entryText string, titleText string, arxivIdText string, identifierText string,
 	chatMessageRowList []map[string]string) (string, string) {
+	// A row whose window table holds no message still asks for its paper from
+	// the message that carries the entry: `from zero` sits in a window the
+	// table states with no message, so the ask scan reads the carrier messages.
+	if len(windowMessageRowList) == 0 {
+		carrierMessageRowList := make([]map[string]string, 0, len(carrierKeySet))
+		for _, chatMessageRow := range chatMessageRowList {
+			if carrierKeySet[chatMessageRow["message_key"]] {
+				carrierMessageRowList = append(carrierMessageRowList, chatMessageRow)
+			}
+		}
+		windowMessageRowList = carrierMessageRowList
+	}
 	// The carrier messages come first, because the summary was written from
 	// them, so an ask sentence there is the sentence the entry describes.
 	// A message that opens with `add task` and carries this paper's arXiv id
@@ -2972,6 +2984,12 @@ func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
 	}
 	beforeText := strings.TrimSpace(sentenceText[:matchIndexList[0]])
 	afterText := strings.TrimSpace(sentenceText[matchIndexList[1]:])
+	// `I want to replicate the from zero; paper` states the intention of the
+	// speaker, which asks a reader to do the same, so the subject and the modal
+	// before the verb keep the verb use.
+	if paperAskSelfIntentionPattern.MatchString(beforeText) {
+		return true
+	}
 	return variantVerbUseOf(beforeText, afterText)
 }
 

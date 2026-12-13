@@ -780,3 +780,17 @@ ran for the entries the auditor named.
 - Still open: `try decode only, not encode | none` and `collect cycle time
   metrics ... | instead of ...` still print `variant: no`, so the label of a
   `head | note` entry has a third path that the rescue does not reach.
+
+## Round 28: the literal `try` object keeps its discourse word
+
+INTENT: The rescue of round 27 returned "" for `try decode only, not encode`,
+because `artifactTextIsBrokenOf` rejects an object that ends in a discourse word,
+and `decode only` ends in `only`.
+
+- `literalTryObjectOf` strips a trailing discourse word before the broken test,
+  so `decode only, not encode` names `decode only`.
+- Measured at this round: `variant: yes` 2475 -> 2480, `try` rows 141.
+- Still open: `try decode only, not encode | none` still prints `variant: no`,
+  because the label of a `head | note` entry takes a path this rescue does not
+  reach; the next round must instrument `buildVariantSectionRecordList` for that
+  entry rather than guess.

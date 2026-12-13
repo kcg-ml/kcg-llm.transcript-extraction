@@ -378,7 +378,7 @@ func variantArtifactTextOf(entryText string, phraseText string) string {
 		}
 	}
 	if artifactText := artifactTextOf(entryText, phraseText); artifactText != noArtifactText {
-		return artifactText
+		return artifactPrepositionStrippedTextOf(artifactText)
 	}
 	if headText, noteText, splitFound := variantHeadAndNoteOf(entryText); splitFound {
 		if artifactText := artifactTextOf(headText, phraseText); artifactText != noArtifactText {
@@ -708,9 +708,11 @@ definitely worth trying to reproduce" asks a reader to reproduce that paper, and
 only when that sentence repeats no word of the title, names no other paper, and
 is no other row's ask.
 The sentence repeats a content word of the title or carries the arXiv id of the
-paper, except on 2 paths: a deictic ask ("Look at the paper") asks for the paper
-the next message posts, and a line of the message that names the paper asks for
-that paper. The "carrier:" lines below show the message that names the paper, so
+paper, except on 3 paths: a deictic ask ("Look at the paper") asks for the paper
+the next message posts, a deictic directive in the 2 messages after the post
+("try this too") asks for the paper that post names, and a line of the message
+that names the paper asks for that paper. An "add task: One task for each" line
+asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
 The chat names no arXiv id and no DOI for %d of the %d rows, and no title for
@@ -906,8 +908,9 @@ func Run(projectFolderPath string) error {
 		[]ReportSectionRecord{
 			{SectionTitle: "CAUSAL", FieldName: "causal", EntryRecordList: causalRecordList,
 				SourceCount: summaryFieldCount["causal"]},
-			{SectionTitle: "PAIRS OUTSIDE THE CAUSAL FIELD", FieldName: "causal",
-				EntryRecordList: pairEntryRecordList, SourceCount: len(pairEntryRecordList),
+			{SectionTitle: "PAIRS OUTSIDE THE CAUSAL FIELD",
+				FieldName:       pairFieldNameText,
+				EntryRecordList: pairEntryRecordList, SourceCount: pairSourceCountOf(inputTables),
 				PairSection: true},
 			{SectionTitle: "REASONS", FieldName: "reasons",
 				EntryRecordList: entryRecordListByFieldName["reasons"],
@@ -930,6 +933,26 @@ func Run(projectFolderPath string) error {
 		len(causalRecordList), len(entryRecordListByFieldName["reasons"]))
 	fmt.Printf("carrier notes: %s\n", carrierNoteCountTextOf(entryRecordListByFieldName))
 	return nil
+}
+
+// pairFieldNameText names the field the third section of the causal report
+// counts: every row of a field other than causal that states a `->` pair.
+const pairFieldNameText = "pairs outside the causal field"
+
+// pairSourceCountOf returns the count of table rows that state a `->` pair
+// outside the causal field, so the report reconciles the third section of the
+// causal report against the table it reads.
+func pairSourceCountOf(inputTables ReportInputTables) int {
+	pairCount := 0
+	for _, rowFieldMap := range inputTables.SummaryItemRowList {
+		if rowFieldMap["field"] == "causal" {
+			continue
+		}
+		if strings.Contains(rowFieldMap["item"], "->") {
+			pairCount++
+		}
+	}
+	return pairCount
 }
 
 // buildPairEntryRecordList returns every entry of a field other than `causal`
@@ -1536,6 +1559,13 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
 	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
+	// `change in the normalization scheme` names the object the preposition
+	// governs, so the preposition that opens the object is no part of the
+	// artifact.
+	if afterWordList := strings.Fields(strings.ToLower(afterText)); len(afterWordList) > 1 &&
+		artifactPrepositionWordSet[strings.Trim(afterWordList[0], ",;:")] {
+		afterText = strings.TrimSpace(afterText[len(afterWordList[0]):])
+	}
 	// `replace it with the best sparse representation` keeps the whole text
 	// that follows the phrase, because the object cut below stops at `it`.
 	fullAfterText := afterText
@@ -2294,7 +2324,38 @@ func artifactObjectNounPhraseOf(candidateText string) string {
 var artifactObjectCutWordSet = map[string]bool{"with": true, "that": true,
 	"which": true, "where": true, "when": true, "if": true, "because": true,
 	"so": true, "then": true, "until": true, "while": true, "but": true,
-	"and": true, "or": true, "ignored": true, "using": true, "to": true}
+	"and": true, "or": true, "ignored": true, "using": true, "to": true,
+	// `such as` introduces examples, so the object ends before it:
+	// `single-metric islands plus composite-metric islands such as reliability`.
+	"such": true}
+
+// artifactPrepositionWordSet holds the prepositions that open the object of a
+// change verb but name no part of the artifact, so `change in the normalization
+// scheme` names `the normalization scheme`. `with` and `to` stay out, because
+// `replace with X` and `use X to do Y` are read by their own rules.
+var artifactPrepositionWordSet = map[string]bool{"in": true, "of": true,
+	"for": true, "from": true, "on": true, "at": true, "by": true,
+	"into": true, "onto": true, "over": true, "under": true}
+
+// artifactPrepositionStrippedTextOf returns 1 artifact without the preposition
+// that opens it, so the artifact names the object the change touches.
+func artifactPrepositionStrippedTextOf(artifactText string) string {
+	if artifactText == noArtifactText {
+		return artifactText
+	}
+	wordList := strings.Fields(artifactText)
+	if len(wordList) < 3 {
+		return artifactText
+	}
+	if !artifactPrepositionWordSet[strings.ToLower(wordList[0])] {
+		return artifactText
+	}
+	strippedText := strings.Join(wordList[1:], " ")
+	if artifactTextIsRealOf(strippedText) {
+		return strippedText
+	}
+	return artifactText
+}
 
 // artifactTextIsRealOf reports whether the text names an artifact.
 func artifactTextIsRealOf(candidateText string) bool {
@@ -2662,8 +2723,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			arxivIdTextOfIdentifierText(identifierText), identifierText,
 			inputTables.MessageRowList)
 		// A pasted task list asks for no paper, whatever path found the sentence,
-		// so the veto sits where the label is decided.
-		if askedByKey != "" && paperAskTaskListPasteTextOf(askedByText) != "" {
+		// so the veto sits where the label is decided. A task list that carries
+		// an arXiv id asks for that paper: `add task: One task for each: - and
+		// one task with sub-tasks for each https://arxiv.org/abs/2203.11860`
+		// tells a reader to read each paper whose id the line names.
+		if askedByKey != "" && paperAskTaskListPasteTextOf(askedByText) != "" &&
+			!paperArxivIdPattern.MatchString(askedByText) {
 			askedByKey = ""
 			askedByText = ""
 		}
@@ -2688,11 +2753,11 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			}
 		}
 		// An `add task` line names the work to do and the paper it points at, so
-		// a line that opens `One task for each` asks for none of the papers its
-		// later lines list: `add task: One task for each: - and one task with
-		// sub-tasks for each` names no paper at all.
-		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") &&
-			!strings.HasPrefix(strings.ToLower(askedByText), "add task: one task for each") {
+		// `add task: One task for each: - and one task with sub-tasks for each
+		// https://arxiv.org/abs/2203.11860` asks a reader to read every paper
+		// whose id the line carries. The line names the paper, so the id alone
+		// is the evidence and no word test applies.
+		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") {
 			askPhrase = "add task"
 		}
 		if askedByKey != "" && askPhrase == "" {
@@ -3242,6 +3307,45 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 	return "", ""
 }
 
+// identifierFollowingDeicticAskOf returns the deictic directive that sits in
+// the 2 messages after the message that carries 1 paper's identifier, so `try
+// this too` after the post that names `2603.15953` asks for that paper.
+func identifierFollowingDeicticAskOf(messageRowList []map[string]string,
+	arxivIdText string) (string, string) {
+	idMessageIndex := -1
+	for messageIndex, messageRow := range messageRowList {
+		if strings.Contains(messageRow["text"], arxivIdText) {
+			idMessageIndex = messageIndex
+			break
+		}
+	}
+	if idMessageIndex < 0 {
+		return "", ""
+	}
+	for messageIndex := idMessageIndex + 1; messageIndex <= idMessageIndex+2 &&
+		messageIndex < len(messageRowList); messageIndex++ {
+		messageRow := messageRowList[messageIndex]
+		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
+			if matchedPaperAskPhraseOf(sentenceText) == "" ||
+				paperAskQuestionPattern.MatchString(sentenceText) ||
+				len(strings.Fields(sentenceText)) > 6 {
+				continue
+			}
+			deicticObject := false
+			for _, wordText := range strings.Fields(strings.ToLower(sentenceText)) {
+				if artifactPronounWordSet[strings.Trim(wordText, ",.;:!?")] {
+					deicticObject = true
+					break
+				}
+			}
+			if deicticObject {
+				return sentenceText, messageRow["message_key"]
+			}
+		}
+	}
+	return "", ""
+}
+
 // identifierNeighbourAskOf returns the ask sentence that names 1 paper by its
 // identifier alone. A deictic ask names no paper of its own, so it asks for the
 // paper the chat named last: `look at paper` 32 messages after the message that
@@ -3657,6 +3761,33 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			}
 		}
 	}
+	// `add task: One task for each: - and one task with sub-tasks for each
+	// https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803` tells
+	// a reader to read each paper the line names, so the line is the ask of
+	// every paper whose id it carries. The line names the paper, so it needs no
+	// ask phrase and no word of the title.
+	if ownIdSentenceText == "" && arxivIdText != "" {
+		for _, messageRow := range messageRowList {
+			messageText := messageRow["text"]
+			if !strings.Contains(messageText, arxivIdText) ||
+				!strings.Contains(strings.ToLower(messageText), "add task") {
+				continue
+			}
+			ownIdSentenceText = strings.TrimSpace(messageText)
+			ownIdMessageKey = messageRow["message_key"]
+			break
+		}
+	}
+	// A deictic ask names no paper of its own, so a directive in the 2 messages
+	// after the message that carries the row's own arXiv id asks for that
+	// paper: `try this too` sits 1 message after the post that names
+	// `2603.15953`.
+	if arxivIdText != "" {
+		if sentenceText, messageKey := identifierFollowingDeicticAskOf(messageRowList,
+			arxivIdText); messageKey != "" {
+			return cutAskedByText(sentenceText), messageKey
+		}
+	}
 	bestWordMatchCount := 0
 	bestRank := 0
 	if ownIdSentenceText != "" {
@@ -3928,7 +4059,11 @@ func paperAddTaskTextOf(messageText string) string {
 				paperArxivIdPattern.MatchString(trimmedLine)) {
 			break
 		}
-		if len(keptLineList) >= 3 {
+		// `add task:` names the work over 3 lines and puts the paper on the
+		// next one, so the ask runs on to the line that carries the id:
+		// `add task:` / `One task for each:` / `- and one task with sub-tasks
+		// for each` / `https://arxiv.org/abs/2203.11860`.
+		if len(keptLineList) >= 6 {
 			break
 		}
 	}
@@ -4159,9 +4294,6 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 	fmt.Fprintf(textBuilder, "   %-52s %8s %8s  %s\n", "section", "in file", "in source",
 		"field counted")
 	for _, sectionRecord := range sectionRecordList {
-		if sectionRecord.PairSection {
-			continue
-		}
 		entryCount := len(sectionRecord.EntryRecordList)
 		if entryCount != sectionRecord.SourceCount {
 			return fmt.Errorf("%s: section %s holds %d entries and field %s holds %d",
@@ -4351,7 +4483,7 @@ var reportMessageKeyPattern = regexp.MustCompile(
 
 // countTableLinePattern matches 1 line of a count table.
 var countTableLinePattern = regexp.MustCompile(
-	`^\s{3}(\S.*?)\s{2,}([0-9]+)\s+([0-9]+)\s+([a-z]+) \(equal\)$`)
+	`^\s{3}(\S.*?)\s{2,}([0-9]+)\s+([0-9]+)\s+(.+?) \(equal\)$`)
 
 // checkCountTable re-reads every count table line of the 5 reports and compares
 // it with data/summary_items.csv.
@@ -4386,6 +4518,18 @@ func checkCountTable(projectFolderPath string) error {
 			sourceCount, _ := strconv.Atoi(lineMatch[3])
 			fieldName := lineMatch[4]
 			lineErrorText := ""
+			// The third section of the causal report counts pairs, so the table
+			// count it states is the count of rows outside the causal field that
+			// hold `->`, which this check derives from the table itself.
+			if fieldName == pairFieldNameText {
+				pairRowCount := 0
+				for _, rowFieldMap := range summaryItemTable.RowList {
+					if rowFieldMap["field"] != "causal" && strings.Contains(rowFieldMap["item"], "->") {
+						pairRowCount++
+					}
+				}
+				fieldCount[fieldName] = pairRowCount
+			}
 			if fieldCount[fieldName] != sourceCount {
 				lineErrorText = fmt.Sprintf("%s: %s states %d for field %s and the table holds %d",
 					reportFileName, sectionTitle, sourceCount, fieldName,

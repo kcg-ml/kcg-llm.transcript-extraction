@@ -41670,7 +41670,7 @@ window_id:   summary-window-of-10-messages-00367 (2026-02)
 kind:        variant (matched: keep)
 variant:     yes
 matched:     keep
-artifact:    always
+artifact:    brightness
 entry:       get blue light filter, built into windows and cell phone, always keep on and increase brightness | none
 carrier:     Synth: and get blue light filter; its built into windows; and cell phone; always keep on and increase brightness
 context:
@@ -44471,10 +44471,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000573 --
 message_key: 769238-260224 (exact)
 window_id:   summary-window-of-10-messages-00430 (2026-02)
-kind:        variant (matched: run)
+kind:        variant (matched: modify)
 variant:     yes
-matched:     run
-artifact:    real numbers
+matched:     modify
+artifact:    experiments
 entry:       run, get real numbers, and have docker so I can modify for experiments | none
 carrier:     Synth: Run. Get real numbers. And have docker. I can modify for experiments.
 context:
@@ -51258,10 +51258,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000913 --
 message_key: 801843-260313 (words 5)
 window_id:   summary-window-of-10-messages-00588 (2026-03)
-kind:        variant (matched: learn)
+kind:        variant (matched: train)
 variant:     yes
-matched:     learn
-artifact:    MCTS or other
+matched:     train
+artifact:    successful solutions
 entry:       learn with MCTS or other and get successful solutions, then train on those | if you no longer have derivative/next token
 carrier:     Synth: if you have set of these you can set "Do this task; but you have to do THESE operators at each step" <-- atomic operators Then you have input: thinking: output: but we no longer have "Derivative"/next token, but we could learn with MCTS or other and get "successsful solutions"; then train on those
 context:
@@ -56836,7 +56836,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001191 --
 message_key: 823920-260327 (words 7)
 window_id:   summary-window-of-10-messages-00703 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    single-metric islands plus composite-metric islands
 entry:       use single-metric islands plus composite-metric islands such as reliability (speed x percentage), efficiency (sparsity x dropout resistance), deployment (OOD x quantization) | none
 carrier:     Synth: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH, project.kcg-ml-llm/) ─── 10 optimization dimensions (score every policy on ALL): 1. Grok speed — steps to 99% val accuracy 2. Grok percentage — fraction of seeds that grok within budget 3. OOD generalization — performance on unseen operations/primes 4. Validation-on-validation stability — train perfect model on val set, does it keep train set performance? 5. Activation sparsity — fraction of zero/near-zero activations 6. Weight sparsity — fraction of zero weights, minimize non-zero MADs 7. Activation dropout resistance — performance after 50% activation dropout 8. Weight dropout resistance — performance at 1/2, 1/4, 1/8, 1/16 weights remaining 9. Sparse bandwidth optimization — runtime savings from sparsity 10. Quantization stability — performance at 0/1 (binary), -1/0/+1 (ternary), FP1 through FP32 ─── Evolutionary multi-objective search: • Step 1: Extrema maximization — find best policy for each single dimension • Step 2: Map feasible region — where are the tradeoffs? • Step 3: Fitness-uniform selection (FUS) for Pareto front diversity • Step 4: K sub-populations / islands: • 10 single-metric islands (one per dimension) • 5+ composite-metric islands (custom weighted linear combinations) • Examples: reliability focus (speed × percentage), efficiency focus (sparsity × dropout resistance), deployment focus (OOD × quantization) • Step 5: Crossover between islands — migration of top individuals, combine policy hyperparameters, mutate ─── Policy variables (the "genome"): • Optimizer (AdamW, SGD, SignSGD, LAMB, Lion, custom) • Weight decay (uniform, piecewise V-only/K+V+Q, scheduled, conditional) • Learning rate (constant, cosine, warmup+decay, cyclic, accuracy-linked) • Update gating (always, hard margin, soft margin, acetylcholine-inspired) • Batch policy (fixed, increasing, curriculum, anti-curriculum) • Regularization (none, L1 weights, L1 activations, dropout, noise) Two regimes: grokking induction vs post-grokking manifold stability, with regime-specific additional variables (EWC, SI, component freezing, MoE routing).
 context:
@@ -72039,7 +72042,7 @@ window_id:   summary-window-of-100-messages-00036 (2026-02)
 kind:        variant (matched: keep)
 variant:     yes
 matched:     keep
-artifact:    always
+artifact:    brightness
 entry:       get blue light filter, built into windows and cell phone, always keep on and increase brightness | none
 carrier:     Synth: and get blue light filter; its built into windows; and cell phone; always keep on and increase brightness
 context:
@@ -91408,7 +91411,10 @@ message_key: 836469-260403 (exact) carries "then add in"
 message_key: 836471-260403 (words 2) carries "accumulate weights"
 message_key: 836470-260403 (exact) carries "then repeat"
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        task
+kind:        variant (matched: add)
+variant:     yes
+matched:     add
+artifact:    accumulate weights
 entry:       randomize the subspace and repeat, then train, then add in, accumulate weights, then repeat | when pure gradient descent in a fixed rank-30 subspace fails to generalize
 carrier:     Synth: >Pure gradient descent within a fixed rank-30 subspace fails to generalize on modular arithmetic. You need to randomize the subspace, repeatly
 carrier:     Synth: then train

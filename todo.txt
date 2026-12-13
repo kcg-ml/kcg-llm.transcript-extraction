@@ -27,7 +27,7 @@
 - The reports read `data/summary_items.csv` (`window_id`, `window_kind`, `month`, `field`, `item_index`, `item`, `item_head`), `data/windows.csv` (`first_message_key`, `last_message_key`), `data/messages.csv` (`message_key`, `from`, `text`), and `data/papers.csv`.
 - `summary_items.csv` carries no message key, so an entry's key is the message of its window that carries it. The stage splits the entry at ` | `, `; `, and `, ` and resolves each part, so a list of 6 topics prints 6 carriers. The note states how each carrier was found: `exact` 16986, `words N` 20693, `weak 1` 5365, `id` 3871, `window` (no part of the entry shares a word) 412, over 37448 entries.
 - The reports are rebuilt by `transcriptextraction directions`; `reports/` is generated, and the 5 files are committed so a reader reads them without running a stage.
-- The id of a paper comes from the entry text, `data/papers.csv`, or the 1 carrier message that holds an arXiv id with the title's content words. The stage never searches the whole chat, so a paper the chat names without an id states the gap: 292 of 799 rows do.
+- The id of a paper comes from the entry text, `data/papers.csv`, the 1 carrier message that holds an arXiv id with the title's content words, or the whole-chat read of `chatIdentifierOfTitleOf`. A paper the chat names without an id states the gap: 285 of 799 rows do.
 - The whole-chat tree holds 153 units and all of them are answered. The earlier 156 was an estimate made before the split. Do not re-split it.
 - `ml-list.txt` is the earlier deliverable. The 5 reports under `reports/` are the deliverable of the current goal.
 
@@ -74,4 +74,5 @@
 
 DONE 261204 55 4 criterion 4 identifier line: the row prints the identifier its own entry states, no id is lent through a placeholder title, checkPaperIdentifier fails on a contradicted or borrowed id, 0 conflict notes, variant yes 2582 blocks -- PR #76 1fedf44
 DONE 261204 54 4 criterion 4 identifier line: arxivIdOnTitleLineOf reads the id of the line that names the title, checkPaperIdentifier enforces it, 0 ids that name more than 1 paper, 2 conflict notes the chat states, variant yes 2582 blocks -- PR #74 c16aac7
-DONE 261204 56 4 criterion 4 identifier line: chatIdentifierOfTitleOf reads the whole chat, the id sits within 60 words after the title and never before it, the numbered read-paper subtask asks for the paper stated above it, arXiv 488 doi 17 gap 294 of 799, try 143, 0 ids that name 2 papers -- PR #79
+DONE 261204 56 4 criterion 4 identifier line: chatIdentifierOfTitleOf reads the whole chat, the id sits within 60 words after the title and never before it, the numbered read-paper subtask asks for the paper stated above it, arXiv 488 doi 17 gap 294 of 799, try 143, 0 ids that name 2 papers -- PR #80 00d582d
+DONE 261204 57 4 criterion 4 gap of a nickname: a truncated title word names the paper, a blank line between a title and its link lends the id, an id far before the title on a long line lends none, and a nickname whose every word matches a longer title takes that title's id; arXiv 488 -> 497, gap 294 -> 285 of 799, 9 rows gained an id, try 143, 0 ids that name 2 papers -- PR #81

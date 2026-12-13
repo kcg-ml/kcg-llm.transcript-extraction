@@ -2297,7 +2297,7 @@ func cutArtifactText(artifactText string) string {
 }
 
 // paperArxivIdPattern matches an arXiv id inside a text.
-var paperArxivIdPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}\b`)
+var paperArxivIdPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?\b`)
 
 // buildPaperFieldRecordList returns every row of the `papers` field, marked
 // with whether the chat asks a reader to read, try, or reproduce it.
@@ -2327,6 +2327,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		askPhrase := matchedPaperAskPhraseOf(entryText)
 		identifierText, tableTitleText := paperIdentifierOf(entryText, titleText,
 			inputTables.PaperRowList)
+		if strings.HasPrefix(strings.ToLower(titleText), "doi:") ||
+			(paperDoiPattern.MatchString(titleText) && !strings.Contains(titleText, " ")) {
+			// A DOI is an identifier, not a title, so the row states which
+			// identifier names the paper instead of printing it as the title.
+			titleText = "(the chat names this paper by its identifier only)"
+		}
 		if paperTitleIsEmptyOf(titleText) {
 			titleText = paperTitleFromNoteOf(noteText)
 			if titleText != "" {
@@ -2355,6 +2361,16 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			identifierText = arxivIdTextOfCarrier(windowMessageRowList, titleText,
 				carrierKeySet, messageWordSetByKey)
 		}
+		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
+			// The summary names the paper by its identifier, so the chat gives
+			// that id: the row's own title is `2109.05687v1`, and the placeholder
+			// `Child-Tuning (2109.05687v1` holds it too.
+			if titleIdText := bareArxivIdTextOfTitle(titleText); titleIdText != "" {
+				identifierText = "arXiv:" + titleIdText
+			}
+		}
+		// A versioned link states its id without the version.
+		identifierText = bareArxivIdentifierTextOf(identifierText)
 		identifierText = paperNicknameGapTextOf(titleText, identifierText)
 		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
 			// Another row of the same paper states the id the chat gave, so the
@@ -2365,8 +2381,15 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		}
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
+		// The summary's own carrier messages stay in the ask scan, so a row whose
+		// identifier line names the paper still finds the sentence that asks for
+		// it in the message the summary was written from.
+		askCarrierKeySet := carrierKeySetOf(carrierRecordList)
+		for _, summaryCarrierRecord := range fieldRecord.CarrierRecordList {
+			askCarrierKeySet[summaryCarrierRecord.MessageKey] = true
+		}
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
-			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText,
+			askCarrierKeySet, fieldRecord.EntryText, titleText,
 			arxivIdTextOfIdentifierText(identifierText), identifierText,
 			inputTables.MessageRowList)
 		entryRecord := fieldRecord
@@ -2438,6 +2461,29 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 // conflict pass groups the rows by it.
 var paperIdentifierInTextPattern = regexp.MustCompile(
 	`(?i)arXiv:\s*(\d{4}\.\d{4,5})`)
+
+// bareArxivIdentifierTextOf returns an `arXiv:` identifier line without the
+// version suffix of its id, so the row prints `arXiv:2109.05687`.
+func bareArxivIdentifierTextOf(identifierText string) string {
+	if !strings.HasPrefix(identifierText, "arXiv:") {
+		return identifierText
+	}
+	idText := strings.TrimPrefix(identifierText, "arXiv:")
+	if matchTextList := bareArxivIdPattern.FindStringSubmatch(idText); matchTextList != nil {
+		return "arXiv:" + matchTextList[0]
+	}
+	return identifierText
+}
+
+// bareArxivIdTextOfTitle returns the arXiv id a title spells, without its
+// version, or "" when the title holds none.
+func bareArxivIdTextOfTitle(titleText string) string {
+	matchTextList := bareArxivIdPattern.FindStringSubmatch(titleText)
+	if matchTextList == nil {
+		return ""
+	}
+	return matchTextList[0]
+}
 
 // bareArxivIdPattern matches an arXiv id a title spells without its prefix.
 var bareArxivIdPattern = regexp.MustCompile(`\d{4}\.\d{4,5}`)
@@ -2566,10 +2612,24 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 		foundKeyText = messageRow["message_key"]
 	}
 	if candidateCount != 1 {
+		// A carrier message that posts a DOI link states the identifier the chat
+		// gives, so the row prints the DOI and never claims the chat names none:
+		// `https://iopscience.iop.org/article/10.1209/0295-5075/9/4/003/pdf`.
+		for _, messageRow := range windowMessageRowList {
+			if !carrierKeySet[messageRow["message_key"]] {
+				continue
+			}
+			if doiMatchList := paperDoiPattern.FindStringSubmatch(messageRow["text"]); doiMatchList != nil {
+				return "doi:" + doiMatchList[0]
+			}
+		}
 		return noIdentifierText
 	}
 	return fmt.Sprintf("arXiv:%s (named in message %s)", foundIdText, foundKeyText)
 }
+
+// paperDoiPattern matches a DOI a message states, with or without its link.
+var paperDoiPattern = regexp.MustCompile(`10\.[0-9]{4,9}/[^\s"'<>)]+`)
 
 // noIdentifierText states that the chat names no identifier for 1 paper.
 const noIdentifierText = "(the chat names no arXiv id and no DOI for this paper)"
@@ -3215,8 +3275,41 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	}
 	bestSentenceText := ""
 	bestMessageKey := ""
+	// The sentence that carries the row's own arXiv id and an ask phrase asks
+	// for that paper, even when a guard inside the loop drops it: `Document
+	// Child-Tuning paper (2109.05687v1) — download, summarize, find source code,
+	// replicate`. The id names the paper, so no word test is needed.
+	ownIdSentenceText := ""
+	ownIdMessageKey := ""
+	if arxivIdText != "" {
+		for _, messageRow := range messageRowList {
+			if !strings.Contains(messageRow["text"], arxivIdText) {
+				continue
+			}
+			for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
+				if !strings.Contains(sentenceText, arxivIdText) {
+					continue
+				}
+				if matchedPaperAskPhraseOf(sentenceText) == "" {
+					continue
+				}
+				ownIdSentenceText = sentenceText
+				ownIdMessageKey = messageRow["message_key"]
+				break
+			}
+			if ownIdSentenceText != "" {
+				break
+			}
+		}
+	}
 	bestWordMatchCount := 0
 	bestRank := 0
+	if ownIdSentenceText != "" {
+		bestSentenceText = ownIdSentenceText
+		bestMessageKey = ownIdMessageKey
+		bestWordMatchCount = wantedWordCount
+		bestRank = 2
+	}
 	for messageIndex, messageRow := range messageRowList {
 		// A message that opens with `add task:` names work to do, so it asks for
 		// the paper whose arXiv id it carries: `add task: ... 2205.13147 ...
@@ -3259,7 +3352,11 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 					!paperAskListAskPattern.MatchString(sentenceText) &&
 					!sentenceCarriesOwnId) ||
 				paperAskComplaintPattern.MatchString(sentenceText) ||
-				askPhraseIndex > paperAskPhraseCharCap {
+				// The sentence carries the row's own id, so a phrase far into it
+				// still asks for that paper: `Document Child-Tuning paper
+				// (2109.05687v1) — download, summarize, find source code,
+				// replicate` asks for the paper at rune 95.
+				(askPhraseIndex > paperAskPhraseCharCap && !sentenceCarriesOwnId) {
 				continue
 			}
 			if askPhraseText == "try" && paperTryPronounPattern.MatchString(sentenceText) {
@@ -3272,8 +3369,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			}
 			// A noun use of a change verb asks for nothing: `but I'll give it a
 			// try` names no paper to read.
+			// A sentence that carries the row's own id names the paper, so the
+			// phrase after an em dash is a verb use: `Document Child-Tuning paper
+			// (2109.05687v1) — download, summarize, find source code, replicate`.
 			if variantObjectPhraseSet[askPhraseText] &&
-				!paperAskVerbUseOf(sentenceText, askPhraseText) {
+				!paperAskVerbUseOf(sentenceText, askPhraseText) &&
+				!sentenceCarriesOwnId {
 				continue
 			}
 			// `and look at - quanta theory - skillsmix paper, - etc` names the
@@ -3603,9 +3704,15 @@ func paperAskPhraseIndexCharOf(sentenceText string, askPhraseText string) int {
 func splitSentenceListOf(messageText string) []string {
 	sentenceList := make([]string, 0, 8)
 	textBuilder := &strings.Builder{}
-	for _, runeValue := range messageText {
+	for runeIndex, runeValue := range messageText {
 		if runeValue == '\n' {
 			textBuilder.WriteRune(' ')
+			continue
+		}
+		if runeValue == '.' && sentenceDotIsDecimalOf(messageText, runeIndex) {
+			// `(2109.05687v1)` holds a `.`, so the id stays in 1 sentence and
+			// the ask never prints the fragment `05687v1) — download`.
+			textBuilder.WriteRune(runeValue)
 			continue
 		}
 		if runeValue == '.' || runeValue == '!' || runeValue == '?' {
@@ -3622,6 +3729,17 @@ func splitSentenceListOf(messageText string) []string {
 		sentenceList = append(sentenceList, sentenceText)
 	}
 	return sentenceList
+}
+
+// sentenceDotIsDecimalOf reports whether the `.` at 1 rune index of a message
+// sits between 2 digits, as the `.` of an arXiv id does.
+func sentenceDotIsDecimalOf(messageText string, dotRuneIndex int) bool {
+	runeList := []rune(messageText)
+	if dotRuneIndex <= 0 || dotRuneIndex >= len(runeList)-1 {
+		return false
+	}
+	return runeList[dotRuneIndex-1] >= '0' && runeList[dotRuneIndex-1] <= '9' &&
+		runeList[dotRuneIndex+1] >= '0' && runeList[dotRuneIndex+1] <= '9'
 }
 
 // cutAskedByText cuts an ask sentence to 500 characters.

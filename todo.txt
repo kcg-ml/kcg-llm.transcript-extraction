@@ -53,13 +53,11 @@
 - DONE 261203 36 H an `add task` message states its own phrase, so its paper is `try (matched: add task)` with `asked by` printing the opening and the link line; measured try 59 -> 146 and the 24 add-task papers now hold a `try` row (0 missing)
 - DONE 261203 37 M the ask sentence must be the sentence that asks: `phraseLineTextOf` returns "" when no line holds the phrase, the claim, bullet, and count guards run before the phrase lookup, a numbered line needs a paper noun, and `matched` states the phrase of the ask sentence; measured try 146 -> 141 and the 14 false positives 0
 - DONE 261203 38 H `literalTryObjectOf` runs for every `try`, after the past-report and `try to` guards, needs no `artifactTextIsRealOf`, and trims punctuation, and a negation after a comma closes an alternative; `try the matrix valued llm for groking` and `try the "harness is the thing" blog post` now print `variant: yes`; measured 2453 -> 2475
-- OPEN 261203 41 M `try decode only, not encode | none` and `collect cycle time metrics ... | instead of ...` still print `variant: no`, so a third label path exists for a `head | note` entry
-- OPEN 261203 39 M the `from zero` row states `repeats no word of the title` although the sentence repeats both title words, and the capitalized duplicate row is `try`
-- OPEN 261203 40 M `causal-reasons.txt` holds no pair written outside the `causal` field: `hessian large -> step size small` sits in `results`
 - DONE 261203 42 M `literalTryObjectOf` strips a trailing discourse word before the broken test and runs inside the verb-use guard too; measured variant yes 2475 -> 2480
 - DONE 261203 40 M `buildPairEntryRecordList` lists every entry of every other field that states `->` in `causal-reasons.txt` under `PAIRS OUTSIDE THE CAUSAL FIELD`, and that section states no count line because no field holds its count; measured 7242 -> 7298 blocks
 - SETBACK 261203 41 M the `from zero` row still prints `mention only`: 4 guard probes in `askSentenceOfMessageListOf` printed nothing for its title although the window list holds 1 message, so the rejection sits in a guard not yet named
 - DONE 261203 39 M the `from zero` row is `try (matched: replicate)`: the ask guard rejected every self-intention, and it now rejects only a self-intention that names no paper
 
 - DONE 261203 41 M `try decode only, not encode` is `variant: yes` with artifact `decode only` (`only` joined `artifactDiscourseWordSet`), and `collect` joined `artifactChangeVerbSet`; variant yes 2480 -> 2487, try 141 -> 143
+- DONE 261203 43 M the versioned arXiv id is an id, the ask never prints the fragment `05687v1) — download`, and a DOI the chat gives is printed; gap rows 290 -> 272, DOI rows 0 -> 16, try rows 143 -> 144
 

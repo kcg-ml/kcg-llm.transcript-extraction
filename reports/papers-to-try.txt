@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 146 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 141 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -518,7 +518,7 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-10-messages-00069 (2025-12)
-kind:        try (matched: read)
+kind:        try (matched: look at)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
@@ -1598,12 +1598,10 @@ context:
 -- PAPERS entry 000069 --
 message_key: 748747-260212 (exact)
 window_id:   summary-window-of-10-messages-00252 (2026-02)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat states 748713-260212 "we should try stacked autoencoder", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking article")
 title:       Lee's grokking article
 also named:  1 other window(s) name this paper
-asked by:    Implement transfer learning approaches 4
-ask_key:     748747-260212
 note:        an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 entry:       Lee's grokking article | an article by Lee on accelerated grokking that the research plan wants to find, reproduce, and compare against, including its experimental conditions and first layer concentration hypothesis
 carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: - 1st layer only: Train with first layer trainable, rest frozen - 1st and 2nd layers: Train both, compare importance - Power law spectrum: alpha=3 random eigenvalues - Full network: Train complete network as baseline Layer Importance Analysis: - Compute gradient norms for each layer - Analyze activation magnitudes per layer - Meaure information contribution per layer Comparision with Lee Article: - Reproduce Lee's experimental conditions - Validate first layer concentration hypothesis - Compare training curves - Match implementation details Implementation Plan: 1. Design training regime (1st layer focus) 2. Create simplified architectures (fewer layers) 3. Implement transfer learning approaches 4. Create evaluation metrics (perplexity, accuracy) 5. Run ablation experiments 6. Document results Tasks to Be Added: - Find and analyze Lee's grokking article - Design 1st layer only training experiments - Design 1st and 2nd layer training experiments - Implement power law alpha=3 spectrum analysis - Create evaluation framework - Design transfer learning setup - Run comparative experiments - Document replication findings Status: Task definitions being created. Research planning complete. Ready for execution when requested. </arg_value></tool_call>
@@ -5775,7 +5773,7 @@ window_id:   summary-window-of-10-messages-00637 (2026-03)
 kind:        try (matched: implement)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "2305.12133v2")
 title:       2305.12133v2
-asked by:    3. Implement LLAS detection — 8 new grok.* metrics:
+asked by:    Implement LLAS detection — 8 new grok
 ask_key:     808447-260317
 note:        "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
 entry:       2305.12133v2 | "Loss Spike in Training Neural Networks" (Li, Xu, Zhang) — documents LLAS formal definitions, frequency analysis, condensation
@@ -6532,12 +6530,10 @@ context:
 -- PAPERS entry 000285 --
 message_key: 817676-260324 (identifier)
 window_id:   summary-window-of-10-messages-00676 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat states 817676-260324 "Replicate benchmarks 5", but that sentence names no paper)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    4. Replicate benchmarks
-ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations equal finite-dimensional convex programs (group Lasso), and stationary points are global optima of subsampled convex programs
 carrier:     Synth: Task created. Task #1364 — Research: The Convex Landscape of Neural Networks + Layer Freezing Experiments • Status: QUEUED • Folder: project.llm-research/260324.task-1364.research-convex-landscape-neural-networks-layer-freezing-ablation/ • Paper: "The Convex Landscape of Neural Networks" by Tolga Ergen & Mert Pilanci — arXiv 2312.12657 (Stanford) • Code: https://github.com/pilancilab/convex_nn • Key finding: 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso). Stationary points = global optima of subsampled convex programs. • Experiments: Freeze 2 layers at a time → minimize → repeat in staggered pattern → compare with joint optimization • 6 subtasks: 1. Document paper 2. Extract concepts 3. Replication plan 4. Replicate benchmarks 5. Make convex function differentiable + incremental optimization 6. Extend for 1, 2, 4 layer with auto research sweep + test
@@ -9314,7 +9310,7 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-100-messages-00006 (2025-12)
-kind:        try (matched: read)
+kind:        try (matched: look at)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
@@ -10528,12 +10524,10 @@ context:
 -- PAPERS entry 000445 --
 message_key: 748747-260212 (exact)
 window_id:   summary-window-of-100-messages-00025 (2026-02)
-kind:        try (matched: reproduce)
+kind:        mention only (the chat states 748708-260212 "so check linearity between layer n and m", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Lee's grokking article")
 title:       Lee's grokking article
 also named:  1 other window(s) name this paper
-asked by:    Implement transfer learning approaches 4
-ask_key:     748747-260212
 note:        Synth's bot plans to find and analyze it on arXiv, reproduce Lee's experimental conditions, and validate the first layer concentration hypothesis
 entry:       Lee's grokking article | Synth's bot plans to find and analyze it on arXiv, reproduce Lee's experimental conditions, and validate the first layer concentration hypothesis
 carrier:     Synth: Reasoning: <tool_call>message<arg_key>action</arg_key><arg_value>send</arg_value><arg_key>channel</arg_key><arg_value>telegram</arg_value><arg_key>to</arg_key><arg_value>telegram:1410055559</arg_value><arg_key>message</arg_key><arg_value>TASK STATUS: GROKKING REPLICATION PLANNING ================================== Status: TASK DEFINITION IN PROGRESS Project: 260211-p0009-kcg-ml-llm-research Research Area: Grokking replication and first layer importance Tasks Being Defined: Hypothesis Testing: - 1st layer only: Train with first layer trainable, rest frozen - 1st and 2nd layers: Train both, compare importance - Power law spectrum: alpha=3 random eigenvalues - Full network: Train complete network as baseline Layer Importance Analysis: - Compute gradient norms for each layer - Analyze activation magnitudes per layer - Meaure information contribution per layer Comparision with Lee Article: - Reproduce Lee's experimental conditions - Validate first layer concentration hypothesis - Compare training curves - Match implementation details Implementation Plan: 1. Design training regime (1st layer focus) 2. Create simplified architectures (fewer layers) 3. Implement transfer learning approaches 4. Create evaluation metrics (perplexity, accuracy) 5. Run ablation experiments 6. Document results Tasks to Be Added: - Find and analyze Lee's grokking article - Design 1st layer only training experiments - Design 1st and 2nd layer training experiments - Implement power law alpha=3 spectrum analysis - Create evaluation framework - Design transfer learning setup - Run comparative experiments - Document replication findings Status: Task definitions being created. Research planning complete. Ready for execution when requested. </arg_value></tool_call>
@@ -14642,7 +14636,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2305.12133
 title:       (the chat names this paper by its note, not by a title: Loss Spike in Training Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    3. Implement LLAS detection — 8 new grok.* metrics:
+asked by:    Implement LLAS detection — 8 new grok
 ask_key:     808447-260317
 note:        Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
 entry:       2305.12133 | Loss Spike in Training Neural Networks: LLAS (Lower-Loss-As-Sharper), spike catapults to flat region, condensation aligns input weights; lambda_max good for sharpness but not generalization
@@ -16053,12 +16047,10 @@ context:
 -- PAPERS entry 000637 --
 message_key: 817676-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
-asked by:    4. Replicate benchmarks
-ask_key:     817676-260324
 note:        "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
 entry:       2312.12657 | "The Convex Landscape of Neural Networks: Characterizing Global Optima and Stationary Points via Lasso Models" by Tolga Ergen & Mert Pilanci (Stanford); 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso); stationary points = global optima of subsampled convex programs
 carrier:     Synth: Task created. Task #1364 — Research: The Convex Landscape of Neural Networks + Layer Freezing Experiments • Status: QUEUED • Folder: project.llm-research/260324.task-1364.research-convex-landscape-neural-networks-layer-freezing-ablation/ • Paper: "The Convex Landscape of Neural Networks" by Tolga Ergen & Mert Pilanci — arXiv 2312.12657 (Stanford) • Code: https://github.com/pilancilab/convex_nn • Key finding: 2-layer NNs with piecewise linear activations = finite-dimensional convex programs (group Lasso). Stationary points = global optima of subsampled convex programs. • Experiments: Freeze 2 layers at a time → minimize → repeat in staggered pattern → compare with joint optimization • 6 subtasks: 1. Document paper 2. Extract concepts 3. Replication plan 4. Replicate benchmarks 5. Make convex function differentiable + incremental optimization 6. Extend for 1, 2, 4 layer with auto research sweep + test
@@ -16234,7 +16226,7 @@ window_id:   summary-window-of-100-messages-00070 (2026-03)
 kind:        try (matched: check)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "the article about curvature")
 title:       the article about curvature
-asked by:    Theoretically reproducible, and it even provides some kind of metric
+asked by:    You check the initial premises, and it's even bigger crap
 ask_key:     823389-260327
 note:        Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
 entry:       the article about curvature | Vlad calls it a typical example: theoretically reproducible and it even provides some kind of metric, but you dig deeper and it's crap, and you check the initial premises and it's even bigger crap
@@ -19076,7 +19068,7 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-kind:        try (matched: read)
+kind:        try (matched: look at)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
@@ -19405,12 +19397,10 @@ context:
 message_key: 787009-260306 (identifier)
 message_key: 790585-260308 (words 3) carries "linked by Synth as a possible fix for task interference"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat states 778222-260301 "to replicate the research", but that sentence names no paper)
 identifier:  arXiv:2112.15545
 title:       (the chat names this paper by its note, not by a title: linked by Synth as a possible fix for task interference)
 also named:  2 other window(s) name this paper
-asked by:    -- start of input (yes/no) (llm read)
-ask_key:     790585-260308
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference
 carrier:     Synth: https://arxiv.org/pdf/2112.15545

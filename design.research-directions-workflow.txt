@@ -679,3 +679,28 @@ title and Vlad says `When I suggested trying to reproduce that specific paper`.
 - Measured at this round: `try` rows 62 -> 71, `variant: yes` 2453,
   `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (265008 keys checked)`.
+
+## Round 23: the phrase must be a directive about the paper
+
+INTENT: The 21st auditor named 14 `try` rows whose sentence asks for something
+else and 24 papers that 1 `add task` message names and no row asks for. This
+round closes part of both lists and records the rest.
+
+- `askPhraseIsDirectiveOf` rejects a phrase that sits inside a compound name
+  (`implement-grokking-weightwatcher-monitoring`), inside a parenthesis
+  (`(task-084 — implement …)`), or in a measurement sentence when the phrase is
+  `look at` (`look at the sign flips`), and it rejects a numbered line that
+  repeats no title word (`4. Replicate benchmarks`).
+- `paperAskPastReportPattern` accepts `I have already reproduced …`, which was a
+  past report marked as an ask.
+- A sentence that carries the row's own arXiv id asks for that paper even when it
+  pastes the link and the abstract.
+- A message that opens with `add task` and carries the row's arXiv id asks for
+  that paper wherever the message sits in the chat.
+- Measured at this round: `try` rows 71 -> 59, `variant: yes` 2453,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (265008 keys checked)`.
+- Still open: 5 `try` rows print a sentence that asks for something else, and 24
+  papers that 1 `add task` message names stay `mention only` — the id-carrying
+  message is not found for them, so the next round must read the id out of the
+  `https://arxiv.org/abs/…` link rather than the plain id.

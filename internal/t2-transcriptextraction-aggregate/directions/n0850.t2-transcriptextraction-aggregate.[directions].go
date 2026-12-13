@@ -479,7 +479,8 @@ var paperAskQuestionPattern = regexp.MustCompile(
 // already did, as in `I also ran the first simple experiment to reproduce a
 // well-known paper`. The report states a result, not a paper to try.
 var paperAskPastReportPattern = regexp.MustCompile(
-	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+)?(?:ran|tried|` +
+	`(?i)^\s*(?:i|we)\s+(?:also\s+|just\s+|already\s+|have\s+|had\s+|'ve\s+)?` +
+		`(?:also\s+|just\s+|already\s+)?(?:ran|tried|` +
 		`replicated|reproduced|read|did|made|built|implemented|started|` +
 		`finished|completed)\b|(?i)\b(?:didn't|did not|don't|do not)\s+` +
 		`(?:get|have)\s+(?:a|the)\s+chance\b|(?i)\b(?:was|were|is|are)\s+` +
@@ -2658,8 +2659,26 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 	chatMessageRowList []map[string]string) (string, string) {
 	// The carrier messages come first, because the summary was written from
 	// them, so an ask sentence there is the sentence the entry describes.
+	// A message that opens with `add task` and carries this paper's arXiv id
+	// asks for this paper, wherever the message sits in the chat:
+	// `add task kcg-ml-llm-research paper workflow
+	// https://arxiv.org/abs/2407.05872`.
+	if arxivIdText != "" {
+		for _, messageRow := range chatMessageRowList {
+			messageText := messageRow["text"]
+			if !paperAddTaskPattern.MatchString(messageText) ||
+				!strings.Contains(messageText, arxivIdText) {
+				continue
+			}
+			return cutAskedByText(paperAddTaskTextOf(messageText)),
+				messageRow["message_key"]
+		}
+	}
+	// The carrier messages are read from the whole chat, because a carrier can
+	// sit outside the window: `add task kcg-ml-llm-research paper workflow
+	// https://arxiv.org/abs/2407.05872` carries the row of a later window.
 	carrierMessageRowList := make([]map[string]string, 0, len(carrierKeySet))
-	for _, messageRow := range windowMessageRowList {
+	for _, messageRow := range chatMessageRowList {
 		if carrierKeySet[messageRow["message_key"]] {
 			carrierMessageRowList = append(carrierMessageRowList, messageRow)
 		}
@@ -2896,6 +2915,46 @@ func messageIndexFollowsIdMessageOf(messageRowList []map[string]string,
 // reader to do something without naming a paper of its own. A mention-only row
 // prints it with its key and the reason it was not counted, so the row never
 // claims that the chat states no sentence when the chat does state one.
+// askPhraseIsDirectiveOf reports whether 1 ask phrase in 1 sentence tells a
+// reader to work on the paper, and not on something the sentence measures or
+// names in a compound word.
+func askPhraseIsDirectiveOf(askPhraseText string, sentenceText string,
+	titleWordSet map[string]bool) bool {
+	lowerText := strings.ToLower(sentenceText)
+	phraseIndex := strings.Index(lowerText, strings.ToLower(askPhraseText))
+	if phraseIndex < 0 {
+		return true
+	}
+	// `implement-grokking-weightwatcher-monitoring` names a task in a repository,
+	// so it asks for no paper.
+	afterIndex := phraseIndex + len(askPhraseText)
+	if afterIndex < len(lowerText) && lowerText[afterIndex] == '-' {
+		return false
+	}
+	if phraseIndex > 0 && lowerText[phraseIndex-1] == '-' {
+		return false
+	}
+	// `(task-084 — implement …)` sits inside a parenthesis, so it is a remark
+	// about the speakers' own experiment.
+	if strings.Count(lowerText[:phraseIndex], "(") > strings.Count(lowerText[:phraseIndex], ")") {
+		return false
+	}
+	// `look at the sign flips` and `look at the weight norms` name a
+	// measurement, so `look at` asks for a paper only beside a paper noun.
+	if askPhraseText == "look at" && !paperNounPattern.MatchString(sentenceText) {
+		return false
+	}
+	// `4. Replicate benchmarks` names work only when it repeats a title word.
+	if paperAskNumberedLinePattern.MatchString(sentenceText) &&
+		sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText)) < 1 {
+		return false
+	}
+	return true
+}
+
+// paperAskNumberedLinePattern matches a line of a numbered list.
+var paperAskNumberedLinePattern = regexp.MustCompile(`(?m)^\s*\d+\.\s`)
+
 // phraseLineTextOf returns the line of 1 message that holds 1 ask phrase, or
 // the whole message when no line holds it.
 func phraseLineTextOf(messageText string, phraseText string) string {
@@ -3023,12 +3082,19 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			} else {
 				askPhraseText, askPhraseIndex = paperAskPrefixOf(sentenceText)
 			}
+			// The sentence carries this paper's arXiv id, so it asks for this
+			// paper even when it pastes the link and the abstract:
+			// `add task kcg-ml-llm-research paper workflow
+			// https://arxiv.org/abs/2407.05872`.
+			sentenceCarriesOwnId := arxivIdText != "" &&
+				strings.Contains(sentenceText, arxivIdText)
 			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
 				paperAskSelfIntentionPattern.MatchString(sentenceText) ||
 				(paperAskPastePattern.MatchString(sentenceText) &&
-					!paperAskListAskPattern.MatchString(sentenceText)) ||
+					!paperAskListAskPattern.MatchString(sentenceText) &&
+					!sentenceCarriesOwnId) ||
 				paperAskComplaintPattern.MatchString(sentenceText) ||
 				askPhraseIndex > paperAskPhraseCharCap {
 				continue
@@ -3050,6 +3116,12 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			// `and look at - quanta theory - skillsmix paper, - etc` names the
 			// skillsmix paper, so it asks for that paper and not for `RLM paper`.
 			if sentenceNamesOtherPaperTitleOf(sentenceText, titleText) {
+				continue
+			}
+			// The audit measured 14 rows where the phrase sat inside a compound
+			// name, a parenthesis, or a measurement, so the phrase asks for a
+			// paper only when it tells a reader to work on 1.
+			if !askPhraseIsDirectiveOf(askPhraseText, sentenceText, titleWordSet) {
 				continue
 			}
 			wordMatchCount := sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText))
@@ -3121,12 +3193,18 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			}
 			// The carrier set is keyed by message key, because the carrier list
 			// and the window list hold different lengths.
+			// The sentence carries the arXiv id of this paper, so it asks for
+			// this paper: `add task kcg-ml-llm-research paper workflow
+			// https://arxiv.org/abs/2407.05872 …`.
+			sentenceCarriesOwnId = sentenceCarriesOwnId &&
+				!paperAskMessagePastePattern.MatchString(sentenceText) &&
+				!paperAskTaskListPattern.MatchString(sentenceText)
 			messageNamesTitle := len(messageTitleWordSet) > 0 && messageIndex >= 0 &&
 				messageIndex < len(messageRowList) &&
 				carrierKeySet[messageRowList[messageIndex]["message_key"]] &&
 				messageIndexNamesTitleOf(messageRowList, messageIndex, messageTitleWordSet,
 					messageTitleWordCount)
-			if messageFollowsIdMessage || messageNamesTitle ||
+			if messageFollowsIdMessage || messageNamesTitle || sentenceCarriesOwnId ||
 				(wordMatchCount >= wantedWordCount &&
 					(sentenceNamesPaper || messageIndexIsCarrierOf(messageIndex, carrierIndexList)) &&
 					(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&

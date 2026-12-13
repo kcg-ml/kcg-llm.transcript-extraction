@@ -1092,3 +1092,27 @@ Measured: `variant: yes` 2570 -> 2581, `try` rows 122 -> 139, `mention only`
 677 -> 660, 0 rows print `(the entry names no artifact)`, 0 count mismatches
 over 22 count lines, and 0 unknown message keys over 6 reports (267214 keys
 checked).
+
+## Round 40
+
+The auditor's 3 criterion-4 defects, all in the near-miss and deictic paths.
+
+- **A deictic ask that sits before the messages that name the paper asks for
+  that paper.** `deicticAskBeforeTitleOf` reads up to 16 messages after a bare
+  deictic ask and takes the ask when a later message states 2 content words of
+  the row's title; a message that posts another arXiv id ends the description.
+  So `look at this paper` at `1069583-260827` is the ask of the row titled
+  `Yi Ma white box transformer`, which the chat names 14 messages later.
+- **A near miss that names another try row's paper is no near miss.** The
+  post-pass blanks the sentence when it equals another row's ask, opens with
+  another row's ask (`Look at the paper` beside `Look at the paper Recursive
+  Language Model`), or states 2 content words of another try row's title
+  (`Look at recursive language model` beside `Recursive Language Model`).
+- **The blanked row states the reason the stage tested.** It prints
+  `mention only (the chat asks for another paper)`, never the false
+  `the chat asks for no action` and never a sentence that is another row's ask.
+
+Measured: `try` rows 139 -> 142, `mention only` 660 -> 657, 85 rows print
+`(the chat asks for another paper)`, 0 of the 330 rows that quote a near miss
+quote another row's ask, 0 count mismatches over 22 count lines, and 0 unknown
+message keys over 6 reports (267214 keys checked).

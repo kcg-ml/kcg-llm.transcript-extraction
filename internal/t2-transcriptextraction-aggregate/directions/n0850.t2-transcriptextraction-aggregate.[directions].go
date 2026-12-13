@@ -2801,21 +2801,54 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 	// `And this work on replaceMe is definitely worth trying to reproduce` asks
 	// for the replaceMe paper, so no other row prints it as its rejection.
 	askSentenceSet := make(map[string]bool, len(entryRecordList))
+	askTitleWordSetList := make([]map[string]bool, 0, len(entryRecordList))
 	for _, entryRecord := range entryRecordList {
 		if !strings.HasPrefix(entryRecord.KindText, "try") {
 			continue
 		}
 		askSentenceSet[strings.Join(strings.Fields(entryRecord.AskedByText), " ")] = true
+		if titleWordSet := contentWordSetOf(entryRecord.TitleText); len(titleWordSet) > 0 {
+			askTitleWordSetList = append(askTitleWordSetList, titleWordSet)
+		}
 	}
 	for rowIndex, entryRecord := range entryRecordList {
 		matchTextList := nearMissKindTextPattern.FindStringSubmatch(entryRecord.KindText)
 		if matchTextList == nil {
 			continue
 		}
-		if !askSentenceSet[strings.Join(strings.Fields(matchTextList[1]), " ")] {
+		nearSentenceText := strings.Join(strings.Fields(matchTextList[1]), " ")
+		// The ask a try row prints may be a line shorter than the sentence the
+		// near miss quotes, as in `Look at the paper` beside `Look at the paper
+		// Recursive Language Model`, so a near miss that opens with another
+		// row's ask names that row's paper too.
+		nearIsOtherAsk := askSentenceSet[nearSentenceText]
+		if !nearIsOtherAsk {
+			for askSentenceText := range askSentenceSet {
+				if askSentenceText != "" && strings.HasPrefix(nearSentenceText, askSentenceText) {
+					nearIsOtherAsk = true
+					break
+				}
+			}
+		}
+		// A near miss that states 2 content words of another try row's title
+		// names that paper, so it is that row's ask and not this row's
+		// rejection: `Look at recursive language model` names the paper titled
+		// `Recursive Language Model`.
+		if !nearIsOtherAsk {
+			nearWordSet := contentWordSetOf(nearSentenceText)
+			for _, titleWordSet := range askTitleWordSetList {
+				if sharedWordCountOf(nearWordSet, titleWordSet) >= 2 {
+					nearIsOtherAsk = true
+					break
+				}
+			}
+		}
+		if !nearIsOtherAsk {
 			continue
 		}
-		entryRecordList[rowIndex].KindText = "mention only (the chat asks for no action)"
+		// The sentence asks for another paper, so the row states that reason
+		// rather than the false `the chat asks for no action`.
+		entryRecordList[rowIndex].KindText = "mention only (the chat asks for another paper)"
 	}
 	return entryRecordList
 }
@@ -3307,6 +3340,45 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 	return "", ""
 }
 
+// deicticAskBeforeTitleOf returns the deictic ask that sits before the
+// messages that name 1 paper, so `look at this paper` asks for the paper the
+// next messages name. The ask names no paper of its own, so the title words
+// must appear after it.
+func deicticAskBeforeTitleOf(messageRowList []map[string]string,
+	titleText string) (string, string) {
+	titleWordSet := contentWordSetOf(titleText)
+	if len(titleWordSet) < 2 || strings.HasPrefix(titleText, "(") {
+		return "", ""
+	}
+	for messageIndex, messageRow := range messageRowList {
+		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
+			if matchedPaperAskPhraseOf(sentenceText) == "" ||
+				paperAskQuestionPattern.MatchString(sentenceText) ||
+				len(strings.Fields(sentenceText)) > 6 {
+				continue
+			}
+			if !paperNounPattern.MatchString(sentenceText) {
+				continue
+			}
+			// The description runs over a dozen messages: `look at this paper`,
+			// then `berkley,`, `a professor`, ... and at last `Yi Ma` and
+			// `white box transformer`. A message that posts another paper ends
+			// the description, so the ask names no paper after it.
+			for nextIndex := messageIndex + 1; nextIndex <= messageIndex+16 &&
+				nextIndex < len(messageRowList); nextIndex++ {
+				nextText := messageRowList[nextIndex]["text"]
+				if paperArxivIdPattern.MatchString(nextText) {
+					break
+				}
+				if sharedWordCountOf(titleWordSet, contentWordSetOf(nextText)) >= 2 {
+					return sentenceText, messageRow["message_key"]
+				}
+			}
+		}
+	}
+	return "", ""
+}
+
 // identifierFollowingDeicticAskOf returns the deictic directive that sits in
 // the 2 messages after the message that carries 1 paper's identifier, so `try
 // this too` after the post that names `2603.15953` asks for that paper.
@@ -3777,6 +3849,13 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			ownIdMessageKey = messageRow["message_key"]
 			break
 		}
+	}
+	// A deictic ask names no paper of its own, so `look at this paper` asks for
+	// the paper the next 3 messages name: the messages after it state `Yi Ma`
+	// and `white box transformer`, which is the title of the row.
+	if sentenceText, messageKey := deicticAskBeforeTitleOf(messageRowList,
+		titleText); messageKey != "" {
+		return cutAskedByText(sentenceText), messageKey
 	}
 	// A deictic ask names no paper of its own, so a directive in the 2 messages
 	// after the message that carries the row's own arXiv id asks for that

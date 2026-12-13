@@ -39623,7 +39623,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000330 --
 message_key: 755231-260216 (words 5)
 window_id:   summary-window-of-10-messages-00296 (2026-02)
-kind:        task
+kind:        variant (matched: define)
+variant:     yes
+matched:     define
+artifact:    term
 entry:       define every term and index every equation's variables with their types | none
 carrier:     Synth: We need to have LLM1 rewrite articles into clear language We should NEVER train our internal math reasoning LLM on the shit writing of these ML papers Everything must be from first principes. Every term used, must be defined Every equation must have index for what the variables are and the type
 context:
@@ -42212,7 +42215,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000464 --
 message_key: 760004-260219 (words 4)
 window_id:   summary-window-of-10-messages-00379 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    readme.txt or readme-nanogpt-90m-bencharks.txt how
 entry:       document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | none
 carrier:     Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
 context:
@@ -43782,7 +43788,10 @@ context:
 message_key: 766239-260223 (words 12)
 message_key: 766221-260223 (exact) carries "test"
 window_id:   summary-window-of-10-messages-00420 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    inference time task classification (like SkillMix/quanta theory/skill based assay)
 entry:       document inference time task classification (like SkillMix/quanta theory/skill based assay), awareness/enumeration of skills, multiple output, combination, test, revise, enumerate all options, select, critique, combine | none
 carrier:     Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
 carrier:     Synth: >For supervised fine tuning, the research team construct cleaned versions of OR Instruct and OptMATH Train. For testing, they use expert validated and re-cleaned versions of IndustryOR, Mamo Complex, and OptMATH. These benchmarks cover hard formulation tasks where existing models often reach only 20 to 50 percent accuracy on the original noisy versions.
@@ -43801,7 +43810,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000546 --
 message_key: 766239-260223 (words 6)
 window_id:   summary-window-of-10-messages-00420 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    proposals for implementation of error based feedback
 entry:       document proposals for implementation of error based feedback, task based classification and guidance (memorized), and task based failure analysis | none
 carrier:     Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
 context:
@@ -47058,7 +47070,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000712 --
 message_key: 777131-260228 (words 2)
 window_id:   summary-window-of-10-messages-00497 (2026-02)
-kind:        task
+kind:        variant (matched: tag)
+variant:     yes
+matched:     tag
+artifact:    line with its operator type
 entry:       tag every line with its operator type, as `Xxx.yyy.zzz` | none
 carrier:     Synth: Every line of pytorch code
 context:
@@ -57926,7 +57941,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001261 --
 message_key: 848556-260408 (exact)
 window_id:   summary-window-of-10-messages-00742 (2026-04)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    state changes
 entry:       document state changes | none
 carrier:     Synth: And simplify flow paths and reduce branching Document state changes
 context:
@@ -58609,7 +58627,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001297 --
 message_key: 854536-260411 (words 2)
 window_id:   summary-window-of-10-messages-00759 (2026-04)
-kind:        task
+kind:        variant (matched: define)
+variant:     yes
+matched:     define
+artifact:    metrics as thresholds
 entry:       define metrics as thresholds, e.g. the parameter value for 50% grokking to occur | none
 carrier:     Synth: 4. metrics; "if get rid of attention sink 64 width converges, with attention sink we need 128 minimum width for 50% grok) <-- thresholds (parametesr for 50% grokking to occur)
 context:
@@ -72027,7 +72048,10 @@ context:
 message_key: 760004-260219 (words 4)
 message_key: 759245-260219 (weak 1) carries "for the 80M/180M training run"
 window_id:   summary-window-of-100-messages-00037 (2026-02)
-kind:        task
+kind:        variant (matched: document)
+variant:     yes
+matched:     document
+artifact:    readme.txt or readme-nanogpt-90m-bencharks.txt how
 entry:       document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | for the 80M/180M training run
 carrier:     Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
 carrier:     Synth: Created 260211-p0009-kcg-ml-llm-research/task-096-gradient-masking-lora-mora-layer-blanking.txt. Four parts: 1. Document Child-Tuning paper (2109.05687v1) — download, summarize, find source code, replicate. Core idea: randomly discard gradient updates during backprop, update only "child network" subset. Connection to Magma (task-094) documented. 2. LoRA/MoRA with layer-wise blanking — two modes: • Float-per-layer vector: continuous scalar [0.0, 1.0] per layer • Binary 0/1 mask per layer • Four mask strategies: fixed, random-per-step, learned, scheduled 3. Accumulation into base weights — test whether blanking pattern during training affects quality of merged weights after LoRA/MoRA fold-in 4. N separate low-rank adapters + gradient benchmark — stack N adapters (A1*B1 ... AN*BN), benchmark forward/backward cost vs normal full-parameter training, vary N from 1-16, rank from 1-64, find crossover point Usage: 6 in / 2.2k out · session agent:main:main
@@ -72406,7 +72430,10 @@ context:
 message_key: 761023-260220 (words 4)
 message_key: 760976-260220 (weak 1) carries "when you want no errors"
 window_id:   summary-window-of-100-messages-00039 (2026-02)
-kind:        task
+kind:        variant (matched: annotate)
+variant:     yes
+matched:     annotate
+artifact:    extract discriminators before feeding a problem
 entry:       annotate and extract discriminators before feeding a problem to the LLM | when you want no errors
 carrier:     Synth: before you even feed problem into the LLM, you annotate, you extract, you pull out discriminates, you process; everything; then you ask LLM question and make sure you fed in so much that a linear model can do it; and then you have no errors
 carrier:     Vlad [russia][ml]: For now, it's easier to make users adapt to the system's capabilities. In fact, the key skill right now is understanding what you can delegate to the system and what you can't. Well, that and being able to figure out in your own head what you want from it in the first place. But getting back to the modded-nanogpt task - are we just trying to measure the speed for starters, or are we jumping straight into a deep analysis? By the way, I highly doubt it's worth looking through all the forks. The thing is, this challenge is incremental; you don't need to do every part of the task better than everyone else. To get on the final leaderboard, it's enough to do just one small piece better than anyone else. So I think everyone who has done something truly worthwhile is already on that leaderboard.

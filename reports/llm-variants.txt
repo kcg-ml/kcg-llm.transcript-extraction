@@ -2938,7 +2938,25 @@ context:
    755241-260216 Synth: Dont use 'quick' Use english And use research, experimental
    755242-260216 Synth: Grokking via Embedding Transfer Explanation >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model Explain in detail. All claims https://kagi.com/assistant/d01d83b1-4229-43cf-8524-f10a3ff5be68
 
-   755231-260216 variant: no  define every term and index every equation's variables with their types | none
+-- SUGGESTIONS FIELD entry 000330 --
+message_key: 755231-260216 (words 5)
+window_id:   summary-window-of-10-messages-00296 (2026-02)
+variant:     yes
+matched:     define
+artifact:    term
+entry:       define every term and index every equation's variables with their types | none
+carrier:     Synth: We need to have LLM1 rewrite articles into clear language We should NEVER train our internal math reasoning LLM on the shit writing of these ML papers Everything must be from first principes. Every term used, must be defined Every equation must have index for what the variables are and the type
+context:
+   755218-260216 Synth: 1. We will build own pipeline 2. We will run N models 3. We will verify everything Called test environment. Or verifiable environment. We wont need these slop models in future. Once we can train own MoE. But using N models and combining result can be good.
+   755219-260216 Synth: Our math questions are so specialized We must build up huge dataset Of 250,000 'environments' and 'replicate this paper', 'make a plan', 'answer this question' And we must train our own MoE On these specific questions. 90bA3 is probably enough
+   755220-260216 Vlad [russia][ml]: Yes, I tried Kagi Assist: https://kagi.com/assistant/59f38871-4f7f-4f63-bd22-58e8b4275ee2 It was able to convey the gist, but it couldn't check the related works. Even with the clarifying prompt with a direct quote about Gromov, I still couldn't go and look at the text of his work. I still have some work to do before I learn how to use it well.
+   755221-260216 Synth: Yes. The articles are absolute shit Academics should be shot. Their writing is worst than writing of alchemist. It is meant to confuse and bamboozle. Reading image diffusion papers gave me an allergy to bullshit. When I found out that even math can be a lie.
+   755231-260216 Synth: We need to have LLM1 rewrite articles into clear language We should NEVER train our internal math reasoning LLM on the shit writing of these ML papers Everything must be from first principes. Every term used, must be defined Every equation must have index for what the variables are and the type
+   755234-260216 Synth: An academic wrote That diffusion model Was just iterative denoising. And he gets in trouble, no one will cite his paper. Its missing all of the bullshit to bamboozle and confuse people. He didnt use vague and undefined terms like 'CFG' that no one can explain, even two years after stable diffusion was released.
+   755239-260216 Synth: Ahhh
+   755240-260216 Synth: This is quick
+   755241-260216 Synth: Dont use 'quick' Use english And use research, experimental
+   755242-260216 Synth: Grokking via Embedding Transfer Explanation >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model Explain in detail. All claims https://kagi.com/assistant/d01d83b1-4229-43cf-8524-f10a3ff5be68
 
    755240-260216 variant: no  don't use 'quick', use English and say research, experimental | none
 
@@ -3996,7 +4014,25 @@ context:
    759994-260219 Vlad [russia][ml]: Are you talking about the Ouroboros project? I dunno, haven't looked into it, but I'm sure a bunch of fanboys will come running any minute now to tell us all the details.
    759995-260219 Synth: no
 
-   760004-260219 variant: no  document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | none
+-- SUGGESTIONS FIELD entry 000464 --
+message_key: 760004-260219 (words 4)
+window_id:   summary-window-of-10-messages-00379 (2026-02)
+variant:     yes
+matched:     document
+artifact:    readme.txt or readme-nanogpt-90m-bencharks.txt how
+entry:       document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | none
+carrier:     Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+context:
+   759996-260219 Synth: I need to train 80M / 180 M
+   759997-260219 Synth: 3 trillion tokens
+   759998-260219 Synth: calculate
+   759999-260219 Synth: 1. inference speed benchmarks
+   760000-260219 Synth: 2. training benchmarks
+   760001-260219 Synth: for 1,2,3, RTX 3090 fp16/bf16
+   760002-260219 Synth: so I can get number/example
+   760003-260219 Synth: --
+   760004-260219 Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+   760005-260219 Synth: --
 
 -- SUGGESTIONS FIELD entry 000465 --
 message_key: 760163-260219 (words 3)
@@ -4722,9 +4758,47 @@ context:
    766224-260223 Synth: would improve /boost performance this much
    766239-260223 Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
 
-   766239-260223 variant: no  document inference time task classification (like SkillMix/quanta theory/skill based assay), awareness/enumeration of skills, multiple output, combination, test, revise, enumerate all options, select, critique, combine | none
+-- SUGGESTIONS FIELD entry 000545 --
+message_key: 766239-260223 (words 12)
+message_key: 766221-260223 (exact) carries "test"
+window_id:   summary-window-of-10-messages-00420 (2026-02)
+variant:     yes
+matched:     document
+artifact:    inference time task classification (like SkillMix/quanta theory/skill based assay)
+entry:       document inference time task classification (like SkillMix/quanta theory/skill based assay), awareness/enumeration of skills, multiple output, combination, test, revise, enumerate all options, select, critique, combine | none
+carrier:     Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
+carrier:     Synth: >For supervised fine tuning, the research team construct cleaned versions of OR Instruct and OptMATH Train. For testing, they use expert validated and re-cleaned versions of IndustryOR, Mamo Complex, and OptMATH. These benchmarks cover hard formulation tasks where existing models often reach only 20 to 50 percent accuracy on the original noisy versions.
+context:
+   766195-260223 Synth: I am trying to get the gdx sparks running for qwen3 so should have some task automation soon
+   766215-260223 Synth: add task; lm research ALL information about this model, its training, datasets - subtask each for each dataset used, etc - and on evaluation datasets - and information about each of the datasets, size and download - document to level required for replication from base model" - and periodic updates about status >OptiMind: A 20B Parameter Model that Turns ... >The model is fine tuned from openai/gpt-oss-20b on cleaned optimization datasets such as OR-Instruct and OptMATH, and evaluated on expert validated benchmarks including IndustryOR and Mamo Complex, focusing on mixed integer linear programming formulations. --- OptiMind-SFT is a specialized 20B parameter Mixture of Experts model in the gpt oss transformer family. About 3.6B parameters are active per token, so inference cost is closer to a mid sized model while keeping high capacity. The context length is 128,000 tokens, which allows long specifications and multi step reasoning traces inside a single request. The model takes a natural language description of an optimization problem as input. The output is a mathematical formulation along with executable Python code that uses GurobiPy. The generated script defines decision variables, constraints, and objective, calls the Gurobi solver, and prints the optimal objective value and decisions. OptiMind acts as a formulation layer between domain experts and standard MILP solvers. It does not replace the solver, it generates the MILP that the solver will optimize. --- Training uses 8 NVIDIA B200 GPUs, and inference and evaluation in the reference setup use 8 NVIDIA H100 GPUs. Reported fine tuning time is about 8 hours. For regular use, the team recommends at least 32 GB of GPU memory on hardware such as A100, H100, or B200. --- Include ALL information about training, training time, etc
+   766216-260223 Synth: do you know why
+   766217-260223 Synth: they did 8 hour fine tune on this dataset
+   766218-260223 Synth: and it improved base model coding ability
+   766221-260223 Synth: >For supervised fine tuning, the research team construct cleaned versions of OR Instruct and OptMATH Train. For testing, they use expert validated and re-cleaned versions of IndustryOR, Mamo Complex, and OptMATH. These benchmarks cover hard formulation tasks where existing models often reach only 20 to 50 percent accuracy on the original noisy versions.
+   766222-260223 Synth: this is very suspicious
+   766223-260223 Synth: that a fine tune
+   766224-260223 Synth: would improve /boost performance this much
+   766239-260223 Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
 
-   766239-260223 variant: no  document proposals for implementation of error based feedback, task based classification and guidance (memorized), and task based failure analysis | none
+-- SUGGESTIONS FIELD entry 000546 --
+message_key: 766239-260223 (words 6)
+window_id:   summary-window-of-10-messages-00420 (2026-02)
+variant:     yes
+matched:     document
+artifact:    proposals for implementation of error based feedback
+entry:       document proposals for implementation of error based feedback, task based classification and guidance (memorized), and task based failure analysis | none
+carrier:     Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
+context:
+   766195-260223 Synth: I am trying to get the gdx sparks running for qwen3 so should have some task automation soon
+   766215-260223 Synth: add task; lm research ALL information about this model, its training, datasets - subtask each for each dataset used, etc - and on evaluation datasets - and information about each of the datasets, size and download - document to level required for replication from base model" - and periodic updates about status >OptiMind: A 20B Parameter Model that Turns ... >The model is fine tuned from openai/gpt-oss-20b on cleaned optimization datasets such as OR-Instruct and OptMATH, and evaluated on expert validated benchmarks including IndustryOR and Mamo Complex, focusing on mixed integer linear programming formulations. --- OptiMind-SFT is a specialized 20B parameter Mixture of Experts model in the gpt oss transformer family. About 3.6B parameters are active per token, so inference cost is closer to a mid sized model while keeping high capacity. The context length is 128,000 tokens, which allows long specifications and multi step reasoning traces inside a single request. The model takes a natural language description of an optimization problem as input. The output is a mathematical formulation along with executable Python code that uses GurobiPy. The generated script defines decision variables, constraints, and objective, calls the Gurobi solver, and prints the optimal objective value and decisions. OptiMind acts as a formulation layer between domain experts and standard MILP solvers. It does not replace the solver, it generates the MILP that the solver will optimize. --- Training uses 8 NVIDIA B200 GPUs, and inference and evaluation in the reference setup use 8 NVIDIA H100 GPUs. Reported fine tuning time is about 8 hours. For regular use, the team recommends at least 32 GB of GPU memory on hardware such as A100, H100, or B200. --- Include ALL information about training, training time, etc
+   766216-260223 Synth: do you know why
+   766217-260223 Synth: they did 8 hour fine tune on this dataset
+   766218-260223 Synth: and it improved base model coding ability
+   766221-260223 Synth: >For supervised fine tuning, the research team construct cleaned versions of OR Instruct and OptMATH Train. For testing, they use expert validated and re-cleaned versions of IndustryOR, Mamo Complex, and OptMATH. These benchmarks cover hard formulation tasks where existing models often reach only 20 to 50 percent accuracy on the original noisy versions.
+   766222-260223 Synth: this is very suspicious
+   766223-260223 Synth: that a fine tune
+   766224-260223 Synth: would improve /boost performance this much
+   766239-260223 Synth: Add task; high priority kcg-ml-research error based revision pipeline >For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. >The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. --- For each class, they run the gpt-oss-20b-base model on a sample of problems and select instances where the model output disagrees with the ground truth. Optimization experts inspect these items, identify the recurring formulation mistakes, and write short error descriptions and preventive hints. These hints describe correct constraints, variable bounds, or modeling tricks, such as the proper Miller Tucker Zemlin constraints for TSP. The research team then uses a semi-automated pipeline. They regenerate solutions with a larger model that is prompted with the class specific hints, apply majority voting across samples to improve solution quality, and drop items that remain inconsistent. They also detect missing parameters and ambiguous statements and regenerate problem descriptions when needed. The result is a cleaned training corpus that is better aligned with correct mathematical formulations. Inference Pipeline, Hints, And Test Time Scaling At inference time, OptiMind behaves as a multi stage system, not just a single prompt. The default pipeline first classifies each test instance into one of the 53 optimization classes used during error analysis. It then augments the prompt with the error summary and hint pairs associated with that class. The model then generates a reasoning trace, the mathematical formulation, and the GurobiPy code. When more compute is available, the system can apply self consistency with majority voting. It generates several candidate scripts, executes them, and selects the solution that appears most often within set numerical tolerances. A multi turn correction mode can also be enabled. The system runs the generated code, captures solver logs or execution errors, feeds this feedback back to the model, and lets the model revise the formulation and code for a few rounds. This closes some modeling and coding errors at the cost of higher latency. --- Make subtasks, research, gather more information Document - proposals for implementation, of error based feedback - task based classification and task based guidance (memorized) - task based failure analysis - inference time; task classification (like SkillMix/quanta theory/skill based assay); awareness/enumeration of skills; multiple output, combination, test, revise? Output and self review and revise? enumerate all options, select, critique, combine. - list all improvements here and write document and ping user attention to document for review --- On core improvements
 
    766239-260223 variant: no  list all improvements, write the document, and ping user attention to the document for review | none
 
@@ -6382,7 +6456,25 @@ context:
 
    777131-260228 variant: no  put a comment over every line of PyTorch code | none
 
-   777131-260228 variant: no  tag every line with its operator type, as `Xxx.yyy.zzz` | none
+-- SUGGESTIONS FIELD entry 000712 --
+message_key: 777131-260228 (words 2)
+window_id:   summary-window-of-10-messages-00497 (2026-02)
+variant:     yes
+matched:     tag
+artifact:    line with its operator type
+entry:       tag every line with its operator type, as `Xxx.yyy.zzz` | none
+carrier:     Synth: Every line of pytorch code
+context:
+   777131-260228 Synth: Every line of pytorch code
+   777132-260228 Synth: Put comment over it
+   777133-260228 Synth: And a unique id
+   777134-260228 Synth: and operator type
+   777135-260228 Synth: Xxx.yyy.zzz
+   777137-260228 Synth: Some unique string identifying line and operator
+   777138-260228 Synth: And avoid complex stuff Split complex lines
+   777139-260228 Synth: and add tensor size/shape asserts everywhere, defensively
+   777140-260228 Synth: --+
+   777141-260228 Synth: Hmmm
 
 -- SUGGESTIONS FIELD entry 000713 --
 message_key: 777137-260228 (words 5)
@@ -12426,7 +12518,25 @@ context:
 
    848486-260408 variant: no  crash early and attempt no recovery | in order to stop error propagation
 
-   848556-260408 variant: no  document state changes | none
+-- SUGGESTIONS FIELD entry 001261 --
+message_key: 848556-260408 (exact)
+window_id:   summary-window-of-10-messages-00742 (2026-04)
+variant:     yes
+matched:     document
+artifact:    state changes
+entry:       document state changes | none
+carrier:     Synth: And simplify flow paths and reduce branching Document state changes
+context:
+   848479-260408 Synth: In code base
+   848480-260408 Synth: Like game
+   848481-260408 Synth: Or takes 25 minutes to compile
+   848482-260408 Synth: Or cant run easily
+   848486-260408 Synth: Mathematical assertion of precondition, invarient, post condition And strict validation is important And crash early/no recovery attempt
+   848498-260408 Synth: In order to stop error proprogration
+   848538-260408 Synth: And use intergration testing Functional testing Not unit tests
+   848556-260408 Synth: And simplify flow paths and reduce branching Document state changes
+   848567-260408 Synth: Flaten control
+   848568-260408 Synth: and implement single writer principle
 
    848567-260408 variant: no  flatten control | none
 
@@ -12698,7 +12808,25 @@ context:
 
    853229-260410 variant: no  read the winners' work | none
 
-   854536-260411 variant: no  define metrics as thresholds, e.g. the parameter value for 50% grokking to occur | none
+-- SUGGESTIONS FIELD entry 001297 --
+message_key: 854536-260411 (words 2)
+window_id:   summary-window-of-10-messages-00759 (2026-04)
+variant:     yes
+matched:     define
+artifact:    metrics as thresholds
+entry:       define metrics as thresholds, e.g. the parameter value for 50% grokking to occur | none
+carrier:     Synth: 4. metrics; "if get rid of attention sink 64 width converges, with attention sink we need 128 minimum width for 50% grok) <-- thresholds (parametesr for 50% grokking to occur)
+context:
+   854449-260411 Synth: https://arxiv.org/abs/2505.02819
+   854450-260411 Synth: Transformer secretly linear
+   854451-260411 Synth: --
+   854532-260411 Synth: make report
+   854533-260411 Synth: 1. benchmarks, the arithematic benchmarks
+   854534-260411 Synth: 2. infrastructure <-- what we have, what we need (to run, get reports, automate, input folder; output folder)
+   854535-260411 Synth: 3. core questions ; (ex. does attention sink effect convergence)
+   854536-260411 Synth: 4. metrics; "if get rid of attention sink 64 width converges, with attention sink we need 128 minimum width for 50% grok) <-- thresholds (parametesr for 50% grokking to occur)
+   854537-260411 Synth: 5. research. question/application, etc
+   854854-260411 Synth: ---
 
    854534-260411 variant: no  state infrastructure as what we have and what we need to run, get reports, automate, and handle input and output folders | none
 
@@ -19370,7 +19498,37 @@ context:
 
    758456-260218 variant: no  write scripts for downloading those datasets, or generating or streamed generation of dataset | none
 
-   760004-260219 variant: no  document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | for the 80M/180M training run
+-- SUGGESTIONS FIELD entry 001890 --
+message_key: 760004-260219 (words 4)
+message_key: 759245-260219 (weak 1) carries "for the 80M/180M training run"
+window_id:   summary-window-of-100-messages-00037 (2026-02)
+variant:     yes
+matched:     document
+artifact:    readme.txt or readme-nanogpt-90m-bencharks.txt how
+entry:       document in readme.txt or readme-nanogpt-90m-bencharks.txt how to run the benchmarks | for the 80M/180M training run
+carrier:     Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+carrier:     Synth: Created 260211-p0009-kcg-ml-llm-research/task-096-gradient-masking-lora-mora-layer-blanking.txt. Four parts: 1. Document Child-Tuning paper (2109.05687v1) — download, summarize, find source code, replicate. Core idea: randomly discard gradient updates during backprop, update only "child network" subset. Connection to Magma (task-094) documented. 2. LoRA/MoRA with layer-wise blanking — two modes: • Float-per-layer vector: continuous scalar [0.0, 1.0] per layer • Binary 0/1 mask per layer • Four mask strategies: fixed, random-per-step, learned, scheduled 3. Accumulation into base weights — test whether blanking pattern during training affects quality of merged weights after LoRA/MoRA fold-in 4. N separate low-rank adapters + gradient benchmark — stack N adapters (A1*B1 ... AN*BN), benchmark forward/backward cost vs normal full-parameter training, vary N from 1-16, rank from 1-64, find crossover point Usage: 6 in / 2.2k out · session agent:main:main
+context:
+   ... 66 messages ...
+   759240-260219 Synth: Task created: 260211-p0009-kcg-ml-llm-research/task-093-surd-causal-decomposition-synergistic-unique-redundant.txt Paper: "Decomposing causality into its synergistic, unique, and redundant components" (Martinez-Sanchez, Arranz, Lozano-Duran — Caltech/MIT, Nature Communications, Nov 2024) Key idea: SURD decomposes causality into three information-theoretic components — synergistic (only from combined sources), unique (exclusively from one source), and redundant (available from multiple sources). Also measures causality from hidden/unobserved variables. Non-intrusive, works with scarce samples, handles nonlinear dependencies, self-causation, collider effects, and exogenous confounders. Code available: github.com/Computational-Turbulence-Group/SURD 7 actions queued (not executed): 1. Download PDF 2. Send PDF to user 3. Download code 4. Analyze paper 5. Extract all concepts/methods (emphasis on captions, premise) 6. Summarize paper 7. Replication with toy models (coupled logistic maps, linear VAR, hidden confounder, collider, feedback loop) and verifiable environments (Lorenz system, simple climate model, neural circuit model, synthetic economic model) Status: PENDING. Usage: 7 in / 2.4k out · session agent:main:main
+   759241-260219 Synth: Task-005 updated to CDX/Internet Archive style. Key changes: Renamed tables: • url_resources → cdx_index (one row per capture = URL + timestamp) • content_store → cdx_content (one row per unique digest = WARC-style record) CDX field naming: • digest_md5 → digest (matches CDX spec and existing CDXRecord.Digest in internal/cdx/archive.go) • content_size → length (CDX standard field) • scraped_at → timestamp (CDX standard field, unix seconds) • is_duplicate → is_revisit (CDX term: "revisit record" = content unchanged from prior capture) • Added status_code and mime_type fields (standard CDX fields) CDX format mapping included in spec showing how each standard CDX field (original, timestamp, statuscode, mimetype, digest, length, offset, filename) maps to the local SQLite columns. CLI renamed: wmr dupes → wmr cdx with subcommands dump (CDX-format output) and dupes (top-N revisited digests). Usage: 6 in / 4.5k out · session agent:main:main
+   759242-260219 Synth: All three actions done: 1. SQLITE_BUSY bug fixed (coordinator.go:231-248) • Dequeue now retries up to 5 times on SQLITE_BUSY with linear backoff (1s, 2s, 3s, 4s, 5s) • Non-retryable errors still trigger immediate shutdown • Build clean 2. Full scrape running (PID 31774) • No --max-pages limit, 24h timeout • --stall-timeout 10m, --worker-timeout 3m • Login verified, pages scraping at ~1/sec, zero errors • 11,500 URLs pending, estimated ~3.2 hours to complete at current rate 3. Task-006 created: website-archive/tasks/task-006.wmr-scraper-v2-cdx-api/task-006.00-specification.txt WMR Scraper v2 spec covers: • Binary-identical CDX Server API (GET /cdx/search/cdx) • All query parameters: url, matchType, output, fl, filter, collapse, limit, offset, from, to, sort, showDupeCount, resumeKey • All output formats: text (space-delimited), json (array with header), cdxj • SURT (Sort-friendly URI Rewriting Transform) for urlkey field • DB Actor integration from task-016 • CDX tables from task-005 • 7 implementation phases • Separate from v1 — v1 continues its scrape undisturbed Usage: 17 in / 5.9k out · session agent:main:main
+   759243-260219 Synth: The actor is already fully generic. There are no application-specific DBOpKind constants or typed convenience methods like InsertPageSync() in the package — those were in the task-016 spec but the implementation correctly left them out, making the actor purely generic. To answer the question directly: The actor CAN and SHOULD support raw SQL as operations. There is no reason for application-specific DBOpKind enums. The actor can accept raw SQL strings for both reads and writes. Here's how: Current design (already generic): actor.RegisterHandler(kind, func(db *sql.DB, args interface{}) (interface{}, error)) The kind is just an int. The consumer defines whatever kinds it wants and registers handlers. The actor doesn't know or care about schemas. Even more generic — raw SQL operations without pre-registration: // Two built-in kinds: one for SQL that reads, one for SQL that writes const ( OpExec DBOpKind = 0 // SQL that writes (INSERT, UPDATE, DELETE) OpQuery DBOpKind = 1 // SQL that reads (SELECT) ) // Args carry the SQL + params type ExecArgs struct { SQL string Params []interface{} } type QueryArgs struct { SQL string Params []interface{} Scanner func(*sql.Rows) (interface{}, error) // caller-provided row scanner } This eliminates the need for RegisterHandler() entirely for basic use cases. The consumer passes raw SQL strings. The actor executes them. The only reason to keep RegisterHandler is for operations that need multi-step logic (e.g., transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path). Separation of read vs write is useful because: • Reads can be parallelized in WAL mode (multiple readers allowed) • Writes must be serialized (only one writer at a time) • A future optimization: actor could use two goroutines (read pool + write serializer) But for the current throughput (~1 op/sec), single goroutine handling both is sufficient. The separation is a type-level distinction (OpExec vs OpQuery), not an architectural one. No reason exists for application-specific DBOpKind unless the operation needs complex multi-statement logic that can't be expressed as a single SQL string. For the WMR scraper, only the CDX write path (INSERT OR IGNORE + check changes + conditional INSERT) needs a custom handler. Everything else is a single SQL statement. Should I update the dbactor package to add built-in OpExec and OpQuery kinds with raw SQL support, so consumers don't need RegisterHandler for simple operations? Usage: 4 in / 864 out · session agent:main:main
+   759244-260219 Synth: DB Actor updated per user directive: "Reply channel is always needed for error check." Summary of changes across 3 files: dbactor/dbactor.go • Removed pending map[uint64]DBResult field from DBActor struct • Removed waitChs map[uint64]chan DBResult field from DBActor struct • Removed UnclaimedWarningThreshold constant (no unclaimed results possible — caller always has channel) • Added BatchOp struct (Kind + Args pair for batch submission) • Added BatchResult struct (ID + Ch pair returned from batch submission) • DBOp.ReplyCh comment updated: "always non-nil" instead of "nil = fire-and-forget" dbactor/api.go • Submit(kind, args) now returns (uint64, chan DBResult) — always allocates reply channel • Removed SubmitWithReply() — Submit() now does what SubmitWithReply did • Removed SubmitAsync() — no nil-ReplyCh fire-and-forget path • Removed Wait(id) — no pending map; caller reads reply channel directly • Removed WaitAll(ids...) by-ID variant • Added WaitAll(channels) as package-level function — reads N reply channels • Added SubmitBatch(ops) — convenience for submitting N ops, returns N BatchResult dbactor/actor.go • dispatch() simplified: always sends to op.ReplyCh (no nil check, no pending map, no waitChs) • Removed all pending map / waitChs logic from dispatch dbactor/dbactor_test.go • 12 tests, all pass with -race • Removed: TestSubmitAsync, TestReplyChanNil, TestUnclaimedResultWarning, TestFireAndForgetError • Added: TestSubmitErrorCheck, TestSubmitBatch, TestErrorVisibleOnReplyChannel, TestNoHandlerRegistered • All existing tests updated to use new (id, ch) := actor.Submit(...) + <-ch pattern Usage: 15 in / 12k out · session agent:main:main
+   759245-260219 Synth: Created 260211-p0009-kcg-ml-llm-research/task-096-gradient-masking-lora-mora-layer-blanking.txt. Four parts: 1. Document Child-Tuning paper (2109.05687v1) — download, summarize, find source code, replicate. Core idea: randomly discard gradient updates during backprop, update only "child network" subset. Connection to Magma (task-094) documented. 2. LoRA/MoRA with layer-wise blanking — two modes: • Float-per-layer vector: continuous scalar [0.0, 1.0] per layer • Binary 0/1 mask per layer • Four mask strategies: fixed, random-per-step, learned, scheduled 3. Accumulation into base weights — test whether blanking pattern during training affects quality of merged weights after LoRA/MoRA fold-in 4. N separate low-rank adapters + gradient benchmark — stack N adapters (A1*B1 ... AN*BN), benchmark forward/backward cost vs normal full-parameter training, vary N from 1-16, rank from 1-64, find crossover point Usage: 6 in / 2.2k out · session agent:main:main
+   759246-260219 Synth: —-
+   759247-260219 Synth: you will get this soon
+   759248-260219 Synth: when I finish getting it working
+   759249-260219 Synth: its not stable yet
+   759670-260219 Synth: add task; kcg-ml-research research all sparisifcation papers/methods for neural networks, deep learning And timeline, results, effects; dataaset ex. minist, transformer, llm/nanogpt, etc ex. https://github.com/bayesgroup/variational-dropout-sparsifies-dnn And make timeline of major research, persons, results, papers; and look for "Awesome sparsification" and for companies, hardware, etc
+   ... 16 messages ...
+   759999-260219 Synth: 1. inference speed benchmarks
+   760000-260219 Synth: 2. training benchmarks
+   760001-260219 Synth: for 1,2,3, RTX 3090 fp16/bf16
+   760002-260219 Synth: so I can get number/example
+   760003-260219 Synth: --
+   760004-260219 Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+   760005-260219 Synth: --
 
    759199-260219 variant: no  don't run faster than you can think | if the path is not clear, doing many things at once is a different story
 
@@ -19571,7 +19729,42 @@ context:
    760943-260220 Synth: and grounded language
    ... 17 messages ...
 
-   761023-260220 variant: no  annotate and extract discriminators before feeding a problem to the LLM | when you want no errors
+-- SUGGESTIONS FIELD entry 001905 --
+message_key: 761023-260220 (words 4)
+message_key: 760976-260220 (weak 1) carries "when you want no errors"
+window_id:   summary-window-of-100-messages-00039 (2026-02)
+variant:     yes
+matched:     annotate
+artifact:    extract discriminators before feeding a problem
+entry:       annotate and extract discriminators before feeding a problem to the LLM | when you want no errors
+carrier:     Synth: before you even feed problem into the LLM, you annotate, you extract, you pull out discriminates, you process; everything; then you ask LLM question and make sure you fed in so much that a linear model can do it; and then you have no errors
+carrier:     Vlad [russia][ml]: For now, it's easier to make users adapt to the system's capabilities. In fact, the key skill right now is understanding what you can delegate to the system and what you can't. Well, that and being able to figure out in your own head what you want from it in the first place. But getting back to the modded-nanogpt task - are we just trying to measure the speed for starters, or are we jumping straight into a deep analysis? By the way, I highly doubt it's worth looking through all the forks. The thing is, this challenge is incremental; you don't need to do every part of the task better than everyone else. To get on the final leaderboard, it's enough to do just one small piece better than anyone else. So I think everyone who has done something truly worthwhile is already on that leaderboard.
+context:
+   ... 4 messages ...
+   760971-260220 Synth: we have "task ontology"
+   760972-260220 Synth: list of ALL tasks, we have ever asked llm to do; or will ask it to do alot
+   760973-260220 Synth: then we make database and test it
+   760974-260220 Synth: and get graph of performance
+   760975-260220 Synth: this is pretty granular
+   760976-260220 Vlad [russia][ml]: For now, it's easier to make users adapt to the system's capabilities. In fact, the key skill right now is understanding what you can delegate to the system and what you can't. Well, that and being able to figure out in your own head what you want from it in the first place. But getting back to the modded-nanogpt task - are we just trying to measure the speed for starters, or are we jumping straight into a deep analysis? By the way, I highly doubt it's worth looking through all the forks. The thing is, this challenge is incremental; you don't need to do every part of the task better than everyone else. To get on the final leaderboard, it's enough to do just one small piece better than anyone else. So I think everyone who has done something truly worthwhile is already on that leaderboard.
+   760977-260220 Synth: lets just benchmark and get rough number
+   760978-260220 Synth: we may need to train 3 trillion tokens; on high quality dataset (programming only)
+   760979-260220 Synth: so may take 14 days if we decide to use whole cluster and do that
+   760980-260220 Synth: ---
+   760981-260220 Synth: but we dont have the 3 trillion tokens, so cant start
+   ... 22 messages ...
+   761018-260220 Vlad [russia][ml]: Как говорил один великий человек - идея становится материальной силой, когда она овладевает массами. Мало иметь правильную идею, нужно ещё либо хорошо её раскрутить либо продемонстрировать такую степень её могущества, чтобы люди ей раскручивали самостоятельно.
+   761019-260220 Synth: Currently, qwen cares about "100 tokens/second, look its so fast!" and do 3 tokens ahead We dont care about that; we care "if I load this GPU to max and I am running 128 generations; are they going to max memory and compute" And we are "pipelining" and care about stable, deterministic, loading/execution and bulk parallel performance. Not "feeds good user, but we used 3x resources, but user thinks it feels fast". And at the end, what architecture we use, wont be an LLM; it will diverge radically; "next token" prediction" is just some bullshit. "We have task! Solve task!"; "no mistakes!", You can extract all factors; put them into a vector and make the vector sparse enough; that there is ALWAYS a seperating hyperplane; "big linear model". If you extracted enough factors, and extracted, annotated, until the problem can be solved by linear model. THEN you bring in big model and slaughter, the problem that can be solved by the linear classifier. and use the 90 B weights on it.
+   761020-260220 Synth: But before you "Solve the problem" you reduce problem into something a linear model can solve; then you throw most advanced thing at it.
+   761021-260220 Synth: https://www.biorxiv.org/content/10.1101/2024.07.30.605924v1
+   761022-260220 Synth: >Annotation Vocabulary (Might Be) All You Need >https://doi.org/10.1101/2024.07.30.605924
+   761023-260220 Synth: before you even feed problem into the LLM, you annotate, you extract, you pull out discriminates, you process; everything; then you ask LLM question and make sure you fed in so much that a linear model can do it; and then you have no errors
+   761024-260220 Synth: ---
+   761025-260220 Synth: task specific preprocessing steps, improve performance ALOT
+   761026-260220 Synth: but the LLM people dont like this, at all, they hate it
+   761032-260220 Synth: --
+   761033-260220 Synth: Skillmix paper os VERY importanr
+   ... 52 messages ...
 
    760976-260220 variant: no  do not look through all the forks, since one small piece done better is enough | none
 
@@ -44492,7 +44685,28 @@ context:
 
    791624-260309 variant: no  CKA | layer similarity measure for Curse of Depth, linear and RBF kernel
 
-   789564-260307 variant: no  Document to LoRA | Sakana method that generates a LoRA from a document so the KV cache stays empty
+-- METHODS FIELD entry 003217 --
+message_key: 789564-260307 (exact)
+window_id:   summary-window-of-100-messages-00054 (2026-03)
+variant:     yes
+matched:     document
+artifact:    LoRA
+entry:       Document to LoRA | Sakana method that generates a LoRA from a document so the KV cache stays empty
+carrier:     Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
+context:
+   ... 54 messages ...
+   789553-260307 Synth: —-
+   789554-260307 Synth: the way that transformer modulates the weights of matrix; is called outer product construction 1. its probably not good for sparse; but havent studied yet 2. its ignoring ALL work on Lora/Mora, etc for low rank approximation etc 3. it was FIRST way that worked; definately not the best way; not optimized at all actually; in any way
+   789559-260307 Synth: --
+   789560-260307 Synth: write down; consider over vacation
+   789561-260307 Synth: very important
+   789564-260307 Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
+   789572-260307 Synth: --
+   789573-260307 Synth: I think ,very important
+   789575-260307 Synth: there is a double implicit function
+   789576-260307 Synth: and if you train A and B at same time; instead of A frozen, train B, B frozen train A; then jabocian might not be very diagonal and may cause a lot of weird effects or even no fixed point or non-convergence; but its not even considered because they really, dont actually know; at all why transformer works or what its doing
+   789925-260308 Synth: add task kcg-ml-llm-research project Anaysis; parts; - each layer - what it does - operations - code, etc 1. take 2. check in C# (subtask) 3. check in python 4. check in C 5. Check in C++ <-- do layer by layer, identical hash at each step - 16 unit vectors per layer, inout - f32, f16, f8 test Also get EEmicroGPT - and document the optimization/training/explicit gradient steps -- how it is done, etc microjpt is the fastest batch=1 implementation with 3.8× faster than rust-microgpt at d16 and 5.5× faster at d64. The explicit backprop collapses ~57K autograd tape nodes into ~20 matrix operations, the same insight driving EEmicroGPT's performance. The remaining gap to EEmicroGPT comes from batching (16 samples), f32 vs f64, and hand-optimized Neon/SME2 SIMD. 100 lines of dependency-free Julia, 1,581× faster than CPython, and only 7.6× off hand-tuned C. https://github.com/ssrhaso/microjpt
+   ... 35 messages ...
 
    789554-260307 variant: no  LoRA / MoRA | low rank approximation work that the transformer ignores
 
@@ -47470,7 +47684,56 @@ context:
 
    1127019-261007 variant: no  grokking | network suddenly generalizes after long training; studied in "just wait longer" mode and with weight_decay 0
 
-   1127058-261007 variant: no  label noise | making some labels constantly wrong; network still grokked the true pattern with few errors
+-- METHODS FIELD entry 003822 --
+message_key: 1127058-261007 (weak 1)
+message_key: 1130759-261010 (words 2) carries "making some labels constantly wrong"
+message_key: 1123165-261003 (words 2) carries "network still grokked the true pattern with few errors"
+window_id:   summary-window-of-one-month-2026-10 (2026-10)
+variant:     yes
+matched:     label
+artifact:    noise
+entry:       label noise | making some labels constantly wrong; network still grokked the true pattern with few errors
+carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
+carrier:     Synth: I am making up russian GRU cyber threat and crap too To get 2 billion or 15 million or 250 million from EU too. Ahahahah and trying to get data center money and do some new stuff and ASN.
+carrier:     Synth: And they arrested and recruited the people from Kerimovs network in US And they are doing 100 billion dollar a year medicaid fraud. They threaten gervirtz father with 240 years in prison. And recruit and leave in place. Because fraud is making so much money. They operate the fraud. And pocket money and delay sentencing and inditements for +6 years. And just suck in money like vacuum. And FBI gets mad about journalists trying to shut down the fraud.
+context:
+   ... 32 messages ...
+   1123160-261003 Synth: This guy is involved with company that tried to kill me
+   1123161-261003 Synth: Ahahah
+   1123162-261003 Synth: Him and kerimov
+   1123163-261003 Synth: Kerimov got his warehouses bombed because of this shit and they didnt even know who he was or know his name until these scammers kidnapped me and started fucking with company Then our pissed investors went to british. And they didnt even look who owns company And then they sent in mccabe. Who didnt know who kerimov was But is also sucking dick of kushner family And somehow thiels people find out And google him and they didnt know his name. At all. And they found out he owns wildberries And wildberries is 70% of russian logistics. And they never heard of company before So thiels people in one week, burn all his warehouses down. Lololl but leave warehouses owned by Putins family and only go after Kerimov to fuck. And now thiels people are telling everyone that there is 20 trillion dollars of copper in Dagestan and copper prices are going to $42 USD a kg. Ahahahahaha
+   1123164-261003 Synth: The US intelligence is so bad. Literally like head of US FBI counter intelligence, doesnt know who fucking Kerimov is. Its clown world. What is this guys job.
+   1123165-261003 Synth: And they arrested and recruited the people from Kerimovs network in US And they are doing 100 billion dollar a year medicaid fraud. They threaten gervirtz father with 240 years in prison. And recruit and leave in place. Because fraud is making so much money. They operate the fraud. And pocket money and delay sentencing and inditements for +6 years. And just suck in money like vacuum. And FBI gets mad about journalists trying to shut down the fraud.
+   1123166-261003 Synth: The GAO office notified the program operator about fraud. And they refused to shut down the fraud. Lolol
+   1123167-261003 Synth: 
+   1123168-261003 Synth: 
+   1123169-261003 Synth: And they are calling the biggest fraud in human history.
+   1123170-261003 Synth: Our investors lost 5 billion dollars and are pissed lololol
+   ... 182 messages ...
+   1127027-261007 Vlad [russia][ml]: 
+   1127028-261007 Vlad [russia][ml]: Подумал о том, что вы говорили о закрытом домене. Как я понимаю, задачи гроккинга именно такие, но при переносе на на обычные задачи начинаются трудности. При этом когда в других работах вносили постоянны шум в метки, тоесть некоторые метки делали постоянно ошибочными при не очень большом количестве ошибок сеть грокала истинную закономерность, но окгда я вносил неоднозначность (если модуль при делении сделать не простым числом возможно более одного правильного ответа, если деление считать обратной операцией) гроккинг резко проседал, причём длоя большей доли ответов, чем уровень внесённой неопределённости.
+   1127051-261007 Synth: Did you get server access?
+   1127052-261007 Synth: You send the public key?
+   1127053-261007 Vlad [russia][ml]: Да. Эти результаты посчитанны уже на нем.
+   1127058-261007 Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
+   1127061-261007 Synth: They dont tell me anything
+   1127062-261007 Synth: Make sure to tell me
+   1127063-261007 Synth: Or I dont know
+   1127066-261007 Synth: its good result
+   1127067-261007 Synth: --
+   ... 153 messages ...
+   1130752-261010 Synth: You think nato paid the teenagers to smash estonian ministers car and then blamed on russia? Lol I think it was Russia. American special forces would have dressed up as isis and killed his wifes dog. Lol
+   1130755-261010 Synth: Lol what no detonator lol wut
+   1130756-261010 Synth: Artillery has 20 km or 40 km range. The himar had 40, 80, 120 and 200 km range. And targeting from orbit with SAR satilite. The whole purpose is destruction of artillery, out of range. As russia is so reliant on artillery.
+   1130757-261010 Synth: The US has global coverage of whole earth with SAR radar Starlink is SAR radar. Its not civilian. They just launched illumimators and jammer satilite recently. And star link is receiver satilite.
+   1130758-261010 Synth: The detonator at airport This is defence company drill Trying to get 10 billion dollar contract. Lol Just normal To push through funding.
+   1130759-261010 Synth: I am making up russian GRU cyber threat and crap too To get 2 billion or 15 million or 250 million from EU too. Ahahahah and trying to get data center money and do some new stuff and ASN.
+   1130762-261010 Synth: >"It's obvious to anyone that the drone situation in Leipzig is one of the points of the plan Zelensky announced. They need a pretext to blockade civil air traffic in the European part of Russia. The 'Leipzig incident' is needed to publicly justify preparing a war crime in the eyes of 'world public opinion.' It was all done clumsily. As the commander of one of the largest front-line units specialising in the use of UAVs, I state that up to five combat crews of strike drones would have been enough for us to create chaos in the little town, not only at the airport. So let Germany's security services tell their fairy tales about three unexploded drones to Ukraine."
+   1130763-261010 Synth: I have office in shanghai
+   1130764-261010 Synth: and they will bring war here
+   1130765-261010 Synth: Russia is too weak for the military buildup they are preparing
+   1130766-261010 Synth: They want a big war
+   ... 384 messages ...
 
    1128210-261008 variant: no  layer streaming | stream layers so there is no weight load; weights loaded to L3, no DDR use during compute
 
@@ -49013,7 +49276,25 @@ context:
 
    789339-260307 variant: no  train N grokked networks on k tasks, each trained on one random task type | proposed, not run
 
-   789564-260307 variant: no  Document to LoRA | KV cache left empty, document baked into model weights
+-- EXPERIMENTS FIELD entry 000448 --
+message_key: 789564-260307 (exact)
+window_id:   summary-window-of-10-messages-00545 (2026-03)
+variant:     yes
+matched:     document
+artifact:    LoRA
+entry:       Document to LoRA | KV cache left empty, document baked into model weights
+carrier:     Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
+context:
+   789538-260307 Synth: —-
+   789540-260307 Synth: Consider this 1. Random experts for MoE vs selected experts - same performance! Even better - is the routing layer even doing anything? 2. Random KV - just randomly project the KV - same performance as current KV <—- lol literally; how bullshit this is <— I dont even believe this, but someone tried it and it worked; paper ignored 3. If Random KV project works - then sparse/low rank will work too! because its all just bullshit anyways —- If "random projection" of KV gives almost same result as what they are doing now Then it is very clear; that 1. its all bulshit 2. this is not very optimized 3. they no idea what KV is doing, obviously 4. They have furthermore given up on trying to understand the KV cache and KV mechanism; at any fundamental level; just like people threw hands in air and stopped trying to understand the Schrodinger Equations or WTF their equations mean. "It violates conservation of energy; I dont know what this variable is; ohhh well; time to give up figuring out what this equation actually means and just accept it." <— and they can stagnate here; for 100 years; we may all be dead, before someone decides to try to figure out WTF its actually doing
+   789541-260307 Synth: —-
+   789543-260307 Synth: basicly 1. we have k_skill_count <— skills 2. we have k_goal_count <— types of goals/ (Current goal/objective of llm, etc)l could be todo list, but this is what it is working on now; optional 3. we have k_task_count <— types of tasks #1 and #3 are ESSENTIAL; #2 is optional —- Tasks require skills; different tasks of same type, may require different skills used. Depending on task instance —- We want 1. Given situation A (task, goal, skill needed to perform now) 2. Generate a matrix X 3. That groks the skill Y, needed for A <— then apply Y —- We will 1. keep KV cache (For now) 2. but its not needed; can be replaced with MinGRU/MinLTSM / hidden state - the KV is not essential at all - MinGru shows that There is - KV only (memorize, no hidden state) - KV + internal state (new; may not be stable; still very new) - Internal State only; no KV <— minGru/LSTM
+   789553-260307 Synth: —-
+   789554-260307 Synth: the way that transformer modulates the weights of matrix; is called outer product construction 1. its probably not good for sparse; but havent studied yet 2. its ignoring ALL work on Lora/Mora, etc for low rank approximation etc 3. it was FIRST way that worked; definately not the best way; not optimized at all actually; in any way
+   789559-260307 Synth: --
+   789560-260307 Synth: write down; consider over vacation
+   789561-260307 Synth: very important
+   789564-260307 Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
 
    789540-260307 variant: no  random KV projection vs current KV | same performance as current KV
 
@@ -111116,7 +111397,25 @@ context:
    760004-260219 Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
    760005-260219 Synth: --
 
-   760004-260219 variant: no  document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+-- QUOTES FIELD entry 001594 --
+message_key: 760004-260219 (exact)
+window_id:   summary-window-of-10-messages-00379 (2026-02)
+variant:     yes
+matched:     document
+artifact:    readme.txt, or readme-nanogpt-90m-bencharks.txt how
+entry:       document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+carrier:     Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+context:
+   759996-260219 Synth: I need to train 80M / 180 M
+   759997-260219 Synth: 3 trillion tokens
+   759998-260219 Synth: calculate
+   759999-260219 Synth: 1. inference speed benchmarks
+   760000-260219 Synth: 2. training benchmarks
+   760001-260219 Synth: for 1,2,3, RTX 3090 fp16/bf16
+   760002-260219 Synth: so I can get number/example
+   760003-260219 Synth: --
+   760004-260219 Synth: document in readme.txt, or readme-nanogpt-90m-bencharks.txt how to run
+   760005-260219 Synth: --
 
    760001-260219 variant: no  for 1,2,3, RTX 3090 fp16/bf16
 

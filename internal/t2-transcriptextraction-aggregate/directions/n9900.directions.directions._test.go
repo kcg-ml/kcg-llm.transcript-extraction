@@ -159,7 +159,7 @@ func TestArtifactTextOf(t *testing.T) {
 		wantedText  string
 	}{
 		{"use 8 heads instead of 12 in the second block", "instead of", "8 heads"},
-		{"modify the tokenizer vocabulary to 32k", "modify", "the tokenizer vocabulary to 32k"},
+		{"modify the tokenizer vocabulary to 32k", "modify", "tokenizer vocabulary to 32k"},
 		{"give it a try | none", "try", noArtifactText},
 		{"why X instead of Y", "instead of", noArtifactText},
 	}

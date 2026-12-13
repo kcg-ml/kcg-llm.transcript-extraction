@@ -83,7 +83,16 @@ func variantVerbUseOf(beforeText string, afterText string) bool {
 	}
 	afterWordList := strings.Fields(strings.ToLower(afterText))
 	if len(afterWordList) > 0 && variantPrepositionAfterSet[afterWordList[0]] {
-		return false
+		// A preposition opens a prepositional object, so `try with iosys llm
+		// endpoint` still changes `iosys llm endpoint`, while `make one change
+		// at a time` names no object at all.
+		objectWordList := afterWordList[1:]
+		for len(objectWordList) > 0 && artifactLeadingFillerSet[objectWordList[0]] {
+			objectWordList = objectWordList[1:]
+		}
+		if len(objectWordList) < 2 {
+			return false
+		}
 	}
 	if strings.HasPrefix(strings.TrimSpace(afterText), "=") {
 		return false
@@ -1113,6 +1122,45 @@ var artifactModalSet = map[string]bool{"have": true, "has": true, "had": true,
 	"could": true, "will": true, "would": true, "may": true, "might": true,
 	"want": true, "wants": true, "shall": true, "to": true}
 
+// artifactLeadingFillerSet holds the words that open a clause but name no part
+// of the artifact, so `try this account` names `account` and `try with iosys
+// llm endpoint` names `iosys llm endpoint`.
+var artifactLeadingFillerSet = map[string]bool{"this": true, "that": true,
+	"these": true, "those": true, "a": true, "an": true, "the": true,
+	"with": true, "without": true, "on": true, "using": true, "for": true,
+	"in": true, "via": true, "by": true, "at": true, "from": true,
+	"and": true, "or": true, "then": true, "also": true, "just": true,
+	"only": true, "both": true, "each": true, "every": true, "some": true}
+
+// artifactVagueWordSet holds the words that name no artifact, so `modify and
+// test` and `improve the rest` name nothing a reader can change.
+var artifactVagueWordSet = map[string]bool{"rest": true, "main": true,
+	"test": true, "other": true, "others": true, "more": true, "less": true,
+	"same": true, "thing": true, "things": true, "stuff": true, "part": true,
+	"parts": true, "way": true, "ways": true, "case": true, "cases": true,
+	"time": true, "times": true, "one": true, "ones": true, "everything": true,
+	"anything": true, "something": true, "nothing": true, "it": true}
+
+// artifactTextIsShortNameOf reports whether the text is a name a reader reads as
+// an artifact even though it holds 2 letters: `KV`, `RL`, `fp64`, `fp16`, `4-bit`.
+func artifactTextIsShortNameOf(candidateText string) bool {
+	letterCount := 0
+	upperCount := 0
+	digitCount := 0
+	for _, runeValue := range candidateText {
+		switch {
+		case runeValue >= 'a' && runeValue <= 'z':
+			letterCount++
+		case runeValue >= 'A' && runeValue <= 'Z':
+			letterCount++
+			upperCount++
+		case runeValue >= '0' && runeValue <= '9':
+			digitCount++
+		}
+	}
+	return digitCount > 0 || (letterCount >= 2 && letterCount == upperCount)
+}
+
 // trimArtifactFillerOf drops a leading question or filler word, a leading
 // subject and its modal, and a trailing `etc`, so `why X`, `you have to use X`,
 // and `none etc` never stand as an artifact.
@@ -1127,6 +1175,11 @@ func trimArtifactFillerOf(candidateText string) string {
 		for len(wordList) > 1 && artifactModalSet[strings.ToLower(wordList[0])] {
 			wordList = wordList[1:]
 		}
+	}
+	// A determiner, a preposition, or a conjunction opens the clause and names
+	// no part of the artifact.
+	for len(wordList) > 1 && artifactLeadingFillerSet[strings.ToLower(wordList[0])] {
+		wordList = wordList[1:]
 	}
 	for len(wordList) > 1 && strings.EqualFold(wordList[len(wordList)-1], "etc") {
 		wordList = wordList[:len(wordList)-1]
@@ -1149,7 +1202,9 @@ func artifactTextIsRealOf(candidateText string) bool {
 			letterCount++
 		}
 	}
-	if letterCount < 3 {
+	// An acronym (`KV`) and a precision name (`fp64`) are artifacts of 2
+	// letters, so the length rule counts a digit or an all-capital word.
+	if letterCount < 3 && !artifactTextIsShortNameOf(candidateText) {
 		return false
 	}
 	wordList := strings.Fields(strings.ToLower(candidateText))
@@ -1161,7 +1216,7 @@ func artifactTextIsRealOf(candidateText string) bool {
 	}
 	for _, wordText := range wordList {
 		if !artifactStopWordSet[wordText] {
-			return true
+			return !artifactVagueWordSet[wordText]
 		}
 	}
 	return false

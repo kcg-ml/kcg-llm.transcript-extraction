@@ -158,7 +158,19 @@ research-items`, and `transcriptextraction check-reports`.
     `adversarial loss`. A gerund (`dropping 90% of the weights`) is not in the
     phrase list: 207 blocks entered the report when the 7 `-ing` forms were
     tried, and most named an attempt (`trying to find photos`) or a description
-    of a result, so the list holds the base forms only. An artifact never opens with a clause word
+    of a result, so the list holds the base forms only.
+
+    A determiner, a preposition, and a conjunction name no part of the
+    artifact, so `try this account` names `account` and `try with iosys llm
+    endpoint` names `iosys llm endpoint`. A preposition after a change verb
+    opens a prepositional object, so it does not turn the verb into a noun:
+    `make one change at a time` names 1 word after `at`, which is no object,
+    while `try with iosys llm endpoint` names 3.
+
+    A name of 2 letters is an artifact when it holds a digit (`fp64`) or is all
+    capitals (`KV`), so `replace KV with hidden state for 4096x speedup` names
+    `KV`. A word that names no artifact on its own (`rest`, `test`, `main`,
+    `thing`) is no artifact. An artifact never opens with a clause word
     (`then`, `but`, `if`) or a pronoun (`something must change`), and it never
     ends with a conjunction (`train 16 models and` names `16 models`). A phrase whose artifact the stage cannot name marks no variant,
     because a block that states no artifact would contradict its own label.

@@ -40,7 +40,9 @@ var variantPhraseList = []string{
 	"instead of", "rather than", "in place of", "you need to try",
 	"you should try", "what if we", "modify", "change", "replace", "swap",
 	"switch to", "remove", "drop", "try", "switch from", "replaced with",
-	"replacing", "instead",
+	"replacing", "instead", "set", "use", "add", "keep", "apply", "train",
+	"sample", "store", "compute", "merge", "split", "load", "mask",
+	"initialize", "quantize", "prune", "switch", "encode", "measure",
 }
 
 // variantObjectPhraseSet holds the phrases that name a change only when a real
@@ -48,7 +50,11 @@ var variantPhraseList = []string{
 var variantObjectPhraseSet = map[string]bool{"modify": true, "change": true,
 	"replace": true, "swap": true, "switch to": true, "remove": true,
 	"drop": true, "try": true, "switch from": true, "replaced with": true,
-	"replacing": true}
+	"replacing": true, "set": true, "use": true, "add": true, "keep": true,
+	"apply": true, "train": true, "sample": true, "store": true,
+	"compute": true, "merge": true, "split": true, "load": true,
+	"mask": true, "initialize": true, "quantize": true, "prune": true,
+	"switch": true, "encode": true, "measure": true}
 
 // variantDeterminerSet holds the words that turn a change verb into a noun, as
 // in `make one change at a time`.
@@ -154,14 +160,32 @@ func matchedVariantPhraseOf(entryText string) string {
 		variantQuestionEndPattern.MatchString(entryText) {
 		return ""
 	}
-	// `training on the full gradient ... doesn't significantly hinder grokking`
-	// states what a change did not do, so the entry names a result and no
-	// change a reader can make.
-	if variantNegationPattern.MatchString(entryText) {
-		return ""
-	}
 	for _, phrasePatternRecord := range variantPhrasePatternRecordList {
-		if !phrasePatternRecord.PhrasePattern.MatchString(entryText) {
+		phraseMatchIndexList := phrasePatternRecord.PhrasePattern.FindStringIndex(entryText)
+		if phraseMatchIndexList == nil {
+			continue
+		}
+		// `training on the full gradient ... doesn't significantly hinder
+		// grokking` states what a change did not do, so the entry names a result
+		// and no change a reader can make. A negation inside a subclause that
+		// follows the change states a condition: `use synchronous batching
+		// instead of continuous batching, when latency does not matter`.
+		if variantNegationGuardsOf(entryText, phraseMatchIndexList[0]) {
+			continue
+		}
+		// An imperative verb names a change only when it opens its clause, so
+		// `set m_i to 0` proposes 1 and `Samsung built an ASIC simulator to try
+		// many different designs` reports what a company already did.
+		if variantImperativePhraseSet[phrasePatternRecord.PhraseText] &&
+			(!phraseOpensClauseOf(entryText, phraseMatchIndexList[0]) ||
+				phraseNamesCompoundOf(entryText, phraseMatchIndexList[1])) {
+			continue
+		}
+		// A contrast names a change only when the entry proposes one, so `the
+		// field is driven by fads and marketing rather than mathematics` states
+		// no change a reader can make.
+		if artifactBeforePhraseSet[phrasePatternRecord.PhraseText] &&
+			!entryProposesChangeOf(entryText) {
 			continue
 		}
 		// A phrase whose artifact the stage cannot name, as in `give it a try`,
@@ -173,6 +197,152 @@ func matchedVariantPhraseOf(entryText string) string {
 		return phrasePatternRecord.PhraseText
 	}
 	return ""
+}
+
+// variantNegationGuardsOf reports whether a negation cancels the change the
+// entry states at the phrase position, so `use X instead of Y, when latency
+// does not matter` keeps its change and `training on X ... doesn't hinder Y`
+// loses it.
+func variantNegationGuardsOf(entryText string, phraseStartIndex int) bool {
+	negationIndexList := variantNegationPattern.FindStringIndex(entryText)
+	if negationIndexList == nil {
+		return false
+	}
+	if negationIndexList[0] < phraseStartIndex {
+		return true
+	}
+	betweenText := strings.ToLower(entryText[phraseStartIndex:negationIndexList[0]])
+	for _, subordinatorText := range []string{" for ", " when ", " that ",
+		" if ", " unless ", " until ", " while ", " because ", " to "} {
+		if strings.Contains(betweenText, subordinatorText) {
+			return false
+		}
+	}
+	return true
+}
+
+// artifactChangeProposalVerbSet holds the verbs that open a clause proposing a
+// change, so `proposed correct error function instead of l2 loss` proposes 1.
+var artifactChangeProposalVerbSet = map[string]bool{"propose": true,
+	"suggest": true, "recommend": true, "load": true, "execute": true,
+	"ask": true, "force": true, "dilute": true, "restrict": true,
+	"iterate": true, "mask": true, "convert": true, "normalize": true,
+	"initialize": true, "prefill": true, "cache": true, "batch": true,
+	"split": true, "merge": true, "shorten": true, "sample": true,
+	"store": true, "compute": true, "prune": true, "quantize": true,
+	"write": true, "build": true, "implement": true, "induce": true,
+	"restructure": true, "replace": true, "switch": true, "keep": true}
+
+// variantImperativePhraseSet holds the change verbs that name a change only
+// when they open their clause.
+var variantImperativePhraseSet = map[string]bool{"set": true, "use": true,
+	"add": true, "keep": true, "apply": true, "train": true, "sample": true,
+	"store": true, "compute": true, "merge": true, "split": true,
+	"load": true, "mask": true, "initialize": true, "quantize": true,
+	"prune": true, "switch": true, "encode": true, "measure": true}
+
+// phraseOpensClauseOf reports whether the phrase at 1 position opens its
+// clause, so only filler and a modal or a subject pronoun sit before it.
+func phraseOpensClauseOf(entryText string, phraseStartIndex int) bool {
+	beforeText := strings.ToLower(entryText[:phraseStartIndex])
+	clauseList := splitClauseListOf(beforeText)
+	lastClauseText := clauseList[len(clauseList)-1]
+	wordList := strings.Fields(lastClauseText)
+	subjectSeen := false
+	for len(wordList) > 0 {
+		firstWord := strings.Trim(wordList[0], `.,;:!?"'()[]{}`)
+		if artifactSubjectPronounSet[firstWord] {
+			subjectSeen = true
+			wordList = wordList[1:]
+			continue
+		}
+		// `and then had to train on nvidia GPUs` reports a past obligation, so
+		// `had` names no proposal unless a subject pronoun opens the clause.
+		if !subjectSeen && (firstWord == "had" || firstWord == "has" || firstWord == "have") {
+			return false
+		}
+		if artifactLeadingFillerSet[firstWord] ||
+			artifactModalSet[firstWord] || firstWord == "please" || firstWord == "to" ||
+			firstWord == "always" || firstWord == "never" || firstWord == "also" ||
+			firstWord == "just" || firstWord == "only" || firstWord == "should" ||
+			firstWord == "must" || firstWord == "might" || strings.HasSuffix(firstWord, "ly") {
+			wordList = wordList[1:]
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+// artifactCompoundWordSet holds the nouns that follow a change verb as its
+// object only when a determiner stands before them, so `sample output` and
+// `train data` name a kind of output and no change.
+var artifactCompoundWordSet = map[string]bool{"output": true, "data": true,
+	"split": true, "set": true, "size": true, "time": true, "rate": true,
+	"loss": true, "error": true, "speed": true, "count": true,
+	"ratio": true, "budget": true, "schedule": true, "step": true,
+	"run": true, "log": true, "curve": true, "matrix": true, "vector": true}
+
+// phraseNamesCompoundOf reports whether the phrase opens a compound noun or a
+// slash-separated pair, as in `sample output` and `train/val split`.
+func phraseNamesCompoundOf(entryText string, phraseEndIndex int) bool {
+	if phraseEndIndex >= len(entryText) {
+		return false
+	}
+	nextCharText := entryText[phraseEndIndex : phraseEndIndex+1]
+	if nextCharText == "-" || nextCharText == "/" {
+		return true
+	}
+	afterText := strings.ToLower(strings.TrimSpace(entryText[phraseEndIndex:]))
+	afterWordList := strings.Fields(afterText)
+	if len(afterWordList) == 0 {
+		return true
+	}
+	return artifactCompoundWordSet[strings.Trim(afterWordList[0], `.,;:!?"'()[]{}`)]
+}
+
+// entryProposesChangeOf reports whether the entry holds a change verb, so the
+// entry recommends a change a reader can make: `use synchronous batching
+// instead of continuous batching` proposes 1 and `the field is driven by fads
+// and marketing rather than mathematics` proposes none.
+func entryProposesChangeOf(entryText string) bool {
+	wordList := strings.Fields(strings.ToLower(entryText))
+	for _, wordText := range wordList {
+		trimmedWord := strings.Trim(wordText, `.,;:!?"'()[]{}`)
+		if entryOpensWithChangeVerbOf(trimmedWord) {
+			return true
+		}
+	}
+	return false
+}
+
+// entryOpensWithChangeVerbOf reports whether 1 word is a change verb in its
+// base, gerund, or past form.
+func entryOpensWithChangeVerbOf(wordText string) bool {
+	if artifactVerbSet[wordText] || artifactLeadingChangeVerbSet[wordText] ||
+		artifactChangeProposalVerbSet[wordText] {
+		return true
+	}
+	baseWord := wordText
+	if strings.HasSuffix(baseWord, "ing") {
+		baseWord = strings.TrimSuffix(baseWord, "ing")
+	} else if strings.HasSuffix(baseWord, "ed") {
+		baseWord = strings.TrimSuffix(baseWord, "ed")
+	}
+	for _, candidateWord := range []string{baseWord, baseWord + "e"} {
+		if artifactVerbSet[candidateWord] ||
+			artifactLeadingChangeVerbSet[candidateWord] ||
+			artifactChangeProposalVerbSet[candidateWord] {
+			return true
+		}
+	}
+	return false
+}
+
+// splitClauseListOf splits an entry into the clauses a change verb can open.
+func splitClauseListOf(entryText string) []string {
+	clausePattern := regexp.MustCompile(`\s*\|\s*|;\s*|:\s+|\.\s+|,\s+|\s+then\s+`)
+	return clausePattern.Split(entryText, -1)
 }
 
 // paperNegationSuffixPattern matches the words that turn an ask phrase into a
@@ -205,7 +375,8 @@ var paperAskPastReportPattern = regexp.MustCompile(
 		`replicated|reproduced|read|did|made|built|implemented|started|` +
 		`finished|completed)\b|(?i)\b(?:didn't|did not|don't|do not)\s+` +
 		`(?:get|have)\s+(?:a|the)\s+chance\b|(?i)\b(?:was|were|is|are)\s+` +
-		`about\s+to\b|(?i)^\s*regarding\b`)
+		`about\s+to\b|(?i)^\s*regarding\b|(?i)\bconsider\s+(?:this|the|it)\s+` +
+		`(?:\w+\s+){0,2}reproduced\b|(?i)\broughly\s+reproduced\b`)
 
 // paperNounPattern matches a word that names a written work or a code base, so
 // a sentence that names no such word names no paper to try.
@@ -224,7 +395,8 @@ var paperNounPattern = regexp.MustCompile(
 // paperAskPastePattern matches a sentence that is a tool call or a pasted
 // block, which states no directive a reader can follow.
 var paperAskPastePattern = regexp.MustCompile(
-	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•|====|GitHub:|Priority:|Status:|^\s*\d+\)`)
+	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•|====|GitHub:|Priority:|Status:|` +
+		`^\s*\d+\)|(?i)^\s*(?:sub)?task-|(?i)^\s*\d+\.\s`)
 
 // paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
 // runes. A directive puts its verb near the start, while a pasted description
@@ -1058,6 +1230,20 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	if variantObjectPhraseSet[matchedPhrase] && !variantVerbUseOf(beforeText, afterText) {
 		return noArtifactText
 	}
+	// `the weights change little but always in the same direction` states how
+	// they change, so the adverb names no artifact.
+	if artifactIntransitiveChangeVerbSet[matchedPhrase] {
+		afterWordList := strings.Fields(strings.ToLower(afterText))
+		if len(afterWordList) == 0 || artifactAdverbObjectSet[afterWordList[0]] ||
+			strings.HasSuffix(afterWordList[0], "ly") {
+			return noArtifactText
+		}
+	}
+	// `Samsung built an ASIC simulator to try many different designs` reports
+	// what a company already did, so `try` there asks for no change.
+	if matchedPhrase == "try" && textHoldsPastTenseOf(beforeText) {
+		return noArtifactText
+	}
 	// `try to <verb>` names an attempt, not a change to an artifact.
 	if matchedPhrase == "try" &&
 		strings.HasPrefix(strings.ToLower(strings.TrimSpace(afterText)), "to ") {
@@ -1116,6 +1302,37 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 		}
 	}
 	return noArtifactText
+}
+
+// artifactIntransitiveChangeVerbSet holds the change verbs that name an
+// artifact only when an object follows them.
+var artifactIntransitiveChangeVerbSet = map[string]bool{"change": true,
+	"vary": true, "shift": true, "differ": true, "evolve": true,
+	"move": true, "drop": true, "grow": true}
+
+// artifactAdverbObjectSet holds the words that state how a thing changes, so
+// `change little` and `change sharply` name no artifact.
+var artifactAdverbObjectSet = map[string]bool{"little": true, "sharply": true,
+	"slowly": true, "quickly": true, "much": true, "more": true, "less": true,
+	"significantly": true, "always": true, "often": true, "never": true,
+	"only": true, "also": true, "still": true, "then": true, "again": true,
+	"back": true, "away": true, "up": true, "down": true, "in": true,
+	"out": true, "over": true, "past": true, "too": true, "very": true,
+	"slightly": true, "dramatically": true, "substantially": true,
+	"continuously": true, "drastically": true}
+
+// textHoldsPastTenseOf reports whether 1 text holds a finite past-tense verb.
+func textHoldsPastTenseOf(text string) bool {
+	for wordIndex, wordText := range strings.Fields(strings.ToLower(text)) {
+		if wordIndex > 0 && artifactPastTenseWordSet[wordText] {
+			return true
+		}
+		if wordIndex > 0 && len(wordText) >= 5 && strings.HasSuffix(wordText, "ed") &&
+			!artifactAdjectiveSuffixSet[wordText] {
+			return true
+		}
+	}
+	return false
 }
 
 // artifactTextIsPronounOnlyOf reports whether the text is only a pronoun, so it
@@ -1201,12 +1418,57 @@ var artifactAuxiliaryWordSet = map[string]bool{"is": true, "are": true,
 	"had": true, "do": true, "does": true, "did": true, "may": true,
 	"might": true}
 
+// artifactPastTenseWordSet holds the finite past-tense verbs that make a
+// candidate a clause rather than the noun phrase that names an artifact:
+// `investments went through government loan guarantees`.
+var artifactPastTenseWordSet = map[string]bool{"went": true, "built": true,
+	"made": true, "took": true, "gave": true, "got": true, "became": true,
+	"ran": true, "found": true, "held": true, "kept": true, "left": true,
+	"lost": true, "meant": true, "met": true, "paid": true, "said": true,
+	"saw": true, "sold": true, "sent": true, "showed": true, "spent": true,
+	"stood": true, "told": true, "thought": true, "threw": true,
+	"understood": true, "won": true, "wrote": true, "deleted": true,
+	"quashed": true, "driven": true, "began": true, "grew": true,
+	"fell": true, "rose": true, "brought": true, "bought": true,
+	"caught": true, "taught": true, "fought": true, "chose": true,
+	"drove": true, "broke": true, "spoke": true, "hid": true, "shot": true}
+
+// artifactAdjectiveSuffixSet holds the -ed words that name a property rather
+// than an action, so `weighted average` still names an artifact.
+var artifactAdjectiveSuffixSet = map[string]bool{"based": true, "fixed": true,
+	"weighted": true, "masked": true, "trained": true, "learned": true,
+	"expected": true, "frozen": true, "quantized": true, "scaled": true,
+	"advanced": true, "limited": true, "selected": true, "reduced": true,
+	"nested": true, "embedded": true, "repeated": true, "shared": true,
+	"combined": true, "aligned": true, "labeled": true, "unlabeled": true,
+	"softmaxed": true, "biased": true, "estimated": true, "detailed": true,
+	"dedicated": true, "coded": true, "encoded": true, "decoded": true,
+	"sampled": true, "indexed": true, "sorted": true, "merged": true,
+	"pruned": true, "curated": true, "grounded": true, "tuned": true,
+	"pretrained": true, "pooled": true, "cached": true}
+
+// artifactSubjectWordSet holds the words that let a following -s word be a
+// verb, so `continuous changes` names a noun phrase and `it changes` a clause.
+var artifactSubjectWordSet = map[string]bool{"it": true, "they": true,
+	"he": true, "she": true, "this": true, "that": true, "these": true,
+	"those": true, "we": true, "you": true, "i": true, "who": true,
+	"which": true, "always": true, "never": true, "also": true,
+	"still": true, "often": true, "usually": true, "then": true,
+	"now": true, "all": true, "both": true, "each": true, "some": true,
+	"most": true, "many": true, "few": true, "none": true}
+
+// artifactNumberPattern matches a number or a signed value, so `set weights to
+// -1, 0, +1` finishes its infinitive and names no clause.
+var artifactNumberPattern = regexp.MustCompile(`^[+-]?[0-9]`)
+
 // artifactTextIsClauseOf reports whether the text states a clause rather than
 // the noun phrase that names an artifact: `AI and robotics will`, `Chile is to
 // seize the copper mines`, `Corporations are pushing AI`, `sharply`, `... and
 // drop`, `the bullet misses on the first`, `LLM is good for "Behavior`.
 func artifactTextIsClauseOf(candidateText string) bool {
-	if strings.ContainsAny(candidateText, "\"<>") {
+	// A quoted name is a name: `use a separate "wait head" rather than a
+	// single "wait token"` names the head it changes.
+	if strings.ContainsAny(candidateText, "<>") {
 		return true
 	}
 	wordList := strings.Fields(strings.ToLower(candidateText))
@@ -1215,11 +1477,27 @@ func artifactTextIsClauseOf(candidateText string) bool {
 	}
 	for wordIndex, wordText := range wordList {
 		if wordIndex > 0 && artifactAuxiliaryWordSet[wordText] {
+			// `set weights to -1, 0, +1` opens an infinitive that a number
+			// finishes, so `to` there is no auxiliary.
+			if wordText == "to" && wordIndex+1 < len(wordList) &&
+				artifactNumberPattern.MatchString(wordList[wordIndex+1]) {
+				continue
+			}
 			return true
 		}
+		// A plural change verb names a clause only after a subject, so `the
+		// weights change` is a clause and `continuous changes` a noun phrase.
 		if wordIndex > 0 && strings.HasSuffix(wordText, "s") &&
+			artifactSubjectWordSet[wordList[wordIndex-1]] &&
 			(artifactVerbSet[strings.TrimSuffix(wordText, "s")] ||
 				artifactVerbSet[strings.TrimSuffix(wordText, "es")]) {
+			return true
+		}
+		if wordIndex > 0 && artifactPastTenseWordSet[wordText] {
+			return true
+		}
+		if wordIndex > 0 && len(wordText) >= 5 && strings.HasSuffix(wordText, "ed") &&
+			!artifactAdjectiveSuffixSet[wordText] {
 			return true
 		}
 	}
@@ -1532,7 +1810,8 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
-			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText)
+			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText,
+			arxivIdTextOfIdentifierText(identifierText))
 		entryRecord := fieldRecord
 		entryRecord.TitleText = titleText
 		entryRecord.NoteText = noteText
@@ -1903,7 +2182,7 @@ func paperIdentifierTextOf(paperRow map[string]string) string {
 // window and never writes one: a paper no message asks for returns no text and
 // no key, so it is never marked as a paper to try.
 func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[string]bool,
-	entryText string, titleText string) (string, string) {
+	entryText string, titleText string, arxivIdText string) (string, string) {
 	// The carrier messages come first, because the summary was written from
 	// them, so an ask sentence there is the sentence the entry describes.
 	carrierMessageRowList := make([]map[string]string, 0, len(carrierKeySet))
@@ -1913,10 +2192,11 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 		}
 	}
 	if sentenceText, messageKey := askSentenceOfMessageListOf(carrierMessageRowList,
-		carrierKeySet, entryText, titleText); messageKey != "" {
+		carrierKeySet, entryText, titleText, arxivIdText); messageKey != "" {
 		return cutAskedByText(sentenceText), messageKey
 	}
-	return askSentenceOfMessageListOf(windowMessageRowList, carrierKeySet, entryText, titleText)
+	return askSentenceOfMessageListOf(windowMessageRowList, carrierKeySet, entryText,
+		titleText, arxivIdText)
 }
 
 // messageIndexIsNearCarrierOf reports whether the message sits beside a message
@@ -2001,7 +2281,8 @@ func paperAskVerbUseOf(sentenceText string, askPhraseText string) bool {
 // the title holds 2, and an unknown title needs a word that names a paper. A
 // question and a report of a past action ask for nothing, so both are dropped.
 func askSentenceOfMessageListOf(messageRowList []map[string]string,
-	carrierKeySet map[string]bool, entryText string, titleText string) (string, string) {
+	carrierKeySet map[string]bool, entryText string, titleText string,
+	arxivIdText string) (string, string) {
 	titleWordSet := contentWordSetOf(titleText)
 	titleKnown := len(titleWordSet) > 0 && !strings.HasPrefix(titleText, "(")
 	wantedWordCount := 1
@@ -2036,6 +2317,19 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	bestWordMatchCount := 0
 	bestRank := 0
 	for messageIndex, messageRow := range messageRowList {
+		// A message that opens with `add task:` names work to do, so it asks for
+		// the paper whose arXiv id it carries: `add task: ... 2205.13147 ...
+		// - replication` and `add task: One task for each: <6 links>`.
+		if arxivIdText != "" && paperAddTaskPattern.MatchString(messageRow["text"]) &&
+			strings.Contains(messageRow["text"], arxivIdText) {
+			if bestRank < 2 {
+				bestSentenceText = sentenceHoldingIdOf(messageRow["text"], arxivIdText)
+				bestMessageKey = messageRow["message_key"]
+				bestWordMatchCount = wantedWordCount
+				bestRank = 2
+			}
+			continue
+		}
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
 			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
 			askPhraseIndex := 0
@@ -2062,6 +2356,11 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				continue
 			}
 			if !titleKnown && !paperNounPattern.MatchString(sentenceText) {
+				continue
+			}
+			// `and look at - quanta theory - skillsmix paper, - etc` names the
+			// skillsmix paper, so it asks for that paper and not for `RLM paper`.
+			if sentenceNamesOtherPaperTitleOf(sentenceText, titleText) {
 				continue
 			}
 			wordMatchCount := sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText))
@@ -2116,6 +2415,66 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 		return "", ""
 	}
 	return cutAskedByText(bestSentenceText), bestMessageKey
+}
+
+// paperAddTaskPattern matches a message that opens with the chat's task prefix.
+var paperAddTaskPattern = regexp.MustCompile(`(?i)^\s*add task\b`)
+
+// sentenceHoldingIdOf returns the line of 1 message that holds the arXiv id.
+func sentenceHoldingIdOf(messageText string, arxivIdText string) string {
+	for _, lineText := range strings.Split(messageText, "\n") {
+		if strings.Contains(lineText, arxivIdText) {
+			return strings.Join(strings.Fields(lineText), " ")
+		}
+	}
+	return ""
+}
+
+// paperNicknameTitlePattern matches a paper the chat names by a nickname of 1
+// to 3 words that ends in the word `paper`.
+var paperNicknameTitlePattern = regexp.MustCompile(
+	`(?i)\b([a-z0-9][a-z0-9'\-]*(?:\s+[a-z0-9][a-z0-9'\-]*){0,2})\s+paper\b`)
+
+// sentenceNamesOtherPaperTitleOf reports whether the sentence names a paper by
+// a nickname and never names this row's title, so `and look at - quanta theory
+// - skillsmix paper` asks for the skillsmix paper and not for `RLM paper`.
+func sentenceNamesOtherPaperTitleOf(sentenceText string, titleText string) bool {
+	titleKeyText := paperTitleKeyOf(titleText)
+	if titleKeyText == "" {
+		return false
+	}
+	if strings.Contains(strings.ToLower(sentenceText), titleKeyText) {
+		return false
+	}
+	for _, matchList := range paperNicknameTitlePattern.FindAllStringSubmatch(sentenceText, -1) {
+		// `Look at the paper Recursive Language Model` states its title after
+		// the word `paper`, so the words before `paper` name no nickname.
+		if paperDeterminerWordSet[lastWordOf(matchList[1])] {
+			continue
+		}
+		nicknameKeyText := paperTitleKeyOf(matchList[1] + " paper")
+		if nicknameKeyText == "" || strings.Contains(titleKeyText, nicknameKeyText) {
+			continue
+		}
+		return true
+	}
+	return false
+}
+
+// paperDeterminerWordSet holds the words that introduce the title after the
+// word `paper`, so the words before them name no nickname.
+var paperDeterminerWordSet = map[string]bool{"the": true, "a": true, "an": true,
+	"this": true, "that": true, "each": true, "one": true, "another": true,
+	"same": true, "first": true, "next": true, "of": true, "on": true,
+	"about": true, "for": true, "to": true, "with": true, "by": true}
+
+// lastWordOf returns the last word of 1 text.
+func lastWordOf(text string) string {
+	wordList := strings.Fields(text)
+	if len(wordList) == 0 {
+		return ""
+	}
+	return strings.ToLower(wordList[len(wordList)-1])
 }
 
 // paperAskPhraseIndexCharOf returns the rune position of the ask phrase, or a

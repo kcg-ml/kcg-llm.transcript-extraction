@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 21 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 28 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -3063,10 +3063,12 @@ context:
 -- PAPERS entry 000134 --
 message_key: 776079-260227 (identifier)
 window_id:   summary-window-of-10-messages-00492 (2026-02)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
 also named:  1 other window(s) name this paper
+asked by:    >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
+ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 entry:       arxiv:2205.13147 | Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 carrier:     Synth: add task: kcg-ml-research paper workflow >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being. Matryoshka Representation Learning (MRL) - all concepts - all methods - replication --- Note: 1. at "Block" or module level 2. at "layer" level
@@ -3827,10 +3829,12 @@ context:
 -- PAPERS entry 000168 --
 message_key: 791673-260309 (identifier)
 window_id:   summary-window-of-10-messages-00550 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: cited as an alternative to the no-op token/CLR token)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2306.12929
+ask_key:     791673-260309
 note:        cited as an alternative to the no-op token/CLR token, to implement and compare
 entry:       2306.12929 | cited as an alternative to the no-op token/CLR token, to implement and compare
 carrier:     Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
@@ -6062,10 +6066,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/1810.10180
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       1810.10180 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6086,10 +6092,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809623-260318 (words 6) carries "listed as a task to read and as the reference for mass hyper parameter search methods"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: listed as a task to read and as the reference for mass hyper parameter search methods)
 also named:  3 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2002.11887
+ask_key:     809621-260318
 note:        listed as a task to read and as the reference for mass hyper parameter search methods
 entry:       2002.11887 | listed as a task to read and as the reference for mass hyper parameter search methods
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6110,10 +6118,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2009.11243
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2009.11243 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6134,10 +6144,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2101.07367
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2101.07367 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6158,10 +6170,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2111.05803
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2111.05803 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -6182,10 +6196,12 @@ context:
 message_key: 809621-260318 (identifier)
 message_key: 809619-260318 (weak 1) carries "listed as a task to read"
 window_id:   summary-window-of-10-messages-00650 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2203.11860
+ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2203.11860 | listed as a task to read, no content given
 carrier:     Synth: add task: One task for each: - and one task with sub-tasks for each https://arxiv.org/abs/2203.11860 https://arxiv.org/abs/2111.05803 https://arxiv.org/abs/2101.07367 https://arxiv.org/abs/2009.11243 https://arxiv.org/abs/2002.11887 https://arxiv.org/abs/1810.10180
@@ -12882,12 +12898,10 @@ context:
 -- PAPERS entry 000530 --
 message_key: 789331-260307 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        try (matched: look at)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
-asked by:    and look at - quanta theory - skillsmix paper, - etc
-ask_key:     789061-260307
 note:        recursive language model, cited for externalizing KV or history query to async tool use
 entry:       RLM paper | recursive language model, cited for externalizing KV or history query to async tool use
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
@@ -12984,11 +12998,9 @@ context:
 -- PAPERS entry 000534 --
 message_key: 789339-260307 (words 4)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        try (matched: replicate)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rate encoding limit paper")
 title:       rate encoding limit paper
-asked by:    Replicate paper
-ask_key:     789339-260307
 note:        on rate coding limit for sparse autoencoder of activations, to be replicated
 entry:       rate encoding limit paper | on rate coding limit for sparse autoencoder of activations, to be replicated
 carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit for sparse autoencoder of activations
@@ -13075,10 +13087,12 @@ context:
 -- PAPERS entry 000537 --
 message_key: 791673-260309 (identifier)
 window_id:   summary-window-of-100-messages-00055 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: alternative to no-op token / CLR token)
 also named:  1 other window(s) name this paper
+asked by:    https://arxiv.org/abs/2306.12929
+ask_key:     791673-260309
 note:        alternative to no-op token / CLR token, to implement and compare
 entry:       2306.12929 | alternative to no-op token / CLR token, to implement and compare
 carrier:     Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
@@ -19350,12 +19364,12 @@ context:
 message_key: 780117-260302 (exact)
 message_key: 780118-260302 (words 2) carries "said to invite radical changes"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        try (matched: look at)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "RLM paper")
 title:       RLM paper
 also named:  3 other window(s) name this paper
-asked by:    and look at - quanta theory - skillsmix paper, - etc
-ask_key:     789061-260307
+asked by:    Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information
+ask_key:     808862-260317
 note:        said to invite radical changes
 entry:       RLM paper | said to invite radical changes
 carrier:     Synth: RLM paper

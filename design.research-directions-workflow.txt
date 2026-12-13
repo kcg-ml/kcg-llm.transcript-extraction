@@ -132,7 +132,15 @@ research-items`, and `transcriptextraction check-reports`.
 
     An entry that holds `->` states what follows from what, and an entry that
     opens with a question word asks about an artifact, so neither names a
-    change. A phrase whose artifact the stage cannot name marks no variant,
+    change. The 8 single-word phrases (`modify`, `change`, `replace`, `swap`,
+    `switch to`, `remove`, `drop`, `try`) name a change only as a verb, so the
+    stage rejects the phrase when a determiner comes before it (`one change at a
+    time`), when a preposition other than `to` follows it (`change at a time`),
+    when `=` follows it (`weight change magnitude = ...`), when it ends the
+    entry (`2x speedup on first try`), and when `try to <verb>` follows it,
+    because that names an attempt. An artifact never opens with a clause word
+    (`then`, `but`, `if`) or a pronoun (`something must change`), and it never
+    ends with a conjunction (`train 16 models and` names `16 models`). A phrase whose artifact the stage cannot name marks no variant,
     because a block that states no artifact would contradict its own label.
     `give it a try` and `why X instead of Y` are therefore no variants.
 

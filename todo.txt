@@ -65,3 +65,4 @@
 - DONE 261203 46 M the report header states the 2 paths a `try` row takes when its sentence repeats no title word (deictic 5 rows, carrier line 2 rows); 112 of 119 repeat a title word or carry the id
 - DONE 261203 47 M the 5 audit objections of the 29th rejection: a recommendation is an ask (try 119->120), a near miss repeats no title word and is no other row ask (41->21), a bare-verb artifact marks no variant (2487->2474), a title that spells the id takes it (conflict notes 53->36)
 
+- DONE 261203 48 M the 6 variant entries the 30th rejection named now print the artifact the design file states, the 2 noun-compound false positives are closed, and `see the training with rank 1 lora paper` asks for that paper; variant yes 2474->2448, try 120->122, design file Round 36 records each measured example

@@ -171,6 +171,15 @@ func matchedVariantPhraseOf(entryText string) string {
 		if adviseMatchList := artifactNoteAdvisePattern.FindStringSubmatch(noteText); adviseMatchList != nil {
 			return strings.ToLower(adviseMatchList[1])
 		}
+		// The note states the speaker's own test of the head and names the change
+		// that test makes: `sparsification block | Synth wants to test it: take
+		// an LLM, take N layers, replace them with the block`.
+		if artifactNoteTestIntentionPattern.MatchString(noteText) {
+			if phraseText := matchedVariantPhraseOf(noteText); phraseText != "" &&
+				artifactTextOf(noteText, phraseText) != noArtifactText {
+				return phraseText
+			}
+		}
 		if verbText, verbIndex := openingChangeVerbOf(noteText); verbText != "" && verbIndex == 0 {
 			// The verb that opens the note is the phrase, so `return to
 			// supervised training ... instead of next token` names the change
@@ -376,6 +385,13 @@ func variantArtifactTextOf(entryText string, phraseText string) string {
 		if artifactNoteAdvisePattern.MatchString(noteText) && artifactTextIsRealOf(headText) {
 			return headText
 		}
+		// The note states the speaker's own test of the head and names the change
+		// that test makes, as in `sparsification block | Synth wants to test it:
+		// take an LLM, take N layers, replace them with the block`.
+		if artifactNoteTestIntentionPattern.MatchString(noteText) &&
+			matchedVariantPhraseOf(noteText) != "" && artifactTextIsRealOf(headText) {
+			return headText
+		}
 	}
 	if artifactText := artifactTextOf(entryText, phraseText); artifactText != noArtifactText {
 		return artifactPrepositionStrippedTextOf(artifactText)
@@ -411,6 +427,13 @@ func variantHeadAndNoteOf(entryText string) (string, string, bool) {
 var artifactNoteAdvisePattern = regexp.MustCompile(
 	`(?i)^\S+\s+(?:advises|suggests|recommends|proposes)\s+` +
 		`(adding|using|trying|training|changing|switching|dropping|removing|replacing)\b`)
+
+// artifactNoteTestIntentionPattern matches a note that states the speaker's own
+// intention to test the head, so the change the note names belongs to that
+// head: `sparsification block | Synth wants to test it: ...`.
+var artifactNoteTestIntentionPattern = regexp.MustCompile(
+	`(?i)\b(?:wants?|wanted|plans?|intends?|intends|going)\s+to\s+test\b|` +
+		`\blet'?s\s+test\b|\bto\s+test\b\s*:`)
 
 // artifactPronounWordSet holds the pronouns that name no artifact, so `try
 // this` and `try it` state no change a reader can make.
@@ -2689,7 +2712,8 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 				carrierKeySet[carrierRecord.MessageKey] = true
 			}
 			identifierText = arxivIdTextOfCarrier(windowMessageRowList, titleText,
-				carrierKeySet, messageWordSetByKey)
+				carrierKeySet, messageWordSetByKey,
+				otherTitleWordSetListOf(inputTables.PaperRowList, titleText))
 		}
 		if strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
 			// The summary names the paper by its identifier, so the chat gives
@@ -2807,6 +2831,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		entryRecordList[entryIndex].AlsoNamedCount =
 			paperKeyCount[paperKeyOfEntryRecord(entryRecordList[entryIndex])] - 1
 	}
+	// Another row of the same paper states the id the chat gave, so a row that
+	// found no id beside its title prints that id and never a gap the chat does
+	// not have: `Going Beyond Linear Transformers with Recurrent Fast Weight
+	// Programmers` prints `arXiv:2106.06295` from its duplicate row. The conflict
+	// pass runs after it, so an id copied into a row is checked too.
+	stateSharedIdentifierOf(entryRecordList)
 	statePaperIdentifierConflictOf(entryRecordList, inputTables.PaperRowList)
 	// 1 sentence is never both the ask of 1 paper and the near miss of another:
 	// `And this work on replaceMe is definitely worth trying to reproduce` asks
@@ -2929,7 +2959,7 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 			continue
 		}
 		titleKeyText := paperTitleKeyOf(entryRecord.TitleText)
-		if titleKeyText == "" {
+		if titleKeyText == "" || strings.HasPrefix(strings.TrimSpace(entryRecord.TitleText), "(") {
 			continue
 		}
 		if titleKeySetById[identifierText] == nil {
@@ -2948,7 +2978,25 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 		if len(titleKeySet) < 2 {
 			continue
 		}
+		// 2 rows of 1 paper state 1 id, and their titles differ only by an
+		// author or a venue, so `The Art of Transformer Programming` and `The
+		// Art of Transformer Programming (Yaniv Leviathan, Google)` name 1
+		// paper and no conflict.
+		if samePaperTitleCountOf(entryRecordList,
+			rowIndexListById[identifierText]) < 2 {
+			continue
+		}
+		// The keeper is the row whose own title spells the id, because that row
+		// names the paper the chat gives the id to: `Titans: Learning to Memorize
+		// at Test Time (2501.00663)` keeps the id, and `generalization beyond
+		// overfit` beside it prints the conflict note.
 		keeperIndex := rowIndexListById[identifierText][0]
+		for _, rowIndex := range rowIndexListById[identifierText] {
+			if bareArxivIdTextOfTitle(entryRecordList[rowIndex].TitleText) == identifierText {
+				keeperIndex = rowIndex
+				break
+			}
+		}
 		tableTitleText := tableTitleById[identifierText]
 		if tableTitleText != "" {
 			tableTitleWordSet := contentWordSetOf(tableTitleText)
@@ -2966,6 +3014,32 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 			if rowIndex == keeperIndex {
 				continue
 			}
+			// The row names the paper the keeper names, so it prints the id and
+			// no note: `Long live RNN!` names 1 paper however many rows state it.
+			ownTitleWordSet := contentWordSetOf(entryRecordList[rowIndex].TitleText)
+			keeperTitleWordSet := contentWordSetOf(entryRecordList[keeperIndex].TitleText)
+			if len(ownTitleWordSet) >= 2 &&
+				sharedWordCountOf(ownTitleWordSet, keeperTitleWordSet) == len(ownTitleWordSet) {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+				continue
+			}
+			// 2 titles that name the same file name 1 paper: `sec22-burk.pdf
+			// (USENIX Security 2022, Burk et al.)` and
+			// `usenix.org/system/files/sec22-burk.pdf`.
+			if fileNameTextOf(entryRecordList[rowIndex].TitleText) != "" &&
+				fileNameTextOf(entryRecordList[rowIndex].TitleText) ==
+					fileNameTextOf(entryRecordList[keeperIndex].TitleText) {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+				continue
+			}
+			// The row names the keeper's paper by a nickname of 2 words or fewer:
+			// `Long live RNN!` names the paper `M2RNN: Non-Linear RNNs with
+			// Matrix-Valued States for Scalable Language Modeling` names.
+			if len(ownTitleWordSet) <= 2 && len(ownTitleWordSet) >= 1 &&
+				paperNameCountOf([]map[string]bool{ownTitleWordSet, keeperTitleWordSet}) == 1 {
+				entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+				continue
+			}
 			// The row's own title spells the id, so the row names that paper and
 			// the note about 2 titles is not this row's business:
 			// `Child-Tuning (2109.05687v1)` and `(2410.01131)`.
@@ -2974,6 +3048,18 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 				continue
 			}
 			if tableTitleText != "" {
+				// The row's own title names the paper the table gives the id
+				// to, so the row prints the id and no note: `A Theoretical
+				// Analysis of Generalization Dynamics in Neural Networks` and
+				// `A Theoretical Analysis of Generalization Dynamics in Neural
+				// Network Training` name 1 paper.
+				ownWordCount := len(contentWordSetOf(entryRecordList[rowIndex].TitleText))
+				tableSharedCount := sharedWordCountOf(contentWordSetOf(tableTitleText),
+					contentWordSetOf(entryRecordList[rowIndex].TitleText))
+				if tableSharedCount >= 3 && tableSharedCount*2 >= ownWordCount {
+					entryRecordList[rowIndex].IdentifierText = "arXiv:" + identifierText
+					continue
+				}
 				entryRecordList[rowIndex].IdentifierText =
 					"(the chat gives arXiv id " + identifierText +
 						" to this title; data/papers.csv gives it to \"" +
@@ -2987,6 +3073,71 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 	}
 }
 
+// fileNameTextOf returns the file name 1 title states, or the empty text when
+// the title states none, so 2 titles that name 1 file name 1 paper.
+func fileNameTextOf(titleText string) string {
+	fileNameMatch := reportFileNamePattern.FindString(titleText)
+	return strings.ToLower(fileNameMatch)
+}
+
+// reportFileNamePattern matches a file name 1 title states.
+var reportFileNamePattern = regexp.MustCompile(`(?i)[A-Za-z0-9_.-]+\.pdf`)
+
+// samePaperTitleCountOf returns the number of distinct papers the rows of 1
+// identifier name, where 2 titles name 1 paper when the words of 1 all sit in
+// the words of the other.
+func samePaperTitleCountOf(entryRecordList []ReportEntryRecord,
+	rowIndexList []int) int {
+	titleWordSetList := make([]map[string]bool, 0, len(rowIndexList))
+	for _, rowIndex := range rowIndexList {
+		titleWordSet := contentWordSetOf(entryRecordList[rowIndex].TitleText)
+		if len(titleWordSet) == 0 {
+			continue
+		}
+		titleWordSetList = append(titleWordSetList, titleWordSet)
+	}
+	return distinctTitleWordSetCountOf(titleWordSetList)
+}
+
+// distinctTitleWordSetCountOf returns the number of papers a list of title word
+// sets names, where 2 titles name 1 paper when the words of 1 all sit in the
+// words of the other: `The Art of Transformer Programming` and `The Art of
+// Transformer Programming (Yaniv Leviathan, Google)` name 1 paper, while
+// `ImageNet Classification with Deep Convolutional Neural Networks` and `A
+// Theoretical Analysis of Generalization Dynamics in Neural Networks` name 2
+// although both carry the word `networks`.
+func distinctTitleWordSetCountOf(titleWordSetList []map[string]bool) int {
+	distinctCount := 0
+	for firstIndex, firstWordSet := range titleWordSetList {
+		nestedIn := false
+		for secondIndex, secondWordSet := range titleWordSetList {
+			if firstIndex == secondIndex || len(secondWordSet) < len(firstWordSet) {
+				continue
+			}
+			if len(secondWordSet) == len(firstWordSet) {
+				// 2 rows with the same title name 1 paper, and the earlier row
+				// counts for it.
+				if sharedWordCountOf(firstWordSet, secondWordSet) == len(firstWordSet) &&
+					secondIndex < firstIndex {
+					nestedIn = true
+					break
+				}
+				continue
+			}
+			// The words of this title all sit in the words of a longer title, so
+			// the 2 name 1 paper and the longer title counts for it.
+			if sharedWordCountOf(firstWordSet, secondWordSet) == len(firstWordSet) {
+				nestedIn = true
+				break
+			}
+		}
+		if !nestedIn {
+			distinctCount++
+		}
+	}
+	return distinctCount
+}
+
 // arxivIdTextOfCarrier returns the arXiv id of the 1 message that both carries
 // the entry and names the paper, or the text that states the chat names none.
 //
@@ -2994,7 +3145,8 @@ func statePaperIdentifierConflictOf(entryRecordList []ReportEntryRecord,
 // when a carrier message holds it, 3 content words of the title sit in that
 // message, and no other carrier names a different id.
 func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText string,
-	carrierKeySet map[string]bool, messageWordSetByKey map[string]map[string]bool) string {
+	carrierKeySet map[string]bool, messageWordSetByKey map[string]map[string]bool,
+	otherTitleWordSetList []map[string]bool) string {
 	titleWordSet := contentWordSetOf(titleText)
 	if len(titleWordSet) < 2 || len(carrierKeySet) == 0 {
 		return noIdentifierText
@@ -3013,7 +3165,12 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 		if !carrierKeySet[messageRow["message_key"]] {
 			continue
 		}
-		messageArxivId := paperArxivIdPattern.FindString(messageRow["text"])
+		// A message that lists several papers states 1 id per paper, so the id
+		// of this row is the one beside its title and never the first id of the
+		// message: `rigging the lottery (RiGL)` sits 2000 characters after the
+		// `2501.00663` that names Titans.
+		messageArxivId := arxivIdOnTitleLineOf(messageRow["text"], titleText,
+			otherTitleWordSetList)
 		if messageArxivId == "" {
 			continue
 		}
@@ -3036,14 +3193,206 @@ func arxivIdTextOfCarrier(windowMessageRowList []map[string]string, titleText st
 			if !carrierKeySet[messageRow["message_key"]] {
 				continue
 			}
-			if doiMatchList := paperDoiPattern.FindStringSubmatch(messageRow["text"]); doiMatchList != nil {
+			// A DOI on another paper's line states that paper, so the DOI counts
+			// only on the line that names this title.
+			if doiText := doiOnTitleLineOf(messageRow["text"], titleText); doiText != "" {
 				// The `/pdf` tail is a link path, not part of the DOI.
-				return "doi:" + strings.TrimSuffix(doiMatchList[0], "/pdf")
+				return "doi:" + strings.TrimSuffix(doiText, "/pdf")
 			}
 		}
 		return noIdentifierText
 	}
 	return fmt.Sprintf("arXiv:%s (named in message %s)", foundIdText, foundKeyText)
+}
+
+// stateSharedIdentifierOf fills the identifier of 1 row from another row whose
+// title words all sit in this row's title, so 2 rows of 1 paper print 1 id.
+func stateSharedIdentifierOf(entryRecordList []ReportEntryRecord) {
+	titleWordSetList := make([]map[string]bool, len(entryRecordList))
+	for entryIndex, entryRecord := range entryRecordList {
+		titleWordSetList[entryIndex] = contentWordSetOf(entryRecord.TitleText)
+	}
+	for entryIndex := range entryRecordList {
+		if !strings.HasPrefix(entryRecordList[entryIndex].IdentifierText,
+			"(the chat names no arXiv id") {
+			continue
+		}
+		ownWordSet := titleWordSetList[entryIndex]
+		if len(ownWordSet) < 3 {
+			continue
+		}
+		bestIdentifierText := ""
+		bestWordCount := 0
+		for otherIndex, otherRecord := range entryRecordList {
+			if otherIndex == entryIndex ||
+				!strings.HasPrefix(otherRecord.IdentifierText, "arXiv:") &&
+					!strings.HasPrefix(otherRecord.IdentifierText, "doi:") {
+				continue
+			}
+			otherWordSet := titleWordSetList[otherIndex]
+			if len(otherWordSet) < 3 || len(otherWordSet) > len(ownWordSet) {
+				continue
+			}
+			if sharedWordCountOf(ownWordSet, otherWordSet) != len(otherWordSet) {
+				continue
+			}
+			if len(otherWordSet) > bestWordCount {
+				bestWordCount = len(otherWordSet)
+				bestIdentifierText = otherRecord.IdentifierText
+			}
+		}
+		if bestIdentifierText != "" {
+			entryRecordList[entryIndex].IdentifierText = bestIdentifierText
+		}
+	}
+}
+
+// arxivIdOnTitleLineOf returns the arXiv id of 1 message that sits on the line
+// that names the title, so a message that lists several papers lends no id to
+// the wrong row. A list states 1 paper per line: `2020 | On Layer Normalization
+// in the Transformer Architecture https://arxiv.org/abs/2002.04745` gives that
+// id to that title, and the next line gives its own id to its own title.
+func arxivIdOnTitleLineOf(messageText string, titleText string,
+	otherTitleWordSetList []map[string]bool) string {
+	titleWordSet := contentWordSetOf(titleText)
+	if len(titleWordSet) == 0 {
+		return ""
+	}
+	// The line that states the most words of the title is the line that names
+	// this paper, so `Linear Transformers Are Secretly Fast Weight Programmers`
+	// never takes the id of `Going Beyond Linear Transformers with Recurrent Fast
+	// Weight Programmers` although both state `programmers`.
+	lineTextList := strings.Split(messageText, "\n")
+	bestLineIndex := -1
+	bestSharedCount := 0
+	for lineIndex, lineText := range lineTextList {
+		sharedCount := sharedWordCountOf(titleWordSet, contentWordSetOf(lineText))
+		if sharedCount > bestSharedCount {
+			bestSharedCount = sharedCount
+			bestLineIndex = lineIndex
+		}
+	}
+	if bestLineIndex < 0 {
+		return ""
+	}
+	if len(titleWordSet) >= 2 && bestSharedCount < 2 {
+		return ""
+	}
+	lineText := lineTextList[bestLineIndex]
+	idMatchList := paperArxivIdPattern.FindAllStringIndex(lineText, -1)
+	if len(idMatchList) == 0 {
+		// A reading list states the title on 1 line and the id on 1 of the 3
+		// lines below it, so the id below the title counts when no other paper's
+		// title sits between the 2.
+		for nextIndex := bestLineIndex + 1; nextIndex <= bestLineIndex+3 &&
+			nextIndex < len(lineTextList); nextIndex++ {
+			nextLineText := lineTextList[nextIndex]
+			if otherTitleSitsInTextOf(nextLineText, otherTitleWordSetList) {
+				return ""
+			}
+			nextMatchList := paperArxivIdPattern.FindAllStringIndex(nextLineText, -1)
+			if len(nextMatchList) == 0 {
+				continue
+			}
+			return nextLineText[nextMatchList[0][0]:nextMatchList[0][1]]
+		}
+		return ""
+	}
+	if len(idMatchList) == 1 {
+		return lineText[idMatchList[0][0]:idMatchList[0][1]]
+	}
+	// The line states several ids, so the id nearest the title word counts.
+	wordIndex := strings.Index(strings.ToLower(lineText),
+		strings.ToLower(longestTitleWordOf(titleText)))
+	bestIdText := ""
+	bestDistance := 0
+	for _, idMatch := range idMatchList {
+		startIndex, endIndex := idMatch[0], wordIndex
+		if endIndex < startIndex {
+			startIndex, endIndex = endIndex, idMatch[1]
+		}
+		if startIndex < 0 || endIndex > len(lineText) {
+			continue
+		}
+		betweenText := lineText[startIndex:endIndex]
+		if otherTitleSitsInTextOf(betweenText, otherTitleWordSetList) {
+			continue
+		}
+		distance := utf8.RuneCountInString(betweenText)
+		if bestIdText == "" || distance < bestDistance {
+			bestDistance = distance
+			bestIdText = lineText[idMatch[0]:idMatch[1]]
+		}
+	}
+	return bestIdText
+}
+
+// doiOnTitleLineOf returns the DOI on the line that names the title, so a DOI
+// of another paper's line is never printed as this paper's identifier.
+func doiOnTitleLineOf(messageText string, titleText string) string {
+	longestWordText := longestTitleWordOf(titleText)
+	if len(longestWordText) < 4 {
+		return ""
+	}
+	lowerLongestWordText := strings.ToLower(longestWordText)
+	for _, lineText := range strings.Split(messageText, "\n") {
+		if !strings.Contains(strings.ToLower(lineText), lowerLongestWordText) {
+			continue
+		}
+		if doiMatchList := paperDoiPattern.FindStringSubmatch(lineText); doiMatchList != nil {
+			return doiMatchList[0]
+		}
+		return ""
+	}
+	return ""
+}
+
+// longestTitleWordOf returns the longest word of 1 title, so the line that
+// names the title is findable.
+func longestTitleWordOf(titleText string) string {
+	longestWordText := ""
+	for _, titleWord := range strings.Fields(strings.ToLower(titleText)) {
+		trimmedWord := strings.Trim(titleWord, "()[].,;:'\"")
+		if len(trimmedWord) > len(longestWordText) {
+			longestWordText = trimmedWord
+		}
+	}
+	return longestWordText
+}
+
+// otherTitleSitsInTextOf reports whether 2 content words of another paper's
+// title sit in the text between 1 id and the title of the row.
+func otherTitleSitsInTextOf(betweenText string,
+	otherTitleWordSetList []map[string]bool) bool {
+	betweenWordSet := contentWordSetOf(betweenText)
+	if len(betweenWordSet) == 0 {
+		return false
+	}
+	for _, otherTitleWordSet := range otherTitleWordSetList {
+		if sharedWordCountOf(betweenWordSet, otherTitleWordSet) >= 2 {
+			return true
+		}
+	}
+	return false
+}
+
+// otherTitleWordSetListOf returns the content words of every other paper title
+// of the paper table, so 1 row never borrows another paper's id.
+func otherTitleWordSetListOf(paperRowList []map[string]string,
+	titleText string) []map[string]bool {
+	ownTitleKeyText := paperTitleKeyOf(titleText)
+	otherTitleWordSetList := make([]map[string]bool, 0, len(paperRowList))
+	for _, paperRow := range paperRowList {
+		otherTitleText := paperRow["title"]
+		if otherTitleText == "" || paperTitleKeyOf(otherTitleText) == ownTitleKeyText {
+			continue
+		}
+		otherTitleWordSet := contentWordSetOf(otherTitleText)
+		if len(otherTitleWordSet) >= 2 {
+			otherTitleWordSetList = append(otherTitleWordSetList, otherTitleWordSet)
+		}
+	}
+	return otherTitleWordSetList
 }
 
 // paperDoiPattern matches a DOI a message states, with or without its link.
@@ -3348,7 +3697,9 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 		}
 	}
 	// A task notice names its paper and lists `1. Read paper - extract
-	// architecture`, so the numbered subtask is the ask of that paper.
+	// architecture`, so the numbered subtask is the ask of that paper. The
+	// notice may name the paper by its title alone, because the chat gives no
+	// id for every paper it asks a reader to read.
 	if arxivIdText != "" {
 		for _, messageRow := range chatMessageRowList {
 			if !strings.Contains(messageRow["text"], arxivIdText) {
@@ -4624,6 +4975,9 @@ func CheckReports(projectFolderPath string) error {
 	if askedByError := checkAskedByText(projectFolderPath); askedByError != nil {
 		return askedByError
 	}
+	if identifierError := checkPaperIdentifier(projectFolderPath); identifierError != nil {
+		return identifierError
+	}
 	return checkMessageKey(projectFolderPath)
 }
 
@@ -4682,6 +5036,130 @@ func checkAskedByText(projectFolderPath string) error {
 		missingCount, checkedRowCount)
 	return nil
 }
+
+// checkPaperIdentifier checks that 1 arXiv id never names 2 papers in the paper
+// report, so no row borrows another paper's id, and that a row whose title names
+// the paper the id belongs to prints the id rather than a conflict note.
+func checkPaperIdentifier(projectFolderPath string) error {
+	reportText, readError := os.ReadFile(
+		filepath.Join(projectFolderPath, ReportFolderName, ReportPaperFileName))
+	if readError != nil {
+		return fmt.Errorf("cannot read %s: %w", ReportPaperFileName, readError)
+	}
+	titleWordSetListById := make(map[string][]map[string]bool, 128)
+	noteTitleWordSetListById := make(map[string][]map[string]bool, 128)
+	checkedIdCount := 0
+	noteCount := 0
+	for _, blockText := range strings.Split(string(reportText), "-- PAPERS entry ")[1:] {
+		identifierMatch := reportIdentifierLinePattern.FindStringSubmatch(blockText)
+		titleMatch := reportTitleLinePattern.FindStringSubmatch(blockText)
+		if identifierMatch == nil || titleMatch == nil {
+			continue
+		}
+		identifierText := identifierMatch[1]
+		noteArxivMatch := reportNoteArxivIdPattern.FindStringSubmatch(identifierText)
+		if noteArxivMatch != nil {
+			if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
+				continue
+			}
+			noteTitleWordSet := contentWordSetOf(titleMatch[1])
+			if len(noteTitleWordSet) == 0 {
+				continue
+			}
+			noteTitleWordSetListById[noteArxivMatch[1]] = append(
+				noteTitleWordSetListById[noteArxivMatch[1]], noteTitleWordSet)
+			continue
+		}
+		arxivMatch := reportPrintedArxivIdPattern.FindStringSubmatch(identifierText)
+		if arxivMatch == nil {
+			continue
+		}
+		// A title that starts with `(` is the placeholder the report writes for
+		// a paper the chat names by its note or its id, so it names no title.
+		if strings.HasPrefix(strings.TrimSpace(titleMatch[1]), "(") {
+			continue
+		}
+		titleWordSet := contentWordSetOf(titleMatch[1])
+		if len(titleWordSet) == 0 {
+			continue
+		}
+		titleWordSetListById[arxivMatch[1]] = append(titleWordSetListById[arxivMatch[1]],
+			titleWordSet)
+	}
+	badIdList := make([]string, 0, 4)
+	for arxivIdText, titleWordSetList := range titleWordSetListById {
+		checkedIdCount++
+		// The rows that print the id name 1 paper, so no row borrows an id that
+		// belongs to another title.
+		if paperNameCountOf(titleWordSetList) > 1 {
+			badIdList = append(badIdList, arxivIdText)
+		}
+	}
+	noteIdList := make([]string, 0, 4)
+	for arxivIdText, noteWordSetList := range noteTitleWordSetListById {
+		noteCount++
+		// A conflict note states that the chat gives the id to 2 titles, so the
+		// note is true only when the rows that print the id name another paper
+		// than the row that prints the note.
+		allWordSetList := append(append([]map[string]bool{},
+			titleWordSetListById[arxivIdText]...), noteWordSetList...)
+		if paperNameCountOf(allWordSetList) < 2 {
+			noteIdList = append(noteIdList, arxivIdText)
+		}
+	}
+	if len(badIdList) > 0 || len(noteIdList) > 0 {
+		return fmt.Errorf("%d ids that name more than 1 paper over %d ids: %s; "+
+			"%d conflict notes the chat does not state: %s",
+			len(badIdList), checkedIdCount, strings.Join(badIdList, ", "),
+			len(noteIdList), strings.Join(noteIdList, ", "))
+	}
+	fmt.Printf("%d ids that name more than 1 paper over %d ids, and %d conflict notes "+
+		"the chat states\n", len(badIdList), checkedIdCount, noteCount)
+	return nil
+}
+
+// paperNameCountOf returns the number of papers a list of title word sets names,
+// where 2 titles name 1 paper when they share 2 content words or when 1 of them
+// is a nickname of 2 words or fewer: `Long live RNN!` names the paper
+// `M2RNN: Non-Linear RNNs with Matrix-Valued States ...` names, while
+// `Stabilizing Transformer Training by Preventing Attention Entropy Collapse`
+// and `On Layer Normalization in the Transformer Architecture` name 2 papers
+// although both carry the word `transformer`.
+func paperNameCountOf(titleWordSetList []map[string]bool) int {
+	largestWordSet := titleWordSetList[0]
+	for _, titleWordSet := range titleWordSetList {
+		if len(titleWordSet) > len(largestWordSet) {
+			largestWordSet = titleWordSet
+		}
+	}
+	paperNameCount := 1
+	for _, titleWordSet := range titleWordSetList {
+		if len(titleWordSet) == len(largestWordSet) &&
+			sharedWordCountOf(titleWordSet, largestWordSet) == len(largestWordSet) {
+			continue
+		}
+		if len(titleWordSet) <= 2 ||
+			sharedWordCountOf(titleWordSet, largestWordSet) >= 2 {
+			continue
+		}
+		paperNameCount++
+	}
+	return paperNameCount
+}
+
+// reportIdentifierLinePattern matches the identifier line of 1 paper row.
+var reportIdentifierLinePattern = regexp.MustCompile(`(?m)^identifier:\s+(.*)$`)
+
+// reportTitleLinePattern matches the title line of 1 paper row.
+var reportTitleLinePattern = regexp.MustCompile(`(?m)^title:\s+(.*)$`)
+
+// reportNoteArxivIdPattern matches the arXiv id of 1 conflict note, which states
+// that the chat gives the id to 2 titles.
+var reportNoteArxivIdPattern = regexp.MustCompile(
+	`^\(the chat gives arXiv id ([0-9]{4}\.[0-9]{4,5}) to`)
+
+// reportPrintedArxivIdPattern matches the arXiv id 1 paper row prints.
+var reportPrintedArxivIdPattern = regexp.MustCompile(`arXiv:([0-9]{4}\.[0-9]{4,5})`)
 
 // reportKindLinePattern matches the kind line of 1 paper report row.
 var reportKindLinePattern = regexp.MustCompile(`(?m)^kind:\s+(.*)$`)

@@ -35616,7 +35616,25 @@ context:
 
 == METHODS FIELD (3828 of 3828) ==
 
-   593109-251115 variant: no  sparsification block | Synth wants to test it: take an LLM, take N layers, replace them with the block, and train in place
+-- METHODS FIELD entry 000001 --
+message_key: 593109-251115 (exact)
+window_id:   summary-window-of-10-messages-00000 (2025-11)
+variant:     yes
+matched:     replace
+artifact:    sparsification block
+entry:       sparsification block | Synth wants to test it: take an LLM, take N layers, replace them with the block, and train in place
+carrier:     Synth: I want to test, out a "sparsification block" to take LLM and then take N layers and replace with block and train in place
+context:
+   592493-251114 Synth: hi. where is your sparse transformer paper
+   592679-251114 Vlad [russia][ml]: Hi. This isn't an article, but a talk given at a Russian community conference https://ods.ai/events/datafestsiberia6 . The talk is in Russian, and so are the slides. https://rutube.ru/video/f2b7903fc2e38422e980a329ef9e6f3b/ https://t.me/GradientWitnesses/289 I'm currently working on a similar refinement of modded-nanogpt. If you're deeply interested in the topic and have something to share, consider coming to speak at our Data Fest 11 conference, which will be held in Moscow at the end of May. I'm leading the Deep Learning Frontier section there, and I'll likely be presenting some sparsification results. Or, feel free to invite us to yours. :)
+   593102-251115 Synth: That is great
+   593103-251115 Synth: Make sure to make english version
+   593104-251115 Synth: Are you pruning or training sparse?
+   593105-251115 Synth: are you using one network to generate weights of another network?
+   593106-251115 Synth: did you see the paper "your transformer is secretly linear", from russian guy
+   593107-251115 Synth: https://arxiv.org/abs/2405.12250
+   593108-251115 Synth: if you want to do collaboration or paper/publication later or need corporate sponsor or GPU, or anything, please tell me
+   593109-251115 Synth: I want to test, out a "sparsification block" to take LLM and then take N layers and replace with block and train in place
 
    592679-251114 variant: no  sparsification | Vlad's work on modded-nanogpt
 

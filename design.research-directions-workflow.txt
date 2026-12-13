@@ -449,3 +449,48 @@ list does not hold still name a change? The 15th round answers both.
   so `1. Read paper — extract architecture …` and
   `3. Replicate paper. On rate encoding limit …` state the ask, and a numbered
   line that asks for another paper never marks this row.
+
+## Round 16: the note never decides the label, and a name is a name
+
+INTENT: The 15th auditor read the shipped report against the rules and found 3
+kinds of defect: a verb that opens an entry was still dropped because a word
+after it opened a compound noun, the note after the ` | ` separator flipped the
+label of the same entry text, and a numbered line asked for a paper the row does
+not name. This round closes the 3, and it states the measured counts.
+
+- A verb that opens the entry is no part of a compound noun, so
+  `compute loss over bounded volume`, `run another experiment …`, and
+  `set up 60 or 80 metrics` name a change even though `loss`, `run`, and `set`
+  open a compound after a noun (`phraseNamesCompoundOf` is tested at the end of
+  the verb, and skipped when the verb sits at index 0). A verb whose object is
+  the word `change` still names no artifact (`artifactChangeWordObjectPattern`):
+  `make one change at a time` names none.
+- The particle of a phrasal verb is no part of its object, so `set up 60 or 80
+  metrics` names `60 or 80 metrics`.
+- The note the summary states sits after the ` | ` separator, so it never
+  decides the label: `replace ReLU with ELU or SiLU | Vlad doesn't think it
+  helps` names the change in every window that carries it. The negation guard
+  reads the clause before the separator only, so the count of entry texts
+  labelled both `variant: yes` and `variant: no` is 0.
+- A name is a name: an acronym (`KV`), a dotted name (`z.ai`), a comma list
+  (`Xor, And, Not, etc`), and a number (`z.ai glm 5`, `80% of kv`) make a
+  candidate real, and none of them is a fragment. A past participle after a
+  percentage is an adjective (`50% failed examples`), and a number on both sides
+  of ` and ` keeps a list whole (`try 50% failed and 50% succeeded examples for
+  loss weighting`).
+- A candidate that opens with `sure`, `else`, `down`, `up`, `out`, `away`, or
+  `back` names a remark, so `make sure to run minGRU` names no artifact
+  (`artifactRemarkWordSet`). A contrast phrase (`instead of`, `rather than`,
+  `compared to`) names the object of the verb on its other side, so
+  `use something else instead of z.ai` names `z.ai`.
+- A numbered line marks a row as a paper to try only when it states a content
+  word of that row's title, so the task list of arXiv 2202.05780 never marks
+  arXiv 2112.15545. A line that is only a URL is a paste and states no ask.
+- A message that opens with `add task:` prints its own opening as the ask
+  (`paperAddTaskTextOf`), so the row reads `add task: One task for each:` and
+  never a bare link.
+- Measured at this round: `variant: yes` 2256 -> 2381, rows that open with a
+  change verb and stay `variant: no` 200 -> 162, `instead of` rows marked
+  `variant: no` 109, `try` rows 27 over 13 distinct messages, entry texts
+  labelled both ways 0, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (264335 keys checked)`.

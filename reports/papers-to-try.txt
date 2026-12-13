@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 30 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 27 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -3067,7 +3067,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2205.13147
 title:       (the chat names this paper by its note, not by a title: Matryoshka Representation Learning (MRL))
 also named:  1 other window(s) name this paper
-asked by:    >https://arxiv.org/pdf/2205.13147#:~:text=Matryoshka%20Representation%20Learning,all%20while%20being.
+asked by:    add task:
 ask_key:     776079-260227
 note:        Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
 entry:       arxiv:2205.13147 | Matryoshka Representation Learning (MRL), to be read for all concepts, all methods, and replication, at block/module level and at layer level
@@ -3835,7 +3835,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: cited as an alternative to the no-op token/CLR token)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2306.12929
+asked by:    Add task
 ask_key:     791673-260309
 note:        cited as an alternative to the no-op token/CLR token, to implement and compare
 entry:       2306.12929 | cited as an alternative to the no-op token/CLR token, to implement and compare
@@ -4291,12 +4291,10 @@ context:
 -- PAPERS entry 000189 --
 message_key: 798691-260311 (identifier)
 window_id:   summary-window-of-10-messages-00567 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its note, not by a title: "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie)
 also named:  2 other window(s) name this paper
-asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
-ask_key:     798691-260311
 note:        "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 entry:       2202.05780 | "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -6072,7 +6070,7 @@ kind:        try (matched: read)
 identifier:  arXiv:1810.10180
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/1810.10180
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       1810.10180 | listed as a task to read, no content given
@@ -6098,7 +6096,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2002.11887
 title:       (the chat names this paper by its note, not by a title: listed as a task to read and as the reference for mass hyper parameter search methods)
 also named:  3 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2002.11887
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read and as the reference for mass hyper parameter search methods
 entry:       2002.11887 | listed as a task to read and as the reference for mass hyper parameter search methods
@@ -6124,7 +6122,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2009.11243
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2009.11243
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2009.11243 | listed as a task to read, no content given
@@ -6150,7 +6148,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2101.07367
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2101.07367
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2101.07367 | listed as a task to read, no content given
@@ -6176,7 +6174,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2111.05803
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2111.05803
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2111.05803 | listed as a task to read, no content given
@@ -6202,7 +6200,7 @@ kind:        try (matched: read)
 identifier:  arXiv:2203.11860
 title:       (the chat names this paper by its note, not by a title: listed as a task to read)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2203.11860
+asked by:    add task:
 ask_key:     809621-260318
 note:        listed as a task to read, no content given
 entry:       2203.11860 | listed as a task to read, no content given
@@ -13095,7 +13093,7 @@ kind:        try (matched: implement)
 identifier:  arXiv:2306.12929
 title:       (the chat names this paper by its note, not by a title: alternative to no-op token / CLR token)
 also named:  1 other window(s) name this paper
-asked by:    https://arxiv.org/abs/2306.12929
+asked by:    Add task
 ask_key:     791673-260309
 note:        alternative to no-op token / CLR token, to implement and compare
 entry:       2306.12929 | alternative to no-op token / CLR token, to implement and compare
@@ -13388,12 +13386,10 @@ message_key: 798691-260311 (identifier)
 message_key: 798115-260311 (exact) carries "Irie"
 message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
-ask_key:     798691-260311
 note:        Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 entry:       2202.05780 | Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -19183,12 +19179,10 @@ context:
 message_key: 787009-260306 (identifier)
 message_key: 790585-260308 (words 3) carries "linked by Synth as a possible fix for task interference"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2112.15545
 title:       (the chat names this paper by its note, not by a title: linked by Synth as a possible fix for task interference)
 also named:  2 other window(s) name this paper
-asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
-ask_key:     798691-260311
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference
 carrier:     Synth: https://arxiv.org/pdf/2112.15545

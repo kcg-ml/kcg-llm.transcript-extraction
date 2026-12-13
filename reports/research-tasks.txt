@@ -33876,7 +33876,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000034 --
 message_key: 609070-251127 (words 2)
 window_id:   summary-window-of-10-messages-00019 (2025-11)
-kind:        task
+kind:        variant (matched: make)
+variant:     yes
+matched:     make
+artifact:    adaptive sampling
 entry:       make it adaptive sampling | none
 carrier:     Synth: kalman filter or estimation even better if adaptive sampling and better if one update per sample. streaming. or batch of N and update successive batches are correlated
 context:
@@ -35013,7 +35016,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000092 --
 message_key: 639387-251211 (words 8)
 window_id:   summary-window-of-10-messages-00063 (2025-12)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    normalization
 entry:       use normalization to avoid colinearity and prevent correlation or autocorrelation between elements | none
 carrier:     Synth: and you want normalization To avoid colinearity and to prevent correlation or autocorrelation between elements And you want very wide vector, so everything is linearly seperable -- If data is 64 dimensions, use 4096 And you have a hyper planes for clean seperation on any attribute
 context:
@@ -38525,7 +38531,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000272 --
 message_key: 748595-260212 (words 2)
 window_id:   summary-window-of-10-messages-00250 (2026-02)
-kind:        task
+kind:        variant (matched: set)
+variant:     yes
+matched:     set
+artifact:    gateway mode and set the computer to the gateway
 entry:       Set it in gateway mode and set the computer to the gateway | none
 carrier:     Synth: and then set in gateway mode
 context:
@@ -48433,7 +48442,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000774 --
 message_key: 787856-260306 (words 4)
 window_id:   summary-window-of-10-messages-00537 (2026-03)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    the quadrupled dataset after that
 entry:       run it on the quadrupled dataset after that | none
 carrier:     Vlad [russia][ml]: It seems to me it's still too early for language skills. I'll try to start by making a mixed dataset from the 2 and 4 modular operations, which will result in 2x to 4x more mixed data. I'll give it a shot. Then I'll write code that shows in detail which parameter range achieves grokking, and how quickly and well, so I'm not just relying on single experiments. After that, I'll run it on the quadrupled dataset. I'm almost certain a larger transformer will be needed, but how much larger—and how stable the grokking will be—is an interesting question. I'm absolutely sure that some generalizations from certain operations can be useful for others, because all four operations are symmetrical in a way. And the network definitely picks up on that. I tried giving it only half the data, which was missing the other mirror-image half. Grokking did occur, but it took four times longer. We'll see.
 context:
@@ -48514,7 +48526,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000778 --
 message_key: 789055-260307 (exact)
 window_id:   summary-window-of-10-messages-00539 (2026-03)
-kind:        task
+kind:        variant (matched: compare)
+variant:     yes
+matched:     compare
+artifact:    time to grok for minGRU/minLSTM
 entry:       compare time to grok for minGRU/minLSTM, versus nanogpu | none
 carrier:     Synth: it doesnt have kv like tranformer; we need to compare time to grok for mingru/minlstm, vr nanogpu
 context:
@@ -59827,7 +59842,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001346 --
 message_key: 862392-260415 (exact)
 window_id:   summary-window-of-10-messages-00779 (2026-04)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    until it breaks
 entry:       run it until it breaks, log the defects, fix the defects | none
 carrier:     Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
 context:
@@ -62447,7 +62465,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001480 --
 message_key: 1082836-260904 (weak 1)
 window_id:   summary-window-of-10-messages-00906 (2026-09)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    the browser
 entry:       Try it in the browser | none
 carrier:     Synth: and you can try in browser
 context:
@@ -64285,7 +64306,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001573 --
 message_key: 1151855-261024 (words 2)
 window_id:   summary-window-of-10-messages-01006 (2026-10)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    local work
 entry:       use it for local work | none
 carrier:     Synth: but I recomend it for local work
 context:
@@ -77153,7 +77177,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002078 --
 message_key: 799733-260312 (words 8)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        task
+kind:        variant (matched: use)
+variant:     yes
+matched:     use
+artifact:    more powerful than linear attention fast weight programmer
 entry:       use something more powerful than linear attention fast weight programmer, maybe incremental delta net and a lot more weights, but not run all activations every frame | none
 carrier:     Synth: linear attention transformer; fast weight programmer has very limited ability to construct matrices And we can use something more powerful; maybe incremental delta net and alot more weights; but not run all activations every frame
 context:
@@ -83598,7 +83625,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002307 --
 message_key: 862392-260415 (exact)
 window_id:   summary-window-of-100-messages-00077 (2026-04)
-kind:        task
+kind:        variant (matched: run)
+variant:     yes
+matched:     run
+artifact:    until it breaks
 entry:       run it until it breaks, log the defects, fix the defects | when you want something that works always
 carrier:     Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
 context:

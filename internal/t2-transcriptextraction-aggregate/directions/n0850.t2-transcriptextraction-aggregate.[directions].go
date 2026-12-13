@@ -99,8 +99,11 @@ func variantVerbUseOf(beforeText string, afterText string) bool {
 // variantQuestionWordPattern matches a sentence that asks a question, which
 // names no change: `why X instead of Y` asks about X.
 var variantQuestionWordPattern = regexp.MustCompile(
-	`(?i)^\s*(?:why|how|what|when|which|who|whether|should|could|would|can|` +
-		`is|does|do|did)\b`)
+	`(?i)^\s*(?:why|how|what|which|who|whether)\b`)
+
+// variantQuestionEndPattern matches an entry that asks a question, which names
+// no change: `did you try 8 heads instead of 12?`.
+var variantQuestionEndPattern = regexp.MustCompile(`\?\s*$`)
 
 // paperAskPhraseList holds the phrases that ask a reader to read, try, or
 // reproduce a paper.
@@ -135,7 +138,10 @@ var paperAskPhrasePatternRecordList = buildPhrasePatternRecordList(paperAskPhras
 func matchedVariantPhraseOf(entryText string) string {
 	// A causal pair states what follows from what, and a question asks about an
 	// artifact, so neither names a change a reader can make.
-	if strings.Contains(entryText, "->") || variantQuestionWordPattern.MatchString(entryText) {
+	// A question asks about an artifact; it changes none. `do sparse sampling
+	// instead of the full grid` is an imperative, so the 2 tests stay narrow.
+	if strings.Contains(entryText, "->") || variantQuestionWordPattern.MatchString(entryText) ||
+		variantQuestionEndPattern.MatchString(entryText) {
 		return ""
 	}
 	for _, phrasePatternRecord := range variantPhrasePatternRecordList {
@@ -199,6 +205,15 @@ var paperAskPastePattern = regexp.MustCompile(
 // buries it, so `demonstrating how to program ... to implement` asks for
 // nothing.
 const paperAskPhraseCharCap = 150
+
+// paperAskComplaintPattern matches a sentence that complains about the chance to
+// read, as in `Unfortunately, I don't have the opportunity ... to read all the
+// important papers`. A complaint is not an ask.
+var paperAskComplaintPattern = regexp.MustCompile(
+	`(?i)\b(?:unfortunately|sadly|sorry)\b|` +
+		`\b(?:don't|didn't|doesn't|do not|did not|won't|can't|cannot)\s+` +
+		`(?:have|know|remember|find|afford)\b|` +
+		`\bno (?:time|opportunity|chance)\b|\bnot able\b`)
 
 // paperTryPronounPattern matches `try it`, `try that`, `try this`, which name a
 // method or a result, not a paper.
@@ -837,22 +852,63 @@ func contextLineTextOf(messageRow map[string]string) string {
 var entryMessageIdPattern = regexp.MustCompile(
 	`\|\s*([0-9]{4,8}(?:-[0-9]{6})?)(?:\s*,\s*[0-9]{4,8}(?:-[0-9]{6})?)*\s*$`)
 
+// messageKeyNumberPattern matches 1 message key: 6 to 8 digits, or 4 to 8
+// digits followed by the 6-digit date. A 4-digit number with no date is data,
+// not a key, so `| 3490 weights` keeps its number.
+const messageKeyNumberPattern = `(?:[0-9]{6,8}|[0-9]{4,8}-[0-9]{6})`
+
 // appendedKeyRunPattern matches a `| <id>, <id>, ...` run anywhere in an entry,
 // because a model answer appends the run to every part of a multi-part entry.
 var appendedKeyRunPattern = regexp.MustCompile(
-	`\s*\|\s*[0-9]{4,8}(?:-[0-9]{6})?(?:\s*,\s*[0-9]{4,8}(?:-[0-9]{6})?)*`)
+	`\s*\|\s*` + messageKeyNumberPattern +
+		`(?:\s*,\s*` + messageKeyNumberPattern + `)*`)
 
 // leadingKeyRunPattern matches a message key a model answer writes in front of
 // the entry, as in `1069576-260827 | if it can go back and fix`.
 var leadingKeyRunPattern = regexp.MustCompile(
-	`^\s*[0-9]{4,8}(?:-[0-9]{6})?\s*\|\s*`)
+	`^\s*` + messageKeyNumberPattern + `\s*\|\s*`)
 
 // stripAppendedKeyOf removes every message key a model answer writes beside the
 // entry, in front of it or after it, so a key never becomes part of the entry
 // text, the cause, or the effect.
+//
+// A run is a key only when it ends the entry or opens the next field, so the
+// number of `| 1528.90ms` and `| 3490 weights` stays where the chat wrote it.
 func stripAppendedKeyOf(entryText string) string {
 	entryText = leadingKeyRunPattern.ReplaceAllString(entryText, "")
-	return strings.TrimSpace(appendedKeyRunPattern.ReplaceAllString(entryText, ""))
+	textBuilder := &strings.Builder{}
+	scanIndex := 0
+	for _, matchIndexList := range appendedKeyRunPattern.FindAllStringIndex(entryText, -1) {
+		if matchIndexList[0] < scanIndex {
+			continue
+		}
+		if !keyRunEndsFieldOf(entryText, matchIndexList[1]) {
+			continue
+		}
+		textBuilder.WriteString(entryText[scanIndex:matchIndexList[0]])
+		scanIndex = matchIndexList[1]
+	}
+	textBuilder.WriteString(entryText[scanIndex:])
+	return strings.TrimSpace(textBuilder.String())
+}
+
+// keyRunEndsFieldOf reports whether the key run ends the text or opens the next
+// field, which a number the chat wrote as data never does. A run before `;`
+// closes the part of a multi-part entry.
+func keyRunEndsFieldOf(entryText string, runEndIndex int) bool {
+	restText := strings.TrimLeft(entryText[runEndIndex:], " ")
+	if restText == "" {
+		return true
+	}
+	firstRune := []rune(restText)[0]
+	if firstRune == '|' || firstRune == ';' || firstRune == '\n' {
+		return true
+	}
+	if firstRune < '0' || firstRune > '9' {
+		return false
+	}
+	// A digit after the run means the number continues, as in `1528.90ms`.
+	return false
 }
 
 // messageRowOfMessageId returns the message of the window with that Telegram id.
@@ -945,6 +1001,17 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
 	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
+	if artifactObjectPhraseSet[matchedPhrase] {
+		for _, separatorText := range artifactWithSeparatorList {
+			separatorWord := strings.TrimSpace(separatorText)
+			if strings.HasPrefix(strings.ToLower(afterText), separatorWord+" ") {
+				// `replace with X` names the object it puts in place, so the
+				// separator opens the text and is no preposition after a noun.
+				afterText = strings.TrimSpace(afterText[len(separatorWord):])
+				break
+			}
+		}
+	}
 	if variantObjectPhraseSet[matchedPhrase] && !variantVerbUseOf(beforeText, afterText) {
 		return noArtifactText
 	}
@@ -964,6 +1031,11 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	// alternative or the consequence, so the stage takes the side that names an
 	// artifact and never gives up while the other side still holds one.
 	firstSideText, secondSideText := afterText, lastClauseOf(beforeText)
+	// `replace it with X` names the artifact before the phrase, because `it`
+	// names a thing the entry already named.
+	if artifactTextIsPronounOnlyOf(firstSideText) {
+		firstSideText = lastNounClauseOf(beforeText)
+	}
 	if artifactBeforePhraseSet[matchedPhrase] {
 		firstSideText, secondSideText = secondSideText, afterText
 	}
@@ -975,6 +1047,45 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 		}
 	}
 	return noArtifactText
+}
+
+// artifactTextIsPronounOnlyOf reports whether the text is only a pronoun, so it
+// names no artifact of its own.
+func artifactTextIsPronounOnlyOf(candidateText string) bool {
+	wordList := strings.Fields(strings.ToLower(candidateText))
+	if len(wordList) == 0 || len(wordList) > 2 {
+		return false
+	}
+	for _, wordText := range wordList {
+		if !artifactPronounSet[wordText] {
+			return false
+		}
+	}
+	return true
+}
+
+// lastNounClauseOf returns the last clause of the text that names a thing, so
+// `take one layer, one matmul, and` names `one matmul`.
+func lastNounClauseOf(candidateText string) string {
+	clauseList := []string{candidateText}
+	for _, separatorText := range []string{", ", " and ", " | "} {
+		nextClauseList := make([]string, 0, len(clauseList))
+		for _, clauseText := range clauseList {
+			nextClauseList = append(nextClauseList, strings.Split(clauseText, separatorText)...)
+		}
+		clauseList = nextClauseList
+	}
+	for clauseIndex := len(clauseList) - 1; clauseIndex >= 0; clauseIndex-- {
+		clauseText := trimArtifactFillerOf(strings.TrimSpace(clauseList[clauseIndex]))
+		if clauseText == "" || artifactPronounSet[strings.ToLower(strings.Fields(clauseText)[0])] ||
+			variantClauseStartSet[strings.ToLower(strings.Fields(clauseText)[0])] {
+			continue
+		}
+		if artifactTextIsRealOf(clauseText) {
+			return clauseText
+		}
+	}
+	return candidateText
 }
 
 // noArtifactText states that the entry names no artifact.
@@ -1380,10 +1491,21 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 		}
 	}
 	if sentenceText, messageKey := askSentenceOfMessageListOf(carrierMessageRowList,
-		entryText, titleText); messageKey != "" {
+		carrierKeySet, entryText, titleText); messageKey != "" {
 		return cutAskedByText(sentenceText), messageKey
 	}
-	return askSentenceOfMessageListOf(windowMessageRowList, entryText, titleText)
+	return askSentenceOfMessageListOf(windowMessageRowList, carrierKeySet, entryText, titleText)
+}
+
+// messageIndexIsNearCarrierOf reports whether the message sits beside a message
+// that carries the entry, which is how a chat writes an ask and its object.
+func messageIndexIsNearCarrierOf(messageIndex int, carrierIndexList []int) bool {
+	for _, carrierIndex := range carrierIndexList {
+		if messageIndex-carrierIndex <= 1 && carrierIndex-messageIndex <= 1 {
+			return true
+		}
+	}
+	return false
 }
 
 // askSentenceOfMessageListOf returns the 1 sentence of the message list that
@@ -1393,8 +1515,8 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 // asks for it: a known title needs 2 of its content words, or all of them when
 // the title holds 2, and an unknown title needs a word that names a paper. A
 // question and a report of a past action ask for nothing, so both are dropped.
-func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText string,
-	titleText string) (string, string) {
+func askSentenceOfMessageListOf(messageRowList []map[string]string,
+	carrierKeySet map[string]bool, entryText string, titleText string) (string, string) {
 	titleWordSet := contentWordSetOf(titleText)
 	titleKnown := len(titleWordSet) > 0 && !strings.HasPrefix(titleText, "(")
 	wantedWordCount := 1
@@ -1409,10 +1531,17 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText st
 		// written work or a code base.
 		titleWordSet = contentWordSetOf(entryText)
 	}
+	carrierIndexList := make([]int, 0, len(messageRowList))
+	for messageIndex, messageRow := range messageRowList {
+		if carrierKeySet[messageRow["message_key"]] {
+			carrierIndexList = append(carrierIndexList, messageIndex)
+		}
+	}
 	bestSentenceText := ""
 	bestMessageKey := ""
 	bestWordMatchCount := 0
-	for _, messageRow := range messageRowList {
+	bestRank := 0
+	for messageIndex, messageRow := range messageRowList {
 		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
 			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
 			askPhraseIndex := paperAskPhraseIndexCharOf(sentenceText, askPhraseText)
@@ -1420,6 +1549,7 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText st
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
 				paperAskPastePattern.MatchString(sentenceText) ||
+				paperAskComplaintPattern.MatchString(sentenceText) ||
 				askPhraseIndex > paperAskPhraseCharCap {
 				continue
 			}
@@ -1430,14 +1560,29 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string, entryText st
 				continue
 			}
 			wordMatchCount := sharedWordCountOf(titleWordSet, contentWordSetOf(sentenceText))
-			if wordMatchCount > bestWordMatchCount {
-				bestSentenceText = strings.Join(strings.Fields(sentenceText), " ")
-				bestMessageKey = messageRow["message_key"]
-				bestWordMatchCount = wordMatchCount
+			// A sentence that names a paper asks for it when it sits beside the
+			// message that names the title: `Look at the paper` then `"Your
+			// transformer is secretly linear"`.
+			askRank := 0
+			if wordMatchCount >= wantedWordCount {
+				askRank = 2
+			} else if paperNounPattern.MatchString(sentenceText) &&
+				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) {
+				askRank = 1
 			}
+			if askRank == 0 {
+				continue
+			}
+			if askRank < bestRank || (askRank == bestRank && wordMatchCount <= bestWordMatchCount) {
+				continue
+			}
+			bestSentenceText = strings.Join(strings.Fields(sentenceText), " ")
+			bestMessageKey = messageRow["message_key"]
+			bestWordMatchCount = wordMatchCount
+			bestRank = askRank
 		}
 	}
-	if bestWordMatchCount < wantedWordCount {
+	if bestRank == 0 {
 		return "", ""
 	}
 	return cutAskedByText(bestSentenceText), bestMessageKey
@@ -1641,10 +1786,10 @@ func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryInd
 		fmt.Fprintf(textBuilder, "also named:  %d other window(s) name this paper\n",
 			entryRecord.AlsoNamedCount)
 	}
-	if entryRecord.AskedByText != "" {
+	if strings.HasPrefix(entryRecord.KindText, "try") && entryRecord.AskedByText != "" {
 		fmt.Fprintf(textBuilder, "asked by:    %s\n", entryRecord.AskedByText)
 	}
-	if entryRecord.AskedByKey != "" {
+	if strings.HasPrefix(entryRecord.KindText, "try") && entryRecord.AskedByKey != "" {
 		fmt.Fprintf(textBuilder, "ask_key:     %s\n", entryRecord.AskedByKey)
 	}
 	if entryRecord.NoteText != "" && entryRecord.NoteText != entryRecord.AskedByText {

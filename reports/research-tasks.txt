@@ -314,7 +314,7 @@ context:
 message_key: 595031-251116 (words 5)
 window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        experiment
-entry:       sparsifying the grokking network while keeping accuracy_train = accuracy_val = 100% weights
+entry:       sparsifying the grokking network while keeping accuracy_train = accuracy_val = 100% | 3490 weights
 carrier:     Vlad [russia][ml]: The idea is certainly relevant, especially in light of the recent release of models with non-quadratic attention: https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning, which is based on last year's development: Titans: Learning to Memorize at Test Time Paper: https://arxiv.org/abs/2501.00663 Review: https://arxiviq.substack.com/p/titans-learning-to-memorize-at-test . But in the context of sparsification, I would not be particularly optimistic. My own experiments show that, firstly, the optimal network sizes vary dramatically at different phases of training, and secondly, it is not so much the actual number of non-zero weights that matters, but rat ...
 context:
    594599-251116 Synth: and byte dance published a paper on it
@@ -2576,7 +2576,7 @@ context:
 message_key: 733575-260205 (words 8)
 window_id:   summary-window-of-10-messages-00171 (2026-02)
 kind:        experiment
-entry:       modded-nanogpt on 2048*16*8 batch on 1xH100 rented from the cloud.90ms
+entry:       modded-nanogpt on 2048*16*8 batch on 1xH100 rented from the cloud | 1528.90ms
 carrier:     Vlad [russia][ml]: modded-nanogpt, On a 2048 * 4 batch - 891.50ms on 1x3060, I use them for debugging. Batch 2048 * 16 * 8 - 1528.90ms. 1xH100 rented from the cloud. Reference machine 8xH100, for quality measurements, the same 2048 * 16 * 8 - 60.69ms. Life is a little harder when you don't have a good cluster. :)))
 context:
    733480-260205 Synth: ohhhh
@@ -6738,7 +6738,7 @@ context:
 message_key: 773737-260226 (weak 1)
 window_id:   summary-window-of-10-messages-00467 (2026-02)
 kind:        experiment
-entry:       number of LLM configurations/variants in the space
+entry:       number of LLM configurations/variants in the space | 1000,000000,000000
 carrier:     Synth: imagine there are 1000,000000,000000 LLM configurations/varients, right?
 context:
    773731-260226 Synth: --
@@ -20598,7 +20598,7 @@ context:
 message_key: 733575-260205 (words 4)
 window_id:   summary-window-of-100-messages-00017 (2026-02)
 kind:        experiment
-entry:       modded-nanogpt training iteration on 1xH100 cloud, batch 2048*16*8.90ms per iteration
+entry:       modded-nanogpt training iteration on 1xH100 cloud, batch 2048*16*8 | 1528.90ms per iteration
 carrier:     Vlad [russia][ml]: modded-nanogpt, On a 2048 * 4 batch - 891.50ms on 1x3060, I use them for debugging. Batch 2048 * 16 * 8 - 1528.90ms. 1xH100 rented from the cloud. Reference machine 8xH100, for quality measurements, the same 2048 * 16 * 8 - 60.69ms. Life is a little harder when you don't have a good cluster. :)))
 context:
    ... 12 messages ...
@@ -24459,7 +24459,7 @@ context:
 message_key: 783465-260304 (words 3)
 window_id:   summary-window-of-100-messages-00051 (2026-03)
 kind:        experiment
-entry:       Qwen3.5-35B-A3B q4_k_xl llama-server generation tokens at 109.95 tokens/s, 9.09 ms per token
+entry:       Qwen3.5-35B-A3B q4_k_xl llama-server generation | 4379 tokens at 109.95 tokens/s, 9.09 ms per token
 carrier:     Synth: serving command for qwen3.5 35B a3b q4_k_xl ./build/bin/llama-server \ --model /root/.cache/modelscope/hub/models/unsloth/Qwen3.5-35B-A3B-GGUF/Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf \ --host 0.0.0.0 \ --port 11434 \ --api-key "7a47b9cea98162ed9685eeb4b546f8d31d474911ca31af71aa0f145f43a72007" \ --n-gpu-layers 999 \ --tensor-split 1,1,1 \ --ctx-size 262144 \ --cache-type-k q8_0 \ --cache-type-v q8_0 \ --flash-attn on \ --cont-batching \ --threads 16 \ --batch-size 2048 \ --ubatch-size 512 \ --mlock \ --numa distribute curl test curl http://103.20.60.90:31434/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer xxx” -d '{ "model": "Qwen3.5-35B-A3B-UD-Q4_K_XL.gguf", "messag ...
 context:
    ... 92 messages ...
@@ -26571,7 +26571,7 @@ context:
 message_key: 808862-260317 (words 5)
 window_id:   summary-window-of-100-messages-00064 (2026-03)
 kind:        experiment
-entry:       minimum required network size estimate is quite valid
+entry:       minimum required network size estimate | 3200 is quite valid
 carrier:     Vlad [russia][ml]: Remember how you were talking about reproducing that paper on calculating the minimum required network size based on a dataset's characteristics in terms of Shannon information? The paper didn't provide specific numbers for grokking and this baseline, although the authors write that they tried it (a slightly smaller size with a modulus of 53). I have a hunch they didn't give specific numbers because they thought they'd be ridiculed for using 3-5 thousand on a task that requires fifty thousand or more. But my experiments showed that the estimate of 3200 is quite valid. It's nice to know now how sparse a model can be, but the correct estimates will probably be shockingly low, and the question  ...
 context:
    ... 34 messages ...
@@ -27056,7 +27056,7 @@ context:
 message_key: 819904-260325 (words 3)
 window_id:   summary-window-of-100-messages-00068 (2026-03)
 kind:        experiment
-entry:       short speed runs steps, suitable only for speed not quality
+entry:       short speed runs | 1490 steps, suitable only for speed not quality
 carrier:     Vlad [russia][ml]: One run of modded-nanogpt for 31 thousand steps (the entire dataset 1 time) on a single GPU takes 32 hours. It can be run on two GPUs, taking correspondingly less time. Short runs optimized for speed at 1490 steps are short, but they are not suitable for testing the maximum achievable quality, only for speed. So with my slingshots, I can easily load up a couple of devboxes, if not more. Plus, I was planning to try and start reproducing Karpathy's auto-research today, which is another 1-2 GPUs, and in the future I wanted to try running auto-research using a locally deployed quantized Qwen as the model instead of Claude and compare the difference. That's at least one more devbox. In short, my  ...
 context:
    ... 78 messages ...
@@ -27154,7 +27154,7 @@ context:
 message_key: 821242-260326 (words 2)
 window_id:   summary-window-of-100-messages-00069 (2026-03)
 kind:        experiment
-entry:       baseline run durations steps ≈ 1.5 hours; 31000 steps ≈ 34 hours
+entry:       baseline run durations | 1490 steps ≈ 1.5 hours; 31000 steps ≈ 34 hours
 carrier:     Vlad [russia][ml]: The baseline used is modded-nanogpt from the repository https://github.com/KellerJordan/modded-nanogpt, adapted to run on RTX 3090. It supports running on 1, 2, 4, and 8 GPUs. Adaptation for running on 3 GPUs has not been done yet, as I currently do not have spare devboxes available. Typically it runs on a single GPU. Typical run durations: - 1490 steps — approximately 1.5 hours. This is the reference value from the baseline, the competition record at the time the repository was forked several weeks ago. - 31000 steps — approximately 34 hours. This is exactly one epoch of the fineweb 10B dataset. - Occasionally, longer runs are used: 100K steps for extended baseline runs and 20K steps for ap ...
 context:
    821237-260326 Vlad [russia][ml]: 
@@ -28368,7 +28368,7 @@ message_key: 862490-260415 (words 2)
 message_key: 862491-260415 (exact) carries "5800 commits"
 window_id:   summary-window-of-100-messages-00078 (2026-04)
 kind:        experiment
-entry:       ralph loop run while sleeping commits
+entry:       ralph loop run while sleeping | 5800 commits
 carrier:     Synth: called a ralph loop
 carrier:     Synth: mine did 5800 commits when I was sleeping
 context:
@@ -31350,7 +31350,7 @@ context:
 message_key: 733575-260205 (words 4)
 window_id:   summary-window-of-one-month-2026-02 (2026-02)
 kind:        experiment
-entry:       modded-nanogpt on 1xH100 cloud, batch 2048*16*8.90ms per step
+entry:       modded-nanogpt on 1xH100 cloud, batch 2048*16*8 | 1528.90ms per step
 carrier:     Vlad [russia][ml]: modded-nanogpt, On a 2048 * 4 batch - 891.50ms on 1x3060, I use them for debugging. Batch 2048 * 16 * 8 - 1528.90ms. 1xH100 rented from the cloud. Reference machine 8xH100, for quality measurements, the same 2048 * 16 * 8 - 60.69ms. Life is a little harder when you don't have a good cluster. :)))
 context:
    ... 157 messages ...
@@ -33156,7 +33156,7 @@ context:
 message_key: 1174163-261107 (words 3)
 window_id:   summary-window-of-one-month-2026-11 (2026-11)
 kind:        experiment
-entry:       forwarded bandwidth measurement GB/s, time flat from 1 to 512 in parallel
+entry:       forwarded bandwidth measurement | 11000 GB/s, time flat from 1 to 512 in parallel
 carrier:     Synth: see thisl time is FLAT from 1 to 512 in parrallel
 context:
    ... 118 messages ...
@@ -33576,7 +33576,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000019 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one matmul
 entry:       take one layer, one matmul, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -33594,7 +33597,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000020 --
 message_key: 594385-251116 (words 4)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    the best sparse representation
 entry:       take the input/output of 2 layers, 3 layers, etc and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -38887,7 +38893,10 @@ context:
 message_key: 751398-260213 (exact)
 message_key: 751399-260213 (exact) carries "and try"
 window_id:   summary-window-of-10-messages-00272 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    among the 3 options
 entry:       Select stealth vpn, not default, among the 3 options, and try | none
 carrier:     Synth: there are 3 options; select stealth vpn, not default
 carrier:     Synth: and try
@@ -44908,7 +44917,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000631 --
 message_key: 773136-260226 (exact)
 window_id:   summary-window-of-10-messages-00451 (2026-02)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    always use --extra-index-url
 entry:       When installing PyTorch in Dockerfiles, always use --extra-index-url instead of --index-url for the PyTorch wheel index | none
 carrier:     Synth: ================================================================================ 8. PREVENTION ================================================================================ 8.1 When installing PyTorch in Dockerfiles, ALWAYS use --extra-index-url instead of --index-url for the PyTorch wheel index.
 context:
@@ -50955,7 +50967,10 @@ context:
 message_key: 804338-260314 (words 2)
 message_key: 804341-260314 (words 2) carries "when there are 500 binary toggles"
 window_id:   summary-window-of-10-messages-00611 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    sparse sampling
 entry:       do sparse sampling instead of the full grid | when there are 500 binary toggles
 carrier:     Synth: What softmax is: Softmax converts a vector of arbitrary real numbers (logits) into a probability distribution. For input vector x: softmax(x_i) = exp(x_i) / Σ_j exp(x_j) Properties: • All outputs are positive (exp is always > 0) • All outputs sum to exactly 1 (normalized) • Preserves relative ordering (larger input → larger output) • Amplifies differences (exponential magnifies gaps) • Differentiable everywhere (smooth gradients) It is a normalization function that forces a "pick one" constraint — the outputs form a valid probability distribution where every option gets some mass and total mass = 1. ─── All places softmax is used in a transformer: 1. ATTENTION WEIGHTS (every layer, every hea ...
 carrier:     Synth: we might have 500 binary toggles
@@ -51237,7 +51252,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000971 --
 message_key: 805227-260315 (words 3)
 window_id:   summary-window-of-10-messages-00617 (2026-03)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    claude
 entry:       run the loop 16 times and let gemini, claude, and glm5 all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 context:
@@ -53248,7 +53266,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001079 --
 message_key: 810494-260318 (words 8)
 window_id:   summary-window-of-10-messages-00651 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    a literature search on "directional descent" or sign descent
 entry:       do a literature search on "directional descent" or sign descent instead of gradient based, using only sign | if it is actually immune to class imbalance, unlike gradient descent
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
@@ -54223,7 +54244,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001132 --
 message_key: 819725-260325 (words 2)
 window_id:   summary-window-of-10-messages-00685 (2026-03)
-kind:        task
+kind:        variant (matched: drop)
+variant:     yes
+matched:     drop
+artifact:    weights or randomize for large eigenvalues of the weight matrix
 entry:       do weight merge, drop weights or randomize for large eigenvalues of the weight matrix, then repeat | none
 carrier:     Synth: then you do some weight merge, drop weights or randomize, for large eigenvalues of weight matrix then repeat
 context:
@@ -63450,7 +63474,7 @@ window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    one layer and one mat mult
+artifact:    one mat mult
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -63471,7 +63495,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001625 --
 message_key: 594385-251116 (words 3)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    the best sparse representation
 entry:       take the input/output of 2, 3, etc. layers and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -67902,7 +67929,10 @@ message_key: 751398-260213 (exact)
 message_key: 751399-260213 (exact) carries "and try"
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    not default
 entry:       there are 3 options, select stealth vpn, not default, and try | none
 carrier:     Synth: there are 3 options; select stealth vpn, not default
 carrier:     Synth: and try
@@ -70905,7 +70935,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001918 --
 message_key: 762203-260221 (words 2)
 window_id:   summary-window-of-100-messages-00040 (2026-02)
-kind:        task
+kind:        variant (matched: remove)
+variant:     yes
+matched:     remove
+artifact:    ambiguities
 entry:       when a task is input, ask to confirm assumptions, remove ambiguities, add types to all objects, confirm confusions, and give 1,2,3 sorted options, reified | none
 carrier:     Synth: When inputting task. So pretask or task imputation Ask to confirm assumptions. Remove ambiguities. Add types to all objects. And confirm any confusions and give 1,2,3 options sorted. Reified. All chooses. Reified.
 context:
@@ -76306,7 +76339,10 @@ context:
 message_key: 805227-260315 (words 3)
 message_key: 804191-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00061 (2026-03)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    Gemini
 entry:       use best of 16: run the loop 16 times and let GLM 5.0, Gemini, and Claude all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In pra ...
@@ -77527,7 +77563,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002177 --
 message_key: 810494-260318 (words 8)
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    a literature search on "directional descent" or sign descent
 entry:       do a literature search on "directional descent" or sign descent instead of gradient based, using only the sign, and check if it is immune to class imbalance | none
 carrier:     Synth: maybe do literature search on "directional decsent" or sign descent instead of gradient based Using only sign and if its actually immune to class imbalance, unlike gradient descent
 context:
@@ -82964,7 +83003,10 @@ context:
 message_key: 1112033-260924 (words 4)
 message_key: 1112031-260924 (words 3) carries "try muon vs adamw vs sgd as proxy for generalization ability"
 window_id:   summary-window-of-100-messages-00092 (2026-09)
-kind:        task
+kind:        variant (matched: try)
+variant:     yes
+matched:     try
+artifact:    muon vs adamw vs sgd as proxy for generalization ability
 entry:       do the test: train multiplication for 1 to 4 digits, then test on 4 to 8 digits, loss by digit, try muon vs adamw vs sgd as proxy for generalization ability | none
 carrier:     Synth: Do this test 1. Train multiplication for 1 to 4 digits 2. Then test on 4 to 8 digits Loss by digit 3. Try muon vs adamw vs sgd
 carrier:     Synth: Adam nulls out dominate vector Then does next vector Per layer -- Muon does all at same time And converges faster But doesnt reach minimal loss or as low loss as adamw And doesnt converge to as low loss as adadw Actually the loss can be same, but you get worse generalization A model can have high loss but better out of distribution generalization.
@@ -84082,7 +84124,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002443 --
 message_key: 1133779-261012 (words 3)
 window_id:   summary-window-of-100-messages-00098 (2026-10)
-kind:        task
+kind:        variant (matched: swap)
+variant:     yes
+matched:     swap
+artifact:    16 models
 entry:       when ensembling, train 16 models and swap them, order weights at each layer, and weight merge | none
 carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
 context:
@@ -85341,7 +85386,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002497 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    the best sparse representation
 entry:       take input/output of 2 layers, 3 layers, etc, and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -85362,7 +85410,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002498 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        task
+kind:        variant (matched: replace)
+variant:     yes
+matched:     replace
+artifact:    one mat mult
 entry:       take one layer, one mat mult, and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:

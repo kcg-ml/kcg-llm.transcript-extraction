@@ -36255,7 +36255,10 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000163 --
 message_key: 716729-260128 (words 4)
 window_id:   summary-window-of-10-messages-00148 (2026-01)
-kind:        task
+kind:        variant (matched: instead of)
+variant:     yes
+matched:     instead of
+artifact:    adversarial loss
 entry:       you have to use adversarial loss instead of L2 | none
 carrier:     Synth: you have to use adversarial loss; instead of l2
 context:

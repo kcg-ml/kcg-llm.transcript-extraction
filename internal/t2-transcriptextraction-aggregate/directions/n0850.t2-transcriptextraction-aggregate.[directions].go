@@ -1102,12 +1102,31 @@ func lastClauseOf(candidateText string) string {
 	return candidateText
 }
 
-// trimArtifactFillerOf drops a leading question or filler word and a trailing
-// `etc`, so `why X` and `none etc` never stand as an artifact.
+// artifactSubjectPronounSet holds the pronouns that open a clause about a
+// person, so `you have to use adversarial loss` names `adversarial loss`.
+var artifactSubjectPronounSet = map[string]bool{"you": true, "we": true,
+	"i": true, "they": true, "he": true, "she": true}
+
+// artifactModalSet holds the words between a subject and its verb.
+var artifactModalSet = map[string]bool{"have": true, "has": true, "had": true,
+	"need": true, "needs": true, "should": true, "must": true, "can": true,
+	"could": true, "will": true, "would": true, "may": true, "might": true,
+	"want": true, "wants": true, "shall": true, "to": true}
+
+// trimArtifactFillerOf drops a leading question or filler word, a leading
+// subject and its modal, and a trailing `etc`, so `why X`, `you have to use X`,
+// and `none etc` never stand as an artifact.
 func trimArtifactFillerOf(candidateText string) string {
 	wordList := strings.Fields(candidateText)
 	for len(wordList) > 1 && artifactQuestionWordSet[strings.ToLower(wordList[0])] {
 		wordList = wordList[1:]
+	}
+	for len(wordList) > 2 && artifactSubjectPronounSet[strings.ToLower(wordList[0])] &&
+		artifactModalSet[strings.ToLower(wordList[1])] {
+		wordList = wordList[1:]
+		for len(wordList) > 1 && artifactModalSet[strings.ToLower(wordList[0])] {
+			wordList = wordList[1:]
+		}
 	}
 	for len(wordList) > 1 && strings.EqualFold(wordList[len(wordList)-1], "etc") {
 		wordList = wordList[:len(wordList)-1]

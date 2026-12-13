@@ -707,7 +707,7 @@ message_key: 629402-251207 (words 2)
 window_id:   summary-window-of-10-messages-00047 (2025-12)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    the experiment
 entry:       try the experiment again | none
 carrier:     Synth: and try experiment again
 context:
@@ -8434,7 +8434,25 @@ context:
    794533-260310 Synth: ---
    794534-260310 Synth: any updates
 
-   793568-260310 variant: no  collect all papers and research on scale-invariant optimizers, e.g. network width, network depth, quantization | none
+-- SUGGESTIONS FIELD entry 000828 --
+message_key: 793568-260310 (words 5)
+window_id:   summary-window-of-10-messages-00550 (2026-03)
+variant:     yes
+matched:     collect
+artifact:    papers
+entry:       collect all papers and research on scale-invariant optimizers, e.g. network width, network depth, quantization | none
+carrier:     Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
+context:
+   791673-260309 Synth: Add task Kcg ml llm research Alternative to no op token/clr token implement/compare https://arxiv.org/abs/2306.12929 https://www.evanmiller.org/attention-is-off-by-one.html another task - for outlier detection for llm, - weight outliers - instability - etc
+   791675-260309 Synth: Subtask For alternative attention mechnism
+   792052-260309 Synth: add task kcg-ml-llm-research Multi-Head Low-Rank Attention https://arxiv.org/abs/2603.02188 https://github.com/SongtaoLiu0823/MLRA https://x.com/papers_anon/status/2028697071403053505 >Novel attention mechanism with native 4-way tensor parallelism support. At 2.9B scale achieves SOTA performance on perplexity and zero-shot common-sense reasoning benchmarks. 2.8× decoding speedup over MLA.
+   792075-260309 Synth: https://x.com/industriaalist/status/2029993576617361738
+   792076-260309 Synth: 1/ NanoGPT Slowrun update: we've hit ~7x data efficiency, up from 2.4x a week ago!! We've also started speedrunning the slowrun ( @ChinmayKak ). Key changes for 7x: U-Net skip connections between mirrored transformer layers (GH: em-see-squared) Per-head attention gating, taken from modded-nanogpt ( @akshayvegesna ) Training ensemble models 1.5x longer: individual models get slightly worse but the ensemble improves ( @akshayvegesna )
+   792078-260309 Synth: add task https://x.com/industriaalist/status/2029993576617361738 kcg-ml-llm-research - extract all from nanogpt slow run 1/ NanoGPT Slowrun update: we've hit ~7x data efficiency, up from 2.4x a week ago!! We've also started speedrunning the slowrun ( @ChinmayKak ). Key changes for 7x: U-Net skip connections between mirrored transformer layers (GH: em-see-squared) Per-head attention gating, taken from modded-nanogpt ( @akshayvegesna ) Training ensemble models 1.5x longer: individual models get slightly worse but the ensemble improves ( @akshayvegesna ) —- First, the architectural changes. U-Net architecture and attention gating were both introduced in modded-nanogpt but left out of nanochat. We found both help data efficiency, so we've added them back. 3/ Second, ensemble training is quite different from single-model training. We can train 1.5x longer, which hurts single-model perf but improves the ensemble. Similar to findings by Suhas et al., though we didn't find halving weight decay to be helpful as they did. - do ensemble training
+   793568-260310 Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
+   793569-260310 Synth: add task kcg-ml-llm-research paper workflow https://arxiv.org/abs/2407.05872 Scaling Exponents Across Parameterizations and Optimizers Robust and effective scaling of models from small to large width typically requires the precise adjustment of many algorithmic and architectural details, such as parameterization and optimizer choices. In this work, we propose a new perspective on parameterization by investigating a key assumption in prior work about the alignment between parameters and data and derive new theoretical results under weaker assumptions and a broader set of optimizers. Our extensive empirical investigation includes tens of thousands of models trained with all combinations of three optimizers, four parameterizations, several alignment assumptions, more than a dozen learning rates, and fourteen model sizes up to 26.8B parameters. We find that the best learning rate scaling prescription would often have been excluded by the assumptions in prior work. Our results show that all parameterizations, not just maximal update parameterization (muP), can achieve hyperparameter transfer; moreover, our novel per-layer learning rate prescription for standard parameterization outperforms muP. Finally, we demonstrate that an overlooked aspect of parameterization, the epsilon parameter in Adam, must be scaled correctly to avoid gradient underflow and propose Adam-atan2, a new numerically stable, scale-invariant version of Adam that eliminates the epsilon hyperparameter entirely.
+   794533-260310 Synth: ---
+   794534-260310 Synth: any updates
 
    792078-260309 variant: no  do ensemble training | none
 
@@ -13271,7 +13289,7 @@ message_key: 838502-260404 (words 4)
 window_id:   summary-window-of-10-messages-00723 (2026-04)
 variant:     yes
 matched:     try
-artifact:    the hierarchical autoregressive transformer (HAT) architecture too
+artifact:    the hierarchical autoregressive transformer (HAT) architecture
 entry:       try the hierarchical autoregressive transformer (HAT) architecture too | none
 carrier:     Synth: hierarchical autoregressive transformer (HAT) architecture https://arxiv.org/abs/2603.15953
 context:
@@ -14216,7 +14234,27 @@ context:
 
    859491-260414 variant: no  use sin and tanh for activation | none
 
-   860588-260414 variant: no  also collect metrics like load and multiply-add | when you run
+-- SUGGESTIONS FIELD entry 001331 --
+message_key: 860588-260414 (words 5)
+message_key: 860583-260414 (exact) carries "when you run"
+window_id:   summary-window-of-10-messages-00772 (2026-04)
+variant:     yes
+matched:     collect
+artifact:    metrics like load
+entry:       also collect metrics like load and multiply-add | when you run
+carrier:     Synth: and also metrics like load; multiply add, etc
+carrier:     Synth: when you run
+context:
+   860582-260414 Synth: —
+   860583-260414 Synth: when you run
+   860584-260414 Synth: depending on memory load
+   860585-260414 Synth: etc its going to map to "tiles" and there is no determinism
+   860586-260414 Synth: as it depends upon vector size, the allocations
+   860587-260414 Synth: you can calculate the time per cycle, wall clock
+   860588-260414 Synth: and also metrics like load; multiply add, etc
+   860589-260414 Synth: and can do distribution over cycle times
+   860590-260414 Synth: —
+   860591-260414 Synth: but the GPU also, the time is not accurate
 
    860587-260414 variant: no  calculate the time per cycle, wall clock | when you run
 
@@ -15185,7 +15223,7 @@ message_key: 1000313-260714 (words 3)
 window_id:   summary-window-of-10-messages-00858 (2026-07)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: And try positive semi definite, symmetric matrix only
 context:
@@ -16040,7 +16078,27 @@ context:
    1120187-260930 Synth: not encode
    1120188-260930 Synth: and train only on generation
 
-   1120186-260930 variant: no  try decode only, not encode | none
+-- SUGGESTIONS FIELD entry 001514 --
+message_key: 1120186-260930 (words 2)
+message_key: 1120187-260930 (exact) carries "not encode"
+window_id:   summary-window-of-10-messages-00932 (2026-09)
+variant:     yes
+matched:     try
+artifact:    decode only
+entry:       try decode only, not encode | none
+carrier:     Synth: decode only
+carrier:     Synth: not encode
+context:
+   1119565-260930 Synth: 
+   1119566-260930 Synth: 
+   1119567-260930 Synth: 
+   1119568-260930 Synth: The three .sexp files are the output of processing the first paper. Its title and link are included below. User Model Extraction via Belief Self-Distillation https://arxiv.org/abs/2609.31603
+   1120118-260930 Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
+   1120184-260930 Synth: --
+   1120185-260930 Synth: try
+   1120186-260930 Synth: decode only
+   1120187-260930 Synth: not encode
+   1120188-260930 Synth: and train only on generation
 
 -- SUGGESTIONS FIELD entry 001515 --
 message_key: 1122047-261002 (weak 1)
@@ -16185,7 +16243,7 @@ message_key: 1127058-261007 (exact)
 window_id:   summary-window-of-10-messages-00956 (2026-10)
 variant:     yes
 matched:     try
-artifact:    training on decode token only
+artifact:    training on decode token
 entry:       try training on decode token only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:
@@ -23151,7 +23209,42 @@ context:
    797271-260311 Synth: https://arxiv.org/pdf/1807.05960
    ... 16 messages ...
 
-   793568-260310 variant: no  collect all papers and research on scale-invariant optimizers, e.g. network width, depth, quantization | none
+-- SUGGESTIONS FIELD entry 002057 --
+message_key: 793568-260310 (words 5)
+message_key: 797048-260311 (exact) carries "none"
+window_id:   summary-window-of-100-messages-00055 (2026-03)
+variant:     yes
+matched:     collect
+artifact:    papers
+entry:       collect all papers and research on scale-invariant optimizers, e.g. network width, depth, quantization | none
+carrier:     Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
+carrier:     Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fastest batch=1 implementation out there. The gap to EEmicroGPT is batching, f32 vs f64, and hand-tuned SIMD not the algorithm. Repo + full benchmarks: https://github.com/ssrhaso/microjpt Also working on a companion blog walking through all the matrix calculus and RMSNorm backward, softmax Jacobian, the dK/dQ asymmetry in attention. The main reason for this is because I want to improve my own understanding through Feynmann Learning whilst also explaining the fundamental principles which apply to almost all modern deep learning networks. Will post when its completed and please let me know if you have any questions or concerns I would love to hear your opinions! Upvote 102 Downvote 7 Go to comments ## BLAS Call vs Autograd Node BLAS (Basic Linear Algebra Subprograms) calls are highly optimized, low-level routines for matrix/vector operations like matrix multiplication (GEMM), dot products, etc. When you derive gradients analytically at the matrix level, your backward pass becomes a small number of these bulk operations—each one crunching through thousands of numbers in a single, cache-friendly, SIMD-optimized call. Autograd nodes are individual operations in a computational graph that automatic differentiation systems build during the forward pass. In scalar-level autograd (like Karpathy's micrograd), *every single arithmetic operation* (add, multiply, etc.) becomes a node that stores its inputs and knows how to compute its local gradient. For a GPT forward pass, this means tens of thousands of tiny nodes. ### Why ~20 vs ~57,000? | Approach | What happens | |----------|--------------| | Analytical matrix gradients | You derive $\frac{\partial L}{\partial W}$ by hand, then implement it as a few matrix multiplies. Each BLAS call does massive work. | | Scalar autograd | The graph tracks every a * b + c individually. A single matrix multiply explodes into $O(n^3)$ scalar ops, each a node. | ### The tradeoff - Autograd: Flexible, general-purpose, easy to modify architectures—but carries overhead from graph construction, memory for intermediate values, and Python-level dispatch per node. - Hand-derived BLAS: Minimal overhead, maximum speed—but you must derive and verify every gradient yourself (error-prone, less flexible). The post's point is that for a fixed, well-understood architecture like GPT, you can eliminate autograd's overhead entirely by doing the calculus once and implementing the result as direct matrix ops. Same math, dramatically less machinery.
+context:
+   ... 1 messages ...
+   791675-260309 Synth: Subtask For alternative attention mechnism
+   792052-260309 Synth: add task kcg-ml-llm-research Multi-Head Low-Rank Attention https://arxiv.org/abs/2603.02188 https://github.com/SongtaoLiu0823/MLRA https://x.com/papers_anon/status/2028697071403053505 >Novel attention mechanism with native 4-way tensor parallelism support. At 2.9B scale achieves SOTA performance on perplexity and zero-shot common-sense reasoning benchmarks. 2.8× decoding speedup over MLA.
+   792075-260309 Synth: https://x.com/industriaalist/status/2029993576617361738
+   792076-260309 Synth: 1/ NanoGPT Slowrun update: we've hit ~7x data efficiency, up from 2.4x a week ago!! We've also started speedrunning the slowrun ( @ChinmayKak ). Key changes for 7x: U-Net skip connections between mirrored transformer layers (GH: em-see-squared) Per-head attention gating, taken from modded-nanogpt ( @akshayvegesna ) Training ensemble models 1.5x longer: individual models get slightly worse but the ensemble improves ( @akshayvegesna )
+   792078-260309 Synth: add task https://x.com/industriaalist/status/2029993576617361738 kcg-ml-llm-research - extract all from nanogpt slow run 1/ NanoGPT Slowrun update: we've hit ~7x data efficiency, up from 2.4x a week ago!! We've also started speedrunning the slowrun ( @ChinmayKak ). Key changes for 7x: U-Net skip connections between mirrored transformer layers (GH: em-see-squared) Per-head attention gating, taken from modded-nanogpt ( @akshayvegesna ) Training ensemble models 1.5x longer: individual models get slightly worse but the ensemble improves ( @akshayvegesna ) —- First, the architectural changes. U-Net architecture and attention gating were both introduced in modded-nanogpt but left out of nanochat. We found both help data efficiency, so we've added them back. 3/ Second, ensemble training is quite different from single-model training. We can train 1.5x longer, which hurts single-model perf but improves the ensemble. Similar to findings by Suhas et al., though we didn't find halving weight decay to be helpful as they did. - do ensemble training
+   793568-260310 Synth: add task kcg-ml-llm-research !!! All papers , all research, on: Target: Scale Invariant Optimizers - ex. network width, etc, network depth, quanization, etc example
+   793569-260310 Synth: add task kcg-ml-llm-research paper workflow https://arxiv.org/abs/2407.05872 Scaling Exponents Across Parameterizations and Optimizers Robust and effective scaling of models from small to large width typically requires the precise adjustment of many algorithmic and architectural details, such as parameterization and optimizer choices. In this work, we propose a new perspective on parameterization by investigating a key assumption in prior work about the alignment between parameters and data and derive new theoretical results under weaker assumptions and a broader set of optimizers. Our extensive empirical investigation includes tens of thousands of models trained with all combinations of three optimizers, four parameterizations, several alignment assumptions, more than a dozen learning rates, and fourteen model sizes up to 26.8B parameters. We find that the best learning rate scaling prescription would often have been excluded by the assumptions in prior work. Our results show that all parameterizations, not just maximal update parameterization (muP), can achieve hyperparameter transfer; moreover, our novel per-layer learning rate prescription for standard parameterization outperforms muP. Finally, we demonstrate that an overlooked aspect of parameterization, the epsilon parameter in Adam, must be scaled correctly to avoid gradient underflow and propose Adam-atan2, a new numerically stable, scale-invariant version of Adam that eliminates the epsilon hyperparameter entirely.
+   794533-260310 Synth: ---
+   794534-260310 Synth: any updates
+   794549-260310 Synth: ---
+   794550-260310 Synth: is your first month difficult?
+   ... 61 messages ...
+   796304-260311 Synth: We have something coming
+   796305-260311 Synth: God machines
+   796306-260311 Synth: if we want to run 800 experiments. We can.
+   796307-260311 Synth: I will have AI build test environments of 250,000 tasks
+   796410-260311 Synth: so I can automate, running 500 tests and then also test performance, crashed, memory, slowed down, bloated, crashed, unstable, etc And for cuda versions, log defects, etc
+   797048-260311 Synth: add task kcg-ml-llm-research task/benchmark environment Take neural network (ex. gpt-2/nanogpt) - replace by BLAS operations for backprop - confirm accuracy - measure speed - optimize - layer by layer - subtask. replace forward pass by BLASS --- What is BLAS call? vs autograd node? --- Karpathy dropped [microgpt](https://gist.github.com/karpathy/8627fe009c40f57531cb18360106ce95) a few weeks ago and a 200-line pure Python GPT built on scalar autograd. Beautiful project. I wanted to see what happens when you throw the tape away entirely and derive every gradient analytically at the matrix level. The result: ~20 BLAS calls instead of ~57,000 autograd nodes. Same math, none of the overhead. Fastest batch=1 implementation out there. The gap to EEmicroGPT is batching, f32 vs f64, and hand-tuned SIMD not the algorithm. Repo + full benchmarks: https://github.com/ssrhaso/microjpt Also working on a companion blog walking through all the matrix calculus and RMSNorm backward, softmax Jacobian, the dK/dQ asymmetry in attention. The main reason for this is because I want to improve my own understanding through Feynmann Learning whilst also explaining the fundamental principles which apply to almost all modern deep learning networks. Will post when its completed and please let me know if you have any questions or concerns I would love to hear your opinions! Upvote 102 Downvote 7 Go to comments ## BLAS Call vs Autograd Node BLAS (Basic Linear Algebra Subprograms) calls are highly optimized, low-level routines for matrix/vector operations like matrix multiplication (GEMM), dot products, etc. When you derive gradients analytically at the matrix level, your backward pass becomes a small number of these bulk operations—each one crunching through thousands of numbers in a single, cache-friendly, SIMD-optimized call. Autograd nodes are individual operations in a computational graph that automatic differentiation systems build during the forward pass. In scalar-level autograd (like Karpathy's micrograd), *every single arithmetic operation* (add, multiply, etc.) becomes a node that stores its inputs and knows how to compute its local gradient. For a GPT forward pass, this means tens of thousands of tiny nodes. ### Why ~20 vs ~57,000? | Approach | What happens | |----------|--------------| | Analytical matrix gradients | You derive $\frac{\partial L}{\partial W}$ by hand, then implement it as a few matrix multiplies. Each BLAS call does massive work. | | Scalar autograd | The graph tracks every a * b + c individually. A single matrix multiply explodes into $O(n^3)$ scalar ops, each a node. | ### The tradeoff - Autograd: Flexible, general-purpose, easy to modify architectures—but carries overhead from graph construction, memory for intermediate values, and Python-level dispatch per node. - Hand-derived BLAS: Minimal overhead, maximum speed—but you must derive and verify every gradient yourself (error-prone, less flexible). The post's point is that for a fixed, well-understood architecture like GPT, you can eliminate autograd's overhead entirely by doing the calculus once and implementing the result as direct matrix ops. Same math, dramatically less machinery.
+   797241-260311 Synth: Extracting all concrete problem examples from the quoted message and formatting them. Here are all the problem examples extracted and categorized: ─── Problem Examples — Extracted from Task Specification Format <prefix> <task> --- <answer> [optional: <error/feedback>] Example instance: digits5: what is 3 + 7? --- 10 ─── Category A: Deterministic, Unique Output, Unique Reasoning Trace | # | Problem | Input | Output | Notes | | --- | ---------------------------------------- | --------- | -------------- | --------------------------------- | | A1 | x mod n | x=17, n=5 | 2 | Single computation, single answer | | A2 | 3x+1 / x/2 (Collatz step) | x=7 | 22 (odd→3*7+1) | Deterministic branch on parity | | A3 | Given n, return 3x+1 if odd, x/2 if even | x=12 | 6 (even→12/2) | Same as above, even case | Category B: Deterministic Output, Multiple Valid Reasoning Traces | # | Problem | Input | Output | Notes | | --- | ---------------------------------------------- | ------------------- | ------------------ | -------------------------------------------------- | | B1 | Find a number divisible by 5 | (none) | 5, 10, 15... | Multiple valid outputs, but each is verifiable | | B2 | Given n, find prime > n | n=10 | 11, 13, 17... | Multiple valid answers, deterministic verification | | B3 | Given n and m, find square x^2 between n and m | n=10, m=30 | 16 (4^2), 25 (5^2) | Multiple valid x, deterministic check | | B4 | Find integer root of polynomial | polynomial P(x) | x such that P(x)=0 | Single root? N roots? Only positive integer? | | B5 | Graph path from A to B | graph G, nodes A, B | node list/path | Multiple valid paths, all correct | Category C: Hidden State / Non-Deterministic (from model's perspective) | # | Problem | Visible | Hidden | Interaction | | --- | ------------------------- | ------------------- | --------------- | -------------------------------------------- | | C1 | x mod n, n unknown | agent picks (x,k) | n (per-session) | Agent sends (x,k), gets (x mod n) mod k back | | C2 | Find hidden n via queries | agent picks queries | n | Multi-round: agent reasons, submits answer | Category D: Constrained / Restricted Operations | # | Problem | Constraint | Example | | --- | ------------------------ | -------------------- | ------------------------------- | | D1 | Solve X without division | operator restriction | "compute 100/4 without using /" | | D2 | Challenge conditions | imposed restrictions | "find path A→B without node C" | Category E: Multi-Round Agentic / Interactive | # | Problem | Interaction Model | Feedback Type | | --- | ------------------------------------- | ----------------------------------------------------------- | ---------------------------------------- | | E1 | Find n via (x,k)→(x mod n) mod k | Agent sends commands, gets results, reasons, submits answer | Specific: numerical result per query | | E2 | Find number satisfying predicates | Agent submits candidate, gets pass/fail | General: 0/1 valid/invalid | | E3 | Any problem + specific error feedback | Agent subm
+   797242-260311 Synth: Graph Path Problem — Format Examples Problem definition: Given a graph (adjacency list) and two nodes, find a valid path from start to goal. ─── Example 1: Simple undirected graph graph_path: graph: {A:[B,C], B:[A,D,E], C:[A,F], D:[B], E:[B,F], F:[C,E,G], G:[F]} find path from A to G --- A -> C -> F -> G Other valid answers: A -> B -> E -> F -> G ─── Example 2: Directed graph graph_path_directed: graph: {1:[2,3], 2:[4], 3:[4,5], 4:[6], 5:[6], 6:[]} find path from 1 to 6 --- 1 -> 2 -> 4 -> 6 Other valid answers: 1 -> 3 -> 4 -> 6 1 -> 3 -> 5 -> 6 ─── Example 3: Weighted graph (shortest path) graph_shortest: graph: {A:[B:2,C:5], B:[D:3], C:[D:1], D:[]} find shortest path from A to D --- A -> C -> D (cost: 6) Note: A -> B -> D costs 5, so this answer is wrong. Correct: A -> B -> D (cost: 5) ─── Example 4: Constrained path (Category D) graph_path_constrained: graph: {A:[B,C], B:[D,E], C:[E,F], D:[G], E:[G], F:[G], G:[]} find path from A to G, node E cannot be used --- A -> B -> D -> G Other valid: A -> C -> F -> G Invalid: A -> B -> E -> G (violates constraint) ─── Example 5: Multi-round agentic (Category E) — graph is hidden graph_explore: [round 1] agent: neighbors(A)? → environment: [B, C] [round 2] agent: neighbors(B)? → environment: [A, D] [round 3] agent: neighbors(C)? → environment: [A, D, E] [round 4] agent: neighbors(D)? → environment: [B, C, F] [round 5] agent submits path A to F: A -> C -> D -> F --- correct (all edges exist: A-C ✓, C-D ✓, D-F ✓) ─── Why this problem is Category B (multiple valid outputs): | Property | Value | | -------------------------- | ------------------------------------------------------ | | Deterministic verification | Yes — check each edge exists in graph | | Unique output | No — multiple valid paths typically exist | | Unique reasoning trace | No — BFS, DFS, random walk all valid | | Output format | Ordered node list | | Grading | Any valid path = correct (unless shortest/constrained) | Variants that change the category: | Variant | Category | Why | | ---------------------------------- | -------- | ------------------------------- | | "Find any path A→G" | B | Multiple valid outputs | | "Find shortest path A→G" (unique) | A | Single correct output | | "Find path A→G, graph hidden" | E | Multi-round, agent must explore | | "Find path A→G, no node X" | D | Constrained | | "Find path A→G, edge costs hidden" | C | Hidden state |
+   797269-260311 Synth: add task kcg-ml-llm-research https://colab.research.google.com/drive/1v-xUP33QmhOKtssGzgpp_ze9OThNM6Ns?usp=sharing ## Grounded Explanation: Dataset → Weight Synthesis Let me define every term and clarify exactly what "their weights" means. --- ### Definitions | Term | Definition | |------|------------| | Task | A specific classification problem (e.g., "classify points as class A or class B based on some decision boundary") | | Synthetic task | An artificially generated task—random data with random labels, created programmatically | | MLP (Multi-Layer Perceptron) | A simple neural network with input layer → hidden layers → output layer | | Weights | The numerical parameters inside a neural network that determine its behavior | | Support set | A small labeled dataset (e.g., 5 examples per class) given to define a new task | | PCA (Principal Component Analysis) | A technique to reduce high-dimensional data to fewer dimensions while preserving variance | | Encoder | A neural network that transforms input data into a compact representation | --- ### What "Their Weights" Refers To "Their weights" = the trained MLP weights for each synthetic task. Here's the concrete picture: 1. Create Task #1: Generate random 2D points with labels (e.g., points above a line = class 0, below = class 1) 2. Train an MLP on Task #1: Get a trained network with weights $W_1$ (a vector of, say, 500 numbers) 3. Repeat for 1000 tasks: Now you have $W_1, W_2, ..., W_{1000}$ "Their weights" = this collection of 1000 weight vectors, one per solved task. --- ### The Full Pipeline (Step by Step) #### Step 1: Build a Bank of Solved Tasks For i = 1 to 1000: Generate random classification data (synthetic task) Train a small MLP until it solves the task Save the trained weights as vector W_i Result: Weight bank = [W_1, W_2, ..., W_1000] Each W_i is a flattened vector of all MLP parameters #### Step 2: Compress Weights into Low-Dimensional Space Stack all weight vectors into a matrix (1000 × 500) Apply PCA to find the main directions of variation Keep top k principal components (e.g., k = 50) Result: Weight dictionary = k basis vectors Any weight vector ≈ linear combination of these basis vectors W ≈ c_1 * basis_1 + c_2 * basis_2 + ... + c_k * basis_k The coordinates $(c_1, c_2, ..., c_k)$ are a compact 50-dimensional representation of a 500-dimensional weight vector. #### Step 3: Train an Encoder to Predict Coordinates Input: A support set (small labeled dataset defining a task) Output: Coordinates (c_1, ..., c_k) in the PCA weight space The encoder learns: "Given these 10 labeled examples, what weight coordinates would produce a good classifier for this task?" #### Step 4: Reconstruct Weights and Classify Given a new task's support set: 1. Encoder predicts coordinates (c_1, ..., c_k) 2. Multiply coordinates by PCA basis vectors to get full weights 3. Load weights into MLP → instant classifier (no training needed) --- ### Why This Works (Intuition) The key insight: Good classifier weights for similar tasks live near each other in weight space.[^1] If you've solved 1000 classification tasks, the weights form a "manifold" (a curved surface) in the high-dimensional weight space. PCA finds the main axes of this manifold. The encoder learns to map "what the task looks like" (the support set) to "where on this manifold the solution lives."[^1] This is related to Meta-Learning with Latent Embedding Optimization (LEO) from DeepMind, which learns a low-dimensional latent space where model parameters can be efficiently generated from task data.[^1] --- ### Concrete Example Imagine: - Task A: Classify points by "above/below a horizontal line at y=0.3" - Task B: Classify points by "above/below a horizontal line at y=0.7" These tasks are similar, so their trained MLP weights $W_A$ and $W_B$ will be similar vectors. In PCA space, they'll have similar coordinates—maybe differing mainly in one component that controls "where the decision boundary is."
+   797270-260311 Synth: The encoder learns: "If the support set shows the boundary is around y=0.5, output coordinates that reconstruct weights for a y=0.5 classifier." --- ### Summary | Phrase | Grounded Meaning | |--------|------------------| | "Build a bank of solved synthetic tasks" | Train 1000 MLPs on 1000 random classification problems; save all their weights | | "Compress their weights" | Apply PCA to the 1000 weight vectors to find a low-dimensional basis | | "Train an encoder to map a dataset into weight space" | Train a network that takes labeled examples → outputs PCA coordinates | | "Reconstruct a model directly from the dataset" | Multiply predicted coordinates by PCA basis → get MLP weights → instant classifier | [^1]: [[1807.05960] Meta-Learning with Latent Embedding Optimization](https://arxiv.org/pdf/1807.05960) (100%) Add as reference https://arxiv.org/pdf/1807.05960
+   797271-260311 Synth: https://arxiv.org/pdf/1807.05960
+   ... 16 messages ...
 
 -- SUGGESTIONS FIELD entry 002058 --
 message_key: 796287-260311 (exact)
@@ -26719,7 +26812,7 @@ message_key: 837324-260403 (weak 1)
 window_id:   summary-window-of-100-messages-00072 (2026-04)
 variant:     yes
 matched:     try
-artifact:    the HAT architecture too
+artifact:    the HAT architecture
 entry:       try the HAT architecture too | none
 carrier:     Synth: add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 context:
@@ -27553,7 +27646,39 @@ context:
 
    860713-260414 variant: no  assemble a research plan and send it to everyone | because the team wants to move quickly and does not understand what the team is doing
 
-   860596-260414 variant: no  collect cycle time metrics and a histogram and show the histogram | instead of relying on wall clock timing
+-- SUGGESTIONS FIELD entry 002304 --
+message_key: 860596-260414 (words 5)
+message_key: 860587-260414 (words 2) carries "instead of relying on wall clock timing"
+window_id:   summary-window-of-100-messages-00077 (2026-04)
+variant:     yes
+matched:     collect
+artifact:    cycle time metrics
+entry:       collect cycle time metrics and a histogram and show the histogram | instead of relying on wall clock timing
+carrier:     Synth: get cycle time metrics and histogram and show historgram
+carrier:     Synth: you can calculate the time per cycle, wall clock
+context:
+   ... 20 messages ...
+   860582-260414 Synth: —
+   860583-260414 Synth: when you run
+   860584-260414 Synth: depending on memory load
+   860585-260414 Synth: etc its going to map to "tiles" and there is no determinism
+   860586-260414 Synth: as it depends upon vector size, the allocations
+   860587-260414 Synth: you can calculate the time per cycle, wall clock
+   860588-260414 Synth: and also metrics like load; multiply add, etc
+   860589-260414 Synth: and can do distribution over cycle times
+   860590-260414 Synth: —
+   860591-260414 Synth: but the GPU also, the time is not accurate
+   860592-260414 Synth: it uses DMA and the PCIe memory scheduler matters, etc too
+   860593-260414 Synth: this is blocking read
+   860594-260414 Synth: this is pinned/page locked memory read
+   860595-260414 Synth: its better, to just
+   860596-260414 Synth: get cycle time metrics and histogram and show historgram
+   860627-260414 Vlad [russia][ml]: I have set Hermes+z.ai (5.1) And tried one of the 8 benchmark tasks. Following the instructions is a C, but the variety of solutions tried is not bad. The final points (The more the better) are 1.25 versus about ~ 2-7 for Cloud. Basically, because z.ai didn't listen well to the commands in the prompt, and after receiving the first result, z.ai stopped the optimization. Well, it's interesting to try, I'll see what it will look like on the entire benchmark. And there's not much choice, the Diane bank is undergoing some kind of maintenance. And Claude refused to accept my card issued in Kyrgyzstan. So for one thing, let's see what it's worth. z.ai
+   860678-260414 Vlad [russia][ml]: No such luck, trying to write the report according to our standards maxed out the limits, and the model said to try again in an hour. :\ Today is definitely not my day....
+   860713-260414 Synth: can you try to assemble a research plan and send
+   860714-260414 Synth: because they want to move quickly and dont understand what the people on team are doing
+   860715-260414 Synth: and I cannot really tell them, because I am busy
+   ... 60 messages ...
 
 -- SUGGESTIONS FIELD entry 002305 --
 message_key: 862321-260415 (words 6)
@@ -28165,7 +28290,7 @@ message_key: 1000313-260714 (exact) carries "symmetric matrix only"
 window_id:   summary-window-of-100-messages-00085 (2026-07)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: and see if matrices under adamw and sgr, remain positive semi definite
 carrier:     Synth: And try positive semi definite, symmetric matrix only
@@ -28946,7 +29071,31 @@ context:
    1120286-260930 Synth: --
    ... 65 messages ...
 
-   1120186-260930 variant: no  try decode only, not encode | none
+-- SUGGESTIONS FIELD entry 002410 --
+message_key: 1120186-260930 (words 2)
+message_key: 1120187-260930 (exact) carries "not encode"
+window_id:   summary-window-of-100-messages-00093 (2026-09)
+variant:     yes
+matched:     try
+artifact:    decode only
+entry:       try decode only, not encode | none
+carrier:     Synth: decode only
+carrier:     Synth: not encode
+context:
+   ... 22 messages ...
+   1119567-260930 Synth: 
+   1119568-260930 Synth: The three .sexp files are the output of processing the first paper. Its title and link are included below. User Model Extraction via Belief Self-Distillation https://arxiv.org/abs/2609.31603
+   1120118-260930 Synth: Снова про теорию генерализации и гроккинга. Много математики для желающих :) A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay Yuqing Wang, Ioannis G. Kevrekidis, Mikhail Belkin Paper: https://arxiv.org/abs/2609.07755 Review: https://arxiviq.substack.com/p/a-theoretical-analysis-of-generalization ЧТО сделали: Авторы построили строгий теоретический фреймворк для анализа динамики обобщения глубоких нейросетей при оптимизации градиентным спуском с weight decay на квадратичном лоссе. Разбив входное пространство на ячейки вокруг обучающих точек, исследователи разложили популяционный риск на три слагаемых: ошибку данных, ошибку оптимизации и ошибку вариации предсказаний. В предположениях диссипативности и локальной приближённой однородности доказано, что weight decay сжимает внутренние представления, гарантируя эмпирическую сходимость и задавая необходимые и достаточные условия для послойной сходимости и эффекта гроккинга (grokking). ПОЧЕМУ это важно: Классическая теория статистического обучения опирается на статические границы равномерной сходимости, которые бессильны перед перепараметризованными сетями, интерполирующими шум или демонстрирующими отложенное обобщение. Предложенный подход выходит далеко за рамки линеаризованного режима нейро-касательного ядра (NTK) и игрушечных постановок. Он объединяет геометрию данных, глубину сети и алгоритмическую регуляризацию в общую динамическую теорию, объясняя, почему глубокие слои обобщают позже и как weight decay управляет временным зазором между запоминанием и генерализацией. Для практиков: На практике глубокие сети часто ведут себя контринтуитивно: тренировочный лосс падает практически в ноль почти мгновенно, но тестовая точность выходит на плато и лишь спустя тысячи дополнительных шагов резко взлетает — это и есть гроккинг. Работа математически объясняет этот феномен: подгонка под обучающую выборку и генерализация управляются двумя разными физическими процессами, идущими на разных временных масштабах. Запоминание обучающих точек происходит быстро вдоль координат данных, тогда как для истинного обобщения требуется время, чтобы weight decay успел подавить неконтролируемые осцилляции функции во всём остальном объёме входного пространства. Описав, как это сжатие послойно распространяется по сети, теория даёт конкретные критерии баланса между покрытием датасета, силой weight decay и длительностью обучения. Подводить базу здесь: https://t.me/gonzo_ML_podcasts/4814
+   1120184-260930 Synth: --
+   1120185-260930 Synth: try
+   1120186-260930 Synth: decode only
+   1120187-260930 Synth: not encode
+   1120188-260930 Synth: and train only on generation
+   1120189-260930 Synth: instead of training on embedding
+   1120190-260930 Synth: --
+   1120279-260930 Synth: i think kerimov killed putin a while ago and or took over FSO i have been told something like that -- it doesnt make sense that he controls overseas assets and dagestan mafia and fso and state dacha and then tries to kill chechnian gang boss. becaise chechnian might go on tv or try to take moscow with his guys and he wants to remove his family from power -- and then he murders the oligarchs in moscow hospitals and takes their stuff Kerimov is above even the FSB mafia and Dugin. and state management level. --- the kremelin is fake the real people are meeting in dachas 1600 km away in middle of no where, in secret and they are never in moscow the people in moscow who 'know putin' and do visits to kremelin and think they are insiders, they dont even know the names of the real people in power. They dont even know the meaning of their name. Russia is really a bizare place.
+   1120281-260930 Synth: Soros hired an AI company and went through all video and audio of putin and speach and gait recognition And the data is so confusing They didnt even publish it
+   ... 66 messages ...
 
 -- SUGGESTIONS FIELD entry 002411 --
 message_key: 1122657-261003 (weak 1)
@@ -29102,7 +29251,7 @@ message_key: 1127058-261007 (exact)
 window_id:   summary-window-of-100-messages-00095 (2026-10)
 variant:     yes
 matched:     try
-artifact:    training on decode token only
+artifact:    training on decode token
 entry:       try training on decode token only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:
@@ -30622,7 +30771,7 @@ message_key: 640359-251212 (exact) carries "none"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 variant:     yes
 matched:     try
-artifact:    the experiment again
+artifact:    the experiment
 entry:       use fp8 and a sin function for activation, or int8, or fp16 with sin activation, and try the experiment again | none
 carrier:     Synth: use fp8 and use sin function for activation
 carrier:     Synth: or int8
@@ -32438,7 +32587,7 @@ message_key: 1000313-260714 (exact) carries "symmetric matrix only"
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
 variant:     yes
 matched:     try
-artifact:    positive semi-definite, symmetric matrix only
+artifact:    positive semi-definite, symmetric matrix
 entry:       try positive semi-definite, symmetric matrix only | none
 carrier:     Synth: and see if matrices under adamw and sgr, remain positive semi definite
 carrier:     Synth: And try positive semi definite, symmetric matrix only
@@ -33223,7 +33372,7 @@ message_key: 1127058-261007 (exact)
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
 variant:     yes
 matched:     try
-artifact:    training on decode token only, separate encode/decode tokens into two token sets, use byte transformer only
+artifact:    training on decode token only, separate encode/decode tokens into two token sets, use byte transformer
 entry:       try training on decode token only, separate encode/decode tokens into two token sets, use byte transformer only | none
 carrier:     Synth: Adding noise Maintains compressibility only retained or compressible part is retained -- Try training on decode token only Seperate encode/decode tokens into two token sets And use byte transformer only
 context:
@@ -50615,7 +50764,25 @@ context:
    715851-260128 Synth: SNR accidently exploits this and speeds up unet denoisers by 30x
    715852-260128 Synth: --
 
-   715864-260128 variant: no  collect 60 or 80 metrics across replicated papers | plan, not a run
+-- EXPERIMENTS FIELD entry 000104 --
+message_key: 715864-260128 (words 2)
+window_id:   summary-window-of-10-messages-00141 (2026-01)
+variant:     yes
+matched:     collect
+artifact:    60 or 80 metrics across replicated papers
+entry:       collect 60 or 80 metrics across replicated papers | plan, not a run
+carrier:     Synth: So, what, you're doing this by hand right now. We need to set up a pipeline and get some interns. And we need to set up 60 or 80 metrics. And we need to automate this. No one's doing this by hand anymore. Like the way you're doing it, they're not doing it that way. You know, it's literally like automated. we just pull out papers and say this paper, this paper, this paper, replicate this paper, replicate this paper. You could replicate about 60% of the papers and we test on a small model 300 million, okay? And then we test on a 1 billion and then a 7 billion, right? But we want to get all of these metrics. There's 60 metrics and and not all the metrics matter, but some of the things like the condition matrix or the covariant matrix, okay? So the condition is like ratio of the largest eigenvalue to smallest eigenvalue, right? Well, if all the vectors are normalized, then the eigenvalue, it's going to be like one, one, one, one, one, one, right? So the condition is going to be one. So if you normalize all the inputs and outputs at every layer You would say like does this, and you find another example where the condition vector is a constant, but it's not normalized, and you say well, is it actually dependent on the condition value, right? So we would have all these factors, and you could even make a causal graph like S and N works because gradient autocorrelation, but S and N, if there's no gradient autocorrelation, S and N doesn't work. So you say, is gradient autocorrelation sufficient for the speed up for S and N? So you say, like, not only does this technique work, but why does it work? And so to do that is a bit of data binding. I think I have been preparing for this for two, three years now to get everything set up that I can actually do this. But I don't have people. But I don't have any math people, it sucks. I almost finished all my infrastructure I need. And my pipeline, and my agent automation, I set up my GPUs, and my networking, and my storage, everything's set up, but I don't have the people. Sucks.
+context:
+   715861-260128 Synth: 
+   715862-260128 Synth: 
+   715863-260128 Synth: 
+   715864-260128 Synth: So, what, you're doing this by hand right now. We need to set up a pipeline and get some interns. And we need to set up 60 or 80 metrics. And we need to automate this. No one's doing this by hand anymore. Like the way you're doing it, they're not doing it that way. You know, it's literally like automated. we just pull out papers and say this paper, this paper, this paper, replicate this paper, replicate this paper. You could replicate about 60% of the papers and we test on a small model 300 million, okay? And then we test on a 1 billion and then a 7 billion, right? But we want to get all of these metrics. There's 60 metrics and and not all the metrics matter, but some of the things like the condition matrix or the covariant matrix, okay? So the condition is like ratio of the largest eigenvalue to smallest eigenvalue, right? Well, if all the vectors are normalized, then the eigenvalue, it's going to be like one, one, one, one, one, one, right? So the condition is going to be one. So if you normalize all the inputs and outputs at every layer You would say like does this, and you find another example where the condition vector is a constant, but it's not normalized, and you say well, is it actually dependent on the condition value, right? So we would have all these factors, and you could even make a causal graph like S and N works because gradient autocorrelation, but S and N, if there's no gradient autocorrelation, S and N doesn't work. So you say, is gradient autocorrelation sufficient for the speed up for S and N? So you say, like, not only does this technique work, but why does it work? And so to do that is a bit of data binding. I think I have been preparing for this for two, three years now to get everything set up that I can actually do this. But I don't have people. But I don't have any math people, it sucks. I almost finished all my infrastructure I need. And my pipeline, and my agent automation, I set up my GPUs, and my networking, and my storage, everything's set up, but I don't have the people. Sucks.
+   715865-260128 Synth: And another thing I can tell you is when we go and we do these metrics, the way that they're doing these networks right now, it's wrong. They should be doing stacked architecture. They should not -- when you actually start looking at the bath, you start looking, like, what is this thing doing? There's a very
+   715866-260128 Synth: So there's a secret by the end there's a guy called Gwen and he knows the founder of Anthropic and in this secret I fought with this guy on the email about this and one of the secrets is that the weight change when they're training this model the weights are moving on the weight changes are all on a line it's just a straight fucking line that and it's just a line and that's one of the biggest secrets in the neural network. is that you keep doing these gradients, and you keep updating, and it's just one fucking line, from the start to the finish, with the cosine angle very small. You don't even need the back propagation. But they will not study any method for training the neural network except back propagation. But you can't train sparse networks with back propagation.
+   715872-260128 Synth: you dont know
+   715873-260128 Synth: all the theorems
+   715874-260128 Synth: everything
+   715875-260128 Synth: was proved or knows 50 years ago
 
    715864-260128 variant: no  replicate about 60% of the papers and test on a 300 million model, then a 1 billion, then a 7 billion | plan, not a run
 
@@ -121442,7 +121609,7 @@ message_key: 1000313-260714 (exact)
 window_id:   summary-window-of-10-messages-00858 (2026-07)
 variant:     yes
 matched:     try
-artifact:    positive semi definite, symmetric matrix only
+artifact:    positive semi definite, symmetric matrix
 entry:       And try positive semi definite, symmetric matrix only
 carrier:     Synth: And try positive semi definite, symmetric matrix only
 context:

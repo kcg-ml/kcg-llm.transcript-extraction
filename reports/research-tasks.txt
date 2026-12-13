@@ -33594,10 +33594,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000020 --
 message_key: 594385-251116 (words 4)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    with the best sparse representation
+kind:        task
 entry:       take the input/output of 2 layers, 3 layers, etc and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -34032,10 +34029,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000044 --
 message_key: 610211-251127 (exact)
 window_id:   summary-window-of-10-messages-00021 (2025-11)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to predict the next gradient for that layer
+kind:        task
 entry:       take the last 16 gradient vectors and try to predict the next gradient for that layer | none
 carrier:     Synth: Let me tell you a few secrets. The first secret is, when you're training, the gradients are all auto-correlated. And if you have the end weights and starting weight vector, the difference between them is a straight line. But the intermediates are also always on that line, meaning it just keeps going in the same direction, same direction, same direction. Second secret: the objective function is flat on that line. It's just flat across the whole line. There's no peaks, there's no valleys, it's just flat. As long as the width of the network is large enough, it's all flat. The third secret: almost every layer is linear. It's a unitary transform times a scaling parameter. Actually, all the weight ...
 context:
@@ -36255,10 +36249,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000163 --
 message_key: 716729-260128 (words 4)
 window_id:   summary-window-of-10-messages-00148 (2026-01)
-kind:        variant (matched: instead of)
-variant:     yes
-matched:     instead of
-artifact:    you have to use adversarial loss
+kind:        task
 entry:       you have to use adversarial loss instead of L2 | none
 carrier:     Synth: you have to use adversarial loss; instead of l2
 context:
@@ -38805,10 +38796,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000300 --
 message_key: 751302-260213 (weak 1)
 window_id:   summary-window-of-10-messages-00270 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to do headscale
+kind:        task
 entry:       try to do headscale | none
 carrier:     Synth: to do headscale
 context:
@@ -38826,10 +38814,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000301 --
 message_key: 751385-260213 (weak 1)
 window_id:   summary-window-of-10-messages-00271 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    this account
+kind:        task
 entry:       try this account | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 context:
@@ -39836,10 +39821,7 @@ context:
 message_key: 755746-260216 (exact)
 message_key: 755745-260216 (exact) carries "gamma"
 window_id:   summary-window-of-10-messages-00326 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to look up history of moon radiation
+kind:        task
 entry:       try to look up history of moon radiation, gamma, neutron measurement and spectrum | none
 carrier:     Synth: try to look up history of moon radiation, gamma, neutron measurement and spectrum; its very funny.
 carrier:     Synth: I dont think US went to moon. Actually ;until two year ago, no one ever measured radiation levels on moon And how would they even know if astronaut would just die They didnt bother to even measure the neutron or gamma levels AT all in over 70 years. And chinese sent rover to moon; and they have over 12 backup CPUs and 10 fo them failed immediately from the radiation. And this is hardened electronics; not biological. Normal CMOS even 50 um is being fried and having lockup, even after radiation hardening, so no idea what they are thinking.
@@ -40094,10 +40076,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000369 --
 message_key: 757556-260217 (words 2)
 window_id:   summary-window-of-10-messages-00341 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    because neural networks may do something you don't know about
+kind:        task
 entry:       give the automated search a try | because neural networks may do something you don't know about
 carrier:     Vlad [russia][ml]: Hyperparameters can be automated. Geometric intuition in a highly multidimensional space - I'm not so sure. But of course, I'd be happy to give it a try, because what if neural networks can do something I don't know about.
 context:
@@ -41041,10 +41020,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000420 --
 message_key: 758469-260218 (exact)
 window_id:   summary-window-of-10-messages-00363 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to use python/golang
+kind:        task
 entry:       try to use python/golang | none
 carrier:     Synth: try to use python/golang Avoid ipython notebooks; idk
 context:
@@ -42091,10 +42067,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000476 --
 message_key: 760323-260219 (words 5)
 window_id:   summary-window-of-10-messages-00382 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to create code for them
+kind:        task
 entry:       find all modded nanogpt variants and make a list, then try to create code for them | none
 carrier:     Synth: add new task in kcg-ml-llm project >I think modded-nanogpt will be better because it already includes a lot of different optimizations. This will allow us to estimate how much we can get done using the best optimizations currently available. Nanochat, on the other hand, is still somewhat vanilla. The RL stage can be evaluated separately later. Same as nanochat, nanogpt, but using modded-nanogpt repo 1. find all modded nanogpt varients 2. and make list and try to create code for them; 3. nanogpt-mod-[code]. (yymmdd??? something else? sequential?) 4. and adapt to harness; - one mod nano gpt folder per each - each one must have at top of source, code links to reference/commit, hash, etc for ver ...
 context:
@@ -43877,10 +43850,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000573 --
 message_key: 769238-260224 (exact)
 window_id:   summary-window-of-10-messages-00430 (2026-02)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    for experiments
+kind:        task
 entry:       run, get real numbers, and have docker so I can modify for experiments | none
 carrier:     Synth: Run. Get real numbers. And have docker. I can modify for experiments.
 context:
@@ -48721,7 +48691,7 @@ window_id:   summary-window-of-10-messages-00554 (2026-03)
 kind:        variant (matched: rather than)
 variant:     yes
 matched:     rather than
-artifact:    then try the same with several possible mods
+artifact:    one
 entry:       first move to 4 tasks, then try the same with several possible mods rather than one, and only then add more complexity | when complicating the grokking task
 carrier:     Vlad [russia][ml]: So far, grokking has only been observed in strictly deterministic tasks. Even a small amount of non-determinism, where the same conditions can correspond to several different answers, already significantly hinders it. I wrote a separate post about this: https://t.me/GradientWitnesses/290 One could try to significantly complicate the task, for example, by feeding not 3-4 tokens, but 3 tokens for the main task without the operation sign, and another four tokens, again without the sign—but this time with the answer, as an example of the same task. But this is clearly not the first item on the list of complications. First, the transition to 4 tasks, which is already planned, then an attempt to d ...
 context:
@@ -48793,10 +48763,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000839 --
 message_key: 796124-260310 (words 3)
 window_id:   summary-window-of-10-messages-00555 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to pursue the sparsity path
+kind:        task
 entry:       it's worth a try to pursue the sparsity path | none
 carrier:     Vlad [russia][ml]: But why should accuracy decrease from sparsification at all? My own experiments show that it can even increase due to regularization. The question isn't how to achieve sparsity, but how to make changing the masks computationally efficient. It's definitely worth a try, of course. But you can't gain much by going down this path.
 context:
@@ -48962,10 +48929,7 @@ context:
 message_key: 796300-260311 (exact)
 message_key: 796286-260311 (words 2) carries "if the defect report is really important"
 window_id:   summary-window-of-10-messages-00556 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to reproduce the situation
+kind:        task
 entry:       roll back a few commits and try to reproduce the situation | if the defect report is really important
 carrier:     Vlad [russia][ml]: If it's really important, I can roll back a few commits and try to reproduce the situation.
 carrier:     Synth: run defect report skill. Log defect
@@ -51147,10 +51111,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000964 --
 message_key: 805227-260315 (words 4)
 window_id:   summary-window-of-10-messages-00617 (2026-03)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    then test that it works
+kind:        task
 entry:       always take a working baseline, then modify, then test that it works | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 context:
@@ -51258,10 +51219,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000970 --
 message_key: 805227-260315 (words 3)
 window_id:   summary-window-of-10-messages-00617 (2026-03)
-kind:        variant (matched: change)
-variant:     yes
-matched:     change
-artifact:    at a time
+kind:        task
 entry:       make one change at a time, one line at a time, and throw it out if it breaks | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 context:
@@ -51279,10 +51237,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 000971 --
 message_key: 805227-260315 (words 3)
 window_id:   summary-window-of-10-messages-00617 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    and glm5 all
+kind:        task
 entry:       run the loop 16 times and let gemini, claude, and glm5 all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 context:
@@ -51832,10 +51787,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001001 --
 message_key: 807568-260316 (exact)
 window_id:   summary-window-of-10-messages-00627 (2026-03)
-kind:        variant (matched: change)
-variant:     yes
-matched:     change
-artifact:    during the grokking phase transition
+kind:        task
 entry:       test DynamicTanh in grokking experiments (#1127) | to see whether massive activations appear or change during the grokking phase transition
 carrier:     Synth: Task #1140 created — The Spike, the Sparse and the Sink Paper: Sun, Canziani, LeCun, Zhu (NYU/Meta, arXiv 2603.05498, 2026-03-05) Key finding: Massive activations and attention sinks are NOT a functional package deal — they are an incidental math bug in pre-norm architecture. DynamicTanh normalization completely eradicates massive activations without performance loss (validated at 7B scale from scratch). Two phenomena decoupled: • Massive activations: extreme outlier values in specific hidden channels — actually implicit global parameters stored by early FFN blocks in the residual stream. Pre-norm allows unbounded accumulation. • Attention sinks: tokens (BOS, first token) absorbing dispropor ...
 context:
@@ -53521,10 +53473,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001091 --
 message_key: 813664-260320 (exact)
 window_id:   summary-window-of-10-messages-00656 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    though it destabilizes the optimizer state
+kind:        task
 entry:       temporarily decrease the momentum | it is worth a try, though it destabilizes the optimizer state
 carrier:     Vlad [russia][ml]: Increasing the momentum actually smoothes out the training. You could temporarily decrease the momentum, but what really bothers me about that is that it destabilizes the optimizer's state. But it's worth a try. Another question is, do we even need it? It's already working as is. Right now, it's much more interesting to see if this helps real networks. But I have an experiment like that running on devbox2 right now. :))
 context:
@@ -53868,10 +53817,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001110 --
 message_key: 816580-260324 (exact)
 window_id:   summary-window-of-10-messages-00672 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to order the weight matrix
+kind:        task
 entry:       try to order the weight matrix | none
 carrier:     Synth: Try: Use weight watchers And try to order the weight matrix maybe? 1. Try to throw out negative eigenvalues? Check if has any effect or no 2. Show me eigenvalue distributionbfor vectors through training. For each layer - ex. One png sequence per layer? 3. Send claude report, on how many layers each network has
 context:
@@ -54097,10 +54043,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001122 --
 message_key: 817717-260324 (window)
 window_id:   summary-window-of-10-messages-00678 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to reproduce it
+kind:        task
 entry:       you can try to reproduce it | but it's a very weak baseline right away
 carrier:     Synth: but certainly test and verify
 context:
@@ -55278,10 +55221,7 @@ context:
 message_key: 823418-260327 (words 7)
 message_key: 823419-260327 (exact) carries "none"
 window_id:   summary-window-of-10-messages-00702 (2026-03)
-kind:        variant (matched: change)
-variant:     yes
-matched:     change
-artifact:    from memorization to generalization
+kind:        task
 entry:       look for rank drops at slingshots and rank change from memorization to generalization | none
 carrier:     Synth: Created in project.kcg-ml-llm/: Task 1334 — Research: Jacobian Rank & Singular Points in Deep Networks (HIGH priority) What the Jacobian is in a deep net — 5 types: 1. Input-output Jacobian J_io [C × D] — ∂f(x)/∂x at fixed weights. Rank = how many input directions affect output. Rank-deficient = network is blind to some input directions. 2. Parameter Jacobian J_W [C × P] — ∂f(x)/∂W at fixed input. Rank-deficient = model is stuck on a singular point, some output directions can't be changed by ANY parameter change. 3. Loss Jacobian — just the gradient vector (rank trivially ≤ 1, not useful for rank analysis). 4. Batch Jacobian J_batch [B × P] — per-sample gradients stacked. Rank = number of li ...
 carrier:     Synth: Task 1333 — Experiment: SGD vs AdamW on Grokking (HIGH priority, project.kcg-ml-llm/) Baseline: mod addition, 2-layer transformer, dim=128 ─── EXPERIMENT A: OPTIMIZER COMPARISON (5 runs) | # | Optimizer | Weight Decay | Momentum | | --- | --------- | ------------------ | ------------ | | A1 | AdamW | yes (full network) | Adam default | | A2 | SGD | yes (full network) | none | | A3 | SGD | yes (full network) | 0.9 | | A4 | SGD | none | none | | A5 | AdamW | none | Adam default | ─── EXPERIMENT B: LEARNING RATE SWEEP For each of AdamW, SGD, SGD+momentum: sweep LR to find if grokking occurs at any LR. Report grokking time vs LR curve. ─── EXPERIMENT C: PIECEWISE WEIGHT DECAY ABLATION (32 runs)  ...
@@ -58324,7 +58264,7 @@ window_id:   summary-window-of-10-messages-00779 (2026-04)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    something else
+artifact:    z.ai
 entry:       use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
 carrier:     Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет  ...
 context:
@@ -58345,7 +58285,7 @@ window_id:   summary-window-of-10-messages-00780 (2026-04)
 kind:        variant (matched: modify)
 variant:     yes
 matched:     modify
-artifact:    and test
+artifact:    trying to
 entry:       have it do 10,000 tasks, trying to modify and test | none
 carrier:     Synth: possibly local llm or any provider; and it should be doing 10,000 tasks, trying to modify, test
 context:
@@ -58620,10 +58560,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001364 --
 message_key: 863818-260415 (weak 1)
 window_id:   summary-window-of-10-messages-00787 (2026-04)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    for speed
+kind:        task
 entry:       modify for speed, groking, etc | none
 carrier:     Synth: for speed, groking, etc
 context:
@@ -58886,10 +58823,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001378 --
 message_key: 864270-260415 (words 6)
 window_id:   summary-window-of-10-messages-00796 (2026-04)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to send a report after finishing something or when something failed
+kind:        task
 entry:       try to send a report after finishing something or when something failed | none
 carrier:     Synth: try to send report after finishing something ro somethign failed
 context:
@@ -59926,10 +59860,7 @@ context:
 message_key: 1000320-260714 (weak 1)
 message_key: 1007110-260718 (words 3) carries "to enter the Hugging Face × alphaXiv challenge"
 window_id:   summary-window-of-10-messages-00859 (2026-07)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to reproduce its key results using agents
+kind:        task
 entry:       Take any scientific paper and try to reproduce its key results using agents | to enter the Hugging Face × alphaXiv challenge, which ends August 2
 carrier:     Synth: Results on a 1.5B model trained for 63B tokens: ExperimentFinal PerplexityDense training (SwiGLU)2.654Dense training (Squared-ReLU)2.6512:4 recipe (Squared-ReLU)2.652
 carrier:     Synth: Hugging Face × alphaXiv запустили крутой челлендж В качестве задачи разработчикам и исследователям предлагают взять любую интересующую научную работу и попытаться воспроизвести ее ключевые результаты с помощью агентов. Цель проекта – создать публичную базу проверок научных работ, чтобы сделать их более прозрачными и воспроизводимыми. Особенно учитывая, что около 70% работ в ИИ не воспроизводятся. Из приятного: организаторы предлагают GPU-кредиты на 4000$ + отдельные призы от OpenResearch. А сам челлендж закончится 2 августа, так что не упустите возможность поучаствовать.
@@ -60638,10 +60569,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001472 --
 message_key: 1078213-260902 (exact)
 window_id:   summary-window-of-10-messages-00902 (2026-09)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to run crate and
+kind:        task
 entry:       try to run crate and etc | none
 carrier:     Synth: try to run crate and etc tho
 context:
@@ -60794,10 +60722,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001480 --
 message_key: 1082836-260904 (weak 1)
 window_id:   summary-window-of-10-messages-00906 (2026-09)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    it in the browser
+kind:        task
 entry:       Try it in the browser | none
 carrier:     Synth: and you can try in browser
 context:
@@ -61691,10 +61616,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001527 --
 message_key: 1126262-261006 (window)
 window_id:   summary-window-of-10-messages-00955 (2026-10)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to check whether similar flattening happens when training on only one epoch
+kind:        task
 entry:       try to check whether similar flattening happens when training on only one epoch | if you have a language net training baseline at hand and a pile of compute
 carrier:     Synth: Chabad controls zelensky/igor; and goal was to bleed Ukraine out and deplete demographics, without allowing attacks on russian infrastructure/industry. Through agreements with zelensky, etc
 context:
@@ -62024,10 +61946,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001545 --
 message_key: 1128621-261008 (exact)
 window_id:   summary-window-of-10-messages-00968 (2026-10)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    with iosys llm endpoint
+kind:        task
 entry:       try with iosys llm endpoint | none
 carrier:     Synth: Use Wezterm Wsl if not on limux Herdr Pi-durable And try with iosys llm endpoint
 context:
@@ -62428,10 +62347,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001567 --
 message_key: 1149956-261023 (window)
 window_id:   summary-window-of-10-messages-01004 (2026-10)
-kind:        variant (matched: change)
-variant:     yes
-matched:     change
-artifact:    nothing and push nothing
+kind:        task
 entry:       Change nothing and push nothing, analysis only | none
 carrier:     Synth: https://www.vanityfair.com/story/jared-kushner-hacked-phone-secret-negotiations
 context:
@@ -63534,7 +63450,7 @@ window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        variant (matched: replace)
 variant:     yes
 matched:     replace
-artifact:    one layer and one mat mult and
+artifact:    one layer and one mat mult
 entry:       take one layer and one mat mult and replace it with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -63555,10 +63471,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001625 --
 message_key: 594385-251116 (words 3)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    with the best sparse representation
+kind:        task
 entry:       take the input/output of 2, 3, etc. layers and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -63746,10 +63659,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001633 --
 message_key: 610211-251127 (exact)
 window_id:   summary-window-of-100-messages-00002 (2025-11)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to predict the next gradient for that layer
+kind:        task
 entry:       take the last 16 gradient vectors and try to predict the next gradient for that layer | none
 carrier:     Synth: Let me tell you a few secrets. The first secret is, when you're training, the gradients are all auto-correlated. And if you have the end weights and starting weight vector, the difference between them is a straight line. But the intermediates are also always on that line, meaning it just keeps going in the same direction, same direction, same direction. Second secret: the objective function is flat on that line. It's just flat across the whole line. There's no peaks, there's no valleys, it's just flat. As long as the width of the network is large enough, it's all flat. The third secret: almost every layer is linear. It's a unitary transform times a scaling parameter. Actually, all the weight ...
 context:
@@ -65550,7 +65460,7 @@ window_id:   summary-window-of-100-messages-00014 (2026-01)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    and modulo addition
+artifact:    Shakespeare or Wikipedia datasets
 entry:       set up simple tasks like selective copy, copy, and modulo addition instead of Shakespeare or Wikipedia datasets | none
 carrier:     Synth: selective copy task
 carrier:     Synth: modulo addition is x + y mod z etc 3+5 mod 3
@@ -68062,10 +67972,7 @@ context:
 message_key: 751385-260213 (words 4)
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using C ...
+kind:        task
 entry:       try this email/password (worker.opentext@gmail.com) but its not as good as Astrill for using Claude Code | none
 carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he su ...
@@ -68100,10 +68007,7 @@ context:
 message_key: 751302-260213 (weak 1)
 message_key: 751984-260214 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to do headscale
+kind:        task
 entry:       try to do headscale | none
 carrier:     Synth: to do headscale
 carrier:     Synth: its just about controlling russia after putin and they will purge the oligarches in another round and seize the natural resources and distribute cash flows from pocket A to pocket B they never will let them keep property Putin promotes perception that there are clans or factions, but its false. They just car bomb anyone that gets in way. Its myth to hide a unitary power. The top people, they live in fear of death. I met the oligarch who owns the radio stations for Putin. None of these people are independent or free actors. Kantor goes around screaming that if people find out he works for the KGB/Putin that they will have his whole family killed. His daughter is a heroin addict and says he su ...
@@ -68824,7 +68728,7 @@ window_id:   summary-window-of-100-messages-00030 (2026-02)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    and your own database
+artifact:    going to the internet
 entry:       keep data on NAS, files on LAN, and your own database instead of going to the internet | none
 carrier:     Vlad [russia][ml]: The famous Deepseek moment occurred after a coordinated wave of press coverage about the exaggerated cheapness of training this model, and almost no one noticed that both the deepseek itself and the article describing how and for how much money they trained it had been published a month earlier. Even more so, no one noticed that this happened two days after Trump signed off on the Stargate project, promising an unprecedented half-trillion dollars for data centers.
 carrier:     Synth: but you need to have "offline" ; data on NAS, files on lan, own database; not "go to internet"
@@ -69120,7 +69024,7 @@ window_id:   summary-window-of-100-messages-00032 (2026-02)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    and behavior monitoring
+artifact:    an LLM for behavior
 entry:       use an LLM for behavior change and behavior monitoring | when scaling to 10,000 persons
 carrier:     Synth: and LLM is good for "Behavior change", "Behavior monitoring" etc and you need this
 carrier:     Synth: when scaling to 10,000 persons
@@ -70181,10 +70085,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 001886 --
 message_key: 758469-260218 (exact)
 window_id:   summary-window-of-100-messages-00036 (2026-02)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to use python/golang
+kind:        task
 entry:       try to use python/golang, avoid ipython notebooks | none
 carrier:     Synth: try to use python/golang Avoid ipython notebooks; idk
 context:
@@ -76053,10 +75954,7 @@ message_key: 805227-260315 (words 4)
 message_key: 804972-260315 (weak 1) carries "throw it out"
 message_key: 804191-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00061 (2026-03)
-kind:        variant (matched: modify)
-variant:     yes
-matched:     modify
-artifact:    then test working
+kind:        task
 entry:       always take a working baseline, then modify, then test working; one change at a time, one line at a time; if it breaks, throw it out | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 carrier:     Synth: Task: Do this 1. Do 16 layers <-- module 1 2. Do 16 layers <-- module 2 - ex. KV lookup, then 3 delta; nets; etc; doesnt matter; or kv every 2 layers; -- kv is 2 layers -- fn is 2 layers <-- so each "transformer" is 4 layers <-- 16 layers is 4x transformer "Applications" --- For module 1 <-- this is our "Routing module" For module 2 <-- this is our "task module" --- So train module 1 + 2 on task a,b,c,d,e <-- grok for 5 tasks THEN - throw out module 1 - throw out the weights Then - train new module 1 on task a,b - see how fast it groks <-- for module A to be "task selection module" <-- module B is "Task performance module" --- Some operations -- if highly brancing/conditional, CANNOT be perf ...
@@ -76408,10 +76306,7 @@ context:
 message_key: 805227-260315 (words 3)
 message_key: 804191-260314 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00061 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    and Claude all
+kind:        task
 entry:       use best of 16: run the loop 16 times and let GLM 5.0, Gemini, and Claude all try | none
 carrier:     Synth: Pro tips for computer generated experiments: 1. A failure cannot tell you anything <-- expect 90% to be wrong! 2. <-- log all varients are v1,v2 <-- even the errors and defectives! 3. <-- even if it works, its probably bugged; and doesnt tell you anything! - if you fix the bug, it can stop working again 4. Best of 16 is your friend, lol <-- GLM 5.0; "do this" <-- run loop 16 times; gemini, claude, glm5, let them all try! 5. Always take WORKING baseline, the modify, then TEST working - one change at a time, one line at a time - if breaks, through out! - always use working baseline 6. Path dependency - normalize the KV (ex), the normalize each row in weight matric - A, then test A, then B, the ...
 carrier:     Synth: Task created. Task #1027 — project.kcg-ml-llm/260314.task-1027.research-lm-head-gradient-bottleneck-godey-artzi/ Paper: Godey & Artzi (2026), "Lost in Backpropagation: The LM Head is a Gradient Bottleneck" (arXiv:2603.10145) Core finding: 95-99% of gradient norm is destroyed by backpropagation through the D→V output projection. Cosine similarity between projected and original gradient: 0.1-0.2 (nearly orthogonal). Does the bottleneck only occur when V > D? YES. The null space of W^T has dimension V-D: • V > D: null space is nonempty, gradient is projected into it and destroyed. Bottleneck scales with V/D ratio. • V ≤ D: null space is empty, full gradient passes through. No bottleneck. In pra ...
@@ -78182,10 +78077,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002200 --
 message_key: 817710-260324 (words 3)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to reproduce the convex paper
+kind:        task
 entry:       try to reproduce the convex paper | none
 carrier:     Synth: Task created. Task #1373 — Research: Grokking as Artifact of Nonconvexity • Status: QUEUED • Priority: HIGH • Folder: project.llm-research/260324.task-1373.research-grokking-convex-vs-nonconvex-convergence-speed/ • Two key claims: 1. Convex training reaches 99% test accuracy substantially faster than nonconvex — no grokking delay 2. Grokking is conjectured to be caused by nonconvex structure of standard transformers • If true: Grokking is an optimization artifact (SGD stuck in memorization basin), NOT a fundamental learning dynamics phenomenon. Convex training bypasses it entirely. • Reframes: All grokking research — the phase transition is SGD escaping local minima, not a deep learning insi ...
 context:
@@ -79604,10 +79496,7 @@ context:
 message_key: 840720-260406 (words 3)
 message_key: 840721-260406 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    with and without weight reordering
+kind:        task
 entry:       try with and without weight reordering | none
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been ...
 carrier:     Vlad [russia][ml]: The experiment was conducted on only one matrix from an entire two-layer transformer, and the rank of this matrix collapsed not as a result of natural rank collapse, but I forcibly reduced the rank of this matrix after the matrix was pre-trained. This was done to demonstrate both the stability of the situation of a rank drop in a single isolated matrix, and the technical and mathematical feasibility of such a method itself. In order to demonstrate the applicability of this method to all matrices of interest and natural causes of rank reduction, it is necessary to conduct expensive confirmatory experiments, which only make sense if the topic is of interest in principle at all. For the experim ...
@@ -82843,10 +82732,7 @@ context:
 message_key: 1078213-260902 (exact)
 message_key: 1078212-260902 (words 2) carries "if you lack money or equipment"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to run crate and
+kind:        task
 entry:       try to run crate and etc | if you lack money or equipment
 carrier:     Synth: try to run crate and etc tho
 carrier:     Synth: money or equipment doesnt help me
@@ -83884,10 +83770,7 @@ message_key: 1128621-261008 (weak 1)
 message_key: 1127244-261007 (exact) carries "Herdr"
 message_key: 1127257-261007 (exact) carries "Pi-durable"
 window_id:   summary-window-of-100-messages-00096 (2026-10)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    with iosys llm endpoint
+kind:        task
 entry:       use Wezterm, WSL if not on Linux, Herdr, Pi-durable, and try with iosys llm endpoint | none
 carrier:     Synth: Use Wezterm Wsl if not on limux Herdr Pi-durable And try with iosys llm endpoint
 carrier:     Synth: Herdr
@@ -84287,7 +84170,7 @@ window_id:   summary-window-of-100-messages-00100 (2026-10)
 kind:        variant (matched: change)
 variant:     yes
 matched:     change
-artifact:    nothing and push nothing
+artifact:    reproduce only locally
 entry:       look at the fresh CVEs for the last 7 days on oss-security, check deployed images, containers, venvs and OS packages, reproduce only locally, change nothing and push nothing, output a matrix | none
 carrier:     Vlad [russia][ml]: Промпт недели: Посмотри свежие CVE за последние 7 дней на oss-security (openwall). Проведи ревью проектов на этой машине и в доступных мне репозиториях GitHub/GitLab. Сверяй не только lockfile, но и то, что реально задеплоено: production-образы, контейнеры, venv, пакеты ОС на серверах. Для каждого совпадения проверь, воспроизводится ли проблема в наших условиях: используется ли уязвимая функция, доступна ли она извне, prod это или только dev. Воспроизводи только локально или в изолированном контейнере, никаких проверок на production. Ничего не меняй и не пушь — только анализ. Итог — матрица: проект | пакет | текущая → исправленная версия | CVE (ссылка) | применимость (подтверждено / нужны ус ...
 carrier:     Synth: 1x to 4x agents running 24/7. locally. is very nice
@@ -85020,10 +84903,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002478 --
 message_key: 1183325-261112 (exact)
 window_id:   summary-window-of-100-messages-00103 (2026-11)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    this on groking and send benchmark
+kind:        task
 entry:       try this on groking and send benchmark | none
 carrier:     Synth: 1. normalize gradient across model - normal training 2. normalize gradient for attention/mlp seperately - and test exclusive self attention on/off 3. alternating attention only training (zero and normalize mlp) and mlp only training <— alternate 4. separate gradient normalization for - weights for activations - FC matrix activations 5. adding noise to attention weights/on off <— important —- Try this on groking and send benchmark
 context:
@@ -85461,10 +85341,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002497 --
 message_key: 594385-251116 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        variant (matched: replace)
-variant:     yes
-matched:     replace
-artifact:    with the best sparse representation
+kind:        task
 entry:       take input/output of 2 layers, 3 layers, etc, and replace with the best sparse representation | none
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -85559,10 +85436,7 @@ context:
 -- TASKS AND VARIANTS (every suggestion) entry 002500 --
 message_key: 610211-251127 (exact)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to predict the next gradient for that layer
+kind:        task
 entry:       take the last 16 gradient vectors and try to predict the next gradient for that layer | none
 carrier:     Synth: Let me tell you a few secrets. The first secret is, when you're training, the gradients are all auto-correlated. And if you have the end weights and starting weight vector, the difference between them is a straight line. But the intermediates are also always on that line, meaning it just keeps going in the same direction, same direction, same direction. Second secret: the objective function is flat on that line. It's just flat across the whole line. There's no peaks, there's no valleys, it's just flat. As long as the width of the network is large enough, it's all flat. The third secret: almost every layer is linear. It's a unitary transform times a scaling parameter. Actually, all the weight ...
 context:
@@ -90052,7 +89926,7 @@ window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        variant (matched: instead of)
 variant:     yes
 matched:     instead of
-artifact:    and train only on generation
+artifact:    on embedding
 entry:       try decode only, not encode, and train only on generation instead of on embedding | none
 carrier:     Synth: decode only
 carrier:     Synth: not encode
@@ -90167,10 +90041,7 @@ context:
 message_key: 1082509-260904 (words 2)
 message_key: 1097669-260915 (exact) carries "none"
 window_id:   summary-window-of-one-month-2026-09 (2026-09)
-kind:        variant (matched: try)
-variant:     yes
-matched:     try
-artifact:    to run CRATE and the grokking benchmark and send results
+kind:        task
 entry:       try to run CRATE and the grokking benchmark and send results | none
 carrier:     Synth: run the crate groking benchmark
 carrier:     Synth: Kerimov has to kill Putin To 'make deal' and put in Puppet. And make deal with west, so they dont kill him. And they spent 10 years counter infiltrating Kerimovs group. None of the people were arrested. They were recruited. And even people in moscow under political asylum. To avoid arrest. Are catch and go operations. And they did baiting operations. Kushners were allowed to he compromised. Allowed to be bribed 2 billion, from Russian beneficial owner. And the CI unit, hid transfers from Congress. And threw people in prison for whistleblowing. And HIA ran counter infiltration op. And even Elon Musk had his balls twisted.

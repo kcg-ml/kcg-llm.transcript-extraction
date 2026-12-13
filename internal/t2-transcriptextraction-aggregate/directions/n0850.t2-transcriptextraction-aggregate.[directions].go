@@ -49,6 +49,53 @@ var variantObjectPhraseSet = map[string]bool{"modify": true, "change": true,
 	"replace": true, "swap": true, "switch to": true, "remove": true,
 	"drop": true, "try": true}
 
+// variantDeterminerSet holds the words that turn a change verb into a noun, as
+// in `make one change at a time`.
+var variantDeterminerSet = map[string]bool{"a": true, "an": true, "the": true,
+	"one": true, "any": true, "this": true, "that": true, "these": true,
+	"those": true, "no": true, "some": true, "each": true, "every": true,
+	"its": true, "his": true, "her": true, "their": true, "our": true,
+	"your": true, "my": true, "another": true}
+
+// variantPrepositionAfterSet holds the words that follow a change noun and not
+// a change verb, so `change at a time` changes nothing.
+var variantPrepositionAfterSet = map[string]bool{"at": true, "in": true,
+	"on": true, "of": true, "for": true, "from": true, "with": true,
+	"by": true, "per": true, "during": true, "after": true, "before": true}
+
+// variantClauseStartSet holds the words that open a clause, so the artifact of
+// `then even 99% is OK instead of 100%` is no artifact but a consequence.
+var variantClauseStartSet = map[string]bool{"then": true, "but": true,
+	"and": true, "so": true, "because": true, "if": true, "when": true,
+	"while": true, "i": true, "we": true, "you": true, "it": true,
+	"they": true, "he": true, "she": true, "there": true, "even": true,
+	"also": true, "instead": true, "rather": true, "yet": true, "though": true,
+	"although": true, "since": true}
+
+// variantVerbUseOf reports whether the change phrase is a verb, so `make one
+// change at a time` and `weight change magnitude` mark no variant while `auto
+// change to next key` does. A noun use follows a determiner, opens a
+// prepositional phrase, or defines a formula.
+func variantVerbUseOf(beforeText string, afterText string) bool {
+	wordList := strings.Fields(strings.ToLower(beforeText))
+	if len(wordList) > 0 && variantDeterminerSet[wordList[len(wordList)-1]] {
+		return false
+	}
+	afterWordList := strings.Fields(strings.ToLower(afterText))
+	if len(afterWordList) > 0 && variantPrepositionAfterSet[afterWordList[0]] {
+		return false
+	}
+	if strings.HasPrefix(strings.TrimSpace(afterText), "=") {
+		return false
+	}
+	// A change verb takes an object, so a phrase that ends the entry is a noun:
+	// `2x speedup on first try` changes nothing.
+	if strings.TrimSpace(afterText) == "" {
+		return false
+	}
+	return true
+}
+
 // variantQuestionWordPattern matches a sentence that asks a question, which
 // names no change: `why X instead of Y` asks about X.
 var variantQuestionWordPattern = regexp.MustCompile(
@@ -252,6 +299,7 @@ type CarrierRecord struct {
 // carries the entry, and 1 message per part of a multi-part entry.
 type ReportEntryRecord struct {
 	EntryText         string
+	EntryLabel        string
 	NoteText          string
 	WindowId          string
 	Month             string
@@ -794,9 +842,16 @@ var entryMessageIdPattern = regexp.MustCompile(
 var appendedKeyRunPattern = regexp.MustCompile(
 	`\s*\|\s*[0-9]{4,8}(?:-[0-9]{6})?(?:\s*,\s*[0-9]{4,8}(?:-[0-9]{6})?)*`)
 
-// stripAppendedKeyOf removes every message key a model answer appends, so a key
-// never becomes part of the entry text, the cause, or the effect.
+// leadingKeyRunPattern matches a message key a model answer writes in front of
+// the entry, as in `1069576-260827 | if it can go back and fix`.
+var leadingKeyRunPattern = regexp.MustCompile(
+	`^\s*[0-9]{4,8}(?:-[0-9]{6})?\s*\|\s*`)
+
+// stripAppendedKeyOf removes every message key a model answer writes beside the
+// entry, in front of it or after it, so a key never becomes part of the entry
+// text, the cause, or the effect.
 func stripAppendedKeyOf(entryText string) string {
+	entryText = leadingKeyRunPattern.ReplaceAllString(entryText, "")
 	return strings.TrimSpace(appendedKeyRunPattern.ReplaceAllString(entryText, ""))
 }
 
@@ -849,6 +904,18 @@ var artifactStopWordSet = map[string]bool{"a": true, "an": true, "the": true,
 	"quite": true, "too": true, "as": true, "at": true, "in": true,
 	"on": true, "of": true, "to": true, "for": true, "with": true}
 
+// artifactTrailingConjunctionSet holds the words that close a clause, so
+// `train 16 models and` names the artifact `16 models`.
+var artifactTrailingConjunctionSet = map[string]bool{"and": true, "then": true,
+	"but": true, "or": true, "so": true, "because": true, "while": true}
+
+// artifactPronounSet holds the words that name a thing already named, so a
+// text that opens with one of them names no artifact: `something must change`.
+var artifactPronounSet = map[string]bool{"it": true, "this": true,
+	"that": true, "them": true, "these": true, "those": true,
+	"something": true, "anything": true, "everything": true, "nothing": true,
+	"someone": true, "everyone": true, "nobody": true, "none": true}
+
 // artifactVerbSet holds the verbs that open the clause a change names, so the
 // artifact of `use 8 heads instead of 12` is `8 heads` and not `use 8 heads`.
 var artifactVerbSet = map[string]bool{"use": true, "add": true, "set": true,
@@ -878,6 +945,14 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
 	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
+	if variantObjectPhraseSet[matchedPhrase] && !variantVerbUseOf(beforeText, afterText) {
+		return noArtifactText
+	}
+	// `try to <verb>` names an attempt, not a change to an artifact.
+	if matchedPhrase == "try" &&
+		strings.HasPrefix(strings.ToLower(strings.TrimSpace(afterText)), "to ") {
+		return noArtifactText
+	}
 	if artifactObjectPhraseSet[matchedPhrase] {
 		for _, separatorText := range artifactWithSeparatorList {
 			if separatorIndex := strings.Index(strings.ToLower(afterText), separatorText); separatorIndex > 0 {
@@ -926,6 +1001,10 @@ func trimArtifactFillerOf(candidateText string) string {
 	for len(wordList) > 1 && strings.EqualFold(wordList[len(wordList)-1], "etc") {
 		wordList = wordList[:len(wordList)-1]
 	}
+	// A conjunction closes the clause, so it never closes the artifact.
+	for len(wordList) > 1 && artifactTrailingConjunctionSet[strings.ToLower(wordList[len(wordList)-1])] {
+		wordList = wordList[:len(wordList)-1]
+	}
 	if len(wordList) > 1 && artifactVerbSet[strings.ToLower(wordList[0])] {
 		wordList = wordList[1:]
 	}
@@ -945,6 +1024,9 @@ func artifactTextIsRealOf(candidateText string) bool {
 	}
 	wordList := strings.Fields(strings.ToLower(candidateText))
 	if len(wordList) == 0 {
+		return false
+	}
+	if variantClauseStartSet[wordList[0]] || artifactPronounSet[wordList[0]] {
 		return false
 	}
 	for _, wordText := range wordList {
@@ -1475,6 +1557,7 @@ func writeReportFile(projectFolderPath string, reportFileName string, reportSubj
 		fmt.Fprintf(textBuilder, "\n== %s (%d of %d) ==\n", sectionRecord.SectionTitle,
 			len(sectionRecord.EntryRecordList), sectionRecord.SourceCount)
 		for entryIndex, entryRecord := range sectionRecord.EntryRecordList {
+			entryRecord.EntryLabel = entryLabelTextOf(sectionRecord.FieldName)
 			if sectionRecord.Compact && !entryRecord.VariantYes {
 				writeCompactEntryLine(textBuilder, entryIndex, entryRecord)
 				continue
@@ -1508,6 +1591,15 @@ func carrierKeyTextOf(entryRecord ReportEntryRecord) string {
 		return "(no message)"
 	}
 	return entryRecord.CarrierRecordList[0].MessageKey
+}
+
+// entryLabelTextOf returns the name of the line that holds the entry text: a
+// block of the reasons field names a reason, because the field states one.
+func entryLabelTextOf(fieldName string) string {
+	if fieldName == "reasons" {
+		return "reason"
+	}
+	return "entry"
 }
 
 // writeEntryBlock writes 1 entry of 1 report.
@@ -1558,7 +1650,11 @@ func writeEntryBlock(textBuilder *strings.Builder, sectionTitle string, entryInd
 	if entryRecord.NoteText != "" && entryRecord.NoteText != entryRecord.AskedByText {
 		fmt.Fprintf(textBuilder, "note:        %s\n", entryRecord.NoteText)
 	}
-	fmt.Fprintf(textBuilder, "entry:       %s\n", entryRecord.EntryText)
+	entryLabel := entryRecord.EntryLabel
+	if entryLabel == "" {
+		entryLabel = "entry"
+	}
+	fmt.Fprintf(textBuilder, "%s:       %s\n", entryLabel, entryRecord.EntryText)
 	if entryRecord.CauseText != "" {
 		fmt.Fprintf(textBuilder, "cause:       %s\n", entryRecord.CauseText)
 		fmt.Fprintf(textBuilder, "effect:      %s\n", entryRecord.EffectText)

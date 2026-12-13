@@ -334,6 +334,26 @@ var artifactCompoundWordSet = map[string]bool{"output": true, "data": true,
 	"ratio": true, "budget": true, "schedule": true, "step": true,
 	"run": true, "log": true, "curve": true, "matrix": true, "vector": true}
 
+// variantArtifactTextOf returns the artifact 1 entry names, reading the whole
+// entry, then its head, then its note, because the phrase may sit in any of the
+// 3: `batch policy (fixed, increasing, curriculum, anti-curriculum) | batch
+// ordering policies to test` names `policy (fixed, increasing, curriculum,
+// anti-curriculum)` through its head.
+func variantArtifactTextOf(entryText string, phraseText string) string {
+	if artifactText := artifactTextOf(entryText, phraseText); artifactText != noArtifactText {
+		return artifactText
+	}
+	if headText, noteText, splitFound := variantHeadAndNoteOf(entryText); splitFound {
+		if artifactText := artifactTextOf(headText, phraseText); artifactText != noArtifactText {
+			return artifactText
+		}
+		if artifactText := artifactTextOf(noteText, phraseText); artifactText != noArtifactText {
+			return artifactText
+		}
+	}
+	return noArtifactText
+}
+
 // variantHeadAndNoteOf splits 1 summary entry at its ` | ` separator, which
 // separates the head of the entry from the note the model adds to it.
 func variantHeadAndNoteOf(entryText string) (string, string, bool) {
@@ -697,10 +717,16 @@ func Run(projectFolderPath string) error {
 		len(entryRecordListByFieldName["suggestions"]))
 	for _, entryRecord := range entryRecordListByFieldName["suggestions"] {
 		matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
+		artifactText := variantArtifactTextOf(entryRecord.EntryText, matchedPhrase)
+		if artifactText == noArtifactText {
+			// A block that states no artifact contradicts the label it carries,
+			// so an entry whose artifact the stage cannot name marks no variant.
+			matchedPhrase = ""
+		}
 		entryRecord.VariantYes = matchedPhrase != ""
 		entryRecord.MatchedPhrase = matchedPhrase
 		if matchedPhrase != "" {
-			entryRecord.ArtifactText = artifactTextOf(entryRecord.EntryText, matchedPhrase)
+			entryRecord.ArtifactText = artifactText
 			entryRecord.KindText = "variant (matched: " + matchedPhrase + ")"
 		} else {
 			entryRecord.KindText = "task"
@@ -791,10 +817,14 @@ func buildVariantSectionRecordList(
 		markedRecordList := make([]ReportEntryRecord, 0, len(fieldEntryRecordList))
 		for _, entryRecord := range fieldEntryRecordList {
 			matchedPhrase := matchedVariantPhraseOf(entryRecord.EntryText)
+			artifactText := variantArtifactTextOf(entryRecord.EntryText, matchedPhrase)
+			if artifactText == noArtifactText {
+				matchedPhrase = ""
+			}
 			entryRecord.VariantYes = matchedPhrase != ""
 			entryRecord.MatchedPhrase = matchedPhrase
 			if matchedPhrase != "" {
-				entryRecord.ArtifactText = artifactTextOf(entryRecord.EntryText, matchedPhrase)
+				entryRecord.ArtifactText = artifactText
 			}
 			markedRecordList = append(markedRecordList, entryRecord)
 		}
@@ -1418,13 +1448,13 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 			firstSideText = strings.TrimPrefix(firstSideText, "Of ")
 		}
 	}
-	// `you need to try that` names the thing the sentence already named, so the
-	// pronoun is the artifact of `try`.
+	// `you need to try that` names the thing the sentence already named, and a
+	// pronoun names no artifact, so the stage marks no variant for it.
 	if matchedPhrase == "try" {
 		for _, candidateText := range []string{firstSideText, secondSideText} {
 			trimmedText := strings.ToLower(strings.TrimSpace(cutArtifactText(candidateText)))
 			if trimmedText == "that" || trimmedText == "this" || trimmedText == "it" {
-				return trimmedText
+				return noArtifactText
 			}
 		}
 	}

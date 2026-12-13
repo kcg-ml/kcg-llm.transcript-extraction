@@ -41425,7 +41425,7 @@ message_key: 823919-260327 (exact) carries "increasing"
 window_id:   summary-window-of-10-messages-00703 (2026-03)
 variant:     yes
 matched:     batch
-artifact:    (the entry names no artifact)
+artifact:    ordering policies
 entry:       batch policy (fixed, increasing, curriculum, anti-curriculum) | batch ordering policies to test
 carrier:     Synth: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH, project.kcg-ml-llm/) ─── 10 optimization dimensions (score every policy on ALL): 1. Grok speed — steps to 99% val accuracy 2. Grok percentage — fraction of seeds that grok within budget 3. OOD generalization — performance on unseen operations/primes 4. Validation-on-validation stability — train perfect model on val set, does it keep train set performance? 5. Activation sparsity — fraction of zero/near-zero activations 6. Weight sparsity — fraction of zero weights, minimize non-zero MADs 7. Activation dropout resistance — performance after 50% activation dropout 8. Weight dropout resistance — performance at 1/2, 1/4, 1/8, 1/16 weights remaining 9. Sparse bandwidth optimization — runtime savings from sparsity 10. Quantization stability — performance at 0/1 (binary), -1/0/+1 (ternary), FP1 through FP32 ─── Evolutionary multi-objective search: • Step 1: Extrema maximization — find best policy for each single dimension • Step 2: Map feasible region — where are the tradeoffs? • Step 3: Fitness-uniform selection (FUS) for Pareto front diversity • Step 4: K sub-populations / islands: • 10 single-metric islands (one per dimension) • 5+ composite-metric islands (custom weighted linear combinations) • Examples: reliability focus (speed × percentage), efficiency focus (sparsity × dropout resistance), deployment focus (OOD × quantization) • Step 5: Crossover between islands — migration of top individuals, combine policy hyperparameters, mutate ─── Policy variables (the "genome"): • Optimizer (AdamW, SGD, SignSGD, LAMB, Lion, custom) • Weight decay (uniform, piecewise V-only/K+V+Q, scheduled, conditional) • Learning rate (constant, cosine, warmup+decay, cyclic, accuracy-linked) • Update gating (always, hard margin, soft margin, acetylcholine-inspired) • Batch policy (fixed, increasing, curriculum, anti-curriculum) • Regularization (none, L1 weights, L1 activations, dropout, noise) Two regimes: grokking induction vs post-grokking manifold stability, with regime-specific additional variables (EWC, SI, component freezing, MoE routing).
 carrier:     Synth: Created in project.kcg-ml-llm/: Task 1335 — Research: Update Policies for Grokking & Manifold Stability (HIGH priority) Two distinct regimes requiring different policies: Regime 1 — Inducing grokking: • Optimizer sweep: AdamW, SGD, SignSGD, LAMB, Lion, custom sign+margin • WD policy: piecewise (V-only, K+V+Q), scheduled (increasing WD), conditional (WD after memorization) • LR policy: constant, cosine, warmup+decay, cyclic, accuracy-linked • Update gating: always (baseline), hard margin (skip if correct), soft margin (scale by loss), acetylcholine-inspired (gate by confidence) • Batch policy: fixed, increasing, curriculum, anti-curriculum Regime 2 — Manifold stability (post-grokking): • Update gating: hard/soft margin, confidence-gated, entropy-gated • WD: continue, reduce, apply only to non-grokking components • LR: reduce globally, zero on grokked components, Fisher-weighted elastic • Regularization: EWC, SI, self-distillation, L2 anchor to checkpoint • Architecture: freeze grokked components, progressive expansion, MoE routing Autoscientist protocol: literature search → hypothesis generation → automated policy sweep → analysis (fastest grokking × best manifold retention × policy compatibility across regimes).
@@ -113775,25 +113775,7 @@ context:
 
    751386-260213 variant: no  it has special upgrade; that stops the blocking ; unless they are doing ip block; but hmmm
 
--- QUOTES FIELD entry 001130 --
-message_key: 751385-260213 (exact)
-window_id:   summary-window-of-10-messages-00271 (2026-02)
-variant:     yes
-matched:     try
-artifact:    this
-entry:       try this; but its not as good as astill for using claude, hmmm
-carrier:     Synth: try this; but its not as good as astill for using claude, hmmm
-context:
-   751308-260213 Synth: maybe tailscale,
-   751309-260213 Synth: adn get a server
-   751362-260213 Synth: does connection to "Telecom" or VIP servers work? all servers or only some servers?
-   751372-260213 Synth: what operating system?
-   751380-260213 Synth: 
-   751381-260213 Synth: 
-   751382-260213 Synth: worker.opentext@gmail.com Vi*w3b6z4RR7mJ8
-   751385-260213 Synth: try this; but its not as good as astill for using claude, hmmm
-   751386-260213 Synth: it has special upgrade; that stops the blocking ; unless they are doing ip block; but hmmm
-   751392-260213 Synth: ---
+   751385-260213 variant: no  try this; but its not as good as astill for using claude, hmmm
 
    751881-260214 variant: no  RoBERTa-Large can reach 90% of full fine-tuning performance using only ~200 parameters for MRPC and ~800 parameters for QQP—despite having hundreds of millions of total parameters
 
@@ -120633,25 +120615,7 @@ context:
 
    917860-260520 variant: no  By variance, one can distinguish those weights that are well approximated by a first-order Taylor expansion from those that are poorly approximated by it
 
--- QUOTES FIELD entry 003530 --
-message_key: 917860-260520 (exact)
-window_id:   summary-window-of-10-messages-00819 (2026-05)
-variant:     yes
-matched:     try
-artifact:    it
-entry:       I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical
-carrier:     Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it in a week and a half after the conference. I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical. Well, at least Claude knows, but for now, our experiments will be included in his train dataset. :)
-context:
-   905637-260510 Synth: did you see paper
-   905638-260510 Synth: https://arxiv.org/pdf/2605.01172v1
-   905639-260510 Synth: its unreadable
-   905640-260510 Synth: but very interesting
-   907144-260512 Synth: Интересное на поразбираться и поприменять. A Theory of Generalization in Deep Learning Elon Litman, Gabe Guo Статья: https://arxiv.org/abs/2605.01172v1 Ревью: https://arxiviq.substack.com/p/a-theory-of-generalization-in-deep # TL;DR ЧТО сделали: Исследователи из Стэнфорда представили неасимптотическую теорию обобщения. Они математически доказали, что эмпирический Neural Tangent Kernel разделяет выходное пространство нейросети на две части: "видимый для теста" канал сигнала и "невидимый" резервуар шума. На базе этой теории авторы собрали модификацию для оптимизатора AdamW (с нулевым оверхедом), которая напрямую оценивает и минимизирует population risk за счёт гейтинга градиентов по их дисперсии. ПОЧЕМУ это важно: Теория выводит математическое понимание сетей за пределы "ленивого" режима (frozen-kernel). Она объясняет работу моделей в режиме полноценного выучивания фичей (feature learning), связывая архитектурную динамику с обобщающей способностью. Для практиков: Динамическая фильтрация параметров, отсекающая апдейты с доминирующим шумом батча, практически избавляет от необходимости early stopping. Модифицированный оптимизатор ускоряет грокинг в 5 раз и значительно снижает policy drift в зашумлённых задачах AI alignment (например, в DPO). Погружаться в резервуар здесь: https://t.me/gonzo_ML_podcasts/3549
-   910952-260514 Vlad [russia][ml]: Давно использую такой критерий для pruning, но идея использовать его и при обучении новая даже для меня.
-   910971-260514 Vlad [russia][ml]: По дисперсии можно отличать те веса, которые хорошо аппроксимируется Тейлором первого порядка от тех, которые им аппроксимируется плохо. А дальше как это использовать это уже отдельная но важная тема
-   917463-260519 Synth: any updates
-   917860-260520 Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it in a week and a half after the conference. I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical. Well, at least Claude knows, but for now, our experiments will be included in his train dataset. :)
-   917871-260520 Synth: hmmm
+   917860-260520 variant: no  I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical
 
    910952-260514 variant: no  I've long used this criterion for pruning, but the idea of using it during training as well is new even to me
 
@@ -125218,23 +125182,7 @@ context:
 
    867577-260416 variant: no  there was no speed increase for rtx 3090, rtx4090, rtx5090; it is only power scaling
 
--- QUOTES FIELD entry 005229 --
-message_key: 917860-260520 (exact)
-window_id:   summary-window-of-100-messages-00081 (2026-04)
-variant:     yes
-matched:     try
-artifact:    it
-entry:       I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical
-carrier:     Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it in a week and a half after the conference. I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical. Well, at least Claude knows, but for now, our experiments will be included in his train dataset. :)
-context:
-   ... 93 messages ...
-   905640-260510 Synth: but very interesting
-   907144-260512 Synth: Интересное на поразбираться и поприменять. A Theory of Generalization in Deep Learning Elon Litman, Gabe Guo Статья: https://arxiv.org/abs/2605.01172v1 Ревью: https://arxiviq.substack.com/p/a-theory-of-generalization-in-deep # TL;DR ЧТО сделали: Исследователи из Стэнфорда представили неасимптотическую теорию обобщения. Они математически доказали, что эмпирический Neural Tangent Kernel разделяет выходное пространство нейросети на две части: "видимый для теста" канал сигнала и "невидимый" резервуар шума. На базе этой теории авторы собрали модификацию для оптимизатора AdamW (с нулевым оверхедом), которая напрямую оценивает и минимизирует population risk за счёт гейтинга градиентов по их дисперсии. ПОЧЕМУ это важно: Теория выводит математическое понимание сетей за пределы "ленивого" режима (frozen-kernel). Она объясняет работу моделей в режиме полноценного выучивания фичей (feature learning), связывая архитектурную динамику с обобщающей способностью. Для практиков: Динамическая фильтрация параметров, отсекающая апдейты с доминирующим шумом батча, практически избавляет от необходимости early stopping. Модифицированный оптимизатор ускоряет грокинг в 5 раз и значительно снижает policy drift в зашумлённых задачах AI alignment (например, в DPO). Погружаться в резервуар здесь: https://t.me/gonzo_ML_podcasts/3549
-   910952-260514 Vlad [russia][ml]: Давно использую такой критерий для pruning, но идея использовать его и при обучении новая даже для меня.
-   910971-260514 Vlad [russia][ml]: По дисперсии можно отличать те веса, которые хорошо аппроксимируется Тейлором первого порядка от тех, которые им аппроксимируется плохо. А дальше как это использовать это уже отдельная но важная тема
-   917463-260519 Synth: any updates
-   917860-260520 Vlad [russia][ml]: I'm busy right now. I'm looking for a new job and preparing a presentation for a big conference coming up in a week; I'll be giving two talks there. I've come up with the idea that we could perhaps speed up the sampling by choosing a much larger LR for the matrix that needs additional decay weight to achieve grokking, but leaving the others alone so as not to destabilize the network. I'll try it in a week and a half after the conference. I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical. Well, at least Claude knows, but for now, our experiments will be included in his train dataset. :)
-   917871-260520 Synth: hmmm
+   917860-260520 variant: no  I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical
 
    882497-260424 variant: no  I've long used this criterion for pruning, but the idea of using it during training as well is new even to me
 

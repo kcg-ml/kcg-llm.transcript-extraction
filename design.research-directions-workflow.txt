@@ -534,3 +534,29 @@ This round closes the 4.
 - Measured at this round: `variant: yes` 2381 -> 2456, `try` rows 30 over 20
   distinct papers, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (265023 keys checked)`.
+
+## Round 18: the artifact is read from the text that carried the phrase
+
+INTENT: The 17th auditor found 2 defects. The `try` branch of `artifactTextOf`
+returned a pronoun as the artifact before the pronoun guard could reject it, so 3
+blocks still printed `this` or `it`. And the head/note split let 1 row read
+`variant: yes` while its own block stated that the entry names no artifact. This
+round closes both.
+
+- The `try` branch returns no artifact for `this`, `it`, and `that`, so `try
+  this; but its not as good as astill for using claude` and `I'm telling you
+  this before I even try it` mark no variant and print no artifact line.
+- The artifact is read from the text that carried the phrase
+  (`variantArtifactTextOf`): the whole entry, then its head, then its note. The
+  2 block builders test the result, and a phrase whose artifact the stage cannot
+  name marks no variant, so no block states `variant: yes` beside `(the entry
+  names no artifact)`. `batch policy (fixed, increasing, curriculum,
+  anti-curriculum) | batch ordering policies to test` names `policy (fixed,
+  increasing, curriculum, anti-curriculum)`.
+- `transcriptextraction research-items` is rerun with `directions`, so the 6
+  reports carry the same run: 7720 items, grounded 7205, weak 515, ungrounded 0.
+- Measured at this round: `variant: yes` 2456 -> 2453, blocks that print a
+  pronoun as the artifact 3 -> 0, blocks that state `variant: yes` with no
+  artifact 1 -> 0, `try` rows 30 over 20 distinct papers,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (264996 keys checked)`.

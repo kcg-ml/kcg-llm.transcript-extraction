@@ -494,3 +494,43 @@ not name. This round closes the 3, and it states the measured counts.
   `variant: no` 109, `try` rows 27 over 13 distinct messages, entry texts
   labelled both ways 0, `0 count mismatches over 21 count lines`,
   `0 unknown message keys over 6 reports (264335 keys checked)`.
+
+## Round 17: a pronoun names no artifact, and the head decides the label
+
+INTENT: The 16th auditor read the shipped report and found 4 defects: a block
+that printed `this`, `it`, or `return` as its artifact, whole families of
+`modify X` entries marked `variant: no`, the note after ` | ` deciding the label
+of 1 entry, and 1 paper the chat tells a reader to look at marked `mention only`.
+This round closes the 4.
+
+- A pronoun names no artifact (`artifactPronounWordSet`), so `try this` and
+  `try it` mark no variant and print no artifact.
+- The summary writes 1 entry as `<head> | <note>` (`variantHeadAndNoteOf`). The
+  head decides the label, and the note decides it only when the note opens with
+  a change verb: `Supervised training on skill assay | return to supervised
+  training on skill assay instead of next token` names the change `return` and
+  the artifact `supervised training on skill assay`, while `quanta theory paper
+  | basis for "Reasoning models" … rather than memorizing data` names none. A
+  note that describes the paper never flips the label of its head.
+- `artifactChangeVerbSet` holds the verbs the auditor named: `update`, `fix`,
+  `freeze`, `enable`, `disable`, `simplify`, `improve`, `upgrade`, `pin`,
+  `lock`, `restrict`, `limit`, `avoid`, `separate`, `reorganize`, `integrate`,
+  `introduce`, `verify`, `validate`, `profile`, `benchmark`, `monitor`,
+  `reset`, `revert`, `restore`, `rerun`, `retry`, `dedupe`, `combine`, `join`,
+  `concatenate`, `standardize`, `optimize`, `accelerate`, `reuse`,
+  `generalize`, `specialize`, `feed`, `learn`, `stream`, `include`, `teach`,
+  `pull`, `bake`. Measured: `update the system prompt` names `system prompt`,
+  `fix all math errors` names `math errors`, `enable FlashAttention, …` names
+  `FlashAttention`, `disable animations` names `animations`, `simplify flow
+  paths and reduce branching` names `flow paths`.
+- A deictic ask names no paper of its own, so it asks for the paper the chat
+  named last within the same exchange (`identifierNeighbourAskOf`): `look at
+  paper` 32 messages after the message that holds `2604.07569v1` asks for
+  `arXiv:2604.07569`, so that row is `try` with `ask_key: 958302-260613`. A
+  versioned link states its id without the version. A message that lists
+  several papers names none of them by 1 deictic line, a task-folder tree
+  (`subtask-`, `├──`) is a paste, and a speaker's own plan (`I'll have to read
+  …`) is no ask.
+- Measured at this round: `variant: yes` 2381 -> 2456, `try` rows 30 over 20
+  distinct papers, `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (265023 keys checked)`.

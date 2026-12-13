@@ -152,6 +152,26 @@ var paperAskPhrasePatternRecordList = buildPhrasePatternRecordList(paperAskPhras
 // matchedVariantPhraseOf returns the change phrase the entry text carries, or
 // the empty text when the entry names no change.
 func matchedVariantPhraseOf(entryText string) string {
+	// The summary writes 1 entry as `<head> | <note>`. The head decides the
+	// label, and the note decides it only when the note opens with a change
+	// verb: `Supervised training on skill assay | return to supervised training
+	// on skill assay instead of next token` names the change, while `quanta
+	// theory paper | basis for "Reasoning models" and tiny models that perform
+	// skills rather than memorizing data` describes the paper and names none.
+	if headText, noteText, splitFound := variantHeadAndNoteOf(entryText); splitFound {
+		if headPhrase := matchedVariantPhraseOf(headText); headPhrase != "" {
+			return headPhrase
+		}
+		if verbText, verbIndex := openingChangeVerbOf(noteText); verbText != "" && verbIndex == 0 {
+			// The verb that opens the note is the phrase, so `return to
+			// supervised training ... instead of next token` names the change
+			// `return` and the artifact it names.
+			if artifactTextOf(noteText, verbText) != noArtifactText {
+				return verbText
+			}
+		}
+		return ""
+	}
 	// A causal pair states what follows from what, and a question asks about an
 	// artifact, so neither names a change a reader can make.
 	// A question asks about an artifact; it changes none. `do sparse sampling
@@ -313,6 +333,29 @@ var artifactCompoundWordSet = map[string]bool{"output": true, "data": true,
 	"loss": true, "error": true, "speed": true, "count": true,
 	"ratio": true, "budget": true, "schedule": true, "step": true,
 	"run": true, "log": true, "curve": true, "matrix": true, "vector": true}
+
+// variantHeadAndNoteOf splits 1 summary entry at its ` | ` separator, which
+// separates the head of the entry from the note the model adds to it.
+func variantHeadAndNoteOf(entryText string) (string, string, bool) {
+	separatorIndex := strings.Index(entryText, " | ")
+	if separatorIndex <= 0 {
+		return "", "", false
+	}
+	headText := strings.TrimSpace(entryText[:separatorIndex])
+	noteText := strings.TrimSpace(entryText[separatorIndex+3:])
+	if headText == "" || noteText == "" {
+		return "", "", false
+	}
+	return headText, noteText, true
+}
+
+// artifactPronounWordSet holds the pronouns that name no artifact, so `try
+// this` and `try it` state no change a reader can make.
+var artifactPronounWordSet = map[string]bool{"this": true, "that": true,
+	"it": true, "them": true, "these": true, "those": true, "one": true,
+	"something": true, "anything": true, "everything": true, "nothing": true,
+	"both": true, "all": true, "each": true, "which": true, "what": true,
+	"there": true}
 
 // artifactChangeWordObjectPattern matches an object that is the word `change`,
 // so `make one change at a time` names no artifact.
@@ -1426,6 +1469,21 @@ var artifactChangeVerbSet = map[string]bool{"set": true, "use": true,
 	"define": true, "index": true, "document": true, "annotate": true,
 	"try": true, "compress": true,
 	"label": true, "tag": true,
+	"update": true, "fix": true, "freeze": true, "enable": true,
+	"disable": true, "simplify": true, "improve": true, "upgrade": true,
+	"pin": true, "lock": true, "restrict": true, "limit": true,
+	"avoid": true, "separate": true, "reorganize": true, "integrate": true,
+	"introduce": true, "verify": true, "validate": true, "profile": true,
+	"benchmark": true, "monitor": true, "reset": true, "revert": true,
+	"restore": true, "rerun": true, "retry": true, "dedupe": true,
+	"combine": true, "join": true, "concatenate": true,
+	"standardize": true, "optimize": true, "accelerate": true,
+	"reuse": true, "generalize": true, "specialize": true,
+	// The 17th audit round named these verbs: `feed bytes instead of tokens`,
+	// `learn the optimizer for the block instead of hand-writing it`, `copy
+	// the nanogpt code into our repo instead of forking`.
+	"feed": true, "learn": true, "stream": true, "include": true,
+	"teach": true, "pull": true, "bake": true,
 	"create": true, "build": true, "make": true, "test": true, "run": true,
 	"compare": true, "evaluate": true, "check": true, "inspect": true,
 	"visualize": true, "plot": true, "log": true, "save": true,
@@ -1972,6 +2030,11 @@ var artifactGenericWordSet = map[string]bool{"specific": true,
 // marker, a remark, or a framing.
 func artifactTextIsBrokenOf(candidateText string) bool {
 	lowerText := strings.ToLower(candidateText)
+	// A pronoun names no artifact, so `try this` and `try it` mark no variant.
+	if candidateWordList := strings.Fields(lowerText); len(candidateWordList) > 0 &&
+		artifactPronounWordSet[candidateWordList[0]] {
+		return true
+	}
 	if strings.Count(lowerText, ")") > strings.Count(lowerText, "(") {
 		return true
 	}
@@ -2169,7 +2232,7 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			identifierText, fieldRecord.CarrierRecordList)
 		askedByText, askedByKey := askedByTextOf(windowMessageRowList,
 			carrierKeySetOf(carrierRecordList), fieldRecord.EntryText, titleText,
-			arxivIdTextOfIdentifierText(identifierText))
+			arxivIdTextOfIdentifierText(identifierText), inputTables.MessageRowList)
 		entryRecord := fieldRecord
 		entryRecord.TitleText = titleText
 		entryRecord.NoteText = noteText
@@ -2540,7 +2603,8 @@ func paperIdentifierTextOf(paperRow map[string]string) string {
 // window and never writes one: a paper no message asks for returns no text and
 // no key, so it is never marked as a paper to try.
 func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[string]bool,
-	entryText string, titleText string, arxivIdText string) (string, string) {
+	entryText string, titleText string, arxivIdText string,
+	chatMessageRowList []map[string]string) (string, string) {
 	// The carrier messages come first, because the summary was written from
 	// them, so an ask sentence there is the sentence the entry describes.
 	carrierMessageRowList := make([]map[string]string, 0, len(carrierKeySet))
@@ -2553,8 +2617,74 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 		carrierKeySet, entryText, titleText, arxivIdText); messageKey != "" {
 		return cutAskedByText(sentenceText), messageKey
 	}
-	return askSentenceOfMessageListOf(windowMessageRowList, carrierKeySet, entryText,
-		titleText, arxivIdText)
+	if sentenceText, messageKey := askSentenceOfMessageListOf(windowMessageRowList,
+		carrierKeySet, entryText, titleText, arxivIdText); messageKey != "" {
+		return sentenceText, messageKey
+	}
+	// The chat names the paper by its identifier only, so an ask beside the
+	// message that holds the identifier names it: `look at paper` sits 1
+	// message after `2604.07569`, in a window the entry does not sit in.
+	if arxivIdText != "" && strings.HasPrefix(titleText, "(the chat names") {
+		if sentenceText, messageKey := identifierNeighbourAskOf(chatMessageRowList,
+			arxivIdText); messageKey != "" {
+			return cutAskedByText(sentenceText), messageKey
+		}
+	}
+	return "", ""
+}
+
+// identifierNeighbourAskOf returns the ask sentence that names 1 paper by its
+// identifier alone. A deictic ask names no paper of its own, so it asks for the
+// paper the chat named last: `look at paper` 32 messages after the message that
+// holds `2604.07569` asks for that paper.
+func identifierNeighbourAskOf(chatMessageRowList []map[string]string,
+	arxivIdText string) (string, string) {
+	lastArxivIdText := ""
+	lastArxivIdIndex := -1
+	for messageIndex, messageRow := range chatMessageRowList {
+		// A link states its version, as in `arxiv.org/abs/2604.07569v1`, so the
+		// version is no part of the id.
+		idList := paperArxivIdVersionedPattern.FindAllString(messageRow["text"], -1)
+		for idIndex, idText := range idList {
+			idList[idIndex] = strings.SplitN(idText, "v", 2)[0]
+		}
+		if len(idList) > 0 {
+			// A message that lists several papers names none of them by 1
+			// deictic ask, so it starts no chain.
+			if len(idList) == 1 {
+				lastArxivIdText = idList[0]
+				lastArxivIdIndex = messageIndex
+			} else {
+				lastArxivIdText = ""
+				lastArxivIdIndex = -1
+			}
+		}
+		// The ask must follow the paper it names within the same exchange, so
+		// a `look at paper` 200 messages later names no paper.
+		if lastArxivIdText != arxivIdText || lastArxivIdIndex < 0 ||
+			messageIndex-lastArxivIdIndex > 40 ||
+			paperAskMessagePastePattern.MatchString(messageRow["text"]) {
+			continue
+		}
+		for _, sentenceText := range splitSentenceListOf(messageRow["text"]) {
+			askPhraseText := matchedPaperAskPhraseOf(sentenceText)
+			if askPhraseText == "" ||
+				!paperNounPattern.MatchString(sentenceText) ||
+				paperAskPastePattern.MatchString(sentenceText) ||
+				paperAskQuestionPattern.MatchString(sentenceText) ||
+				paperAskPastReportPattern.MatchString(sentenceText) ||
+				paperAskSelfIntentionPattern.MatchString(sentenceText) ||
+				// A deictic ask states the phrase and the paper noun and
+				// nothing else, so `look at paper` names a paper and `md and
+				// instruct Claude to be sure to read them` names none.
+				len(strings.Fields(sentenceText)) > 4 ||
+				paperAskPhraseIndexCharOf(sentenceText, askPhraseText) > paperAskPhraseCharCap {
+				continue
+			}
+			return sentenceText, messageRow["message_key"]
+		}
+	}
+	return "", ""
 }
 
 // messageIndexIsNearCarrierOf reports whether the message sits beside a message
@@ -2653,6 +2783,18 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 	carrierKeySet map[string]bool, entryText string, titleText string,
 	arxivIdText string) (string, string) {
 	titleWordSet := contentWordSetOf(titleText)
+	// The window names 1 paper by its identifier only, so a deictic ask in that
+	// window asks for that paper and for no other.
+	windowArxivIdSet := make(map[string]bool, 4)
+	for _, messageRow := range messageRowList {
+		for _, arxivIdFound := range paperArxivIdPattern.FindAllString(messageRow["text"], -1) {
+			windowArxivIdSet[arxivIdFound] = true
+		}
+	}
+	// A window that names no paper by an id names it through the entry text of
+	// the row, so a deictic ask there asks for the paper of that row.
+	windowNamesOnlyId := arxivIdText != "" && (len(windowArxivIdSet) == 0 ||
+		(len(windowArxivIdSet) == 1 && windowArxivIdSet[arxivIdText]))
 	titleKnown := len(titleWordSet) > 0 && !strings.HasPrefix(titleText, "(")
 	wantedWordCount := 1
 	if titleKnown {
@@ -2712,6 +2854,7 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
+				paperAskSelfIntentionPattern.MatchString(sentenceText) ||
 				(paperAskPastePattern.MatchString(sentenceText) &&
 					!paperAskListAskPattern.MatchString(sentenceText)) ||
 				paperAskComplaintPattern.MatchString(sentenceText) ||
@@ -2719,6 +2862,11 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				continue
 			}
 			if askPhraseText == "try" && paperTryPronounPattern.MatchString(sentenceText) {
+				continue
+			}
+			// A task-folder tree is a paste, so no line of it asks for a paper:
+			// `task-964.subtask-read-paper.txt` sits in a tree of 2 papers.
+			if paperAskMessagePastePattern.MatchString(messageRow["text"]) {
 				continue
 			}
 			// A noun use of a change verb asks for nothing: `but I'll give it a
@@ -2759,13 +2907,24 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				extraWordCount++
 			}
 			deicticAsk := extraWordCount <= 1
+			// A message that lists several papers asks for none of them by 1
+			// sentence, so `Read paper - extract architecture` marks no row of
+			// the 2 papers the message lists.
+			messageIdCount := len(paperArxivIdPattern.FindAllString(messageRow["text"], -1))
 			askRank := 0
 			// A row whose title is a note states its paper through its
 			// identifier, so the sentence need not repeat the note's words.
 			titleIsNoteText := strings.HasPrefix(titleText, "(the chat names")
 			if wordMatchCount >= wantedWordCount && sentenceNamesPaper &&
-				(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) {
+				(titleIsNoteText || titleWordMatchCountOf(sentenceText, titleText) >= 1) &&
+				(titleKnown || messageIdCount <= 1) {
 				askRank = 2
+			} else if !titleKnown && sentenceNamesPaper && deicticAsk &&
+				windowNamesOnlyId {
+				// The window names 1 paper by its identifier only, so a deictic
+				// ask in that window asks for it: `look at paper` in the window
+				// that holds `2604.07569`.
+				askRank = 1
 			} else if titleKnown && sentenceNamesPaper && deicticAsk &&
 				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) &&
 				(titleWordMatchCountOf(sentenceText, titleText) >= 1 ||
@@ -2805,7 +2964,9 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				// paper to try: the task list of arXiv 2202.05780 never names
 				// arXiv 2112.15545.
 				if !titleKnown ||
-					titleWordMatchCountOf(trimmedLine, titleText) < 1 {
+					titleWordMatchCountOf(trimmedLine, titleText) < 1 ||
+					(arxivIdText != "" &&
+						!strings.Contains(messageRow["text"], arxivIdText)) {
 					continue
 				}
 				bestSentenceText = trimmedLine
@@ -2841,6 +3002,19 @@ func paperAddTaskTextOf(messageText string) string {
 	}
 	return strings.Join(keptLineList, " ")
 }
+
+// paperArxivIdVersionedPattern matches an arXiv id that carries its version
+// suffix, as in `arxiv.org/abs/2604.07569v1`.
+var paperArxivIdVersionedPattern = regexp.MustCompile(`\b[0-9]{4}\.[0-9]{4,5}(?:v[0-9]+)?\b`)
+
+// paperAskSelfIntentionPattern matches a speaker's own plan, which tells no
+// reader to read anything: `I'll have to read the article carefully`.
+var paperAskSelfIntentionPattern = regexp.MustCompile(
+	`(?i)^\s*i(?:'ll| will| have to| need to| should| must| want to)\b`)
+
+// paperAskMessagePastePattern matches a message that pastes a task folder, so
+// no line of it asks for a paper.
+var paperAskMessagePastePattern = regexp.MustCompile(`(?i)subtask-|├──|└──`)
 
 // paperAddTaskPattern matches a message that opens with the chat's task prefix.
 var paperAddTaskPattern = regexp.MustCompile(`(?i)^\s*add task\b`)

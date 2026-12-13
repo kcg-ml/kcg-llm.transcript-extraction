@@ -2283,6 +2283,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 			carrierRecordList)
 		// A paper is a paper to try only when a message of the chat asks for it,
 		// so every `try` row states the sentence and the key it came from.
+		if askedByKey != "" && strings.HasPrefix(strings.ToLower(askedByText), "add task") {
+			// The message names the work to do and the paper it points at, so
+			// the phrase is the message's own opening: `add task kcg-ml-llm
+			// research paper workflow https://arxiv.org/abs/2407.05872`.
+			askPhrase = "add task"
+		}
 		if askedByKey != "" && askPhrase == "" {
 			// The summary states no ask, but the chat does: `Look at the paper
 			// Recursive Language Model`.
@@ -3280,7 +3286,7 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 // the sentence that asks for the paper the message carries.
 func paperAddTaskTextOf(messageText string) string {
 	lineList := strings.Split(messageText, "\n")
-	keptLineList := make([]string, 0, 2)
+	keptLineList := make([]string, 0, 3)
 	for _, lineText := range lineList {
 		trimmedLine := strings.TrimSpace(lineText)
 		if trimmedLine == "" {
@@ -3289,7 +3295,14 @@ func paperAddTaskTextOf(messageText string) string {
 			continue
 		}
 		keptLineList = append(keptLineList, trimmedLine)
-		if len(keptLineList) >= 2 {
+		// The ask ends at the line that carries the paper's link or id, because
+		// the lines after it quote the abstract.
+		if len(keptLineList) >= 2 &&
+			(strings.Contains(trimmedLine, "http") ||
+				paperArxivIdPattern.MatchString(trimmedLine)) {
+			break
+		}
+		if len(keptLineList) >= 3 {
 			break
 		}
 	}

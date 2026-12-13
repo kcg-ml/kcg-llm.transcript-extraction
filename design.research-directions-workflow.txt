@@ -704,3 +704,25 @@ round closes part of both lists and records the rest.
   papers that 1 `add task` message names stay `mention only` — the id-carrying
   message is not found for them, so the next round must read the id out of the
   `https://arxiv.org/abs/…` link rather than the plain id.
+
+## Round 24: an `add task` message asks for the paper it links
+
+INTENT: The 21st auditor named 24 papers that 1 `add task` message names and no
+row asks for. The ask was found and thrown away: `askedByTextOf` returned
+`add task kcg-ml-llm-research`, but the row printed `mention only` because the
+row becomes `try` only when an ask phrase is cut from that sentence, and `add`
+is no paper-ask phrase.
+
+- A message that opens with `add task` states its own phrase, so the row is
+  `try (matched: add task)` and `asked by` prints the message's opening with the
+  line that carries the link: `add task kcg-ml-llm-research paper workflow
+  https://arxiv.org/abs/2407.05872`.
+- `paperAddTaskTextOf` keeps reading until the line that carries a link or an
+  arXiv id, because the lines after it quote the abstract.
+- The ask is read from the whole chat, because the `add task` message sits
+  outside the window of the row it asks for.
+- Measured at this round: `try` rows 59 -> 146, the 24 add-task papers now hold a
+  `try` row (0 missing), `variant: yes` 2453,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (265008 keys checked)`.
+- Still open: 4 `try` rows print a sentence that asks for something else.

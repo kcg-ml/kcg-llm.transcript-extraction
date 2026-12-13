@@ -196,7 +196,19 @@ func matchedVariantPhraseOf(entryText string) string {
 		}
 		return phrasePatternRecord.PhraseText
 	}
-	return ""
+	// An entry that opens with a change verb names a change even when the
+	// phrase list does not hold the verb, so `drop 80% of kv` names the size of
+	// the thing it changes.
+	verbText, verbIndex := openingChangeVerbOf(entryText)
+	if verbText == "" || variantNegationGuardsOf(entryText, verbIndex) ||
+		phraseNamesCompoundOf(entryText, verbIndex+len(verbText)) ||
+		!phraseOpensClauseOf(entryText, verbIndex) {
+		return ""
+	}
+	if artifactTextOf(entryText, verbText) == noArtifactText {
+		return ""
+	}
+	return verbText
 }
 
 // variantNegationGuardsOf reports whether a negation cancels the change the
@@ -406,6 +418,11 @@ var paperNounPattern = regexp.MustCompile(
 var paperAskPastePattern = regexp.MustCompile(
 	`(?i)<tool_call>|<arg_key>|^\s*reasoning:|•|====|GitHub:|Priority:|Status:|` +
 		`^\s*\d+\)|(?i)^\s*(?:sub)?task-|(?i)^\s*\d+\.\s`)
+
+// paperAskListAskPattern matches a numbered list item that itself asks for a
+// paper, so `3. Replicate paper.` names an ask even inside a pasted plan.
+var paperAskListAskPattern = regexp.MustCompile(
+	`(?i)^\s*\d+\.\s*(?:replicate|reproduce|try|read|look at)\b.*\b(?:paper|work|article)\b`)
 
 // paperAskPhraseCharCap is the latest position an ask phrase may sit at, in
 // runes. A directive puts its verb near the start, while a pasted description
@@ -1226,6 +1243,10 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	beforeText := strings.TrimRight(strings.TrimSpace(entryText[:matchIndexList[0]]), ":, ")
 	afterText := strings.TrimLeft(strings.TrimSpace(entryText[matchIndexList[1]:]), ":,| ")
 	if artifactObjectPhraseSet[matchedPhrase] {
+		// The object ends at the clause or the alternative that follows it, so
+		// `train 64, 128, or 4096 models and mix them with GA` names `64, 128,
+		// or 4096 models` before the separator cut sees ` with `.
+		afterText = cutSubordinateClauseOf(afterText)
 		for _, separatorText := range artifactWithSeparatorList {
 			separatorWord := strings.TrimSpace(separatorText)
 			if strings.HasPrefix(strings.ToLower(afterText), separatorWord+" ") {
@@ -1260,9 +1281,18 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 	}
 	if artifactObjectPhraseSet[matchedPhrase] {
 		for _, separatorText := range artifactWithSeparatorList {
-			if separatorIndex := strings.Index(strings.ToLower(afterText), separatorText); separatorIndex > 0 {
-				afterText = afterText[:separatorIndex]
+			lowerText := strings.ToLower(afterText)
+			separatorIndex := strings.Index(lowerText, separatorText)
+			if separatorIndex <= 0 {
+				continue
 			}
+			// `drop 80% of kv` names the size of the thing it changes, so the
+			// `of` after a number belongs to the artifact.
+			if strings.TrimSpace(separatorText) == "of" &&
+				artifactNumberPattern.MatchString(lowerText[:separatorIndex]) {
+				continue
+			}
+			afterText = afterText[:separatorIndex]
 		}
 	}
 	// The artifact sits on 1 side of the phrase, and the other side is the
@@ -1288,6 +1318,17 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 			strings.HasSuffix(strings.ToLower(leadingWordList[0]), "ing") {
 			firstSideText = strings.Join(leadingWordList[1:], " ")
 		}
+		// `train on named N-skills instead of raw text` and `return to
+		// supervised training instead of next token` name the thing the
+		// preposition introduces.
+		for stripCount := 0; stripCount < 2; stripCount++ {
+			leadingWordList := strings.Fields(firstSideText)
+			if len(leadingWordList) < 2 ||
+				!artifactLeadingPrepositionSet[strings.ToLower(leadingWordList[0])] {
+				break
+			}
+			firstSideText = strings.Join(leadingWordList[1:], " ")
+		}
 		if strings.TrimSpace(firstSideText) == "" {
 			firstSideText = secondSideText
 			// `instead of X, do Y` names the change on the far side of its
@@ -1300,7 +1341,31 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 			firstSideText = strings.TrimPrefix(firstSideText, "Of ")
 		}
 	}
+	// `you need to try that` names the thing the sentence already named, so the
+	// pronoun is the artifact of `try`.
+	if matchedPhrase == "try" {
+		for _, candidateText := range []string{firstSideText, secondSideText} {
+			trimmedText := strings.ToLower(strings.TrimSpace(cutArtifactText(candidateText)))
+			if trimmedText == "that" || trimmedText == "this" || trimmedText == "it" {
+				return trimmedText
+			}
+		}
+	}
 	for _, candidateText := range []string{firstSideText, secondSideText} {
+		// `add a wait token that is a no-op` names `a wait token`, and `change
+		// the softmax function to see if instability can be removed` names `the
+		// softmax function`, so the artifact ends at the clause that follows it.
+		candidateText = cutSubordinateClauseOf(candidateText)
+		// `train for skill use, not for next token` names `skill use`, so the
+		// preposition that introduces the object is no part of the artifact.
+		for stripCount := 0; stripCount < 2; stripCount++ {
+			leadingWordList := strings.Fields(candidateText)
+			if len(leadingWordList) < 2 ||
+				!artifactLeadingPrepositionSet[strings.ToLower(leadingWordList[0])] {
+				break
+			}
+			candidateText = strings.Join(leadingWordList[1:], " ")
+		}
 		candidateText = cutArtifactText(candidateText)
 		candidateText = trimArtifactFillerOf(candidateText)
 		if artifactTextIsBrokenOf(candidateText) {
@@ -1311,6 +1376,91 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 		}
 	}
 	return noArtifactText
+}
+
+// artifactChangeVerbSet holds the verbs that name a change when they open the
+// entry, so `drop 80% of kv` names a change the phrase list does not hold.
+var artifactChangeVerbSet = map[string]bool{"set": true, "use": true,
+	"add": true, "keep": true, "apply": true, "train": true, "sample": true,
+	"store": true, "compute": true, "merge": true, "split": true,
+	"load": true, "mask": true, "initialize": true, "quantize": true,
+	"prune": true, "switch": true, "encode": true, "measure": true,
+	"change": true, "modify": true,
+	"replace": true, "swap": true, "drop": true, "remove": true,
+	"reduce": true, "increase": true, "convert": true, "return": true,
+	"copy": true, "delete": true, "implement": true,
+	"create": true, "build": true, "make": true, "test": true, "run": true,
+	"compare": true, "evaluate": true, "check": true, "inspect": true,
+	"visualize": true, "plot": true, "log": true, "save": true,
+	"export": true, "import": true, "download": true, "install": true,
+	"configure": true, "tune": true, "distill": true, "align": true,
+	"cache": true, "precompute": true, "vectorize": true,
+	"parallelize": true, "batch": true, "chunk": true, "truncate": true,
+	"pad": true, "shuffle": true, "normalize": true, "scale": true,
+	"clip": true, "average": true, "interpolate": true, "extend": true,
+	"expand": true, "shrink": true, "shorten": true, "restructure": true,
+	"refactor": true, "rewrite": true, "rename": true, "move": true,
+	"group": true, "cluster": true, "sort": true, "filter": true,
+	"tokenize": true, "embed": true, "retrieve": true, "rank": true,
+	"rerank": true, "prompt": true, "fine-tune": true}
+
+// openingChangeVerbPattern captures the change verb that opens an entry.
+var openingChangeVerbPattern = regexp.MustCompile(
+	`(?i)^[\s>*_#\-]*(?:(?:please|always|never|also|just|only|should|must|` +
+		`might|can|to|you|we|i|then|now|first|so|and)\s+)*([a-z][a-z\-]*)`)
+
+// openingChangeVerbOf returns the change verb that opens 1 entry and the index
+// where it starts, so `drop 80% of kv` returns `drop`.
+func openingChangeVerbOf(entryText string) (string, int) {
+	matchIndexList := openingChangeVerbPattern.FindStringSubmatchIndex(entryText)
+	if matchIndexList == nil {
+		return "", 0
+	}
+	verbText := strings.ToLower(entryText[matchIndexList[2]:matchIndexList[3]])
+	if !artifactChangeVerbSet[verbText] {
+		return "", 0
+	}
+	return verbText, matchIndexList[2]
+}
+
+// artifactLeadingPrepositionSet holds the words that introduce the object of a
+// change verb, so `train on named N-skills` names `named N-skills`.
+var artifactLeadingPrepositionSet = map[string]bool{"on": true, "in": true,
+	"for": true, "with": true, "to": true, "by": true, "of": true,
+	"about": true, "from": true, "into": true, "at": true, "over": true,
+	"under": true, "across": true, "through": true, "using": true}
+
+// artifactSubordinateClauseList holds the words that open the clause that
+// follows the object of a change verb, so `add a wait token that is a no-op`
+// names `a wait token`.
+var artifactSubordinateClauseList = []string{" to ", " so ", " and ", " if ",
+	" when ", " while ", " unless ", " because ", " which ", " that ",
+	" but ", " -> ", "; ", ", not ", ", but ", " in order to ", " until ",
+	" | ", " instead of ", " rather than ", " compared to ", " than "}
+
+// cutSubordinateClauseOf cuts the text at the clause that follows its object.
+func cutSubordinateClauseOf(candidateText string) string {
+	lowerText := " " + strings.ToLower(candidateText)
+	cutIndex := len(lowerText)
+	for _, clauseText := range artifactSubordinateClauseList {
+		clauseIndex := strings.Index(lowerText, clauseText)
+		if clauseIndex <= 0 || clauseIndex >= cutIndex {
+			continue
+		}
+		// `modify the tokenizer vocabulary to 32k` names the size it sets, so
+		// `to` before a number opens no clause.
+		if clauseText == " to " {
+			afterWordList := strings.Fields(lowerText[clauseIndex+len(clauseText):])
+			if len(afterWordList) > 0 && artifactNumberPattern.MatchString(afterWordList[0]) {
+				continue
+			}
+		}
+		cutIndex = clauseIndex
+	}
+	if cutIndex >= len(lowerText) {
+		return candidateText
+	}
+	return strings.TrimSpace(candidateText[:cutIndex])
 }
 
 // artifactIntransitiveChangeVerbSet holds the change verbs that name an
@@ -1476,6 +1626,9 @@ var artifactAdjectiveSuffixSet = map[string]bool{"based": true, "fixed": true,
 	"pretrained": true, "pooled": true, "cached": true, "mixed": true,
 	"phased": true, "grained": true, "hierarchical": true, "planned": true,
 	"staged": true, "chunked": true, "batched": true, "proposed": true,
+	"named": true, "typed": true, "related": true,
+	"defined": true, "described": true, "listed": true, "given": true,
+	"known": true, "chosen": true, "hidden": true, "supervised": true,
 	"desired": true, "required": true, "supported": true, "used": true}
 
 // artifactSubjectWordSet holds the words that let a following -s word be a
@@ -1527,14 +1680,27 @@ func artifactTextIsClauseOf(candidateText string) bool {
 		if wordIndex > 0 && artifactPastTenseWordSet[wordText] {
 			return true
 		}
+		// `a statically typed schema` names a property, so an -ed word after an
+		// -ly word or a determiner opens no clause.
 		if wordIndex > 0 && len(wordText) >= 5 && strings.HasSuffix(wordText, "ed") &&
-			!artifactAdjectiveSuffixSet[wordText] {
+			!artifactAdjectiveSuffixSet[wordText] &&
+			!strings.HasSuffix(wordList[wordIndex-1], "ly") &&
+			!artifactDeterminerWordSet[wordList[wordIndex-1]] {
 			return true
 		}
 	}
 	lastWord := wordList[len(wordList)-1]
-	if artifactAuxiliaryWordSet[lastWord] || artifactVerbSet[lastWord] {
+	if artifactAuxiliaryWordSet[lastWord] {
 		return true
+	}
+	// `the weights change` names a clause because a subject opens it, while
+	// `skill use` and `memory use` name a compound noun.
+	if artifactVerbSet[lastWord] {
+		for _, wordText := range wordList[:len(wordList)-1] {
+			if artifactSubjectWordSet[wordText] {
+				return true
+			}
+		}
 	}
 	// A dangling `to` opens an infinitive the text never finishes.
 	if lastWord == "to" {
@@ -1737,6 +1903,11 @@ func artifactTextIsBrokenOf(candidateText string) bool {
 	if contentCount > 0 && mannerCount == contentCount {
 		return true
 	}
+	// A number states the size of the thing, so `80% of kv` is specific even
+	// when its only letter word is a short name the content set drops.
+	if artifactNumberPattern.MatchString(lowerText) && strings.ContainsAny(lowerText, "abcdefghijklmnopqrstuvwxyz") {
+		return false
+	}
 	contentWordSet := contentWordSetOf(candidateText)
 	if len(contentWordSet) == 0 {
 		return true
@@ -1751,6 +1922,11 @@ func artifactTextIsBrokenOf(candidateText string) bool {
 			genericCount++
 		}
 	}
+	// A number states the size of the thing, so `80% of kv` is specific even
+	// when its only letter word is a short name.
+	if artifactNumberPattern.MatchString(lowerText) {
+		return false
+	}
 	if discourseCount == len(contentWordSet) {
 		return true
 	}
@@ -1762,10 +1938,35 @@ func artifactTextIsBrokenOf(candidateText string) bool {
 
 // cutArtifactText cuts an artifact at its first separator or at 90 characters.
 func cutArtifactText(artifactText string) string {
-	for _, separator := range []string{" | ", ", ", "; ", ". "} {
+	for _, separator := range []string{" | ", "; ", ". "} {
 		if separatorIndex := strings.Index(artifactText, separator); separatorIndex > 0 {
 			artifactText = artifactText[:separatorIndex]
 		}
+	}
+	// `64, 128, or 4096 models` is a list, so a comma inside it names no end.
+	commaIndex := 0
+	for {
+		nextIndex := strings.Index(artifactText[commaIndex:], ", ")
+		if nextIndex < 0 {
+			break
+		}
+		nextIndex += commaIndex
+		afterText := strings.ToLower(strings.TrimSpace(artifactText[nextIndex+2:]))
+		beforeWordList := strings.Fields(strings.ToLower(artifactText[:nextIndex]))
+		afterWordList := strings.Fields(afterText)
+		listContinues := false
+		if len(afterWordList) > 0 && (afterWordList[0] == "or" || afterWordList[0] == "and") {
+			listContinues = true
+		}
+		if len(beforeWordList) > 0 &&
+			artifactNumberPattern.MatchString(beforeWordList[len(beforeWordList)-1]) {
+			listContinues = true
+		}
+		if !listContinues {
+			artifactText = artifactText[:nextIndex]
+			break
+		}
+		commaIndex = nextIndex + 2
 	}
 	artifactText = strings.TrimSpace(artifactText)
 	// `add/change something,` names the word `something`, so the comma that
@@ -2227,6 +2428,17 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 
 // messageIndexIsNearCarrierOf reports whether the message sits beside a message
 // that carries the entry, which is how a chat writes an ask and its object.
+// messageIndexIsCarrierOf reports whether the message is 1 of the messages the
+// entry came from, so an ask inside it names the paper the entry names.
+func messageIndexIsCarrierOf(messageIndex int, carrierIndexList []int) bool {
+	for _, carrierIndex := range carrierIndexList {
+		if messageIndex == carrierIndex {
+			return true
+		}
+	}
+	return false
+}
+
 func messageIndexIsNearCarrierOf(messageIndex int, carrierIndexList []int) bool {
 	for _, carrierIndex := range carrierIndexList {
 		if messageIndex-carrierIndex <= 1 && carrierIndex-messageIndex <= 1 {
@@ -2367,7 +2579,8 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			if askPhraseText == "" || paperAskReportPattern.MatchString(sentenceText) ||
 				paperAskQuestionPattern.MatchString(sentenceText) ||
 				paperAskPastReportPattern.MatchString(sentenceText) ||
-				paperAskPastePattern.MatchString(sentenceText) ||
+				(paperAskPastePattern.MatchString(sentenceText) &&
+					!paperAskListAskPattern.MatchString(sentenceText)) ||
 				paperAskComplaintPattern.MatchString(sentenceText) ||
 				askPhraseIndex > paperAskPhraseCharCap {
 				continue
@@ -2424,7 +2637,10 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 				messageIndexIsNearCarrierOf(messageIndex, carrierIndexList) &&
 				(titleWordMatchCountOf(sentenceText, titleText) >= 1 ||
 					neighbourMessageSharesTitleOf(messageRowList, messageIndex, titleWordSet,
-						wantedWordCount)) {
+						wantedWordCount) ||
+					// The carrier message holds the entry that names the paper, so
+					// `3. Replicate paper` inside it asks for that paper.
+					messageIndexIsCarrierOf(messageIndex, carrierIndexList)) {
 				// `Look at the paper` asks for the paper its next message names:
 				// `Your transformer is secretly linear`.
 				askRank = 1
@@ -2439,6 +2655,35 @@ func askSentenceOfMessageListOf(messageRowList []map[string]string,
 			bestMessageKey = messageRow["message_key"]
 			bestWordMatchCount = wordMatchCount
 			bestRank = askRank
+		}
+	}
+	// A pasted plan puts its ask in a numbered line, and the sentence splitter
+	// cuts `3. Replicate paper.` into `3` and `Replicate paper`, so the ask is
+	// the line that holds the verb and the paper noun.
+	if bestSentenceText == "" {
+		for _, messageRow := range messageRowList {
+			for _, lineText := range strings.Split(messageRow["text"], "\n") {
+				trimmedLine := strings.TrimSpace(lineText)
+				if !paperAskListAskPattern.MatchString(trimmedLine) {
+					continue
+				}
+				// The line must name this paper, so a plan that asks for another
+				// paper never marks this row as a paper to try.
+				sharedWordCount := titleWordMatchCountOf(trimmedLine, titleText)
+				if !titleKnown {
+					sharedWordCount = titleWordMatchCountOf(trimmedLine, entryText)
+				}
+				if sharedWordCount < 1 {
+					continue
+				}
+				bestSentenceText = trimmedLine
+				bestMessageKey = messageRow["message_key"]
+				bestRank = 1
+				break
+			}
+			if bestSentenceText != "" {
+				break
+			}
 		}
 	}
 	if bestRank == 0 {

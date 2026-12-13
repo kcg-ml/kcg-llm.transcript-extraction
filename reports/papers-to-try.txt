@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 25 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 30 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -3606,9 +3606,11 @@ context:
 -- PAPERS entry 000158 --
 message_key: 789339-260307 (exact)
 window_id:   summary-window-of-10-messages-00542 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rate encoding limit for sparse autoencoder of activations")
 title:       rate encoding limit for sparse autoencoder of activations
+asked by:    3. Replicate paper. On rate encoding limit for sparse autoencoder of activations
+ask_key:     789339-260307
 note:        Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 entry:       rate encoding limit for sparse autoencoder of activations | Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit for sparse autoencoder of activations
@@ -4289,10 +4291,12 @@ context:
 -- PAPERS entry 000189 --
 message_key: 798691-260311 (identifier)
 window_id:   summary-window-of-10-messages-00567 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its note, not by a title: "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie)
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 entry:       2202.05780 | "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -12996,9 +13000,11 @@ context:
 -- PAPERS entry 000534 --
 message_key: 789339-260307 (words 4)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "rate encoding limit paper")
 title:       rate encoding limit paper
+asked by:    3. Replicate paper. On rate encoding limit for sparse autoencoder of activations
+ask_key:     789339-260307
 note:        on rate coding limit for sparse autoencoder of activations, to be replicated
 entry:       rate encoding limit paper | on rate coding limit for sparse autoencoder of activations, to be replicated
 carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit for sparse autoencoder of activations
@@ -13382,10 +13388,12 @@ message_key: 798691-260311 (identifier)
 message_key: 798115-260311 (exact) carries "Irie"
 message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 entry:       2202.05780 | Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -19175,10 +19183,12 @@ context:
 message_key: 787009-260306 (identifier)
 message_key: 790585-260308 (words 3) carries "linked by Synth as a possible fix for task interference"
 window_id:   summary-window-of-one-month-2026-03 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: read)
 identifier:  arXiv:2112.15545
 title:       (the chat names this paper by its note, not by a title: linked by Synth as a possible fix for task interference)
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference
 carrier:     Synth: https://arxiv.org/pdf/2112.15545

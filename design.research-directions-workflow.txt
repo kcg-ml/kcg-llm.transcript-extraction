@@ -402,3 +402,50 @@ research-items`, and `transcriptextraction check-reports`.
     The itemized report carries no field count table, because it counts blocks
     and grounding rather than field rows; `check-reports` checks its message
     keys and skips its counts.
+
+## Round 15: the artifact ends at its clause, and a change verb may open the entry
+
+INTENT: The round-14 test asked whether the phrase sits in a clause that
+proposes a change. A reader asks a second question: which words of the entry
+name the artifact, and does an entry that opens with a change verb the phrase
+list does not hold still name a change? The 15th round answers both.
+
+- A candidate artifact ends at the clause that follows its object
+  (`cutSubordinateClauseOf`): `add a wait token that is a no-op` names
+  `a wait token`, and `change the softmax function to see if instability can be
+  removed` names `the softmax function`. The cut list holds ` to `, ` so `,
+  ` and `, ` if `, ` when `, ` while `, ` unless `, ` because `, ` which `,
+  ` that `, ` but `, ` -> `, `; `, `, not `, `, but `, ` in order to `,
+  ` until `, ` | `, ` instead of `, ` rather than `, ` compared to `, ` than `.
+  The ` to ` cut is skipped when a number follows it, so
+  `modify the tokenizer vocabulary to 32k` keeps `to 32k`.
+- A preposition that introduces the object is no part of it
+  (`artifactLeadingPrepositionSet`): `train for skill use` names `skill use`,
+  and `train on named N-skills` names `named N-skills`. The set holds `on`,
+  `in`, `for`, `with`, `to`, `by`, `of`, `about`, `from`, `into`, `at`, `over`,
+  `under`, `across`, `through`, and `using`; at most 2 leading prepositions are
+  stripped, on the candidate and on the far side of a contrast.
+- A number makes a candidate specific, so `drop 80% of kv` names `80% of kv`
+  even though `kv` is a short name, and the ` of ` separator does not cut a
+  candidate that starts with a number. A comma list survives the comma cut when
+  the word after the comma is `or` or `and`, or the word before it is a number,
+  so `64, 128, or 4096 models` prints whole.
+- An entry that opens with a change verb names a change even when
+  `variantPhraseList` does not hold that verb (`openingChangeVerbOf`,
+  `artifactChangeVerbSet`). The verb passes the same 3 guards as a listed
+  phrase: `phraseOpensClauseOf`, `phraseNamesCompoundOf`, and
+  `variantNegationGuardsOf`. This is the rule that makes `drop 80% of kv`,
+  `use z.ai glm 5`, and `compute loss over bounded volume` name a change.
+- `write` stays out of `artifactChangeVerbSet`, because `write the summary of
+  the month` names a document the chat asks for, not a change to an artifact
+  the chat already holds.
+- A pasted plan puts its ask in a numbered line, and the sentence splitter cuts
+  `3. Replicate paper.` into `3` and `Replicate paper`. So
+  `askSentenceOfMessageListOf` scans the window lines for
+  `paperAskListAskPattern` when the sentence search finds nothing, and accepts
+  the line only when it states a content word of the row's title (or, for an
+  unknown title, of the entry). The pattern holds
+  `^\s*\d+\.\s*(?:replicate|reproduce|try|read|look at)\b.*\b(?:paper|work|article)\b`,
+  so `1. Read paper — extract architecture …` and
+  `3. Replicate paper. On rate encoding limit …` state the ask, and a numbered
+  line that asks for another paper never marks this row.

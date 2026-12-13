@@ -1717,16 +1717,13 @@ func paperNicknameGapTextOf(titleText string, identifierText string) string {
 		return identifierText
 	}
 	trimmedTitle := strings.TrimSpace(titleText)
-	lowerTitle := strings.ToLower(trimmedTitle)
-	if !strings.HasSuffix(lowerTitle, " paper") &&
-		!strings.HasPrefix(lowerTitle, "an unnamed paper") &&
-		!strings.HasPrefix(lowerTitle, "(the chat names this paper by a placeholder") {
-		return identifierText
-	}
 	if placeholderText := strings.TrimSuffix(strings.TrimPrefix(trimmedTitle,
 		"(the chat names this paper by a placeholder: "), ")"); placeholderText != trimmedTitle {
 		return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
 			"the speaker writes %q where the title belongs)", placeholderText)
+	}
+	if trimmedTitle == "" || strings.HasPrefix(trimmedTitle, "(the chat names") {
+		return identifierText
 	}
 	return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
 		"it calls it %q)", trimmedTitle)

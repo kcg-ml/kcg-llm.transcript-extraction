@@ -1265,7 +1265,21 @@ for "nGPT", and `000178` for "Schmidhuber (1992)".
   the chat does not state.
 - **`checkPaperIdentifier` fails on a gap the row's own entry fills**
   (`gapIdList`), so the stage cannot print a gap while the entry states an id.
+- **The short-title branch of the chat lookup states every word of the title in
+  order and puts the id within 60 words after the title**
+  (`identifierFollowsTitleOf`), so `RLM paper` takes no id from an `add task:`
+  line that names Matryoshka Representation Learning, and `Lee's grokking paper`
+  takes no id from a 366-word post.
+- **The whole-title branch of the chat lookup takes the id only when the id
+  comes after the title**, so a task notice that lists another paper as a
+  lineage follow-up after the id of its own subject lends no id:
+  `Accelerating Neural Self-Improvement via Bootstrapping` prints the gap, and
+  `A Modern Self-Referential Weight Matrix That Learns to Modify Itself` keeps
+  `arXiv:2202.05780`.
+- **A numbered `1. Read paper` subtask asks for the paper the notice states
+  above the subtask** (`titleSitsBeforeIndexOf`), so the same notice lends no
+  ask to the follow-up it mentions below the id.
 
-Measured: identifiers `arXiv:` 480 -> 496, `doi:` 14 -> 17, gap 305 -> 286 of 799
-rows; 0 ids that name more than 1 paper over 49 ids; 0 conflict notes; `try` 148,
-`mention only` 651; `variant: yes` 2582 blocks.
+Measured: identifiers `arXiv:` 480 -> 488, `doi:` 14 -> 17, gap 305 -> 294 of 799
+rows; 0 ids that name more than 1 paper over 44 ids; 0 conflict notes; `try` 143,
+`mention only` 656; `variant: yes` 2582 blocks.

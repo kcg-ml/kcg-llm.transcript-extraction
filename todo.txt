@@ -74,4 +74,4 @@
 
 DONE 261204 55 4 criterion 4 identifier line: the row prints the identifier its own entry states, no id is lent through a placeholder title, checkPaperIdentifier fails on a contradicted or borrowed id, 0 conflict notes, variant yes 2582 blocks -- PR #76 1fedf44
 DONE 261204 54 4 criterion 4 identifier line: arxivIdOnTitleLineOf reads the id of the line that names the title, checkPaperIdentifier enforces it, 0 ids that name more than 1 paper, 2 conflict notes the chat states, variant yes 2582 blocks -- PR #74 c16aac7
-DONE 261204 56 4 criterion 4 identifier line: chatIdentifierOfTitleOf reads the whole chat, the id line states every word of the title in order, a gap the row entry fills fails check-reports, arXiv 496 doi 17 gap 286 of 799, try 148, variant yes 2582 blocks -- PR #79
+DONE 261204 56 4 criterion 4 identifier line: chatIdentifierOfTitleOf reads the whole chat, the id sits within 60 words after the title and never before it, the numbered read-paper subtask asks for the paper stated above it, arXiv 488 doi 17 gap 294 of 799, try 143, 0 ids that name 2 papers -- PR #79

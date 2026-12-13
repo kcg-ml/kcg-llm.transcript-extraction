@@ -655,3 +655,27 @@ stated it. This round closes 4 of the 5.
   chat says `And another task to replicate` and Vlad says `When I suggested
   trying to reproduce that specific paper`, and 1 sentence
   (`Remember I said to try lol byte model`) is the `asked by` of 2 papers.
+
+## Round 22: a carrier message that names the paper asks for it
+
+INTENT: The 20th auditor found the rows of `Let Me Grok for You` all `mention
+only`, although the chat says `And another task to replicate` right after the
+title and Vlad says `When I suggested trying to reproduce that specific paper`.
+
+- A carrier message that names the paper and holds 1 ask phrase asks for that
+  paper, even when the message pastes links and bullets. The message
+  `755308-260216` holds `>Let Me Grok for You: Accelerating Grokking via
+  Embedding Transfer from a Weaker Model` and `And another task to replicate`, so
+  the row is `try (matched: replicate)` with `ask_key: 755308-260216`.
+- The rule reads the title words from the identifier note when the row has no
+  title, so `askedByTextOf` takes the note as a 6th argument and
+  `askSentenceOfMessageListOf` as a 6th.
+- The carrier test reads the message key, not a list index: the carrier list and
+  the window list hold different lengths, so an index from 1 list named the wrong
+  message in the other.
+- The phrase line must be 1 short line of at most 10 words, hold no URL, and name
+  no pasted tree (`├── task-964.subtask-read-paper.txt`), so the rule adds no
+  paste row.
+- Measured at this round: `try` rows 62 -> 71, `variant: yes` 2453,
+  `0 count mismatches over 21 count lines`,
+  `0 unknown message keys over 6 reports (265008 keys checked)`.

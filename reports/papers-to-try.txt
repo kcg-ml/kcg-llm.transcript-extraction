@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 13 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 20 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence, and a paper no message asks
 for is never marked try.
@@ -516,10 +516,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-10-messages-00069 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -730,8 +732,6 @@ window_id:   summary-window-of-10-messages-00092 (2026-01)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Decorrelated Batch Normalization
-asked by:    add batch normalization to diagonalize the covariance matrix at each layer and check if it zigzags just add conditioning adding dropout can make covariabce matrix whiter too
-ask_key:     711525-260126
 note:        Synth names it as a topic; no detail given
 entry:       Decorrelated Batch Normalization | Synth names it as a topic; no detail given
 carrier:     Synth: Decorrelated Batch Normalization
@@ -1572,8 +1572,6 @@ window_id:   summary-window-of-10-messages-00249 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Lee (Chinese author) grokking article
-asked by:    There's one article about grokking that I wanted to replicate, but didn't have time
-ask_key:     748575-260212
 note:        accelerated grokking by transferring information from the first embedding layers of a smaller, poorly trained network to a larger one; suspicious because the literature review contains hallucinations about related works, likely AI-written, but the idea is plausible
 entry:       Lee (Chinese author) grokking article | accelerated grokking by transferring information from the first embedding layers of a smaller, poorly trained network to a larger one; suspicious because the literature review contains hallucinations about related works, likely AI-written, but the idea is plausible
 carrier:     Vlad [russia][ml]: Right now, the main task is to restore the system's integrity. :( Trying to download Nvidia using apt without a VPN seems to have partially damaged my operating system. :(((( This will take some time. Ubuntu has included 580 drivers in the kernel, but they're unstable with hybrid graphics on the 3060. I'm still struggling. There's one article about grokking that I wanted to replicate, but didn't have time. It's by Lee, a Chinese guy. They accelerated grocking by transferring information from the first embedding layers of a smaller, not very well-trained network to a larger one. The article is suspicious because in the literature review I found hallucinations regarding the content of related  ...
@@ -1874,8 +1872,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model
 also named:  3 other window(s) name this paper
-asked by:    Track >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model And another task to replicate And task for And monthly reminder - test small model, ex
-ask_key:     755308-260216
 note:        Synth calls it very good and proposes replicating it, saying it could speed up training 100 times
 entry:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model | Synth calls it very good and proposes replicating it, saying it could speed up training 100 times
 carrier:     Synth: kcg-ml Add task Summary. Download. Track >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model And another task to replicate And task for And monthly reminder - test small model, ex. Unet - grok, double weights - show transfer
@@ -3094,8 +3090,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Recursive Language Model
 also named:  1 other window(s) name this paper
-asked by:    Look at the paper Recursive Language Model
-ask_key:     777148-260228
 note:        Synth points Vlad to this paper as the source of a new, fast LLM structure
 entry:       Recursive Language Model | Synth points Vlad to this paper as the source of a new, fast LLM structure
 carrier:     Synth: Look at the paper Recursive Language Model
@@ -3540,9 +3534,11 @@ message_key: 788485-260307 (words 3)
 message_key: 788486-260307 (words 2) carries "Synth asks whether it works or can do that"
 message_key: 788523-260307 (words 5) carries "Vlad says he will have to read the article carefully"
 window_id:   summary-window-of-10-messages-00539 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       skill transfer matrices paper
+asked by:    I'll have to read the article carefully
+ask_key:     788523-260307
 note:        Synth asks whether it works or can do that; Vlad says he will have to read the article carefully
 entry:       skill transfer matrices paper | Synth asks whether it works or can do that; Vlad says he will have to read the article carefully
 carrier:     Synth: on skill transfer matrices
@@ -3608,9 +3604,11 @@ context:
 -- PAPERS entry 000158 --
 message_key: 789339-260307 (exact)
 window_id:   summary-window-of-10-messages-00542 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       rate encoding limit for sparse autoencoder of activations
+asked by:    Replicate paper
+ask_key:     789339-260307
 note:        Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 entry:       rate encoding limit for sparse autoencoder of activations | Synth proposes to replicate the paper; claims the bits of data in a network are much smaller than people are told, and that there is an upper bound on the rate coding limit for a sparse autoencoder of activations
 carrier:     Synth: Research Program #2: 1. - train N grokked networks for some tasks - k tasks. Each trained on one, random task type 2. Diffusion Model - generate weights for model for task K - generate weights fir a grokked model with diffusion Called liquid net. Etc Works really well. Super easy to train 3. Replicate paper. On rate encoding limit for sparse autoencoder of activations - the bits of data in network is much much smaller than people are told - we have upper bound on rate limit or rate coding limit for sparse autoencoder of activations
@@ -6465,8 +6463,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2211.11052
 title:       compares convex and nonconvex training on grokking
 also named:  1 other window(s) name this paper
-asked by:    • Reframes: All grokking research — the phase transition is SGD escaping local minima, not a deep learning insight • 4 subtasks: find source paper, reproduce grokking comparison, literature search, test implications • Connects to: Tasks #1360-#1365, #1369, #1372 (the entire grokking + convex cluster converges here)
-ask_key:     817710-260324
 note:        compares convex and nonconvex training on grokking; convex training converges substantially faster to 99% test accuracy and lower test loss; authors conjecture grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models
 entry:       2211.11052 | compares convex and nonconvex training on grokking; convex training converges substantially faster to 99% test accuracy and lower test loss; authors conjecture grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models
 carrier:     Synth: add task kcg-ml-llm-research >This subsection further analyzes the grokking phenomenon by comparing the number of iterations required by the convex and standard nonconvex training approaches to reach 99% test accuracy. The results indicated that the convex training approach converged substantially faster, >The authors conjecture that grokking is largely attributed to the highly nonlinear and nonconvex structure of standard transformer models. >Figure 4: Comparison of the convex and nonconvex models on the modular division operation mod 97. >Here, we train the networks to reach 99% test accuracy and show that our convex training approach exhibits a signiﬁcantly faster convergence and lower te ...
@@ -6607,8 +6603,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2408.05451
 title:       Mathematical Models of Computation in Superposition
 also named:  1 other window(s) name this paper
-asked by:    We conclude by providing some potential applications of our work for interpreting neural networks that implement computation in superposition
-ask_key:     824712-260328
 note:        Mathematical Models of Computation in Superposition; constructs a 1-layer MLP that uses superposition to emulate an AND-of-pairs circuit up to error with few neurons, generalizes to arbitrary sparse boolean circuits of low depth, and adds error-correction layers so deep fully-connected networks of width can emulate circuits of any polynomial depth; superposition is actively helpful for computation, not only for passing information through bottlenecks
 entry:       2408.05451 | Mathematical Models of Computation in Superposition; constructs a 1-layer MLP that uses superposition to emulate an AND-of-pairs circuit up to error with few neurons, generalizes to arbitrary sparse boolean circuits of low depth, and adds error-correction layers so deep fully-connected networks of width can emulate circuits of any polynomial depth; superposition is actively helpful for computation, not only for passing information through bottlenecks
 carrier:     Synth: add task https://arxiv.org/abs/2408.05451 Mathematical Models of Computation in Superposition Superposition -- when a neural network represents more ``features'' than it has dimensions -- seems to pose a serious challenge to mechanistically interpreting current AI systems. Existing theory work studies \emph{representational} superposition, where superposition is only used when passing information through bottlenecks. In this work, we present mathematical models of \emph{computation} in superposition, where superposition is actively helpful for efficiently accomplishing the task. We first construct a task of efficiently emulating a circuit that takes the AND of the pairs of each of features.  ...
@@ -6874,8 +6868,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2106.15013
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
-ask_key:     840720-260406
 note:        Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that adding noise to the gradient during normal training prevents rank collapse, but the noise itself interferes with training
 entry:       2106.15013 | Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that adding noise to the gradient during normal training prevents rank collapse, but the noise itself interferes with training
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been ...
@@ -7119,8 +7111,6 @@ window_id:   summary-window-of-10-messages-00760 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       evolutionary strategies at scale paper
-asked by:    try evolutionary strategies for grok; and find other metrics like the grok metrics
-ask_key:     855439-260411
 note:        Synth names it as the paper to consult for evolutionary strategies for grok
 entry:       evolutionary strategies at scale paper | Synth names it as the paper to consult for evolutionary strategies for grok
 carrier:     Synth: evolutionary strategies at scale paper
@@ -7494,9 +7484,11 @@ message_key: 958254-260613 (exact)
 message_key: 958255-260613 (weak 1) carries "if its authors are right"
 message_key: 958259-260613 (words 3) carries "it shows how to compute the transition from generalization to memorization and why a model memorizes"
 window_id:   summary-window-of-10-messages-00833 (2026-06)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       compression paper
+asked by:    It's not at all certain that it will work, but I'll give it a try
+ask_key:     958030-260613
 note:        Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes
 entry:       compression paper | Synth says to replicate it; if its authors are right, it shows how to compute the transition from generalization to memorization and why a model memorizes
 carrier:     Synth: replicafte the compression paper
@@ -9201,10 +9193,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-100-messages-00006 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -9501,8 +9495,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2410.01131
 title:       (the chat names this paper by its identifier only)
 also named:  6 other window(s) name this paper
-asked by:    for instance groking do same work but get working on our cluster of rtx3090 and get it so we can queue up 64 runs (infrastructure) then check - grokking default - grokking covariace activation normalization - groking with weight size intialization - groking with unit normalization etc so claude does variants in 5 minutes run, look at graphs
-ask_key:     712395-260127
 note:        nGPT: Normalized Transformer with Representation Learning on the Hypersphere, forwarded; all embeddings, MLP, attention matrices and hidden states are unit norm normalized, learns 4 to 20 times faster
 entry:       2410.01131 | nGPT: Normalized Transformer with Representation Learning on the Hypersphere, forwarded; all embeddings, MLP, attention matrices and hidden states are unit norm normalized, learns 4 to 20 times faster
 carrier:     Synth: nGPT: Normalized Transformer with Representation Learning on the Hypersphere !!! Embeddings on Hyper Sphere all vectors forming the embeddings, MLP, attention matrices and hidden states are unit norm normalized. > Experiments show that nGPT learns much faster, reducing the number of training steps required to achieve the same accuracy by a factor of 4 to 20, depending on the sequence length. https://arxiv.org/abs/2410.01131
@@ -10630,8 +10622,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2504.13292
 title:       "Let Me Grok for You
 also named:  1 other window(s) name this paper
-asked by:    Track >Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model And another task to replicate And task for And monthly reminder - test small model, ex
-ask_key:     755308-260216
 note:        "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model"; replaces the embedding matrix with two lower-rank trainable matrices, both trainable, and transfers embeddings from a weaker model to accelerate grokking
 entry:       2504.13292 | "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model"; replaces the embedding matrix with two lower-rank trainable matrices, both trainable, and transfers embeddings from a weaker model to accelerate grokking
 carrier:     Vlad [russia][ml]: Regarding automated article review, I conducted an experiment with an article I knew quite well. I compared free deepseek, free Qwen3-Max, free Kimi, z.ai with a subscription, and Kagi in assistant mode. Original prompt: 1) Find and review the article "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," and briefly summarize the article's general idea in two paragraphs, including the specific method of embedding transfer proposed. 2) Read the articles referenced by this work in the related works section, and verify that the information described in this article's review is actually present in the original article and correctly referenced. Z.ai and Kagi cou ...
@@ -10897,8 +10887,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       From zero
 also named:  3 other window(s) name this paper
-asked by:    we need to replicate the "From zero" paper, etc
-ask_key:     755694-260216
 note:        a paper Synth says must be replicated, to figure out groking and sparse
 entry:       From zero | a paper Synth says must be replicated, to figure out groking and sparse
 carrier:     Synth: we need to replicate the "From zero" paper, etc
@@ -11462,8 +11450,6 @@ window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       variational-dropout-sparsifies-dnn paper (bayesgroup)
-asked by:    com/bayesgroup/variational-dropout-sparsifies-dnn Download papers; do research replicate; document process, and steps for replication verify code; and determine if code can be ported to pytorch; explain, summarize method; find all source material and improvements by authors,etc download all colab or reference implemntation, etc
-ask_key:     759671-260219
 note:        Synth calls it "crazy"; wants download, replication, port to pytorch, summary of method and author improvements
 entry:       variational-dropout-sparsifies-dnn paper (bayesgroup) | Synth calls it "crazy"; wants download, replication, port to pytorch, summary of method and author improvements
 carrier:     Synth: add task; kcg-ml-research research all sparisifcation papers/methods for neural networks, deep learning And timeline, results, effects; dataaset ex. minist, transformer, llm/nanogpt, etc ex. https://github.com/bayesgroup/variational-dropout-sparsifies-dnn And make timeline of major research, persons, results, papers; and look for "Awesome sparsification" and for companies, hardware, etc
@@ -11787,8 +11773,6 @@ window_id:   summary-window-of-100-messages-00041 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:1701.05369
 title:       "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov
-asked by:    replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov
-ask_key:     765123-260222
 note:        "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 entry:       1701.05369 | "Variational Dropout Sparsifies Deep Neural Networks" by Molchanov, Ashukha, Vetrov, ICML 2017, achieves up to 280x parameter reduction on LeNet, 68x on VGG-like with negligible accuracy loss
 carrier:     Synth: Task created. Summary: Task-058: Replicate Variational Dropout Sparsification on CIFAR-10/100 Location: project.kcg-ml-concepts/260222.task-058.replicate-variational-dropout-sparsification-cifar/ Priority: HIGH Status: pending (documented only, not executing) Paper: "Variational Dropout Sparsifies Deep Neural Networks" — Molchanov, Ashukha, Vetrov. ICML 2017. arXiv 1701.05369v3. Achieves up to 280x parameter reduction on LeNet, 68x on VGG-like, with negligible accuracy loss. Official repo: bayesgroup/variational-dropout-sparsifies-dnn. 9 files created (3 mandatory stage files + 6 subtask files): | Phase | Sub | File | Description | | ----- | --- | ---------------------------------- | ------- ...
@@ -12177,8 +12161,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Recursive Language Model
 also named:  1 other window(s) name this paper
-asked by:    Look at the paper Recursive Language Model
-ask_key:     777148-260228
 note:        a new-structure LLM paper Synth points to
 entry:       Recursive Language Model | a new-structure LLM paper Synth points to
 carrier:     Synth: Look at the paper Recursive Language Model
@@ -12240,8 +12222,6 @@ window_id:   summary-window-of-100-messages-00049 (2026-02)
 kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       an unnamed paper on transformer as programming language
-asked by:    Look at the paper Recursive Language Model
-ask_key:     777148-260228
 note:        another earlier occurrence of the explicit-memory idea
 entry:       an unnamed paper on transformer as programming language | another earlier occurrence of the explicit-memory idea
 carrier:     Synth: This happened 5 times Neural turing machine Another google paper on explicit memory Some transformer as programming langusge Then RLM paper And idea is even older
@@ -12777,8 +12757,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2305.11206
 title:       (the chat names this paper by its identifier only)
 also named:  1 other window(s) name this paper
-asked by:    edu/blog/streamingllm - sliding KV attention - why it fails -- see if NoOp start read, NoOp start generation, tokens, instead of anchored tokens, fix problem Train LLM with sliding window - or periodicly sliding window - test -- Note: - for sliding window, the first token doesnt matter
-ask_key:     790914-260308
 note:        LIMA: Less Is More for Alignment, fine-tuning LLaMA 65B on 1000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
 entry:       2305.11206 | LIMA: Less Is More for Alignment, fine-tuning LLaMA 65B on 1000 curated prompt/response pairs with supervised loss, no RLHF, no reward model, no PPO
 carrier:     Synth: add task kcg-ml-llm avoiding human reinforcement learning https://arxiv.org/abs/2305.11206 only need 1,000 prompts/responses and fine tune - to reach level of RL
@@ -12906,8 +12884,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       RLM paper
 also named:  3 other window(s) name this paper
-asked by:    and look at - quanta theory - skillsmix paper, - etc
-ask_key:     789061-260307
 note:        recursive language model, cited for externalizing KV or history query to async tool use
 entry:       RLM paper | recursive language model, cited for externalizing KV or history query to async tool use
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
@@ -13354,8 +13330,6 @@ window_id:   summary-window-of-100-messages-00056 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2106.06295
 title:       Going Beyond Linear Transformers with Recurrent Fast Weight Programmers
-asked by:    The Recurrence IS the Memory S is a finite-capacity memory that gets written to and read from: Processing token t: WRITE (update state with new information): Sₜ = αₜ × Sₜ₋₁ + (βₜ × keyₜᵀ) ⊗ valueₜ ───────── ──────────────────────── keep old add new association (scaled by (key-value pair from forget current token) gate) READ (retrieve from state): outputₜ = queryₜ × Sₜ (query "looks up" relevant information in the accumulated state) This is structurally identical to how other recurrent architectu ...
-ask_key:     798046-260311
 note:        Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", NeurIPS 2021 — extends fast weight programmers beyond simple linear attention with recurrent update rules
 entry:       2106.06295 | Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", NeurIPS 2021 — extends fast weight programmers beyond simple linear attention with recurrent update rules
 carrier:     Synth: Fast Weight Programmer Papers — Schlag et al. & Related Core Fast Weight Lineage 1. Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks" Neural Computation 4(1):131-139 DOI: 10.1162/neco.1992.4.1.131 — Original fast/slow weight concept. Slow network learns to program fast weight matrix. 2. Ba, Hinton, Mnih, Leibo, Ionescu (2016) "Using Fast Weights to Attend to the Recent Past" arXiv: https://arxiv.org/abs/1610.06258 | NeurIPS 2016 — Fast weight matrix updated by outer product of hidden states, queried like attention. 3. Schlag, Munkhdalai, Schmidhuber (2020) "Learning Associative Inference Using Fast Weight Memory" arXiv: https://arxiv. ...
@@ -13396,8 +13370,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2
-ask_key:     798691-260311
 note:        Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 entry:       2202.05780 | Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network mod ...
@@ -13595,8 +13567,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2405.20233
 title:       paper whose abstract claims grokking accelerated more than ×50 with a few lines of code amplifying slow-varying gradient components
 also named:  1 other window(s) name this paper
-asked by:    Regarding grokking transfer, I wanted to start by analyzing the paper where they bragged about achieving something, and then try to reproduce it with modded-nanogpt on a standard task and on TinyShakespeare, because the experiment duration is shorter and it's easier to create a genuinely overparameterized network
-ask_key:     799850-260312
 note:        paper whose abstract claims grokking accelerated more than ×50 with a few lines of code amplifying slow-varying gradient components, and that the algorithm applies to images, languages, and graphs
 entry:       2405.20233 | paper whose abstract claims grokking accelerated more than ×50 with a few lines of code amplifying slow-varying gradient components, and that the algorithm applies to images, languages, and graphs
 carrier:     Synth: >This analysis allows us to accelerate the grokking phenomenon more than ×50 with only a few lines of code that amplifies the slow-varying components of gradients. >The experiments show that our algorithm applies to diverse tasks involving images, languages, and graphs https://arxiv.org/abs/2405.20233
@@ -14873,8 +14843,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2003.02218 (named in message 808442-260317)
 title:       Catapults in SGD: Spikes in the Training Loss and Their Impact on Generalization
 also named:  19 other window(s) name this paper
-asked by:    implement-grokking-binary-classification-test/ • Status: QUEUED Format — each sample: PROBLEM_TYPE: SQUARE P: square(7) A: 49 O: T PROBLEM_TYPE: SQUARE P: square(7) A: 42 O: F Key design: • Single-token output: T or F (one character, no ambiguity) • Balanced 50/50: half correct (T), half incorrect (F) • Random baseline: exactly 50% — any accuracy above 50% = learned something • Explicit prefixes: PROBLEM_TYPE, P, A, O — each on its own line • PROBLEM_TYPE on its own line so model can learn type- ...
-ask_key:     808378-260317
 note:        openreview ZyXWIJ99nh
 entry:       Catapults in SGD: Spikes in the Training Loss and Their Impact on Generalization | openreview ZyXWIJ99nh
 carrier:     Synth: ================================================================================ LITERATURE ON LOSS SPIKES & TRAINING DYNAMICS IN NEURAL NETWORKS ================================================================================ LOSS SPIKES & CATAPULT DYNAMICS -------------------------------------------------------------------------------- 2020 | The Large Learning Rate Phase of Deep Learning: The Catapult Mechanism https://arxiv.org/abs/2003.02218 2023 | Loss Spike in Training Neural Networks https://arxiv.org/abs/2305.12133 2023 | Catapults in SGD: Spikes in the Training Loss and Their Impact on Generalization https://openreview.net/forum?id=ZyXWIJ99nh 2025 | Catapult Dynamics and Phase Tran ...
@@ -16101,8 +16069,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:1805.04770
 title:       Born-Again Neural Networks
 also named:  2 other window(s) name this paper
-asked by:    We conclude by providing some potential applications of our work for interpreting neural networks that implement computation in superposition
-ask_key:     824712-260328
 note:        Born-Again Neural Networks, cited as inspiration for chain distillation
 entry:       1805.04770 | Born-Again Neural Networks, cited as inspiration for chain distillation
 carrier:     Synth: add task: >Chain distillation. We've found that chain knowledge distillation dramatically improves ensemble training (PR #31). The idea, inspired by Born-Again Neural Networks [6] , is to train models sequentially, where each new model distills from the immediately preceding one: Born-Again Neural Networks https://arxiv.org/pdf/1805.04770
@@ -16128,8 +16094,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2408.05451
 title:       Mathematical Models of Computation in Superposition
 also named:  1 other window(s) name this paper
-asked by:    We conclude by providing some potential applications of our work for interpreting neural networks that implement computation in superposition
-ask_key:     824712-260328
 note:        Mathematical Models of Computation in Superposition: superposition actively helps computation, 1-layer MLP emulates AND of feature pairs up to error, generalized to sparse boolean circuits and error-correction layers
 entry:       2408.05451 | Mathematical Models of Computation in Superposition: superposition actively helps computation, 1-layer MLP emulates AND of feature pairs up to error, generalized to sparse boolean circuits and error-correction layers
 carrier:     Synth: add task https://arxiv.org/abs/2408.05451 Mathematical Models of Computation in Superposition Superposition -- when a neural network represents more ``features'' than it has dimensions -- seems to pose a serious challenge to mechanistically interpreting current AI systems. Existing theory work studies \emph{representational} superposition, where superposition is only used when passing information through bottlenecks. In this work, we present mathematical models of \emph{computation} in superposition, where superposition is actively helpful for efficiently accomplishing the task. We first construct a task of efficiently emulating a circuit that takes the AND of the pairs of each of features.  ...
@@ -16360,8 +16324,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2106.15013
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
-ask_key:     840720-260406
 note:        Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that noise added to the gradient stops rank collapse, but the noise itself interferes with training
 entry:       2106.15013 | Stöger, "Small random initialization is akin to spectral learning: Optimization and generalization guarantees for overparameterized low-rank matrix reconstruction", states that noise added to the gradient stops rank collapse, but the noise itself interferes with training
 carrier:     Vlad [russia][ml]: Rank Collapse - The term is not yet an industry standard, but it is a term actively used in papers. The reader can find all the details about Rank Collapse on the scientific paper aggregator https://www.emergentmind.com/topics/rank-collapse-in-self-attention. Rank Collapse is actively researched by authors of various papers in 2021-2026, about 20-40 papers are dedicated to studying Rank Collapse, and 50-100 papers substantially discuss it as one of the topics. The paper that popularized the problem of Rank Collapse for transformers in 2021, "Attention is not all you need: pure attention loses rank doubly exponentially with depth" by Andreas Loukas (https://arxiv.org/abs/2103.03404), has been ...
@@ -16679,8 +16641,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       replaceMe
 also named:  2 other window(s) name this paper
-asked by:    And this work on replaceMe is definitely worth trying to reproduce
-ask_key:     857871-260413
 note:        Vlad says the work is worth reproducing, and notes its advisor is Zagoruyko
 entry:       replaceMe | Vlad says the work is worth reproducing, and notes its advisor is Zagoruyko
 carrier:     Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки воспроизводства. Забавно, что её научный руководитель - Загоруйко, мой первые доклад на ODS был посвящен изучению ошибки, допущенной в torch.opt.SGD после его решения, которая существует до сих пор и очевидно не будет исправлена никогда по причинам обратной совместимости. :)
@@ -17039,8 +16999,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2604.07569
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    It's not at all certain that it will work, but I'll give it a try
-ask_key:     958030-260613
 note:        Synth calls it a critical paper showing LLMs are already optimal for next-token prediction, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost; Vlad is skeptical of the optimality claim and asks whether the result has a flaw
 entry:       arxiv:2604.07569 | Synth calls it a critical paper showing LLMs are already optimal for next-token prediction, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost; Vlad is skeptical of the optimality claim and asks whether the result has a flaw
 carrier:     Synth: https://arxiv.org/abs/2604.07569v1
@@ -17172,8 +17130,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018)
 also named:  1 other window(s) name this paper
-asked by:    And try positive semi definite, symmetric matrix only
-ask_key:     1000313-260714
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018) | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -18884,10 +18840,12 @@ context:
 message_key: 640182-251212 (exact)
 message_key: 640184-251212 (words 8) carries "Synth calls it the most important paper in the field that year and says only 40 people read it"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: read)
 identifier:  arXiv:2405.12250
 title:       Your transformer is secretly linear
 also named:  8 other window(s) name this paper
+asked by:    Look at the paper
+ask_key:     640181-251212
 note:        Synth calls it the most important paper in the field that year and says only 40 people read it
 entry:       Your transformer is secretly linear | Synth calls it the most important paper in the field that year and says only 40 people read it
 carrier:     Synth: "Your transformer is secretly linear"
@@ -19020,8 +18978,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2410.01131
 title:       (the chat names this paper by its identifier only)
 also named:  6 other window(s) name this paper
-asked by:    for instance groking do same work but get working on our cluster of rtx3090 and get it so we can queue up 64 runs (infrastructure) then check - grokking default - grokking covariace activation normalization - groking with weight size intialization - groking with unit normalization etc so claude does variants in 5 minutes run, look at graphs
-ask_key:     712395-260127
 note:        nGPT: Normalized Transformer with Representation Learning on the Hypersphere, all vectors unit-norm normalized, learns 4 to 20 times faster
 entry:       2410.01131 | nGPT: Normalized Transformer with Representation Learning on the Hypersphere, all vectors unit-norm normalized, learns 4 to 20 times faster
 carrier:     Synth: nGPT: Normalized Transformer with Representation Learning on the Hypersphere !!! Embeddings on Hyper Sphere all vectors forming the embeddings, MLP, attention matrices and hidden states are unit norm normalized. > Experiments show that nGPT learns much faster, reducing the number of training steps required to achieve the same accuracy by a factor of 4 to 20, depending on the sequence length. https://arxiv.org/abs/2410.01131
@@ -19211,8 +19167,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2112.15545
 title:       linked by Synth as a possible fix for task interference
 also named:  2 other window(s) name this paper
-asked by:    Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no
-ask_key:     789328-260307
 note:        linked by Synth as a possible fix for task interference
 entry:       2112.15545 | linked by Synth as a possible fix for task interference
 carrier:     Synth: https://arxiv.org/pdf/2112.15545
@@ -19344,8 +19298,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2502.10659
 title:       linked under the kcg-ml-llm-research task together with FPGA and DDR bandwidth numbers
 also named:  1 other window(s) name this paper
-asked by:    Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no
-ask_key:     789328-260307
 note:        linked under the kcg-ml-llm-research task together with FPGA and DDR bandwidth numbers
 entry:       2502.10659 | linked under the kcg-ml-llm-research task together with FPGA and DDR bandwidth numbers
 carrier:     Synth: add task kcg-ml-llm-research https://arxiv.org/abs/2502.10659v1 --- 256,200 System Logic Cells (often rounded to 256K) 2 3 234,240 CLB Flip-Flops 117,120 CLB LUTs 1,248 DSP Slices >Historical rough conversions suggest ~7-10 equivalent gates per logic cell, which would yield approximately 1.8M–2.6M equivalent gates DDR4 Memory Specifications Capacity: 4 GB (4 × 512 Mb × 16-bit devices, non-ECC) Bus Width: 64-bit Data Rate: 2400 Mb/s (MT/s) 9.2 GB/s (or 153.6 Gb/s) https://kagi.com/assistant/be44e94a-4c64-4ebd-b090-db9cd3274b68 >For the 1:4 mode, the internal clock frequency of the FPGA is 100MHz, and the data frequency at the I/O ports is 400MHz. This results in a data rate of 800Mbps for eac ...
@@ -19400,8 +19352,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       RLM paper
 also named:  3 other window(s) name this paper
-asked by:    and look at - quanta theory - skillsmix paper, - etc
-ask_key:     789061-260307
 note:        said to invite radical changes
 entry:       RLM paper | said to invite radical changes
 carrier:     Synth: RLM paper
@@ -19592,8 +19542,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2402.03300
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a task and has 100% accuracy on validation can also severely lose ranks in its matrices, because after generalization it does not need such large expressive capabilities
-ask_key:     840720-260406
 note:        GRPO, cited as the complex RL setup that needs isolated environments for a verifiable reward
 entry:       2402.03300 | GRPO, cited as the complex RL setup that needs isolated environments for a verifiable reward
 carrier:     Synth: Unvalidated Self-Distillation: How Garbage Data Improves Code Generation Embarrassingly Simple Self-Distillation Improves Code Generation Ruixiang Zhang, Richard He Bai, Huangjie Zheng, Navdeep Jaitly, Ronan Collobert, Yizhe Zhang Article: https://arxiv.org/abs/2604.01193v1 Repo: https://github.com/apple/ml-ssd Review: https://arxiviq.substack.com/p/embarrassingly-simple-self-distillation # TL;DR WHAT was done: The researchers presented Simple Self-Distillation (SSD), a post-training method in which a language model fine-tunes on its own raw, unvalidated outputs. By generating samples with specific temperature and truncation settings and directly optimizing the cross-entropy loss on these ta ...
@@ -19852,8 +19800,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2604.07569
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
-asked by:    It's not at all certain that it will work, but I'll give it a try
-ask_key:     958030-260613
 note:        Synth calls it a critical paper showing LLMs are already optimal, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost or memorized
 entry:       2604.07569 | Synth calls it a critical paper showing LLMs are already optimal, that there is no more improvement in LLMs, and that information not relevant to next-token prediction is lost or memorized
 carrier:     Synth: https://arxiv.org/abs/2604.07569v1
@@ -19911,9 +19857,11 @@ message_key: 958254-260613 (words 2)
 message_key: 970123-260624 (weak 1) carries "Synth asks Vlad to replicate it"
 message_key: 958261-260613 (words 6) carries "says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token"
 window_id:   summary-window-of-one-month-2026-06 (2026-06)
-kind:        mention only (the summary states an ask, the chat states no sentence)
+kind:        try (matched: replicate)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       compression paper (the optimality paper)
+asked by:    It's not at all certain that it will work, but I'll give it a try
+ask_key:     958030-260613
 note:        Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
 entry:       compression paper (the optimality paper) | Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
 carrier:     Synth: replicafte the compression paper
@@ -19998,8 +19946,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper)
 title:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018
 also named:  1 other window(s) name this paper
-asked by:    And try positive semi definite, symmetric matrix only
-ask_key:     1000313-260714
 note:        theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 entry:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018 | theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init
 carrier:     Synth: Task: Gradient Descent with Identity Initialization Learns Positive-Definite Linear TransformationsDu et al., 2018Theoretical study showing GD on deep linear ResNets converges to PSD solutions under identity init.
@@ -20057,8 +20003,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2606.28147
 title:       linked with the claim that any matrix can be sparsified
 also named:  2 other window(s) name this paper
-asked by:    Try tanh and sin activation and tanh2 and sin2 But with identity matrix intialization
-ask_key:     1000318-260714
 note:        linked with the claim that any matrix can be sparsified
 entry:       2606.28147 | linked with the claim that any matrix can be sparsified
 carrier:     Synth: https://arxiv.org/abs/2606.28147
@@ -20590,8 +20534,6 @@ kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay
 also named:  5 other window(s) name this paper
-asked by:    Try evolutionary strategies instead of PPO or gradient descent
-ask_key:     1130779-261010
 note:        a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 entry:       2609.07755 | a theoretical analysis of generalization dynamics in neural networks under gradient descent with weight decay; proves for a primitive network that flattening of the loss landscape is a direct consequence of weight_decay
 carrier:     Vlad [russia][ml]: Давненько я не выкладывал ресерча. А тут вот есть что показать. По нашим тяжёлым временам тянет на статью, но что-то мне подсказывает, что статьи в ближайшее время сильно девальвируются. Навёл меня @import_sklearn на реально интересную статью. Её карточка уже в репозитории: https://github.com/kraidiky/grokking-conceptual-review/blob/main/papers/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay/2609.07755.a-theoretical-analysis-of-generalization-dynamics-in-neural-networks-under-gradient-descent-with-weight-decay.card.md и аналогичная карточка на английском в параллельном репозитории. Авторы измеряют вариацию вокруг обучаю ...

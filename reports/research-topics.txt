@@ -36741,7 +36741,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 000364 --
 message_key: 753341-260215 (id)
 window_id:   summary-window-of-10-messages-00277 (2026-02)
-entry:       Where did Alexander Dugin learn the lifestyle he denounces?
+entry:       Where did Alexander Dugin learn the lifestyle he denounces? | 753341-260215
 carrier:     Synth: The funniest thing. Alexander Dugin is on Twitter, denouncing Jeffrey Epstein's life style and morality. And saying it is sign of western elite degeneracy. But he is like every Russian/Jewish oligarch. Ahahaha. Where did he learn it from?
 context:
    752671-260214 Synth: --
@@ -39468,7 +39468,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 000523 --
 message_key: 762115-260221 (id)
 window_id:   summary-window-of-10-messages-00396 (2026-02)
-entry:       How many hours were spent so far
+entry:       How many hours were spent so far | 762115-260221, 762116-260221
 carrier:     Synth: report how many hours
 context:
    761888-260220 Vlad [russia][ml]: 
@@ -39485,7 +39485,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 000524 --
 message_key: 762117-260221 (id)
 window_id:   summary-window-of-10-messages-00396 (2026-02)
-entry:       What is the setup
+entry:       What is the setup | 762117-260221
 carrier:     Synth: what is setup
 context:
    761888-260220 Vlad [russia][ml]: 
@@ -41350,7 +41350,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 000633 --
 message_key: 772970-260226 (id)
 window_id:   summary-window-of-10-messages-00450 (2026-02)
-entry:       what is the next step with the error reports — push to the repo, send to Synth, or send to someone else
+entry:       what is the next step with the error reports — push to the repo, send to Synth, or send to someone else | 772970-260226
 carrier:     Vlad [russia][ml]: While working on the last task, I got two errors and created reports. What's the next step with these reports? Should I just push it to the repo, or send it to you or someone else?
 context:
    772762-260226 Synth: I had problem Y
@@ -41486,7 +41486,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 000641 --
 message_key: 773538-260226 (id)
 window_id:   summary-window-of-10-messages-00457 (2026-02)
-entry:       What the steps of the pipeline should be, or whatever steps are
+entry:       What the steps of the pipeline should be, or whatever steps are | 773538-260226
 carrier:     Synth: Or whatever steps are
 context:
    773529-260226 Synth: but
@@ -48560,7 +48560,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 001055 --
 message_key: 814094-260321 (id)
 window_id:   summary-window-of-10-messages-00659 (2026-03)
-entry:       whether the early result is good ("Early hmmmm")
+entry:       whether the early result is good ("Early hmmmm") | 814094-260321
 carrier:     Synth: That we should use this and use low frequency information Early hmmmm
 context:
    814091-260321 Synth: Can you do claude report and send
@@ -53477,7 +53477,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 001342 --
 message_key: 893931-260430 (id)
 window_id:   summary-window-of-10-messages-00816 (2026-04)
-entry:       anything new in llms
+entry:       anything new in llms | 893931-260430
 carrier:     Synth: anything new in llms
 context:
    884845-260425 Synth: https://x.com/old_sound/status/2047330838530945498
@@ -53953,7 +53953,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 001370 --
 message_key: 961994-260616 (id)
 window_id:   summary-window-of-10-messages-00838 (2026-06)
-entry:       who is "this eringer guy" and what did Synth find out about him
+entry:       who is "this eringer guy" and what did Synth find out about him | 961994-260616
 carrier:     Synth: you find out anything about this eringer guy
 context:
    961620-260615 Synth: poke
@@ -54174,7 +54174,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 001383 --
 message_key: 979316-260701 (id)
 window_id:   summary-window-of-10-messages-00847 (2026-07)
-entry:       whether Vlad is alive or responsive
+entry:       whether Vlad is alive or responsive | 979316-260701, 979317-260701
 carrier:     Synth: You alive?
 context:
    979316-260701 Synth: You alive?
@@ -54565,7 +54565,7 @@ context:
 -- DIRECTIONS (the questions the chat leaves open) entry 001406 --
 message_key: 1069584-260827 (id)
 window_id:   summary-window-of-10-messages-00870 (2026-08)
-entry:       what is the paper called
+entry:       what is the paper called | 1069584-260827
 carrier:     Synth: hmmm what is it called
 context:
    1069579-260827 Synth: to level of excessive accuracy

@@ -10,6 +10,15 @@ The stage is the Go group `internal/t2-transcriptextraction-aggregate/directions
 reached as `transcriptextraction directions`, `transcriptextraction
 research-items`, and `transcriptextraction check-reports`.
 
+    group                          file                                   block
+    -----------------------------  -------------------------------------  -----
+    t2-transcriptextraction-       n0850.t2-transcriptextraction-         0800
+    aggregate.directions           aggregate.[directions].go
+    t2-transcriptextraction-       n0860.t2-transcriptextraction-         0860
+    aggregate.directions           aggregate.[directions].go
+    t2-transcriptextraction-       n9900.directions.directions._test.go   9900
+    aggregate.directions
+
 
 1. WHAT THE STAGE READS
 
@@ -22,6 +31,12 @@ research-items`, and `transcriptextraction check-reports`.
     data/messages.csv              message_key, message_id, date, from, text
     data/papers.csv                paper_key, arxiv_id, doi, title, said,
                                    message_key, window_id
+
+    data/idea_items.csv holds the phase 1 idea rows, whose fields are
+    `PAPERS`, `TALKS`, `CODE`, `METHODS`, and `MODELS` with their message ids.
+    No criterion renders those 5 fields, and `data/summary_items.csv` already
+    holds the same 5 fields of the 14-field summary, so the stage reads no row
+    of `data/idea_items.csv`.
 
     summary_items.csv holds 1 row per entry of 1 field of 1 answered window.
     The field names the kind: topics, papers, talks, code, methods, models,

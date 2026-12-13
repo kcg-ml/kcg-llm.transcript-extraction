@@ -1197,8 +1197,10 @@ list, so 38 rows printed an id that belongs to another paper.
 Measured: identifiers `arXiv:` 472 -> 494, `doi:` 2 -> 2, gap 316 -> 304 of 799
 rows; ids that name more than 1 paper 38 -> 0; `try` 143 -> 142 and `mention
 only` 656 -> 657, because row `000191` had borrowed `2202.05780` and with it that
-paper's `1. Read paper` sentence; `variant: yes` 2581 -> 2633, with 1 entry added
-and 0 lost.
+paper's `1. Read paper` sentence; `variant: yes` 2582 blocks, 1 entry added by this
+round and 0 lost. The earlier figure 2633 counted every row whose entry text holds
+the word `yes`, so it counted compact `variant: no` rows too; `grep -c
+"^variant: *yes$" reports/llm-variants.txt` is the measurement.
 
 ## Round 44
 
@@ -1224,4 +1226,4 @@ rows state a different identifier in their own entry text.
 
 Measured: identifiers `arXiv:` 494 -> 480, `doi:` 2 -> 14, gap 304 -> 305 of 799
 rows; 0 ids that name more than 1 paper over 43 ids; 0 conflict notes; `try` 142,
-`mention only` 657; `variant: yes` 2633.
+`mention only` 657; `variant: yes` 2582 blocks.

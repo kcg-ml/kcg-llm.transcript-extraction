@@ -1116,3 +1116,40 @@ Measured: `try` rows 139 -> 142, `mention only` 660 -> 657, 85 rows print
 `(the chat asks for another paper)`, 0 of the 330 rows that quote a near miss
 quote another row's ask, 0 count mismatches over 22 count lines, and 0 unknown
 message keys over 6 reports (267214 keys checked).
+
+## Round 41
+
+The auditor's 6 criterion-4 defects of the 39th rejection, all in the paper
+report.
+
+- **A numbered read-paper subtask asks for the notice's own paper.**
+  `798691-260311` posts `Paper: arXiv:2202.05780` and `3 subtasks: 1. Read
+  paper - extract architecture, update rules, experiments`. That numbered line
+  is the ask of the 3 rows of that paper (`000189`, `000191`, `000547`), which
+  printed `the chat asks for no action` before this round.
+  `numberedReadPaperLineTextOf` reads the line from its number to the next
+  number, so the ask stops before `2. Connection to linear attention`.
+- **A tree token is no ask.** `task-964.subtask-read-paper.txt` inside a pasted
+  task folder made `000549` (DeltaNet) and `000550` (Gated DeltaNet) print
+  `asked by: subtask-read-paper`. `askTextIsSentenceOf` rejects an ask text
+  shorter than 2 words, an ask text that holds `subtask-`, and an ask text that
+  ends `.txt`.
+- **A reason states the test the stage ran.** A row whose summary entry asks a
+  question or states a past action prints `the summary states an ask, the chat
+  states no directive that names this paper`, never `no sentence that names
+  this paper`, because the chat sentence does name the paper.
+- **A bare link 2 messages after the carrier states that paper's id.** The
+  carrier of `000201` states `"The Art of Transformer Programming" Author: Yaniv
+  Leviathan`, and the message 2 later is `https://arxiv.org/abs/2602.08857`
+  alone, so the row prints `arXiv:2602.08857` instead of a gap.
+  `identifierFollowingCarrierIdTextOf` takes only a message of 4 fields or
+  fewer, so the `add task: ... >https://arxiv.org/pdf/2205.13147` post lends no
+  id to the `Eckart & Young` row.
+- **A nickname cuts at the parenthesis it does not close.**
+  `balancedParenthesisTextOf` prints `Eckart & Young`, not `Eckart & Young
+  (1936`.
+
+Measured: `try` 142 -> 143, `mention only` 657 -> 656, 0 asks that hold
+`subtask-`, 0 unbalanced nicknames over 799 rows, 0 rows that print the old
+reason text, and 0 of the 317 rows that quote a near miss quote another row's
+ask.

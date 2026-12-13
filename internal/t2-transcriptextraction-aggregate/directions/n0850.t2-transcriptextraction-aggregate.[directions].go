@@ -2709,6 +2709,8 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 				identifierText = "arXiv:" + tableArxivIdText
 			}
 		}
+		identifierText = identifierFollowingCarrierIdTextOf(inputTables.MessageRowList,
+			fieldRecord.CarrierRecordList, identifierText)
 		carrierRecordList := paperCarrierRecordListOf(windowMessageRowList,
 			identifierText, fieldRecord.CarrierRecordList)
 		// The summary's own carrier messages stay in the ask scan, so a row whose
@@ -2729,6 +2731,12 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		// tells a reader to read each paper whose id the line names.
 		if askedByKey != "" && paperAskTaskListPasteTextOf(askedByText) != "" &&
 			!paperArxivIdPattern.MatchString(askedByText) {
+			askedByKey = ""
+			askedByText = ""
+		}
+		// A tree token names a file, not a sentence, so `subtask-read-paper`
+		// from a pasted task folder asks for no paper.
+		if askedByKey != "" && !askTextIsSentenceOf(askedByText) {
 			askedByKey = ""
 			askedByText = ""
 		}
@@ -2773,7 +2781,10 @@ func buildPaperFieldRecordList(inputTables ReportInputTables,
 		} else {
 			reasonText := "the chat asks for no action"
 			if askPhrase != "" {
-				reasonText = "the summary states an ask, the chat states no sentence that names this paper"
+				// A question and a past action name the paper and ask for
+				// nothing, so the row states the test the stage ran: no
+				// directive names this paper.
+				reasonText = "the summary states an ask, the chat states no directive that names this paper"
 			}
 			if nearSentenceText, nearKeyText := nearMissAskSentenceOf(windowMessageRowList,
 				titleText); nearSentenceText != "" {
@@ -3062,21 +3073,73 @@ const noIdentifierText = "(the chat names no arXiv id and no DOI for this paper)
 
 // paperNicknameGapTextOf states the gap of 1 paper the chat names by a
 // nickname, so a reader sees which name the chat uses and why no id follows.
+// balancedParenthesisTextOf returns the text before the first parenthesis it
+// does not close, so a nickname never prints an opening bracket alone.
+func balancedParenthesisTextOf(textText string) string {
+	for openIndex := strings.Index(textText, "("); openIndex >= 0; {
+		if strings.Contains(textText[openIndex:], ")") {
+			return textText
+		}
+		textText = strings.TrimSpace(textText[:openIndex])
+		break
+	}
+	return textText
+}
+
 func paperNicknameGapTextOf(titleText string, identifierText string) string {
 	if identifierText != noIdentifierText {
 		return identifierText
 	}
 	trimmedTitle := strings.TrimSpace(titleText)
+	// `The Art of Transformer Programming (Yaniv Leviathan, Google)` and
+	// `Eckart & Young (1936)` name an author or a year in a parenthesis, and a
+	// nickname that states neither is the title itself, so the parenthesis is
+	// cut whole and never prints an opening bracket it does not close.
 	if placeholderText := strings.TrimSuffix(strings.TrimPrefix(trimmedTitle,
 		"(the chat names this paper by a placeholder: "), ")"); placeholderText != trimmedTitle {
 		return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
-			"the speaker writes %q where the title belongs)", placeholderText)
+			"the speaker writes %q where the title belongs)",
+			balancedParenthesisTextOf(placeholderText))
 	}
 	if trimmedTitle == "" || strings.HasPrefix(trimmedTitle, "(the chat names") {
 		return identifierText
 	}
 	return fmt.Sprintf("(the chat names no arXiv id and no DOI for this paper: "+
-		"it calls it %q)", trimmedTitle)
+		"it calls it %q)", balancedParenthesisTextOf(trimmedTitle))
+}
+
+// identifierFollowingCarrierIdTextOf returns the arXiv id the chat posts within
+// the 2 messages after the message that names 1 paper by its title, so
+// `"The Art of Transformer Programming" Author: Yaniv Leviathan` followed by
+// `https://arxiv.org/abs/2602.08857` states that paper's id and no gap.
+func identifierFollowingCarrierIdTextOf(messageRowList []map[string]string,
+	carrierRecordList []CarrierRecord, identifierText string) string {
+	if !strings.HasPrefix(identifierText, "(the chat names no arXiv id") {
+		return identifierText
+	}
+	carrierKeySet := make(map[string]bool, len(carrierRecordList))
+	for _, carrierRecord := range carrierRecordList {
+		carrierKeySet[carrierRecord.MessageKey] = true
+	}
+	for messageIndex, messageRow := range messageRowList {
+		if !carrierKeySet[messageRow["message_key"]] {
+			continue
+		}
+		for nextIndex := messageIndex + 1; nextIndex <= messageIndex+2 &&
+			nextIndex < len(messageRowList); nextIndex++ {
+			// A bare link states the id of the paper the message before it
+			// names; a post that says more states a paper of its own, as
+			// `add task: ... >https://arxiv.org/pdf/2205.13147` does.
+			if len(strings.Fields(messageRowList[nextIndex]["text"])) > 4 {
+				continue
+			}
+			idList := paperArxivIdPattern.FindAllString(messageRowList[nextIndex]["text"], -1)
+			if len(idList) == 1 {
+				return "arXiv:" + bareArxivIdentifierTextOf(idList[0])
+			}
+		}
+	}
+	return identifierText
 }
 
 // paperKeyOfEntryRecord returns the key 2 rows of the same paper share.
@@ -3282,6 +3345,18 @@ func askedByTextOf(windowMessageRowList []map[string]string, carrierKeySet map[s
 			}
 			return cutAskedByText(paperAddTaskTextOf(messageText)),
 				messageRow["message_key"]
+		}
+	}
+	// A task notice names its paper and lists `1. Read paper - extract
+	// architecture`, so the numbered subtask is the ask of that paper.
+	if arxivIdText != "" {
+		for _, messageRow := range chatMessageRowList {
+			if !strings.Contains(messageRow["text"], arxivIdText) {
+				continue
+			}
+			if lineText := numberedReadPaperLineTextOf(messageRow["text"]); lineText != "" {
+				return cutAskedByText(lineText), messageRow["message_key"]
+			}
 		}
 	}
 	// The carrier messages are read from the whole chat, because a carrier can
@@ -4170,6 +4245,52 @@ var paperAskSelfIntentionPattern = regexp.MustCompile(
 // paperAskMessagePastePattern matches a message that pastes a task folder, so
 // no line of it asks for a paper.
 var paperAskMessagePastePattern = regexp.MustCompile(`(?i)subtask-|├──|└──`)
+
+// numberedReadPaperLinePattern matches a numbered subtask that tells a reader
+// to read the paper the notice names: `1. Read paper - extract architecture,
+// update rules, experiments`.
+var numberedReadPaperLinePattern = regexp.MustCompile(
+	`(?i)\b[0-9]+[.)]\s*(?:read|study|reproduce)\s+(?:the\s+)?paper\b`)
+
+// numberedReadPaperLineTextOf returns the numbered subtask line that tells a
+// reader to read the paper, so a task notice asks for its own paper.
+func numberedReadPaperLineTextOf(messageText string) string {
+	matchIndexList := numberedReadPaperLinePattern.FindStringIndex(messageText)
+	if matchIndexList == nil {
+		return ""
+	}
+	// `3 subtasks: 1. Read paper - extract architecture, update rules,
+	// experiments (few-shot + multi-task RL) 2. Connection to linear attention`
+	// states the ask from the number to the next number, so the line around it
+	// is cut at the next numbered item.
+	tailText := messageText[matchIndexList[1]:]
+	if nextIndexList := numberedItemPattern.FindStringIndex(tailText); nextIndexList != nil {
+		tailText = tailText[:nextIndexList[0]]
+	}
+	if newlineIndex := strings.Index(tailText, "\n"); newlineIndex >= 0 {
+		tailText = tailText[:newlineIndex]
+	}
+	return strings.TrimSpace(messageText[matchIndexList[0]:matchIndexList[1]] + tailText)
+}
+
+// numberedItemPattern matches the number that opens the next item of a list,
+// so the ask ends where the next item starts.
+var numberedItemPattern = regexp.MustCompile(`\s[0-9]+[.)]\s`)
+
+// askTextIsSentenceOf reports whether the ask text is a sentence a reader can
+// act on. A tree token is no sentence: `subtask-read-paper` names a file inside
+// a pasted task folder, so it asks for no paper.
+func askTextIsSentenceOf(askText string) bool {
+	trimmedText := strings.TrimSpace(askText)
+	if trimmedText == "" || len(strings.Fields(trimmedText)) < 2 {
+		return false
+	}
+	lowerText := strings.ToLower(trimmedText)
+	if strings.Contains(lowerText, "subtask-") || strings.HasSuffix(lowerText, ".txt") {
+		return false
+	}
+	return true
+}
 
 // paperAddTaskPattern matches a message that opens with the chat's task prefix.
 var paperAddTaskPattern = regexp.MustCompile(`(?i)^\s*add task\b`)

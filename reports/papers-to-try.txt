@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 142 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 143 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
@@ -31,7 +31,7 @@ that names the paper asks for that paper. An "add task: One task for each" line
 asks for every paper whose id the line carries, so the id alone is the evidence. The "carrier:" lines below show the message that names the paper, so
 a reader checks the ask against the message that carries it.
 
-The chat names no arXiv id and no DOI for 272 of the 799 rows, and no title for
+The chat names no arXiv id and no DOI for 265 of the 799 rows, and no title for
 420 of them, so those rows state the gap instead of borrowing another paper's
 identifier: data/papers.csv holds no title for 187 of its 350 rows.
 
@@ -187,7 +187,7 @@ window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its identifier only)
-also named:  2 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        Synth posts the pdf and abs links while trying to find the paper Vlad mentions
 entry:       2305.08891 | Synth posts the pdf and abs links while trying to find the paper Vlad mentions
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -317,7 +317,7 @@ message_key: 610231-251127 (words 2)
 message_key: 610233-251127 (words 3) carries "Synth asks Vlad to send the Goodfellow paper because Synth is on a phone"
 window_id:   summary-window-of-10-messages-00022 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Goodfellow article (title not given" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Goodfellow article" where the title belongs)
 title:       Goodfellow article (title not given)
 note:        Vlad says much of what Synth writes was similar to what Goodfellow saw and described in his article; Synth asks Vlad to send the Goodfellow paper because Synth is on a phone
 entry:       Goodfellow article (title not given) | Vlad says much of what Synth writes was similar to what Goodfellow saw and described in his article; Synth asks Vlad to send the Goodfellow paper because Synth is on a phone
@@ -585,7 +585,7 @@ message_key: 642640-251212 (words 7)
 message_key: 642642-251212 (words 11) carries "confirms SGD trajectories end in a convex low-loss region by finding a high-dimensional convex hull of low loss between trajectory endpoints"
 window_id:   summary-window-of-10-messages-00081 (2025-12)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Linear mode connectivity and the lottery ticket hypothesis (Frankle, Dziugaite, Roy, Carbin, ICML 2020" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Linear mode connectivity and the lottery ticket hypothesis" where the title belongs)
 title:       Linear mode connectivity and the lottery ticket hypothesis (Frankle, Dziugaite, Roy, Carbin, ICML 2020)
 also named:  1 other window(s) name this paper
 note:        confirms SGD trajectories end in a convex low-loss region by finding a high-dimensional convex hull of low loss between trajectory endpoints, but simple convexity measures show no obvious transition at the point SGD converges into that region
@@ -1115,14 +1115,17 @@ context:
    716834-260128 Synth: then we put agent in environment
 
 -- PAPERS entry 000047 --
-message_key: 716826-260128 (words 3)
+message_key: 716829-260128 (identifier)
+message_key: 716826-260128 (words 3) carries "sec22-burk.pdf (USENIX Security 2022"
 message_key: 716828-260128 (words 2) carries "decompilation benchmark paper"
 window_id:   summary-window-of-10-messages-00151 (2026-01)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "sec22-burk.pdf (USENIX Security 2022, Burk et al." where the title belongs)
+identifier:  arXiv:2403.05286v1
 title:       sec22-burk.pdf (USENIX Security 2022, Burk et al.)
+also named:  1 other window(s) name this paper
 note:        decompilation benchmark paper, described as covering "perfect decompilation" and environment
 entry:       sec22-burk.pdf (USENIX Security 2022, Burk et al.) | decompilation benchmark paper, described as covering "perfect decompilation" and environment
+carrier:     Synth: https://arxiv.org/abs/2403.05286v1
 carrier:     Synth: https://www.usenix.org/system/files/sec22-burk.pdf
 carrier:     Synth: Decompilation benchmark. Environment. 'perfect decompilation'
 context:
@@ -1165,7 +1168,7 @@ message_key: 729796-260204 (exact) carries "teacher/learner"
 message_key: 729797-260204 (words 2) carries "goes to 3 then 2"
 message_key: 729798-260204 (words 4) carries "and shows collapse over training after 2"
 window_id:   summary-window-of-10-messages-00164 (2026-02)
-kind:        mention only (the chat states 729794-260204 "look at weight matrix and fit power law to its eigen values", but that sentence names no paper)
+kind:        mention only (the chat asks for another paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "paper from the 1980s on linear fit, teacher/learner, and phase transition")
 title:       paper from the 1980s on linear fit, teacher/learner, and phase transition
 note:        Synth recalls a 1980s paper that starts at alpha 10, goes to 3 then 2, and shows collapse over training after 2
@@ -1500,7 +1503,7 @@ message_key: 743969-260211 (exact)
 message_key: 743971-260211 (words 3) carries "Synth remarks Vlad has been doing this forever"
 window_id:   summary-window-of-10-messages-00200 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Synaptic Ensemble: A Structural Unit of Neural Networks" where the title belongs)
 title:       Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015)
 also named:  1 other window(s) name this paper
 note:        a 2015 Habr article about a structural unit of neural networks; Synth remarks Vlad has been doing this forever
@@ -1525,7 +1528,7 @@ message_key: 747356-260212 (words 5) carries "claims all improvement came from m
 message_key: 747361-260212 (weak 1) carries "Synth thinks this claim is false"
 window_id:   summary-window-of-10-messages-00217 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "google paper (unnamed" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "google paper" where the title belongs)
 title:       google paper (unnamed)
 note:        claims all improvement came from more GPU and algorithm improvement had NO IMPACT on scaling/performance improvement; Synth thinks this claim is false
 entry:       google paper (unnamed) | claims all improvement came from more GPU and algorithm improvement had NO IMPACT on scaling/performance improvement; Synth thinks this claim is false
@@ -2143,7 +2146,7 @@ context:
 message_key: 755893-260217 (words 6)
 window_id:   summary-window-of-10-messages-00326 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Extracting Skills from Corpus (Microsoft research" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Extracting Skills from Corpus" where the title belongs)
 title:       Extracting Skills from Corpus (Microsoft research)
 note:        Synth asks Vlad to get the paper and write a report on it, mentioning "skill mix" and "Quanta theory"
 entry:       Extracting Skills from Corpus (Microsoft research) | Synth asks Vlad to get the paper and write a report on it, mentioning "skill mix" and "Quanta theory"
@@ -2188,7 +2191,7 @@ context:
 message_key: 757531-260217 (words 3)
 window_id:   summary-window-of-10-messages-00339 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gromov (papers on grokking" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gromov" where the title belongs)
 title:       Gromov (papers on grokking)
 note:        papers by Gromov show that the simplest way to achieve grokking without weight decay is full-batch gradient descent, with no stochasticity
 entry:       Gromov (papers on grokking) | papers by Gromov show that the simplest way to achieve grokking without weight decay is full-batch gradient descent, with no stochasticity
@@ -2209,7 +2212,7 @@ context:
 message_key: 757554-260217 (words 5)
 window_id:   summary-window-of-10-messages-00341 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "research paper about 40 to 60% of time (Sakana AI" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "research paper about 40 to 60% of time" where the title belongs)
 title:       research paper about 40 to 60% of time (Sakana AI)
 note:        was about to achieve replication and confirmation; LLM reads paper, writes code, tests it
 entry:       research paper about 40 to 60% of time (Sakana AI) | was about to achieve replication and confirmation; LLM reads paper, writes code, tests it
@@ -2277,7 +2280,7 @@ context:
 message_key: 759238-260219 (words 2)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2019 (NeurIPS, FQF" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2019" where the title belongs)
 title:       2019 (NeurIPS, FQF)
 also named:  1 other window(s) name this paper
 note:        new Atari SOTA for non-distributed agents
@@ -2299,7 +2302,7 @@ context:
 message_key: 759238-260219 (words 2)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2024 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2024" where the title belongs)
 title:       2024 (Nature)
 also named:  1 other window(s) name this paper
 note:        opponent striatal circuits for distributional RL
@@ -2322,7 +2325,7 @@ message_key: 759237-260219 (words 2)
 message_key: 759238-260219 (exact) carries "multidimensional distributional map in dopamine"
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2025 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2025" where the title belongs)
 title:       2025 (Nature)
 also named:  1 other window(s) name this paper
 note:        multidimensional distributional map in dopamine
@@ -2345,7 +2348,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Bellemare et al. 2017 (ICML, C51" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Bellemare et al. 2017" where the title belongs)
 title:       Bellemare et al. 2017 (ICML, C51)
 also named:  1 other window(s) name this paper
 note:        foundational, learns the full return distribution
@@ -2367,7 +2370,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018 (AAAI, QR-DQN" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018" where the title belongs)
 title:       Dabney et al. 2018 (AAAI, QR-DQN)
 also named:  1 other window(s) name this paper
 note:        quantile regression, outperforms C51
@@ -2389,7 +2392,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018 (ICML, IQN" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018" where the title belongs)
 title:       Dabney et al. 2018 (ICML, IQN)
 also named:  1 other window(s) name this paper
 note:        full quantile function, 2x sample efficiency
@@ -2411,7 +2414,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2020 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2020" where the title belongs)
 title:       Dabney et al. 2020 (Nature)
 also named:  1 other window(s) name this paper
 note:        dopamine neurons encode distributional predictions
@@ -2433,7 +2436,7 @@ context:
 message_key: 759240-260219 (exact)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Decomposing causality into its synergistic, unique, and redundant components (Martinez-Sanchez, Arranz, Lozano-Duran, Caltech/MIT, Nature Communications, Nov 2024" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Decomposing causality into its synergistic, unique, and redundant components" where the title belongs)
 title:       Decomposing causality into its synergistic, unique, and redundant components (Martinez-Sanchez, Arranz, Lozano-Duran, Caltech/MIT, Nature Communications, Nov 2024)
 also named:  1 other window(s) name this paper
 note:        SURD decomposes causality into synergistic, unique, and redundant information-theoretic components; also measures causality from hidden variables, works with scarce samples, handles nonlinear dependencies, self-causation, collider effects, and exogenous confounders
@@ -2455,7 +2458,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind (Minimax-optimal" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind" where the title belongs)
 title:       DeepMind (Minimax-optimal)
 also named:  1 other window(s) name this paper
 note:        proves theoretical guarantees
@@ -2477,7 +2480,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind 2023 (Nat Neurosci" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind 2023" where the title belongs)
 title:       DeepMind 2023 (Nat Neurosci)
 also named:  1 other window(s) name this paper
 note:        prefrontal cortex uses distributional RL
@@ -2499,7 +2502,7 @@ context:
 message_key: 759237-260219 (exact)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Discovering state-of-the-art reinforcement learning algorithms (Oh, Farquhar, Silver et al., Google DeepMind, Nature 648:312-319, 2025" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Discovering state-of-the-art reinforcement learning algorithms" where the title belongs)
 title:       Discovering state-of-the-art reinforcement learning algorithms (Oh, Farquhar, Silver et al., Google DeepMind, Nature 648:312-319, 2025)
 also named:  1 other window(s) name this paper
 note:        meta-learns the RL update rule itself, a meta-network replaces hand-designed loss functions for policy and prediction updates; discovered algorithm DiscoRL (Disco103) outperforms all existing RL algorithms on Atari and generalizes to unseen benchmarks
@@ -2521,7 +2524,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-10-messages-00376 (2026-02)
 kind:        mention only (the chat states 759243-260219 ", transaction with INSERT OR IGNORE + check changes + INSERT, which is the CDX write path)", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Hessel et al. 2018 (AAAI, Rainbow" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Hessel et al. 2018" where the title belongs)
 title:       Hessel et al. 2018 (AAAI, Rainbow)
 also named:  1 other window(s) name this paper
 note:        combines C51 plus 5 other improvements
@@ -2662,8 +2665,8 @@ context:
 -- PAPERS entry 000115 --
 message_key: 761887-260220 (words 6)
 window_id:   summary-window-of-10-messages-00395 (2026-02)
-kind:        mention only (the chat states 761887-260220 "If you look at the weight norms for individual layers, it immediately becomes clear that in most layers, the norm either doesn't drop significantly or actually ", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Goldilocks hypothesis paper (270 citations on Google Scholar" where the title belongs)
+kind:        mention only (the chat asks for another paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Goldilocks hypothesis paper" where the title belongs)
 title:       Goldilocks hypothesis paper (270 citations on Google Scholar)
 note:        Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
 entry:       Goldilocks hypothesis paper (270 citations on Google Scholar) | Vlad says its claim that a network's weight norm must fall in a particular zone is debunked by looking at per-layer weight norms
@@ -2704,7 +2707,7 @@ context:
 -- PAPERS entry 000117 --
 message_key: 762169-260221 (words 3)
 window_id:   summary-window-of-10-messages-00398 (2026-02)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        mention only (the summary states an ask, the chat states no directive that names this paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "grokking example paper")
 title:       grokking example paper
 note:        Vlad ported a grokking example into the repository and ran the first simple experiment to reproduce this well-known paper
@@ -2909,7 +2912,7 @@ context:
 message_key: 773745-260226 (exact)
 message_key: 773753-260226 (words 3) carries "Vlad says he cannot read all important papers"
 window_id:   summary-window-of-10-messages-00468 (2026-02)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        mention only (the summary states an ask, the chat states no directive that names this paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Beating the Power Law Scaling")
 title:       Beating the Power Law Scaling
 also named:  1 other window(s) name this paper
@@ -3031,7 +3034,7 @@ message_key: 776081-260227 (exact)
 message_key: 775991-260227 (words 4) carries "truncated SVD optimal low-rank approximation"
 window_id:   summary-window-of-10-messages-00492 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Eckart & Young (1936" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Eckart & Young" where the title belongs)
 title:       Eckart & Young (1936)
 also named:  1 other window(s) name this paper
 note:        truncated SVD optimal low-rank approximation, to be collected with all papers and related research
@@ -3055,7 +3058,7 @@ message_key: 775992-260227 (exact)
 message_key: 775984-260227 (words 3) carries "cited as an error-bound result for truncation"
 window_id:   summary-window-of-10-messages-00492 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Johnson-Lindenstrauss lemma (1984" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Johnson-Lindenstrauss lemma" where the title belongs)
 title:       Johnson-Lindenstrauss lemma (1984)
 note:        random projections, cited as an error-bound result for truncation
 entry:       Johnson-Lindenstrauss lemma (1984) | random projections, cited as an error-bound result for truncation
@@ -3078,7 +3081,7 @@ message_key: 776081-260227 (exact)
 message_key: 775991-260227 (words 4) carries "truncated SVD optimal low-rank approximation"
 window_id:   summary-window-of-10-messages-00492 (2026-02)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Mirsky (1960" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Mirsky" where the title belongs)
 title:       Mirsky (1960)
 also named:  1 other window(s) name this paper
 note:        truncated SVD optimal low-rank approximation, to be collected with all papers and related research
@@ -3283,7 +3286,7 @@ context:
 message_key: 778174-260301 (words 3)
 window_id:   summary-window-of-10-messages-00505 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "arjovsky_iclr2017.pdf (ICLR 2017" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "arjovsky_iclr2017.pdf" where the title belongs)
 title:       arjovsky_iclr2017.pdf (ICLR 2017)
 note:        linked as the source of the argument that a perfect discriminator on low-dimensional manifolds provides no usable gradients
 entry:       arjovsky_iclr2017.pdf (ICLR 2017) | linked as the source of the argument that a perfect discriminator on low-dimensional manifolds provides no usable gradients
@@ -3466,7 +3469,7 @@ context:
 message_key: 786283-260305 (weak 1)
 message_key: 786442-260306 (weak 1) carries "and that almost everyone transferring to other datasets calls something of their own grokking"
 window_id:   summary-window-of-10-messages-00531 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        mention only (the summary states an ask, the chat states no directive that names this paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "grokking on language data")
 title:       grokking on language data
 note:        a paper about grokking on language data; Vlad says one has to check and re-check it, and that almost everyone transferring to other datasets calls something of their own grokking
@@ -3630,7 +3633,7 @@ context:
 message_key: 789331-260307 (words 4)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "RLM paper (Recursive language model" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "RLM paper" where the title belongs)
 title:       RLM paper (Recursive language model)
 note:        cited as an example of externalizing KV or history query to async tool use for pipeline efficiency
 entry:       RLM paper (Recursive language model) | cited as an example of externalizing KV or history query to async tool use for pipeline efficiency
@@ -3700,7 +3703,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Brunner et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Brunner et al." where the title belongs)
 title:       Brunner et al. (2019)
 also named:  1 other window(s) name this paper
 note:        observed "no-op" attention in BERT
@@ -3722,7 +3725,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Clark et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Clark et al." where the title belongs)
 title:       Clark et al. (2019)
 also named:  1 other window(s) name this paper
 note:        observed "no-op" attention pattern in BERT
@@ -3744,7 +3747,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Devlin et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Devlin et al." where the title belongs)
 title:       Devlin et al. (2019)
 also named:  1 other window(s) name this paper
 note:        BERT, the encoder-Transformer where no-op was observed
@@ -3766,7 +3769,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig & Belinkov (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig & Belinkov" where the title belongs)
 title:       Vig & Belinkov (2019)
 also named:  1 other window(s) name this paper
 note:        first observed the attention sink phenomenon, called it "null attention"
@@ -3788,7 +3791,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig" where the title belongs)
 title:       Vig (2019)
 also named:  1 other window(s) name this paper
 note:        same "null attention" terminology
@@ -3810,7 +3813,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-10-messages-00546 (2026-03)
 kind:        mention only (the chat states 789925-260308 "check in C# (subtask) 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Xiao et al. (2023" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Xiao et al." where the title belongs)
 title:       Xiao et al. (2023)
 also named:  1 other window(s) name this paper
 note:        adopted the "attention sink" terminology
@@ -4041,7 +4044,7 @@ context:
 message_key: 798048-260311 (exact)
 window_id:   summary-window-of-10-messages-00562 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Ba/Hinton (2016" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Ba/Hinton" where the title belongs)
 title:       Ba/Hinton (2016)
 note:        fast/slow weights thread
 entry:       Ba/Hinton (2016) | fast/slow weights thread
@@ -4083,7 +4086,7 @@ context:
 message_key: 798048-260311 (exact)
 window_id:   summary-window-of-10-messages-00562 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schlag et al. (2021" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schlag et al." where the title belongs)
 title:       Schlag et al. (2021)
 note:        linear attention IS fast weight programming; proves Gated DeltaNet's state S is a fast weight matrix
 entry:       Schlag et al. (2021) | linear attention IS fast weight programming; proves Gated DeltaNet's state S is a fast weight matrix
@@ -4104,7 +4107,7 @@ context:
 message_key: 798048-260311 (exact)
 window_id:   summary-window-of-10-messages-00562 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schmidhuber (1992" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schmidhuber" where the title belongs)
 title:       Schmidhuber (1992)
 note:        fast/slow weights thread, early work on fast weight programming
 entry:       Schmidhuber (1992) | fast/slow weights thread, early work on fast weight programming
@@ -4125,7 +4128,7 @@ context:
 message_key: 798048-260311 (exact)
 window_id:   summary-window-of-10-messages-00562 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schmidhuber (1993" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Schmidhuber" where the title belongs)
 title:       Schmidhuber (1993)
 note:        Self-Modifying Networks: networks that modify own weights during inference
 entry:       Schmidhuber (1993) | Self-Modifying Networks: networks that modify own weights during inference
@@ -4343,10 +4346,12 @@ context:
 -- PAPERS entry 000189 --
 message_key: 798691-260311 (identifier)
 window_id:   summary-window-of-10-messages-00567 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its note, not by a title: "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie)
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 entry:       2202.05780 | "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" by Irie, Schlag, Csordas, Schmidhuber (ICML 2022); the weight matrix modifies itself, using outer products and the delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -4387,10 +4392,12 @@ context:
 -- PAPERS entry 000191 --
 message_key: 798691-260311 (identifier)
 window_id:   summary-window-of-10-messages-00567 (2026-03)
-kind:        mention only (the chat asks for no action)
+kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       Accelerating Neural Self-Improvement via Bootstrapping
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        follow-up to SRWM, ICLR 2023 Workshop
 entry:       Accelerating Neural Self-Improvement via Bootstrapping | follow-up to SRWM, ICLR 2023 Workshop
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -4456,7 +4463,7 @@ context:
 message_key: 799763-260312 (words 2)
 window_id:   summary-window-of-10-messages-00571 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "GROKFAST (Algorithm 2" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "GROKFAST" where the title belongs)
 title:       GROKFAST (Algorithm 2)
 note:        optimizer modification with α = 0.98, λ = 2.0, wd = 10.0 that boosts performance and convergence speed under grokking
 entry:       GROKFAST (Algorithm 2) | optimizer modification with α = 0.98, λ = 2.0, wd = 10.0 that boosts performance and convergence speed under grokking
@@ -4590,7 +4597,7 @@ window_id:   summary-window-of-10-messages-00605 (2026-03)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2602.08857
 title:       (the chat names this paper by its note, not by a title: linked with no comment on its content)
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        linked with no comment on its content
 entry:       2602.08857 | linked with no comment on its content
 carrier:     Synth: https://arxiv.org/abs/2602.08857
@@ -4607,13 +4614,16 @@ context:
    803177-260313 Synth: its three weeks
 
 -- PAPERS entry 000201 --
-message_key: 803000-260313 (words 4)
+message_key: 803002-260313 (identifier)
+message_key: 803000-260313 (words 4) carries "The Art of Transformer Programming (Yaniv Leviathan"
 window_id:   summary-window-of-10-messages-00605 (2026-03)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "The Art of Transformer Programming (Yaniv Leviathan, Google" where the title belongs)
+kind:        mention only (the summary states an ask, the chat states no directive that names this paper)
+identifier:  arXiv:2602.08857
 title:       The Art of Transformer Programming (Yaniv Leviathan, Google)
+also named:  3 other window(s) name this paper
 note:        a book/tutorial showing how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
 entry:       The Art of Transformer Programming (Yaniv Leviathan, Google) | a book/tutorial showing how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition
+carrier:     Synth: https://arxiv.org/abs/2602.08857
 carrier:     Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
 context:
    802944-260313 Synth: in arithemtic
@@ -4653,7 +4663,7 @@ context:
 message_key: 803475-260313 (words 3)
 window_id:   summary-window-of-10-messages-00608 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "From Zero (DeepSeek" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "From Zero" where the title belongs)
 title:       From Zero (DeepSeek)
 note:        published by DeepSeek; Synth claims AI companies attacked reinforcement learning afterwards to slow other labs from copying it
 entry:       From Zero (DeepSeek) | published by DeepSeek; Synth claims AI companies attacked reinforcement learning afterwards to slow other labs from copying it
@@ -4783,7 +4793,7 @@ context:
 message_key: 806466-260316 (exact)
 window_id:   summary-window-of-10-messages-00623 (2026-03)
 kind:        mention only (the chat states 806449-260316 "--- For groking, check the embedding size 1", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Theoretical Limitations of Self-Attention in Neural Sequence Models (Hahn, 2020, TACL" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Theoretical Limitations of Self-Attention in Neural Sequence Models" where the title belongs)
 title:       Theoretical Limitations of Self-Attention in Neural Sequence Models (Hahn, 2020, TACL)
 also named:  1 other window(s) name this paper
 note:        key finding: self-attention cannot model periodic finite-state languages (PARITY) nor hierarchical structure (DYCK languages) unless the number of layers/heads increases with input length
@@ -4831,7 +4841,7 @@ context:
 message_key: 807319-260316 (exact)
 window_id:   summary-window-of-10-messages-00627 (2026-03)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Rao & Ballard, Friston (predictive coding" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Rao & Ballard, Friston" where the title belongs)
 title:       Rao & Ballard, Friston (predictive coding)
 note:        cited as neuroscience-grounded alternative to standard attention, mapping Q to prediction error signal and R to correction signal
 entry:       Rao & Ballard, Friston (predictive coding) | cited as neuroscience-grounded alternative to standard attention, mapping Q to prediction error signal and R to correction signal
@@ -5721,7 +5731,7 @@ message_key: 808443-260317 (exact)
 message_key: 808442-260317 (words 3) carries "listed under training stability techniques"
 window_id:   summary-window-of-10-messages-00636 (2026-03)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Stabilizing Transformer Training by Preventing Attention Entropy Collapse (PMLR v202 zhai23a" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Stabilizing Transformer Training by Preventing Attention Entropy Collapse" where the title belongs)
 title:       Stabilizing Transformer Training by Preventing Attention Entropy Collapse (PMLR v202 zhai23a)
 note:        listed under training stability techniques
 entry:       Stabilizing Transformer Training by Preventing Attention Entropy Collapse (PMLR v202 zhai23a) | listed under training stability techniques
@@ -5835,7 +5845,7 @@ message_key: 808500-260317 (words 3) carries "claims \"Slingshot is essential fo
 message_key: 808506-260317 (words 2) carries "Synth calls it hard to read"
 window_id:   summary-window-of-10-messages-00640 (2026-03)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "slingshot paper (title not given" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "slingshot paper" where the title belongs)
 title:       slingshot paper (title not given)
 note:        claims "Slingshot is essential for groking"; says slingshots could lead to generalization because they prevent full SC; cites Nanda et al. (2023) on SC causing slingshots; Synth calls it hard to read, complicated, muddy, needing grounding
 entry:       slingshot paper (title not given) | claims "Slingshot is essential for groking"; says slingshots could lead to generalization because they prevent full SC; cites Nanda et al. (2023) on SC causing slingshots; Synth calls it hard to read, complicated, muddy, needing grounding
@@ -6784,7 +6794,7 @@ context:
 message_key: 833532-260402 (exact)
 window_id:   summary-window-of-10-messages-00716 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Edge of Stability (Cohen 2021" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Edge of Stability" where the title belongs)
 title:       Edge of Stability (Cohen 2021)
 note:        one of 3 papers synthesized in gradient-descent-failures-report.txt, on the edge-of-stability regime
 entry:       Edge of Stability (Cohen 2021) | one of 3 papers synthesized in gradient-descent-failures-report.txt, on the edge-of-stability regime
@@ -6805,7 +6815,7 @@ context:
 message_key: 833532-260402 (exact)
 window_id:   summary-window-of-10-messages-00716 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Failures (Shalev-Shwartz 2017" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Failures" where the title belongs)
 title:       Failures (Shalev-Shwartz 2017)
 note:        one of 3 papers synthesized in the report, on training failures
 entry:       Failures (Shalev-Shwartz 2017) | one of 3 papers synthesized in the report, on training failures
@@ -6826,7 +6836,7 @@ context:
 message_key: 833532-260402 (exact)
 window_id:   summary-window-of-10-messages-00716 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Non-Convergence (Zhang 2022 ICML" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Non-Convergence" where the title belongs)
 title:       Non-Convergence (Zhang 2022 ICML)
 note:        one of 3 papers synthesized in the report, on non-convergence
 entry:       Non-Convergence (Zhang 2022 ICML) | one of 3 papers synthesized in the report, on non-convergence
@@ -7123,7 +7133,7 @@ context:
 message_key: 854446-260411 (weak 1)
 window_id:   summary-window-of-10-messages-00758 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "3DGraphLLM (series of works by Tatyana Zemskova" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "3DGraphLLM" where the title belongs)
 title:       3DGraphLLM (series of works by Tatyana Zemskova)
 note:        graph edges help robots better understand the surrounding world
 entry:       3DGraphLLM (series of works by Tatyana Zemskova) | graph edges help robots better understand the surrounding world
@@ -7165,7 +7175,7 @@ context:
 message_key: 854446-260411 (words 2)
 window_id:   summary-window-of-10-messages-00758 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Field Matching (series of works by Alexander Kolesov" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Field Matching" where the title belongs)
 title:       Field Matching (series of works by Alexander Kolesov)
 note:        generative model based on the idea of electrostatic field alignment
 entry:       Field Matching (series of works by Alexander Kolesov) | generative model based on the idea of electrostatic field alignment
@@ -7391,14 +7401,16 @@ context:
    877305-260422 Synth: but
 
 -- PAPERS entry 000322 --
-message_key: 883805-260424 (exact)
+message_key: 884112-260424 (identifier)
+message_key: 883805-260424 (exact) carries "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
 window_id:   summary-window-of-10-messages-00815 (2026-04)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence")
+identifier:  arXiv:2603.19664
 title:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        forwarded paper from DeepSeek-AI on efficient million-token context intelligence, with paper PDF, code, model collection, and review links
 entry:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | forwarded paper from DeepSeek-AI on efficient million-token context intelligence, with paper PDF, code, model collection, and review links
+carrier:     Synth: https://arxiv.org/abs/2603.19664
 carrier:     Vlad [russia][ml]: Разбор архитектуры свежего DeepSeek-V4. Впечатляет вот это: на контексте в миллион токенов V4 требует всего 27% FLOPs при инференсе одного токена и лишь 10% KV-кэша от объёмов V3.2. DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence DeepSeek-AI Paper: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf Code: https://github.com/deepseek-ai/DeepGEMM Model: https://huggingface.co/collections/deepseek-ai/deepseek-v4 Review: https://arxiviq.substack.com/p/deepseek-v4-towards-highly-efficient # TL;DR ЧТО сделали: DeepSeek-AI представили серию моделей DeepSeek-V4 (включая Pro-версию на 1.6T параметров и Flash на 284B). Авторы разработали новую гибридную архитектуру внимания, внедрили residual connections, ограниченные многообразием, и оптимизатор Muon, чтобы нативно и эффективно поддерживать окно контекста в миллион токенов. ПОЧЕМУ это важно: Квадратичная сложность механизма внимания и линейный рост KV-кэша долгое время оставались главным боттлнеком для длинного контекста. За счёт уменьшения размера KV-кэша на 90% и снижения FLOPs на инференсе на 73% (на отметке в миллион токенов по сравнению с предыдущим поколением), новая архитектура делает масштабный кросс-документный анализ, онлайн-обучение и постоянные агентские рассуждения вычислительно и экономически оправданными. Для практиков: DeepSeek-V4 объединяет недавние достижения в масштабировании MoE, обучении с подкреплением и системной инженерии. Для инженеров и стратегов выход V4 доказывает: барьер для работы с экстремально длинным контекстом больше не упирается исключительно в железо. Его можно планомерно преодолеть с помощью алгоритмической компрессии, специализированных ядер и строгой post-training дистилляции, достигая при этом качества на уровне топовых проприетарных моделей. Глубоко искать здесь: https://t.me/gonzo_ML_podcasts/3324
 context:
    883108-260424 Synth: Gpu doed
@@ -7418,7 +7430,7 @@ window_id:   summary-window-of-10-messages-00815 (2026-04)
 kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.19664
 title:       (the chat names this paper by its identifier only)
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        a bare link with no description
 entry:       arxiv:2603.19664 | a bare link with no description
 carrier:     Synth: https://arxiv.org/abs/2603.19664
@@ -7464,7 +7476,7 @@ context:
 message_key: 905227-260509 (exact)
 window_id:   summary-window-of-10-messages-00818 (2026-05)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip (2024" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip" where the title belongs)
 title:       LayerSkip (2024)
 also named:  2 other window(s) name this paper
 note:        end-to-end solution for LLM inference acceleration; during training applies layer dropout with low dropout rates for earlier layers and higher dropout rates for later layers, and early exit loss where all transformer layers share the same exit; the recipe increases the accuracy of early exit at earlier layers
@@ -7908,7 +7920,7 @@ context:
 message_key: 1095922-260915 (weak 1)
 window_id:   summary-window-of-10-messages-00913 (2026-09)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "PC-ALM (Sakana AI" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "PC-ALM" where the title belongs)
 title:       PC-ALM (Sakana AI)
 note:        proposes augmented Lagrangian predictive coding that trains networks up to 1000 layers, converging exactly to the backprop gradient on linear networks using only neighboring-layer connections, almost as good as backprop (about 2 percentage points accuracy difference on MNIST), no gain in accuracy or training speed
 entry:       PC-ALM (Sakana AI) | proposes augmented Lagrangian predictive coding that trains networks up to 1000 layers, converging exactly to the backprop gradient on linear networks using only neighboring-layer connections, almost as good as backprop (about 2 percentage points accuracy difference on MNIST), no gain in accuracy or training speed
@@ -7929,7 +7941,7 @@ context:
 message_key: 1104018-260919 (weak 1)
 window_id:   summary-window-of-10-messages-00917 (2026-09)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ICLR paper (Vlad, in preparation" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ICLR paper" where the title belongs)
 title:       ICLR paper (Vlad, in preparation)
 note:        Vlad is preparing a paper at ICLR about these observations, but so far it has not been possible to extend these observations to larger tasks
 entry:       ICLR paper (Vlad, in preparation) | Vlad is preparing a paper at ICLR about these observations, but so far it has not been possible to extend these observations to larger tasks
@@ -8249,7 +8261,7 @@ context:
 message_key: 1130835-261010 (exact)
 window_id:   summary-window-of-10-messages-00975 (2026-10)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ES at Scale (Sep 2025" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ES at Scale" where the title belongs)
 title:       ES at Scale (Sep 2025)
 also named:  1 other window(s) name this paper
 note:        full-parameter LLM fine-tuning with ES, positioned against PPO and GRPO; the authors say it overturns the belief that ES doesn't scale to modern model sizes
@@ -8695,7 +8707,7 @@ context:
 message_key: 1183848-261113 (words 2)
 window_id:   summary-window-of-10-messages-01033 (2026-11)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "softmax bottleneck paper (D≪V" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "softmax bottleneck paper" where the title belongs)
 title:       softmax bottleneck paper (D≪V)
 note:        authors show the softmax bottleneck hurts optimization, not just expressivity; raising head rank 32→4096 made 2B-model pretraining converge 16× faster
 entry:       softmax bottleneck paper (D≪V) | authors show the softmax bottleneck hurts optimization, not just expressivity; raising head rank 32→4096 made 2B-model pretraining converge 16× faster
@@ -8985,7 +8997,7 @@ window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        mention only (the chat states 593343-251115 "samsung did asic simulator to try alot of different designs", but that sentence names no paper)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its note, not by a title: linked by Synth while looking for the paper on Rosenblatt error-correction convergence)
-also named:  2 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        linked by Synth while looking for the paper on Rosenblatt error-correction convergence
 entry:       2305.08891 | linked by Synth while looking for the paper on Rosenblatt error-correction convergence
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -9483,7 +9495,7 @@ message_key: 642640-251212 (words 7)
 message_key: 642642-251212 (words 10) carries "states that SGD solutions sharing an early small portion of the trajectory are connected by a low-loss linear path"
 window_id:   summary-window-of-100-messages-00008 (2025-12)
 kind:        mention only (the chat states 662922-251224 "So try 1", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Linear mode connectivity and the lottery ticket hypothesis (Frankle, Dziugaite, Roy, Carbin, ICML 2020" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Linear mode connectivity and the lottery ticket hypothesis" where the title belongs)
 title:       Linear mode connectivity and the lottery ticket hypothesis (Frankle, Dziugaite, Roy, Carbin, ICML 2020)
 also named:  1 other window(s) name this paper
 note:        states that SGD solutions sharing an early small portion of the trajectory are connected by a low-loss linear path, that LMC is used for pruning and model averaging, and that simple convexity measures show no obvious transition when SGD enters the convex region
@@ -10052,15 +10064,18 @@ context:
    ... 58 messages ...
 
 -- PAPERS entry 000426 --
-message_key: 716826-260128 (exact)
+message_key: 716829-260128 (identifier)
+message_key: 716826-260128 (exact) carries "usenix.org/system/files/sec22-burk.pdf"
 message_key: 716827-260128 (weak 1) carries "\"How humans decompile\""
 message_key: 716828-260128 (words 3) carries "decompilation benchmark and environment"
 window_id:   summary-window-of-100-messages-00015 (2026-01)
 kind:        mention only (the chat states 716754-260128 "weight watchers, look at the per layer alpha values", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "usenix.org/system/files/sec22-burk.pdf")
+identifier:  (the chat gives arXiv id 2403.05286 to more than 1 title, so the report cannot tell which paper this row names)
 title:       usenix.org/system/files/sec22-burk.pdf
+also named:  1 other window(s) name this paper
 note:        "How humans decompile", decompilation benchmark and environment
 entry:       usenix.org/system/files/sec22-burk.pdf | "How humans decompile", decompilation benchmark and environment
+carrier:     Synth: https://arxiv.org/abs/2403.05286v1
 carrier:     Synth: https://www.usenix.org/system/files/sec22-burk.pdf
 carrier:     Synth: How humand decompile
 carrier:     Synth: Decompilation benchmark. Environment. 'perfect decompilation'
@@ -10079,7 +10094,8 @@ context:
    716831-260128 Synth: we should do this too
    716832-260128 Synth: called "next action prediction"
    716833-260128 Synth: you have environment, where human can perform task
-   ... 81 messages ...
+   716834-260128 Synth: then we put agent in environment
+   ... 80 messages ...
 
 -- PAPERS entry 000427 --
 message_key: 738657-260209 (identifier)
@@ -10412,8 +10428,8 @@ context:
 message_key: 743969-260211 (exact)
 message_key: 743984-260211 (words 7) carries "Vlad says he is still convinced it was the right idea and it allows unusual results"
 window_id:   summary-window-of-100-messages-00020 (2026-02)
-kind:        mention only (the chat states 743984-260211 "All that remains is to learn how to implement it effectively on modern hardware", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015" where the title belongs)
+kind:        mention only (the chat asks for another paper)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Synaptic Ensemble: A Structural Unit of Neural Networks" where the title belongs)
 title:       Synaptic Ensemble: A Structural Unit of Neural Networks (Habr, 2015)
 also named:  1 other window(s) name this paper
 note:        https://habr.com/ru/articles/249031/ — Synth notes Vlad has been doing this since 2015; Vlad says he is still convinced it was the right idea and it allows unusual results, all that remains is to implement it effectively on modern hardware
@@ -11156,7 +11172,7 @@ context:
 message_key: 757531-260217 (words 3)
 window_id:   summary-window-of-100-messages-00033 (2026-02)
 kind:        mention only (the chat states 757049-260217 "then they had jack dorsey implement "bluesky", but they never really used the advanced stuff", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gromov (grokking papers" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Gromov" where the title belongs)
 title:       Gromov (grokking papers)
 note:        Vlad says many papers by Gromov show the simplest way to reach grokking without weight decay is full-batch gradient descent, with no stochasticity
 entry:       Gromov (grokking papers) | Vlad says many papers by Gromov show the simplest way to reach grokking without weight decay is full-batch gradient descent, with no stochasticity
@@ -11263,7 +11279,7 @@ context:
 message_key: 759238-260219 (words 2)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2019 (NeurIPS, FQF" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2019" where the title belongs)
 title:       2019 (NeurIPS, FQF)
 also named:  1 other window(s) name this paper
 note:        new Atari SOTA for non-distributed agents
@@ -11288,7 +11304,7 @@ context:
 message_key: 759238-260219 (words 2)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2024 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2024" where the title belongs)
 title:       2024 (Nature)
 also named:  1 other window(s) name this paper
 note:        opponent striatal circuits for distributional RL
@@ -11314,7 +11330,7 @@ message_key: 759237-260219 (words 2)
 message_key: 759238-260219 (exact) carries "multidimensional distributional map in dopamine"
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2025 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "2025" where the title belongs)
 title:       2025 (Nature)
 also named:  1 other window(s) name this paper
 note:        multidimensional distributional map in dopamine
@@ -11341,7 +11357,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Bellemare et al. 2017 (ICML, C51" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Bellemare et al. 2017" where the title belongs)
 title:       Bellemare et al. 2017 (ICML, C51)
 also named:  1 other window(s) name this paper
 note:        foundational, learns the full return distribution
@@ -11393,7 +11409,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018 (AAAI, QR-DQN" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018" where the title belongs)
 title:       Dabney et al. 2018 (AAAI, QR-DQN)
 also named:  1 other window(s) name this paper
 note:        quantile regression, outperforms C51
@@ -11418,7 +11434,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018 (ICML, IQN" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2018" where the title belongs)
 title:       Dabney et al. 2018 (ICML, IQN)
 also named:  1 other window(s) name this paper
 note:        full quantile function, 2x sample efficiency
@@ -11443,7 +11459,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2020 (Nature" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Dabney et al. 2020" where the title belongs)
 title:       Dabney et al. 2020 (Nature)
 also named:  1 other window(s) name this paper
 note:        dopamine neurons encode distributional predictions
@@ -11468,7 +11484,7 @@ context:
 message_key: 759240-260219 (exact)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Decomposing causality into its synergistic, unique, and redundant components (Martinez-Sanchez, Arranz, Lozano-Duran, Caltech/MIT, Nature Communications, Nov 2024" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Decomposing causality into its synergistic, unique, and redundant components" where the title belongs)
 title:       Decomposing causality into its synergistic, unique, and redundant components (Martinez-Sanchez, Arranz, Lozano-Duran, Caltech/MIT, Nature Communications, Nov 2024)
 also named:  1 other window(s) name this paper
 note:        SURD decomposes causality into synergistic, unique, and redundant information-theoretic components; measures causality from hidden variables; non-intrusive, works with scarce samples, nonlinear dependencies, self-causation, collider effects, exogenous confounders
@@ -11493,7 +11509,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind (Minimax-optimal" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind" where the title belongs)
 title:       DeepMind (Minimax-optimal)
 also named:  1 other window(s) name this paper
 note:        proves theoretical guarantees
@@ -11518,7 +11534,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind 2023 (Nat Neurosci" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "DeepMind 2023" where the title belongs)
 title:       DeepMind 2023 (Nat Neurosci)
 also named:  1 other window(s) name this paper
 note:        prefrontal cortex uses distributional RL
@@ -11543,7 +11559,7 @@ context:
 message_key: 759237-260219 (exact)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Discovering state-of-the-art reinforcement learning algorithms (Oh, Farquhar, Silver et al., Google DeepMind, Nature 648:312-319, 2025" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Discovering state-of-the-art reinforcement learning algorithms" where the title belongs)
 title:       Discovering state-of-the-art reinforcement learning algorithms (Oh, Farquhar, Silver et al., Google DeepMind, Nature 648:312-319, 2025)
 also named:  1 other window(s) name this paper
 note:        meta-learns the RL update rule itself; a meta-network replaces hand-designed loss functions; DiscoRL (Disco103) outperforms all existing RL algorithms on Atari and generalizes to unseen benchmarks
@@ -11568,7 +11584,7 @@ context:
 message_key: 759238-260219 (words 3)
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        mention only (the chat states 759193-260219 "then do ML model; so they dont even have to read that; so ML can simulate response, as if they had read it", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Hessel et al. 2018 (AAAI, Rainbow" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Hessel et al. 2018" where the title belongs)
 title:       Hessel et al. 2018 (AAAI, Rainbow)
 also named:  1 other window(s) name this paper
 note:        combines C51 plus 5 other improvements
@@ -11597,7 +11613,7 @@ message_key: 759671-260219 (weak 1) carries "port to pytorch"
 message_key: 759238-260219 (words 2) carries "summary of method and author improvements"
 window_id:   summary-window-of-100-messages-00037 (2026-02)
 kind:        try (matched: replicate)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "variational-dropout-sparsifies-dnn paper (bayesgroup" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "variational-dropout-sparsifies-dnn paper" where the title belongs)
 title:       variational-dropout-sparsifies-dnn paper (bayesgroup)
 asked by:    replicate; document process, and steps for replication
 ask_key:     759671-260219
@@ -12013,7 +12029,7 @@ context:
 message_key: 773745-260226 (exact)
 message_key: 773746-260226 (words 9) carries "the point is that a perfect network still trains slower than exponentially because of data distribution"
 window_id:   summary-window-of-100-messages-00046 (2026-02)
-kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
+kind:        mention only (the summary states an ask, the chat states no directive that names this paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Beating the Power Law Scaling")
 title:       Beating the Power Law Scaling
 also named:  1 other window(s) name this paper
@@ -12209,7 +12225,7 @@ message_key: 775991-260227 (words 4) carries "truncated SVD optimal low-rank app
 message_key: 775931-260227 (weak 1) carries "to be collected with related research"
 window_id:   summary-window-of-100-messages-00049 (2026-02)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Eckart & Young (1936" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Eckart & Young" where the title belongs)
 title:       Eckart & Young (1936)
 also named:  1 other window(s) name this paper
 note:        truncated SVD optimal low-rank approximation, to be collected with related research
@@ -12251,7 +12267,7 @@ message_key: 775991-260227 (words 4) carries "truncated SVD optimal low-rank app
 message_key: 775931-260227 (weak 1) carries "to be collected with related research"
 window_id:   summary-window-of-100-messages-00049 (2026-02)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Mirsky (1960" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Mirsky" where the title belongs)
 title:       Mirsky (1960)
 also named:  1 other window(s) name this paper
 note:        truncated SVD optimal low-rank approximation, to be collected with related research
@@ -12842,7 +12858,7 @@ message_key: 788481-260307 (words 4)
 message_key: 788486-260307 (words 2) carries "Synth asks to check whether it works or can do that"
 window_id:   summary-window-of-100-messages-00053 (2026-03)
 kind:        mention only (the chat states 787010-260306 "we may want to try", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "skill transfer matrices paper (via https://x.com/iScienceLuvr/status/1939613827559309390" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "skill transfer matrices paper" where the title belongs)
 title:       skill transfer matrices paper (via https://x.com/iScienceLuvr/status/1939613827559309390)
 note:        Synth asks to check whether it works or can do that
 entry:       skill transfer matrices paper (via https://x.com/iScienceLuvr/status/1939613827559309390) | Synth asks to check whether it works or can do that
@@ -12975,7 +12991,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Brunner et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Brunner et al." where the title belongs)
 title:       Brunner et al. (2019)
 also named:  1 other window(s) name this paper
 note:        observed "no-op" attention in BERT
@@ -13000,7 +13016,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Clark et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Clark et al." where the title belongs)
 title:       Clark et al. (2019)
 also named:  1 other window(s) name this paper
 note:        observed "no-op" attention pattern in BERT
@@ -13025,7 +13041,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Devlin et al. (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Devlin et al." where the title belongs)
 title:       Devlin et al. (2019)
 also named:  1 other window(s) name this paper
 note:        BERT, the encoder-Transformer where no-op was observed
@@ -13075,7 +13091,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig & Belinkov (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig & Belinkov" where the title belongs)
 title:       Vig & Belinkov (2019)
 also named:  1 other window(s) name this paper
 note:        first observed the attention sink phenomenon, called it "null attention"
@@ -13100,7 +13116,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig (2019" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vig" where the title belongs)
 title:       Vig (2019)
 also named:  1 other window(s) name this paper
 note:        same "null attention" terminology
@@ -13125,7 +13141,7 @@ context:
 message_key: 790483-260308 (exact)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 kind:        mention only (the chat states 789060-260307 "look at N tasks and inference 2", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Xiao et al. (2023" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Xiao et al." where the title belongs)
 title:       Xiao et al. (2023)
 also named:  1 other window(s) name this paper
 note:        adopted the "attention sink" terminology
@@ -13542,10 +13558,12 @@ message_key: 798691-260311 (identifier)
 message_key: 798115-260311 (exact) carries "Irie"
 message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        try (matched: read)
 identifier:  arXiv:2202.05780
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
+asked by:    1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL)
+ask_key:     798691-260311
 note:        Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 entry:       2202.05780 | Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" — SRWM, the weight matrix modifies itself, uses outer products + delta update rule
 carrier:     Synth: Task-964 created. Research: Modern Self-Referential Weight Matrix (ICML 2022) in project.llm-research. project.llm-research/260311.task-964.research-modern-self-referential-weight-matrix-icml2022/ ├── .00-specification.txt ├── .01-notes.txt ├── .03-verification.txt ├── task-964.subtask-read-paper.txt ├── task-964.subtask-connection-to-linear-attention.txt └── task-964.subtask-recursive-self-improvement.txt Paper: Irie, Schlag, Csordas, Schmidhuber (ICML 2022) "A Modern Self-Referential Weight Matrix That Learns to Modify Itself" arXiv: https://arxiv.org/abs/2202.05780 Code: https://github.com/IDSIA/modern-srwm Key distinction from standard fast weight programmers: In FWPs, a slow network modifies a fast weight matrix. In SRWM, the weight matrix modifies itself — the program rewrites its own code at runtime. Uses outer products + delta update rule (same primitives as DeltaNet/Gated DeltaNet). 3 subtasks: 1. Read paper — extract architecture, update rules, experiments (few-shot + multi-task RL) 2. Connection to linear attention — map SRWM to DeltaNet/Gated DeltaNet in Qwen3-Coder-Next. Is DeltaNet a special case of SRWM? Is DeltaNet implicitly self-referential through the autoregressive loop? 3. Recursive self-improvement — analyze the meta-meta-learning claim, divergence prevention, connection to Godel machines Lineage: Schmidhuber 1992 → Schlag 2021 (linear attention = FWP) → this paper (SRWM) → follow-up: "Accelerating Neural Self-Improvement via Bootstrapping" (ICLR 2023 Workshop)
@@ -13617,11 +13635,9 @@ context:
 -- PAPERS entry 000549 --
 message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2406.06484
 title:       Parallelizing Linear Transformers with the Delta Rule over Sequence Length
-asked by:    subtask-read-paper
-ask_key:     798691-260311
 note:        Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) — delta rule for linear attention state updates, parallelizable, direct descendant of fast weight programming
 entry:       2406.06484 | Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) — delta rule for linear attention state updates, parallelizable, direct descendant of fast weight programming
 carrier:     Synth: Fast Weight Programmer Papers — Schlag et al. & Related Core Fast Weight Lineage 1. Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks" Neural Computation 4(1):131-139 DOI: 10.1162/neco.1992.4.1.131 — Original fast/slow weight concept. Slow network learns to program fast weight matrix. 2. Ba, Hinton, Mnih, Leibo, Ionescu (2016) "Using Fast Weights to Attend to the Recent Past" arXiv: https://arxiv.org/abs/1610.06258 | NeurIPS 2016 — Fast weight matrix updated by outer product of hidden states, queried like attention. 3. Schlag, Munkhdalai, Schmidhuber (2020) "Learning Associative Inference Using Fast Weight Memory" arXiv: https://arxiv.org/abs/2011.07831 | ICLR 2021 — Fast weight memory for associative reasoning tasks. 4. Schlag, Irie, Schmidhuber (2021) ← THE KEY PAPER "Linear Transformers Are Secretly Fast Weight Programmers" arXiv: https://arxiv.org/abs/2102.11174 | ICML 2021 Code: https://github.com/ischlag/fast-weight-transformers — Proved linear attention = fast weight programming. The state matrix in linear attention IS a fast weight matrix being programmed by outer-product updates. 5. Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers" arXiv: https://arxiv.org/abs/2106.06295 | NeurIPS 2021 Code: https://github.com/IDSIA/recurrent-fwp — Extends fast weight programmers beyond simple linear attention with recurrent update rules. 6. Irie, Schmidhuber (2022) "Images as Weight Matrices" arXiv: https://arxiv.org/abs/2210.06184 — Images stored/retrieved as weight matrices in fast weight memory. Fast Weight Primer (2025) 7. Fast Weight Programming Primer (2025) arXiv: https://arxiv.org/abs/2508.08435 — Recent primer/tutorial on the fast weight programming framework. DeltaNet Lineage (Modern Successors) 8. Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) arXiv: https://arxiv.org/abs/2406.06484 — Delta rule for linear attention state updates. Parallelizable. Direct descendant of fast weight programming. 9. Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule" arXiv: https://arxiv.org/abs/2412.06464 | ICLR 2025 — Adds gating to DeltaNet. The architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers. Connection Map Schmidhuber 1992 (fast/slow weights) │ ├── Ba, Hinton 2016 (fast weights + outer product) │ │ │ └── Schlag, Irie, Schmidhuber 2021 ← BRIDGE PAPER │ "linear attention = fast weight programming" │ │ │ ├── Irie et al. 2021 (recurrent FWP) │ │ │ └── Yang et al. 2024 (DeltaNet) │ │ │ └── Yang et al. 2024 (Gated DeltaNet) │ │ │ └── Qwen3-Coder-Next / Qwen3.5 │ (linear_attention layers) │ └── Schlag, Munkhdalai 2020 (associative inference) The Schlag 2021 paper is the critical bridge — it proved that the state matrix S in linear attention is mathematically identical to a fast weight matrix being programmed by the input sequence. This means DeltaNet's recurrent state S is a fast weight
@@ -13643,11 +13659,9 @@ context:
 -- PAPERS entry 000550 --
 message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        try (matched: read)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2412.06464
 title:       Gated Delta Networks: Improving Mamba2 with Delta Rule
-asked by:    subtask-read-paper
-ask_key:     798691-260311
 note:        Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule", ICLR 2025 — adds gating to DeltaNet, the architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers
 entry:       2412.06464 | Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule", ICLR 2025 — adds gating to DeltaNet, the architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers
 carrier:     Synth: Fast Weight Programmer Papers — Schlag et al. & Related Core Fast Weight Lineage 1. Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative to Dynamic Recurrent Networks" Neural Computation 4(1):131-139 DOI: 10.1162/neco.1992.4.1.131 — Original fast/slow weight concept. Slow network learns to program fast weight matrix. 2. Ba, Hinton, Mnih, Leibo, Ionescu (2016) "Using Fast Weights to Attend to the Recent Past" arXiv: https://arxiv.org/abs/1610.06258 | NeurIPS 2016 — Fast weight matrix updated by outer product of hidden states, queried like attention. 3. Schlag, Munkhdalai, Schmidhuber (2020) "Learning Associative Inference Using Fast Weight Memory" arXiv: https://arxiv.org/abs/2011.07831 | ICLR 2021 — Fast weight memory for associative reasoning tasks. 4. Schlag, Irie, Schmidhuber (2021) ← THE KEY PAPER "Linear Transformers Are Secretly Fast Weight Programmers" arXiv: https://arxiv.org/abs/2102.11174 | ICML 2021 Code: https://github.com/ischlag/fast-weight-transformers — Proved linear attention = fast weight programming. The state matrix in linear attention IS a fast weight matrix being programmed by outer-product updates. 5. Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers" arXiv: https://arxiv.org/abs/2106.06295 | NeurIPS 2021 Code: https://github.com/IDSIA/recurrent-fwp — Extends fast weight programmers beyond simple linear attention with recurrent update rules. 6. Irie, Schmidhuber (2022) "Images as Weight Matrices" arXiv: https://arxiv.org/abs/2210.06184 — Images stored/retrieved as weight matrices in fast weight memory. Fast Weight Primer (2025) 7. Fast Weight Programming Primer (2025) arXiv: https://arxiv.org/abs/2508.08435 — Recent primer/tutorial on the fast weight programming framework. DeltaNet Lineage (Modern Successors) 8. Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) arXiv: https://arxiv.org/abs/2406.06484 — Delta rule for linear attention state updates. Parallelizable. Direct descendant of fast weight programming. 9. Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule" arXiv: https://arxiv.org/abs/2412.06464 | ICLR 2025 — Adds gating to DeltaNet. The architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers. Connection Map Schmidhuber 1992 (fast/slow weights) │ ├── Ba, Hinton 2016 (fast weights + outer product) │ │ │ └── Schlag, Irie, Schmidhuber 2021 ← BRIDGE PAPER │ "linear attention = fast weight programming" │ │ │ ├── Irie et al. 2021 (recurrent FWP) │ │ │ └── Yang et al. 2024 (DeltaNet) │ │ │ └── Yang et al. 2024 (Gated DeltaNet) │ │ │ └── Qwen3-Coder-Next / Qwen3.5 │ (linear_attention layers) │ └── Schlag, Munkhdalai 2020 (associative inference) The Schlag 2021 paper is the critical bridge — it proved that the state matrix S in linear attention is mathematically identical to a fast weight matrix being programmed by the input sequence. This means DeltaNet's recurrent state S is a fast weight
@@ -13915,7 +13929,7 @@ window_id:   summary-window-of-100-messages-00060 (2026-03)
 kind:        mention only (the chat states 802810-260313 "KV cache check/query, is function etc 3", but that sentence names no paper)
 identifier:  arXiv:2602.08857
 title:       (the chat names this paper by its note, not by a title: linked by Synth with no comment)
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        linked by Synth with no comment
 entry:       2602.08857 | linked by Synth with no comment
 carrier:     Synth: https://arxiv.org/abs/2602.08857
@@ -13973,14 +13987,17 @@ context:
    ... 20 messages ...
 
 -- PAPERS entry 000562 --
-message_key: 803000-260313 (exact)
+message_key: 803002-260313 (identifier)
+message_key: 803000-260313 (exact) carries "The Art of Transformer Programming"
 message_key: 802892-260313 (exact) carries "sorting"
 window_id:   summary-window-of-100-messages-00060 (2026-03)
 kind:        mention only (the chat states 802810-260313 "KV cache check/query, is function etc 3", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "The Art of Transformer Programming")
+identifier:  (the chat gives arXiv id 2602.08857 to more than 1 title, so the report cannot tell which paper this row names)
 title:       The Art of Transformer Programming
+also named:  3 other window(s) name this paper
 note:        a book/tutorial by Yaniv Leviathan (Google) on manually programming transformers by hand-setting weights to implement searching, sorting, and addition
 entry:       The Art of Transformer Programming | a book/tutorial by Yaniv Leviathan (Google) on manually programming transformers by hand-setting weights to implement searching, sorting, and addition
+carrier:     Synth: https://arxiv.org/abs/2602.08857
 carrier:     Synth: "The Art of Transformer Programming" Author: Yaniv Leviathan (Google) Key Contribution: A book/tutorial demonstrating how to manually program transformers by hand-setting weights to implement algorithms like searching, sorting, and addition.
 carrier:     Vlad [russia][ml]: I've already run a similar experiment on ImageNet because I'm sure it should work. The Exploration/Exploitation trade-off, and so on. The thing is, to figure out that the network is failing on a specific example, you have to run it through the network first, which takes about as long as a normal run. So, to quickly test the idea, it's easier to pass all the gradients through but not accumulate them into a single scalar, instead leaving them as a matrix of size (batch_size, 1). After that, you look at all the losses and take advantage of the fact that for classification, loss is not monotonically related to accuracy. I take the highest loss where the argmax is correct and the lowest loss where the argmax is incorrect. Then I train only on examples within this range, which can be slightly expanded. The other channels are multiplied by 0 before the loss is aggregated. Unexpectedly, the result wasn't great—it was a tiny bit worse than the standard approach, even though it completely solved the problem of labeling errors, which is a huge pain point for ImageNet. My guess as to why this happened is that, first, most standard datasets have nicely balanced classes and images of roughly equal complexity. This is primarily because networks used to perform poorly on other types of tasks. So, our key advantage doesn't come into play. On standard datasets, networks can learn tasks all at once rather than one stage at a time, because the data is already prepared that way, unlike in the real world. The second difference is that the tasks aren't clustered by difficulty at all, which forces the network to go through all the images, including those where it gets extremely poor results, and waste time on them. I think the method of not training on all gradients will be more effective when the network can actively influence the composition of the training dataset—for example, by flagging images with a loss that is too high or too low for the DataLoader, like "don't show me this for the next 5 epochs," or through some other means. In the case of language models, this could involve re-sorting examples to put "simple ones first," or other forms of managing what is, what isn't, or what is no longer worth spending computational time on. Sooner or later, everyone will have to arrive at something like this. I'll come back to it one day, too.
 context:
@@ -14003,7 +14020,9 @@ context:
    803175-260313 Synth: --
    803176-260313 Synth: updating dgx is bullshit
    803177-260313 Synth: its three weeks
-   ... 40 messages ...
+   803178-260313 Synth: still downloading
+   803179-260313 Synth: updating
+   ... 38 messages ...
 
 -- PAPERS entry 000563 --
 message_key: 804191-260314 (identifier)
@@ -14103,7 +14122,7 @@ context:
 message_key: 806466-260316 (exact)
 window_id:   summary-window-of-100-messages-00062 (2026-03)
 kind:        mention only (the chat states 806449-260316 "--- For groking, check the embedding size 1", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Theoretical Limitations of Self-Attention in Neural Sequence Models (Hahn, 2020 - TACL" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Theoretical Limitations of Self-Attention in Neural Sequence Models" where the title belongs)
 title:       Theoretical Limitations of Self-Attention in Neural Sequence Models (Hahn, 2020 - TACL)
 also named:  1 other window(s) name this paper
 note:        self-attention cannot model periodic finite-state languages (PARITY) nor hierarchical structure (DYCK languages) unless the number of layers/heads increases with input length
@@ -16068,7 +16087,7 @@ context:
 -- PAPERS entry 000637 --
 message_key: 817676-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        mention only (the chat asks for another paper)
 identifier:  arXiv:2312.12657
 title:       (the chat names this paper by its note, not by a title: "The Convex Landscape of Neural Networks)
 also named:  1 other window(s) name this paper
@@ -16093,7 +16112,7 @@ context:
 -- PAPERS entry 000638 --
 message_key: 819371-260325 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        mention only (the chat asks for another paper)
 identifier:  arXiv:2603.03612
 title:       (the chat names this paper by its note, not by a title: posted as a bare link)
 also named:  1 other window(s) name this paper
@@ -16113,7 +16132,7 @@ context:
 -- PAPERS entry 000639 --
 message_key: 816638-260324 (identifier)
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        mention only (the chat asks for another paper)
 identifier:  (the chat gives arXiv id 2603.14360 to more than 1 title, so the report cannot tell which paper this row names)
 title:       Long live RNN!
 also named:  3 other window(s) name this paper
@@ -16140,7 +16159,7 @@ message_key: 818231-260325 (identifier)
 message_key: 816457-260323 (words 2) carries "forwarded from Data Secrets via alphaxiv"
 message_key: 818259-260325 (words 5) carries "Synth replies asking about 15 million parameters and the robot arm's degrees of freedom"
 window_id:   summary-window-of-100-messages-00067 (2026-03)
-kind:        mention only (the chat states 816580-260324 "Try: Use weight watchers And try to order the weight matrix maybe", but that sentence names no paper)
+kind:        mention only (the chat asks for another paper)
 identifier:  arXiv:2603.19312
 title:       (the chat names this paper by its note, not by a title: forwarded from Data Secrets via alphaxiv)
 also named:  1 other window(s) name this paper
@@ -16718,7 +16737,7 @@ message_key: 854446-260411 (weak 1)
 message_key: 853062-260410 (weak 1) carries "graph edges help robots understand the surrounding world"
 window_id:   summary-window-of-100-messages-00075 (2026-04)
 kind:        mention only (the chat states 853043-260410 "If you try asking Claude for a report, it gets completely bogged down in the details of each of the 8 experiments and still can't see the big picture that emerg", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "3DGraphLLM (Tatyana Zemskova series" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "3DGraphLLM" where the title belongs)
 title:       3DGraphLLM (Tatyana Zemskova series)
 note:        graph edges help robots understand the surrounding world
 entry:       3DGraphLLM (Tatyana Zemskova series) | graph edges help robots understand the surrounding world
@@ -16756,7 +16775,7 @@ message_key: 854446-260411 (words 2)
 message_key: 853034-260410 (weak 1) carries "generative model based on electrostatic field alignment"
 window_id:   summary-window-of-100-messages-00075 (2026-04)
 kind:        mention only (the chat states 853043-260410 "If you try asking Claude for a report, it gets completely bogged down in the details of each of the 8 experiments and still can't see the big picture that emerg", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Field Matching (Alexander Kolesov series" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Field Matching" where the title belongs)
 title:       Field Matching (Alexander Kolesov series)
 note:        generative model based on electrostatic field alignment
 entry:       Field Matching (Alexander Kolesov series) | generative model based on electrostatic field alignment
@@ -16903,7 +16922,7 @@ context:
 message_key: 857870-260413 (words 5)
 window_id:   summary-window-of-100-messages-00076 (2026-04)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "secret linearity paper (advisor Oseledets" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "secret linearity paper" where the title belongs)
 title:       secret linearity paper (advisor Oseledets)
 note:        Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
 entry:       secret linearity paper (advisor Oseledets) | Vlad says its linearity is a computational artifact: only the non-linear spot matters, and skip-connection accumulation is what it reveals
@@ -16994,7 +17013,7 @@ window_id:   summary-window-of-100-messages-00081 (2026-04)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
 identifier:  arXiv:2603.19664
 title:       (the chat names this paper by its note, not by a title: link only)
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        link only, no description given
 entry:       2603.19664 | link only, no description given
 carrier:     Synth: https://arxiv.org/abs/2603.19664
@@ -17100,14 +17119,16 @@ context:
    917871-260520 Synth: hmmm
 
 -- PAPERS entry 000670 --
-message_key: 883805-260424 (exact)
+message_key: 884112-260424 (identifier)
+message_key: 883805-260424 (exact) carries "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
 window_id:   summary-window-of-100-messages-00081 (2026-04)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence")
+identifier:  arXiv:2603.19664
 title:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence
-also named:  1 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        DeepSeek-AI paper on million-token context, with code DeepGEMM and a model collection
 entry:       DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence | DeepSeek-AI paper on million-token context, with code DeepGEMM and a model collection
+carrier:     Synth: https://arxiv.org/abs/2603.19664
 carrier:     Vlad [russia][ml]: Разбор архитектуры свежего DeepSeek-V4. Впечатляет вот это: на контексте в миллион токенов V4 требует всего 27% FLOPs при инференсе одного токена и лишь 10% KV-кэша от объёмов V3.2. DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence DeepSeek-AI Paper: https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/DeepSeek_V4.pdf Code: https://github.com/deepseek-ai/DeepGEMM Model: https://huggingface.co/collections/deepseek-ai/deepseek-v4 Review: https://arxiviq.substack.com/p/deepseek-v4-towards-highly-efficient # TL;DR ЧТО сделали: DeepSeek-AI представили серию моделей DeepSeek-V4 (включая Pro-версию на 1.6T параметров и Flash на 284B). Авторы разработали новую гибридную архитектуру внимания, внедрили residual connections, ограниченные многообразием, и оптимизатор Muon, чтобы нативно и эффективно поддерживать окно контекста в миллион токенов. ПОЧЕМУ это важно: Квадратичная сложность механизма внимания и линейный рост KV-кэша долгое время оставались главным боттлнеком для длинного контекста. За счёт уменьшения размера KV-кэша на 90% и снижения FLOPs на инференсе на 73% (на отметке в миллион токенов по сравнению с предыдущим поколением), новая архитектура делает масштабный кросс-документный анализ, онлайн-обучение и постоянные агентские рассуждения вычислительно и экономически оправданными. Для практиков: DeepSeek-V4 объединяет недавние достижения в масштабировании MoE, обучении с подкреплением и системной инженерии. Для инженеров и стратегов выход V4 доказывает: барьер для работы с экстремально длинным контекстом больше не упирается исключительно в железо. Его можно планомерно преодолеть с помощью алгоритмической компрессии, специализированных ядер и строгой post-training дистилляции, достигая при этом качества на уровне топовых проприетарных моделей. Глубоко искать здесь: https://t.me/gonzo_ML_podcasts/3324
 context:
    ... 52 messages ...
@@ -17122,13 +17143,14 @@ context:
    884845-260425 Synth: https://x.com/old_sound/status/2047330838530945498
    885792-260426 Synth: 8
    885793-260426 Synth: https://arxiv.org/abs/2603.15953
-   ... 37 messages ...
+   885794-260426 Synth: https://x.com/Aleph__Alpha/status/2038541540071538889
+   ... 36 messages ...
 
 -- PAPERS entry 000671 --
 message_key: 905227-260509 (exact)
 window_id:   summary-window-of-100-messages-00081 (2026-04)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip (2024" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip" where the title belongs)
 title:       LayerSkip (2024)
 also named:  2 other window(s) name this paper
 note:        end-to-end LLM inference acceleration: layer dropout with low rates for earlier layers and high rates for later layers, plus early exit loss shared by all layers, which forces representations into earlier layers
@@ -18108,7 +18130,7 @@ context:
 message_key: 1130835-261010 (exact)
 window_id:   summary-window-of-100-messages-00097 (2026-10)
 kind:        mention only (the chat asks for another paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ES at Scale (Sep 2025" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "ES at Scale" where the title belongs)
 title:       ES at Scale (Sep 2025)
 also named:  1 other window(s) name this paper
 note:        full-parameter LLM fine-tuning with ES, positioned against PPO and GRPO, authors say it overturns the belief that ES doesn't scale to modern model sizes
@@ -18310,7 +18332,7 @@ message_key: 1172166-261105 (weak 1)
 message_key: 1172085-261105 (words 2) carries "listed on the mode connectivity reading list with a codes link"
 window_id:   summary-window-of-100-messages-00101 (2026-10)
 kind:        mention only (the chat states 1172577-261106 "And did 2x speedup on first try", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Neyshabur et al. ICLR23 (openreview gU5sJ6ZggcX, code KellerJordan/REPAIR" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Neyshabur et al. ICLR23" where the title belongs)
 title:       Neyshabur et al. ICLR23 (openreview gU5sJ6ZggcX, code KellerJordan/REPAIR)
 note:        listed on the mode connectivity reading list with a codes link
 entry:       Neyshabur et al. ICLR23 (openreview gU5sJ6ZggcX, code KellerJordan/REPAIR) | listed on the mode connectivity reading list with a codes link
@@ -18341,7 +18363,7 @@ context:
 message_key: 1172697-261106 (words 2)
 window_id:   summary-window-of-100-messages-00101 (2026-10)
 kind:        mention only (the chat states 1172577-261106 "And did 2x speedup on first try", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vlad's ICLR submission (in review, unnamed" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "Vlad's ICLR submission" where the title belongs)
 title:       Vlad's ICLR submission (in review, unnamed)
 note:        argues slingshots and ricochets are two different effects; slingshot tied to computational error, ricochets less clear-cut
 entry:       Vlad's ICLR submission (in review, unnamed) | argues slingshots and ricochets are two different effects; slingshot tied to computational error, ricochets less clear-cut
@@ -18744,7 +18766,7 @@ window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its note, not by a title: paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions)
-also named:  2 other window(s) name this paper
+also named:  3 other window(s) name this paper
 note:        paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions
 entry:       2305.08891 | paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions
 carrier:     Synth: https://arxiv.org/pdf/2305.08891
@@ -18874,13 +18896,16 @@ context:
    ... 223 messages ...
 
 -- PAPERS entry 000726 --
-message_key: 594986-251116 (words 4)
+message_key: 594993-251116 (identifier)
+message_key: 594986-251116 (words 4) carries "Rosenblatt error-correction algorithm"
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
 kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Rosenblatt error-correction algorithm")
+identifier:  arXiv:2305.08891
 title:       Rosenblatt error-correction algorithm
+also named:  3 other window(s) name this paper
 note:        convergence on train has just been proven; Vlad experimented with crossing error correction and back propagation
 entry:       Rosenblatt error-correction algorithm | convergence on train has just been proven; Vlad experimented with crossing error correction and back propagation
+carrier:     Synth: https://arxiv.org/pdf/2305.08891
 carrier:     Vlad [russia][ml]: Yes, I know, unlike the error correction algorithm invented by Rosenblatt, for which convergence on train has just been proven. Year ago, I (like many before me) experimented with various attempts to cross error correction and back propagation. For example, to teach there is only on incorrectly classified examples, or only on examples having loss btween trashholds, not less than the line behind which all are already classified correctly, and not more than the line behind which probably only markup errors and unclassifiable examples appear. I think I, like many others before me, didn't get very promising results, so I put off continuing these experiments.
 context:
    ... 167 messages ...
@@ -18895,7 +18920,9 @@ context:
    594994-251116 Synth: https://arxiv.org/abs/2305.08891
    594995-251116 Synth: trying to find paper
    595031-251116 Vlad [russia][ml]: The idea is certainly relevant, especially in light of the recent release of models with non-quadratic attention: https://research.google/blog/introducing-nested-learning-a-new-ml-paradigm-for-continual-learning, which is based on last year's development: Titans: Learning to Memorize at Test Time Paper: https://arxiv.org/abs/2501.00663 Review: https://arxiviq.substack.com/p/titans-learning-to-memorize-at-test . But in the context of sparsification, I would not be particularly optimistic. My own experiments show that, firstly, the optimal network sizes vary dramatically at different phases of training, and secondly, it is not so much the actual number of non-zero weights that matters, but rather the number of weights that could potentially be non-zero. In other words, I distinguish between the current number of active weights in the model and the size of the search space, which refers to the number of weights that could potentially be included. I try to find solutions where the actual weights are as small as possible, and the number of possible weights is as large as possible. As an example from my conference talk last year: The same modula division dataset described in "Generalization beyond overfit" is the minimum network size at which the network can handle grokking ~200K dense weights, 2 transformers blocks with 96 embedding size or 1 block with embedding 128 (articles, including authoritative ones, often write, the minimum required is 2 blocks, but this is a mistake), however, the final network size to which you can sparsify the net while maintaining accuacy_train = accuracy_val = 100% is 3490 weights, obviously no network of this size will initially solve the problem. But moreover, if you look closely, you can see that some of the batch norm layer weights have been zeroed, which means that some channels have been completely disabled. If you disconnect these channels from the network before training, it will also be unable to get grokking. Moreover, during the sparsification process, some weights are disabled because they are no longer needed by the network, but they are later re-enabled because they are suddenly required, and sometimes more than once. A similar observation was made in a 2019 article, "rigging the lottery" (RiGL), Based on all of this, I don't even try to find solutions that are equally low-ranking at the beginning and the end of the training.
-   ... 129 messages ...
+   595035-251116 Vlad [russia][ml]: This is a very old book from 1962. https://ru.wikipedia.org/wiki/Метод_коррекции_ошибки (use translator) Or some details into: https://en.wikipedia.org/wiki/Perceptron
+   595069-251116 Synth: lol
+   ... 127 messages ...
 
 -- PAPERS entry 000727 --
 message_key: 632400-251209 (identifier)
@@ -19254,7 +19281,7 @@ context:
 message_key: 711543-260126 (exact)
 window_id:   summary-window-of-one-month-2026-01 (2026-01)
 kind:        mention only (the chat states 711570-260126 "you also have to try groking on hyper sphere, one second", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "AdaSwarm: Augmenting Gradient-Based Optimizers in Deep Learning With Swarm Intelligence (ieeexplore.ieee.org/document/9472873" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "AdaSwarm: Augmenting Gradient-Based Optimizers in Deep Learning With Swarm Intelligence" where the title belongs)
 title:       AdaSwarm: Augmenting Gradient-Based Optimizers in Deep Learning With Swarm Intelligence (ieeexplore.ieee.org/document/9472873)
 note:        gradient-free optimizer with performance similar to or better than Adam
 entry:       AdaSwarm: Augmenting Gradient-Based Optimizers in Deep Learning With Swarm Intelligence (ieeexplore.ieee.org/document/9472873) | gradient-free optimizer with performance similar to or better than Adam
@@ -20035,7 +20062,7 @@ context:
 message_key: 905227-260509 (exact)
 window_id:   summary-window-of-one-month-2026-05 (2026-05)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip (2024" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "LayerSkip" where the title belongs)
 title:       LayerSkip (2024)
 also named:  2 other window(s) name this paper
 note:        end-to-end solution for LLM inference acceleration; applies layer dropout with low rates for earlier layers and higher rates for later layers, plus early exit loss where all transformer layers share the same exit, increasing early-exit accuracy at earlier layers and forcing representations into earlier layers
@@ -20126,7 +20153,7 @@ message_key: 970123-260624 (weak 1) carries "Synth asks Vlad to replicate it"
 message_key: 958261-260613 (words 6) carries "says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token"
 window_id:   summary-window-of-one-month-2026-06 (2026-06)
 kind:        mention only (the chat states 935199-260601 "I even became too lazy to read fresh articles", but that sentence names no paper)
-identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "compression paper (the optimality paper" where the title belongs)
+identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "compression paper" where the title belongs)
 title:       compression paper (the optimality paper)
 note:        Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token
 entry:       compression paper (the optimality paper) | Synth asks Vlad to replicate it, says it shows how to compute the transition from generalization to memorization and why an LLM cannot learn anything not relevant to predicting the next token

@@ -1227,3 +1227,45 @@ rows state a different identifier in their own entry text.
 Measured: identifiers `arXiv:` 494 -> 480, `doi:` 2 -> 14, gap 304 -> 305 of 799
 rows; 0 ids that name more than 1 paper over 43 ids; 0 conflict notes; `try` 142,
 `mention only` 657; `variant: yes` 2582 blocks.
+
+## Round 45
+
+6 rows printed the gap although the chat states the identifier of their paper:
+`000080`, `000081`, `000125`, and `000495` for "Let Me Grok for You", `000130`
+for "nGPT", and `000178` for "Schmidhuber (1992)".
+
+- **`chatIdentifierOfTitleOf` reads the whole chat**, nearest message first,
+  because the message that states the id sits outside the row's window:
+  `755206-260216` states `2504.13292` 36 messages before the window of the row
+  that names the paper. A message that states 2 ids lends none, and a ≤120-word
+  message lends an id only when it names every word of the title.
+- **The line that lends an id must state every word of the title in title
+  order** (`titleTokenInOrderOf`), so a prose line of a 366-word post that shares
+  `grokking` and `paper` with `Lee's grokking paper` lends no id, and a list line
+  that shares `stabilizing` and `training` with `Stabilizing Transformer Training
+  by Preventing Attention Entropy Collapse` lends no id.
+- **The line must name the first content word of the title**
+  (`firstTitleContentWordOf`), so the line `Small random initialization is akin
+  to spectral learning` lends no id to `Bayesian Learning via Stochastic Gradient
+  Langevin Dynamics` although both state `stochastic`, `gradient`, `langevin`,
+  and `dynamics`.
+- **A line below the title lends an id only when it is a link and nothing else**
+  (`linkOnlyLineOf`), so `arXiv: https://arxiv.org/abs/1610.06258 | NeurIPS 2016`
+  under the title of another paper of the same list lends no id.
+- **A nickname of 2 or more words that opens another row's title lends that
+  row's id** (`stateSharedIdentifierOf`): `Schmidhuber (1992)` is the opening of
+  `Schmidhuber (1992) "Learning to Control Fast-Weight Memories: An Alternative
+  to Dynamic Recurrent Networks"`, so the row prints that DOI.
+- **`identifierStatedByEntryTextOf` reads the whole entry**, so a DOI after the
+  ` | ` of an entry names the row's paper: `000186` prints
+  `doi:10.1162/neco.1992.4.1.131`, and `000486` prints
+  `doi:10.1101/2024.07.30.605924v1`.
+- **`paperNicknameGapTextOf` fires only on the placeholder prefix**, so a title
+  that ends with a closed parenthesis keeps it and the note claims no placeholder
+  the chat does not state.
+- **`checkPaperIdentifier` fails on a gap the row's own entry fills**
+  (`gapIdList`), so the stage cannot print a gap while the entry states an id.
+
+Measured: identifiers `arXiv:` 480 -> 496, `doi:` 14 -> 17, gap 305 -> 286 of 799
+rows; 0 ids that name more than 1 paper over 49 ids; 0 conflict notes; `try` 148,
+`mention only` 651; `variant: yes` 2582 blocks.

@@ -344,6 +344,12 @@ func phraseOpensClauseOf(entryText string, phraseStartIndex int) bool {
 var artifactPhrasalParticleSet = map[string]bool{"back": true, "up": true,
 	"out": true, "off": true, "down": true, "over": true, "around": true}
 
+// artifactPronounFollowerSet holds the prepositions that follow a pronoun
+// object, so `set it in gateway mode` names `gateway mode`.
+var artifactPronounFollowerSet = map[string]bool{"in": true, "to": true,
+	"as": true, "into": true, "for": true, "with": true, "on": true,
+	"at": true, "from": true}
+
 var artifactCompoundWordSet = map[string]bool{"normalization": true,
 	"collapse": true, "norm": true, "layernorm": true, "rmsnorm": true,
 	"output": true, "data": true,
@@ -415,7 +421,17 @@ func phraseNamesCompoundOf(entryText string, phraseEndIndex int) bool {
 	if len(afterWordList) == 0 {
 		return true
 	}
-	return artifactCompoundWordSet[strings.Trim(afterWordList[0], `.,;:!?"'()[]{}`)]
+	compoundWordText := strings.Trim(afterWordList[0], `.,;:!?"'()[]{}`)
+	if !artifactCompoundWordSet[compoundWordText] {
+		return false
+	}
+	// `use normalization to avoid colinearity` names `normalization` as the
+	// object of `use`, because `to <verb>` states the purpose of the change, so
+	// the compound test holds only when no purpose infinitive follows.
+	if len(afterWordList) > 1 && afterWordList[1] == "to" {
+		return false
+	}
+	return true
 }
 
 // entryProposesChangeOf reports whether the entry proposes a change a reader
@@ -1685,6 +1701,17 @@ func artifactTextOf(entryText string, matchedPhrase string) string {
 		imperativeWordList := strings.Fields(imperativeText)
 		if len(imperativeWordList) > 1 && artifactPhrasalParticleSet[strings.ToLower(imperativeWordList[0])] {
 			imperativeText = strings.Join(imperativeWordList[1:], " ")
+			imperativeWordList = strings.Fields(imperativeText)
+		}
+		// `make it adaptive sampling` and `set it in gateway mode` put the
+		// object after the pronoun, so the pronoun and the preposition that
+		// follows it are no part of the artifact.
+		if len(imperativeWordList) > 1 && artifactPronounSet[strings.ToLower(imperativeWordList[0])] {
+			imperativeWordList = imperativeWordList[1:]
+			if len(imperativeWordList) > 1 && artifactPronounFollowerSet[strings.ToLower(imperativeWordList[0])] {
+				imperativeWordList = imperativeWordList[1:]
+			}
+			imperativeText = strings.Join(imperativeWordList, " ")
 		}
 		if artifactTextIsRealOf(imperativeText) {
 			return strings.TrimRight(imperativeText, ",.;:!?")

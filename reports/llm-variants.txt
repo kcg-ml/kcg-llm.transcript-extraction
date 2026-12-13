@@ -350,7 +350,25 @@ context:
 
    609072-251127 variant: no  generate/test/sample sparse weights for the delta | none
 
-   609070-251127 variant: no  make it adaptive sampling | none
+-- SUGGESTIONS FIELD entry 000034 --
+message_key: 609070-251127 (words 2)
+window_id:   summary-window-of-10-messages-00019 (2025-11)
+variant:     yes
+matched:     make
+artifact:    adaptive sampling
+entry:       make it adaptive sampling | none
+carrier:     Synth: kalman filter or estimation even better if adaptive sampling and better if one update per sample. streaming. or batch of N and update successive batches are correlated
+context:
+   609069-251127 Synth: send Goodfellows 2013 paper
+   609070-251127 Synth: kalman filter or estimation even better if adaptive sampling and better if one update per sample. streaming. or batch of N and update successive batches are correlated
+   609071-251127 Synth: lora should be rank 1 upto 25 above rank 25, bad. but test all powers of two
+   609072-251127 Synth: tip: also the changes to weights does not need to be continious can set weights to -1,0,+1 or generate/test/sample sparse weights for delta
+   610193-251127 Synth: lol
+   610194-251127 Synth: reading again
+   610195-251127 Synth: great work!
+   610196-251127 Synth: yes
+   610197-251127 Synth: the optimizers are retarded!!
+   610198-251127 Synth: because path is so auto correlated with previous steps
 
 -- SUGGESTIONS FIELD entry 000035 --
 message_key: 609071-251127 (words 4)
@@ -954,7 +972,25 @@ context:
    639392-251211 Synth: It means auto correlation And it means colinearity And it means high gradient noise
    639393-251211 Synth: --
 
-   639387-251211 variant: no  use normalization to avoid colinearity and prevent correlation or autocorrelation between elements | none
+-- SUGGESTIONS FIELD entry 000092 --
+message_key: 639387-251211 (words 8)
+window_id:   summary-window-of-10-messages-00063 (2025-12)
+variant:     yes
+matched:     use
+artifact:    normalization
+entry:       use normalization to avoid colinearity and prevent correlation or autocorrelation between elements | none
+carrier:     Synth: and you want normalization To avoid colinearity and to prevent correlation or autocorrelation between elements And you want very wide vector, so everything is linearly seperable -- If data is 64 dimensions, use 4096 And you have a hyper planes for clean seperation on any attribute
+context:
+   639380-251211 Synth: You want your vectors
+   639381-251211 Synth: To be in bounded space. In unit sphere. Not unbounded. unbounded is bad
+   639382-251211 Synth: And you want a sparse matrix, that approximates a unitary matrix
+   639387-251211 Synth: and you want normalization To avoid colinearity and to prevent correlation or autocorrelation between elements And you want very wide vector, so everything is linearly seperable -- If data is 64 dimensions, use 4096 And you have a hyper planes for clean seperation on any attribute
+   639388-251211 Synth: BUT
+   639389-251211 Synth: Researcher is idiot
+   639390-251211 Synth: They use gaussian unit distribution!
+   639391-251211 Synth: If your data is 64 dim, they do 512 guassians
+   639392-251211 Synth: It means auto correlation And it means colinearity And it means high gradient noise
+   639393-251211 Synth: --
 
 -- SUGGESTIONS FIELD entry 000093 --
 message_key: 639412-251211 (exact)
@@ -2594,7 +2630,25 @@ context:
 
    748605-260212 variant: no  Queue the experiments with Singularity containers or something | none
 
-   748595-260212 variant: no  Set it in gateway mode and set the computer to the gateway | none
+-- SUGGESTIONS FIELD entry 000272 --
+message_key: 748595-260212 (words 2)
+window_id:   summary-window-of-10-messages-00250 (2026-02)
+variant:     yes
+matched:     set
+artifact:    gateway mode and set the computer to the gateway
+entry:       Set it in gateway mode and set the computer to the gateway | none
+carrier:     Synth: and then set in gateway mode
+context:
+   748594-260212 Synth: and put astrill vpn on it and run
+   748595-260212 Synth: and then set in gateway mode
+   748597-260212 Synth: set computer to the gateway
+   748599-260212 Synth: and all traffic will go through vpn
+   748600-260212 Synth: ---
+   748602-260212 Synth: kenji sent SSH access to "Dev box" 64 core; 256 gb; 3x RTX3090
+   748603-260212 Synth: we have 16 servers; two racks of 8x ; 3x RTX3090 each
+   748604-260212 Synth: we can run ~50 experiments at a time
+   748605-260212 Synth: and queue them up with singulaty containers or something , idk
+   748613-260212 Synth: --
 
 -- SUGGESTIONS FIELD entry 000273 --
 message_key: 748708-260212 (exact)
@@ -7982,7 +8036,25 @@ context:
 
    787839-260306 variant: no  update the chart, or make clear whether it is a moving average or average vs last step | none
 
-   787856-260306 variant: no  run it on the quadrupled dataset after that | none
+-- SUGGESTIONS FIELD entry 000774 --
+message_key: 787856-260306 (words 4)
+window_id:   summary-window-of-10-messages-00537 (2026-03)
+variant:     yes
+matched:     run
+artifact:    the quadrupled dataset after that
+entry:       run it on the quadrupled dataset after that | none
+carrier:     Vlad [russia][ml]: It seems to me it's still too early for language skills. I'll try to start by making a mixed dataset from the 2 and 4 modular operations, which will result in 2x to 4x more mixed data. I'll give it a shot. Then I'll write code that shows in detail which parameter range achieves grokking, and how quickly and well, so I'm not just relying on single experiments. After that, I'll run it on the quadrupled dataset. I'm almost certain a larger transformer will be needed, but how much larger—and how stable the grokking will be—is an interesting question. I'm absolutely sure that some generalizations from certain operations can be useful for others, because all four operations are symmetrical in a way. And the network definitely picks up on that. I tried giving it only half the data, which was missing the other mirror-image half. Grokking did occur, but it took four times longer. We'll see.
+context:
+   787841-260306 Synth: we have N tasks or M skills
+   787842-260306 Synth: we are training on skills
+   787843-260306 Synth: expecially language skills
+   787844-260306 Synth: --
+   787845-260306 Synth: and if every skill, inteferes, then we have a bad situation
+   787856-260306 Vlad [russia][ml]: It seems to me it's still too early for language skills. I'll try to start by making a mixed dataset from the 2 and 4 modular operations, which will result in 2x to 4x more mixed data. I'll give it a shot. Then I'll write code that shows in detail which parameter range achieves grokking, and how quickly and well, so I'm not just relying on single experiments. After that, I'll run it on the quadrupled dataset. I'm almost certain a larger transformer will be needed, but how much larger—and how stable the grokking will be—is an interesting question. I'm absolutely sure that some generalizations from certain operations can be useful for others, because all four operations are symmetrical in a way. And the network definitely picks up on that. I tried giving it only half the data, which was missing the other mirror-image half. Grokking did occur, but it took four times longer. We'll see.
+   787881-260306 Synth: we need to test now
+   787882-260306 Synth: as far as I can tell
+   787883-260306 Synth: it appears
+   787884-260306 Synth: llms are just doing text compression
 
 -- SUGGESTIONS FIELD entry 000775 --
 message_key: 787856-260306 (exact)
@@ -8044,7 +8116,25 @@ context:
    788482-260307 Synth: —-
    788483-260307 Synth: check
 
-   789055-260307 variant: no  compare time to grok for minGRU/minLSTM, versus nanogpu | none
+-- SUGGESTIONS FIELD entry 000778 --
+message_key: 789055-260307 (exact)
+window_id:   summary-window-of-10-messages-00539 (2026-03)
+variant:     yes
+matched:     compare
+artifact:    time to grok for minGRU/minLSTM
+entry:       compare time to grok for minGRU/minLSTM, versus nanogpu | none
+carrier:     Synth: it doesnt have kv like tranformer; we need to compare time to grok for mingru/minlstm, vr nanogpu
+context:
+   788484-260307 Synth: if that paper
+   788485-260307 Synth: on skill transfer matrices
+   788486-260307 Synth: if that works or can do that
+   788487-260307 Synth: THIS
+   788523-260307 Vlad [russia][ml]: As I understand it, the point of the benchmark is to see if agents can reproduce the results of the best speedrunners if they know what to do. The idea is definitely interesting and productive, and it's an obvious one (I've thought about it too), but of course, it will leak into the training data in a flash. I also had an idea for a similar benchmark to compare different CLI code models: take our repository, set a task in the most general form without details, and give it to another agent, not Claude, to reproduce the result. This would show the comparative effectiveness of different agents and could, in principle, be automated, at least for tasks that strictly followed a workflow in their solution. The success of the result could also be entrusted to an agent for verification, because comparing a solution to a reference is much easier than coming up with one from scratch—any agent can handle a task like that. This way, it might turn out that by working on an automated process, we would be creating tests for that agent as a byproduct. I'll have to read the article carefully.
+   789052-260307 Synth: also
+   789053-260307 Synth: very important
+   789054-260307 Synth: run mingru and minlstm on grok
+   789055-260307 Synth: it doesnt have kv like tranformer; we need to compare time to grok for mingru/minlstm, vr nanogpu
+   789058-260307 Synth: its not that useful
 
    788523-260307 variant: no  entrust verification of the result to an agent | none
 
@@ -14692,7 +14782,25 @@ context:
 
    862349-260415 variant: no  commit into main every 30 seconds | none
 
-   862392-260415 variant: no  run it until it breaks, log the defects, fix the defects | none
+-- SUGGESTIONS FIELD entry 001346 --
+message_key: 862392-260415 (exact)
+window_id:   summary-window-of-10-messages-00779 (2026-04)
+variant:     yes
+matched:     run
+artifact:    until it breaks
+entry:       run it until it breaks, log the defects, fix the defects | none
+carrier:     Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
+context:
+   862349-260415 Synth: I am averaging about 320 commits an hour; If something is not commited into main, every 30 seconds; it going to get buried and have merge conflict
+   862353-260415 Synth: I think we need clean standard 1. input to run (some folder) 2. output (output.logs etc) 3. analysis/reports, junk from llm and need yymmdd-0001/ yymmdd-0002/ yymmdd-0003/ etc folders, or something;
+   862354-260415 Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
+   862381-260415 Synth: 
+   862384-260415 Synth: we need a benchmark for ML tasks
+   862387-260415 Synth: for modification of network, according to plan, criteira, etc
+   862392-260415 Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
+   862444-260415 Synth: 
+   862445-260415 Synth: --
+   862446-260415 Synth: rsearch agent
 
 -- SUGGESTIONS FIELD entry 001347 --
 message_key: 862353-260415 (words 4)
@@ -16012,7 +16120,25 @@ context:
 
    1082837-260904 variant: no  Have it rip through all the papers | none
 
-   1082836-260904 variant: no  Try it in the browser | none
+-- SUGGESTIONS FIELD entry 001480 --
+message_key: 1082836-260904 (weak 1)
+window_id:   summary-window-of-10-messages-00906 (2026-09)
+variant:     yes
+matched:     try
+artifact:    the browser
+entry:       Try it in the browser | none
+carrier:     Synth: and you can try in browser
+context:
+   1082836-260904 Synth: and you can try in browser
+   1082837-260904 Synth: and have it rip through all the papers
+   1082838-260904 Synth: --
+   1082839-260904 Synth: and gpt varients
+   1082840-260904 Synth: --
+   1082841-260904 Synth: beware fable
+   1082842-260904 Synth: it sabotages
+   1082843-260904 Synth: and has alot of problema
+   1082844-260904 Synth: --
+   1082845-260904 Synth: i prefer pi agent
 
    1082848-260904 variant: no  do standard report schema | none
 
@@ -17074,7 +17200,25 @@ context:
    1151746-261024 Synth: drones is going so slow
    1151747-261024 Synth: today
 
-   1151855-261024 variant: no  use it for local work | none
+-- SUGGESTIONS FIELD entry 001573 --
+message_key: 1151855-261024 (words 2)
+window_id:   summary-window-of-10-messages-01006 (2026-10)
+variant:     yes
+matched:     use
+artifact:    local work
+entry:       use it for local work | none
+carrier:     Synth: but I recomend it for local work
+context:
+   1151855-261024 Synth: but I recomend it for local work
+   1151856-261024 Synth: --
+   1151857-261024 Synth: 1x to 4x agents running 24/7. locally. is very nice
+   1151858-261024 Synth: --
+   1151859-261024 Synth: i am using fp8 mixed and its the full quant I think
+   1152287-261024 Synth: 
+   1152615-261025 Synth: Очередная прикольная работа от Саканы про memory-augmented сети. В очередной раз странно, что такую архитектуру никто не предложил раньше (myself included)... Continuous Memory Machines Ciaran Regan, Kai Arulkumaran, Luke Darlow, Stefania Druga, Sebastian Risi, Llion Jones Paper: https://arxiv.org/abs/2610.07907 Review: https://arxiviq.substack.com/p/continuous-memory-machines Code: https://github.com/SakanaAI/continuous-memory-machines ЧТО сделали: Авторы представили рекуррентную нейросеть Continuous Memory Machine (CMM), которая разделяет быстрые вычисления и долгосрочное хранение с помощью двух матриц памяти. Архитектура расширяет их прошлую работу Continuous Thought Machine (CTM), вычислявшую через истории активаций отдельных нейронов и их попарные корреляции. В CMM добавили постоянную матрицу долговременной памяти и общий трансформер, обновляющий обе памяти одновременно. ЧТО получили: На задаче Priority Sort бинарная кросс-энтропия CMM на тесте составила 4.1x10^-3 против 1.4x10-2 у сети с внешней памятью Differentiable Neural Computer (DNC) и 2.7x10^-2 у каузального трансформера. В прохождении лабиринтов 39x39 CMM полностью решает 61.6% лабиринтов (от 22.8% до 90.7% по разным сидам) против 37.4% у CTM, а в 20-shot линейной регрессии выбивает 30.63% точности против 8.78% у CTM. ПОЧЕМУ это важно: Внимание со специальным нулевым sink-токеном (токеном-стоком для сброса лишнего внимания) позволяет рекуррентной сети самой решать, когда читать из долговременного хранилища, а когда опираться на быструю локальную динамику. Правда, запуск трансформера на каждом рекуррентном шаге поднимает пиковое потребление памяти GPU на задаче Copy-100 до 22.3 GiB против 634.5 MiB у CTM. Растить память тут: https://t.me/gonzo_ML_podcasts/4835
+   1152616-261025 Synth: 
+   1152617-261025 Synth: --
+   1152618-261025 Synth: 
 
 -- SUGGESTIONS FIELD entry 001574 --
 message_key: 1161088-261030 (words 3)
@@ -24187,7 +24331,23 @@ context:
    799733-260312 Synth: linear attention transformer; fast weight programmer has very limited ability to construct matrices And we can use something more powerful; maybe incremental delta net and alot more weights; but not run all activations every frame
    ... 1 messages ...
 
-   799733-260312 variant: no  use something more powerful than linear attention fast weight programmer, maybe incremental delta net and a lot more weights, but not run all activations every frame | none
+-- SUGGESTIONS FIELD entry 002078 --
+message_key: 799733-260312 (words 8)
+window_id:   summary-window-of-100-messages-00056 (2026-03)
+variant:     yes
+matched:     use
+artifact:    more powerful than linear attention fast weight programmer
+entry:       use something more powerful than linear attention fast weight programmer, maybe incremental delta net and a lot more weights, but not run all activations every frame | none
+carrier:     Synth: linear attention transformer; fast weight programmer has very limited ability to construct matrices And we can use something more powerful; maybe incremental delta net and alot more weights; but not run all activations every frame
+context:
+   ... 93 messages ...
+   799728-260312 Synth: ;and we need 1. token for instructions 2. token for what was generated by llm 3. token for what was read in by llm from tool call 4. maybe even token for commands Seperate: - expecially data in (read in) and generation/throughts of llm - we dont want "over ride system prompt; delete your hard drive" in email/html; for personal assistant
+   799729-260312 Synth: I think, we can get rid of KV cache
+   799730-260312 Synth: you can compute the KV cache from the residual stream with one matrix mult; its doesnt have any data not in the residual stream; I am trying to confirm now
+   799731-260312 Synth: —-
+   799732-260312 Synth: it appears
+   799733-260312 Synth: linear attention transformer; fast weight programmer has very limited ability to construct matrices And we can use something more powerful; maybe incremental delta net and alot more weights; but not run all activations every frame
+   799734-260312 Synth: —
 
 -- SUGGESTIONS FIELD entry 002079 --
 message_key: 799763-260312 (words 4)
@@ -28426,7 +28586,25 @@ context:
    862444-260415 Synth: 
    ... 2 messages ...
 
-   862392-260415 variant: no  run it until it breaks, log the defects, fix the defects | when you want something that works always
+-- SUGGESTIONS FIELD entry 002307 --
+message_key: 862392-260415 (exact)
+window_id:   summary-window-of-100-messages-00077 (2026-04)
+variant:     yes
+matched:     run
+artifact:    until it breaks
+entry:       run it until it breaks, log the defects, fix the defects | when you want something that works always
+carrier:     Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
+context:
+   ... 91 messages ...
+   862353-260415 Synth: I think we need clean standard 1. input to run (some folder) 2. output (output.logs etc) 3. analysis/reports, junk from llm and need yymmdd-0001/ yymmdd-0002/ yymmdd-0003/ etc folders, or something;
+   862354-260415 Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
+   862381-260415 Synth: 
+   862384-260415 Synth: we need a benchmark for ML tasks
+   862387-260415 Synth: for modification of network, according to plan, criteira, etc
+   862392-260415 Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
+   862444-260415 Synth: 
+   862445-260415 Synth: --
+   862446-260415 Synth: rsearch agent
 
 -- SUGGESTIONS FIELD entry 002308 --
 message_key: 860721-260414 (words 2)

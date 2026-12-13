@@ -997,3 +997,29 @@ stage returns now.
   only when it opens the sentence and the sentence names a paper, so
   `you can see that some of the batch norm layer weights ...` asks for none.
 - Measured: `variant: yes` 2448, `try` rows 122.
+
+## Round 37: an imperative names the object after its pronoun, and a purpose infinitive keeps the verb
+
+INTENT: A scan of every entry the stage marked no-variant that opens with a
+change verb found 2 shapes that name a change, so each one is a variant now.
+
+- `make it adaptive sampling` -> `matched: make`, `artifact: adaptive sampling`,
+  and `set it in gateway mode and set the computer to the gateway` ->
+  `matched: set`, `artifact: gateway mode and set the computer to the gateway`,
+  because an imperative whose object is a pronoun puts the object after the
+  pronoun and the preposition that follows it.
+- `use normalization to avoid colinearity and prevent correlation or
+  autocorrelation between elements` -> `matched: use`, `artifact:
+  normalization`, because `to <verb>` states the purpose of the change, so the
+  compound test no longer rejects the object.
+
+The 40-entry sample of no-variant entries that open with a change verb leaves
+only shapes that name no change to an existing artifact: a noun compound
+(`batch normalization penalty`, `batch size ablation`), a result
+(`train accuracy reached = 100%`, `switch rate = 20,000 times/second`), a causal
+pair (`use adversarial loss instead of L2 -> avoids the L2 problems`), a topic
+list, a deictic `try this`, and an entry that makes a new artifact rather than
+changing one (`make a diagram showing ...`, `compute loss over bounded volume`).
+
+Measured: `variant: yes` 2448 -> 2458, `try` rows 122, 0 rows print `(the entry
+names no artifact)`.

@@ -135,6 +135,23 @@ research-items`, and `transcriptextraction check-reports`.
     windows that name the same paper), and `kind` (`try (matched: <phrase>)` or
     `mention only`).
 
+    A row is a `try` row when the chat asks for the paper, so the summary need
+    not state the ask itself: `Look at the paper Recursive Language Model` makes
+    the row a `try` row whose phrase is `look at`. The ask sentence must hold
+    the phrase within its first 60 runes, because a directive puts its verb
+    near the start and a pasted description buries it. A noun use of a change
+    verb asks for nothing (`give it a try`), and a sentence that holds a bullet
+    or a tool call is a paste, not an ask. A misspelled request counts
+    (`replicafte the compression paper` asks to `replicate`).
+
+    When the chat names a paper only in the note of its entry, the title line
+    states the gap instead of printing the note as a title.
+
+    When the chat gives 1 arXiv id to more than 1 title, the row whose title
+    shares the most words with the title `data/papers.csv` holds for that id
+    keeps the id, and every other row states the conflict, so no row borrows
+    another paper's id.
+
 
 5. THE VARIANT RULE
 

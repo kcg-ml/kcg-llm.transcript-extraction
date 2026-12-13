@@ -208,25 +208,7 @@ context:
 
    609071-251127 variant: no  set LoRA rank to 1 up to 25 and test all powers of two | none
 
--- SUGGESTIONS FIELD entry 000036 --
-message_key: 609072-251127 (exact)
-window_id:   summary-window-of-10-messages-00019 (2025-11)
-variant:     yes
-matched:     instead of
-artifact:    +1
-entry:       set weights to -1, 0, +1 instead of continuous changes | none
-carrier:     Synth: tip: also the changes to weights does not need to be continious can set weights to -1,0,+1 or generate/test/sample sparse weights for delta
-context:
-   609069-251127 Synth: send Goodfellows 2013 paper
-   609070-251127 Synth: kalman filter or estimation even better if adaptive sampling and better if one update per sample. streaming. or batch of N and update successive batches are correlated
-   609071-251127 Synth: lora should be rank 1 upto 25 above rank 25, bad. but test all powers of two
-   609072-251127 Synth: tip: also the changes to weights does not need to be continious can set weights to -1,0,+1 or generate/test/sample sparse weights for delta
-   610193-251127 Synth: lol
-   610194-251127 Synth: reading again
-   610195-251127 Synth: great work!
-   610196-251127 Synth: yes
-   610197-251127 Synth: the optimizers are retarded!!
-   610198-251127 Synth: because path is so auto correlated with previous steps
+   609072-251127 variant: no  set weights to -1, 0, +1 instead of continuous changes | none
 
    609070-251127 variant: no  use a Kalman filter or estimation | none
 
@@ -724,8 +706,8 @@ context:
 message_key: 715928-260128 (exact)
 window_id:   summary-window-of-10-messages-00144 (2026-01)
 variant:     yes
-matched:     instead
-artifact:    of training weight value
+matched:     instead of
+artifact:    a probability vector and sample the weights from it
 entry:       instead of training weight value, have a probability vector and sample the weights from it, optimize it, and apply normalization to the distribution | none
 carrier:     Synth: instead of training weight value have probability - 0 - 0.1 - 0.2 etc a vector and sample the weights from this vector and optimize this and apply normalization to distribution this is technique used in covariance matrix estimation. called a binned estimator -- for +1,0,-1 have 3 values p(w=0) p(w=-1) p(w=+1)
 context:
@@ -780,25 +762,7 @@ context:
 
    716844-260128 variant: no  we can make this with claude code in 5 minutes | none
 
--- SUGGESTIONS FIELD entry 000168 --
-message_key: 716857-260128 (words 2)
-window_id:   summary-window-of-10-messages-00153 (2026-01)
-variant:     yes
-matched:     instead
-artifact:    of Y
-entry:       ask the LLM to explain why it did this, give every way to solve it, why X instead of Y, and what happens at X if Z happens | none
-carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-context:
-   716845-260128 Synth: we have company; they have 20 or 30 year old game; they dont have source code anymore; they want millions of lines of assembly, converted to clean C or C++ or C++; that is ALMOST BINARY IDENTICAL input/output; and refactored; so they can port game back to PC, or switch, etc and this is actually huge industry, huge problem; very very expensive; And related to "security audit" on software, from vendor; like "can this VPN hack my computer and start opening shell, running commands", "What packet needs to get input where, to allow this program to hack my computer" and huge number of issues And cyber security audit, hardening, etc
-   716854-260128 Synth: but binary identical is boring
-   716855-260128 Synth: you want to say "does this write same data", "Does it read same data", "does it have same side effects; if function is called" and have "event chain" and event chain matches - A and B - two versions - same input, gives same output - binary identical - or you know first divergence And you dont need "identical assembly" - but want to put assert - Section A - section B - Section A is identical to B; WHEN C <— assert - and then let people run and just log if !C - because it might never occur; so you dont care, but it may occur in rare case, then you have to go back and fix it; do another patch
-   716856-260128 Synth: this is really good test of LLM
-   716857-260128 Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-   716882-260128 Synth: BUT For iterative works; the LLM fails after 3, sometimes 7 steps; anything more than 3 or 7 steps, it starts having problems and we need to know why it fails on planning and cant handle it; and the reason is actually the KV cache and there are reasons, why LLM cannot recover from error
-   716883-260128 Synth: there is paper called "ChatDev" showing LLM failures; and that the LLM cannot recover from failure
-   716884-260128 Synth: people think "LLMs work", and "wow", but they actually have some fatal flaws, that are just completely ignored
-   717868-260129 Synth: 
-   717869-260129 Synth: 
+   716857-260128 variant: no  ask the LLM to explain why it did this, give every way to solve it, why X instead of Y, and what happens at X if Z happens | none
 
    716845-260128 variant: no  do not aim for binary identical, aim for same data read, same data written, same side effects, and the first divergence | none
 
@@ -2135,7 +2099,7 @@ message_key: 768978-260224 (exact)
 window_id:   summary-window-of-10-messages-00428 (2026-02)
 variant:     yes
 matched:     swap
-artifact:    matrix columns in ascending order of their norm and permute the next matrix's rows the same way,
+artifact:    matrix columns in ascending order
 entry:       sort the initial state of the network by any feature, e.g. swap matrix columns in ascending order of their norm and permute the next matrix's rows the same way, to eliminate permutational diversity | none
 carrier:     Vlad [russia][ml]: > you have to break permutational symmetry, or you get N! (permutation, faster than exponential) networks that are permutations of each other; with different weights and it causes massive noise Why fight permutational complexity if, in a deterministic process, initial values that are identical up to a permutation yield results that are also identical up to a permutation? You could just sort the initial state of the network by any feature, for example, by swapping the columns of a matrix in ascending order of their norm. This is an identity transformation if you simultaneously permute the rows of the next matrix in the same way. This doesn't change the network or the training process at all and completely eliminates permutational diversity. Why do it? Could you explain the hypothesis in more detail? And so far, I haven't seen a single piece of evidence that the dimensionality of the environment worsens learning in the context of grokking, and I've seen many examples of how the dimensionality of the environment improves learning. > another issue is "attention" sink" On the baseline where grokking was discovered, all manipulations with attention make little sense, because the sequence length is essentially just 2 tokens; the other two are constants in the baseline that was demonstrated at Google. > we have to fix and see if groking disappears or improves 20x We won't be able to improve grokking by 20x, because it hasn't been observed on complex datasets yet, except for one paper which we haven't started trying to reproduce and which still needs to be verified. And to achieve it there, we'll probably have to understand what it is, and in the simple case, it won't be possible to improve it further. Grokking already starts before overfitting has a chance to complete in the baseline that I've already built, pushed, and made a pull request for. In order to test different hypotheses about improving grokking in this paper, it will be necessary to slow down the onset of grokking so that the change from the proposed hypothesis becomes noticeable. The normal way to do this is to reduce weight_decay to 0.25-0.1 and, if necessary, even further. > Some layers have rank collapse that is irreversible without layer reset For the grokking baseline that I implemented, some layers are no longer necessary AFTER grokking has already occurred. The authors of most papers, including those at Google, are not aware of this, but I've conducted ablation studies and found that even with the base layer width on the task currently being used, grokking can be achieved with a model that is only one transformer block deep. I have never seen a layer collapse in cases where it is necessary, for example, if you make the network two layers deep but with a narrower embedding. So this question is interesting for other cases, but it's not relevant to the grokking task. And besides, the degree to which the network's output depends on the weights of a given layer can be determined much more simply than by calculating their rank. Just collect the gradients with a high degree of rounding and look at the first term of the Taylor approximation for these weights, i.e., the product of weight*EMA(grad). When I suggested trying to reproduce that specific paper, "Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model," I meant testing a specific hypothesis that could provide a significant improvement when trying to extend grokking to more complex tasks.
 context:
@@ -2837,7 +2801,7 @@ message_key: 789331-260307 (words 5)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
 variant:     yes
 matched:     replacing
-artifact:    KV
+artifact:    don't worry about
 entry:       don't worry about replacing KV with hidden state now | none
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -3212,8 +3176,8 @@ context:
 message_key: 799934-260312 (words 6)
 window_id:   summary-window-of-10-messages-00575 (2026-03)
 variant:     yes
-matched:     rather than
-artifact:    name one specific thing to change (e.g
+matched:     try
+artifact:    10 million different things
 entry:       name one specific thing to change (e.g. "I dont like this outer product operator; figure out something else") and try 10 million different things, rather than asking for a magical machine that does everything | none
 carrier:     Synth: if we ask "make magical machine, does everything!" maybe wont work But if we say "I dont like this outer product operator; figure out something else" and you did 10 million different things, its not going to take very long
 context:
@@ -3252,25 +3216,7 @@ context:
 
    801213-260313 variant: no  include 0 and 1, and single digit numbers | none
 
--- SUGGESTIONS FIELD entry 000905 --
-message_key: 801208-260313 (words 7)
-window_id:   summary-window-of-10-messages-00585 (2026-03)
-variant:     yes
-matched:     rather than
-artifact:    why
-entry:       review the execution trace and force `show your work!`, requiring the model to break steps down imperatively as WHAT IT DID rather than why | none
-carrier:     Synth: you can review execution trace and force; "show your work!" and do not require to "explain why you did this", but make it break steps down imperatively (WHAT IT DID), not why it did it; like "Compared two integers, in column, added, carry; last column was carrry so add one, etc"
-context:
-   801205-260313 Synth: some operations like mod; can have 3 or 5 levels of branching
-   801206-260313 Synth: addition of two k digital letters can be done in k steps, one per output, technically, because branch add only has one branch
-   801207-260313 Synth: but for other operators; there is no way to do it in k steps; and it has to be done sequentially, at each level; but transformer, does not form "atomic operations" that in general, would generalize; and you can probably construct proof that you will get wrong answer or it wont generalize, if you try to do something in k steps, if minimum is 3*k because of branching, etc
-   801208-260313 Synth: you can review execution trace and force; "show your work!" and do not require to "explain why you did this", but make it break steps down imperatively (WHAT IT DID), not why it did it; like "Compared two integers, in column, added, carry; last column was carrry so add one, etc"
-   801210-260313 Synth: ---
-   801211-260313 Synth: you fixed mod 97?
-   801212-260313 Synth: ---
-   801213-260313 Synth: you have to include 0 and 1, and single digital numbers; idk
-   801214-260313 Synth: --
-   801215-260313 Synth: maybe try 1. grok 1 digit numbers 2. do 2 digits? 3. do 3 digits? (1 to 3 digits), etc) and see how fast or if it gets something that generalizes
+   801208-260313 variant: no  review the execution trace and force `show your work!`, requiring the model to break steps down imperatively as WHAT IT DID rather than why | none
 
 -- SUGGESTIONS FIELD entry 000906 --
 message_key: 801215-260313 (words 3)
@@ -3504,27 +3450,7 @@ context:
    802937-260313 Synth: but try on integer arithemetic
    802943-260313 Synth: --
 
--- SUGGESTIONS FIELD entry 000950 --
-message_key: 803454-260313 (exact)
-message_key: 803449-260313 (words 7) carries "when small models fail to learn a trivial pattern as vocab size grows"
-window_id:   summary-window-of-10-messages-00606 (2026-03)
-variant:     yes
-matched:     try
-artifact:    1 bit
-entry:       try 1 bit, 2 bit, 4 bit, 8 bit, etc, and get rid of the tokenizer | when small models fail to learn a trivial pattern as vocab size grows
-carrier:     Synth: this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
-carrier:     Synth: >We also show that ~100M models struggle to learn a synth language where tokens are just repeated forever (e.g. AAAA...) when the vocab size increases. >Even when the pattern to learn is trivial for the Transformer backbone, the LM head can jam the training signal.
-context:
-   803178-260313 Synth: still downloading
-   803179-260313 Synth: updating
-   803180-260313 Synth: new drivers
-   803181-260313 Synth: rsyncing models takes 12 hours
-   803275-260313 Synth: we apply checkpoint merging (weighted averaging over a sliding window of recent checkpoints)
-   803446-260313 Synth: —-
-   803447-260313 Synth: VERY VERY VERY IMPORTANT https://x.com/nthngdy/status/2032172281921712152
-   803449-260313 Synth: >We also show that ~100M models struggle to learn a synth language where tokens are just repeated forever (e.g. AAAA...) when the vocab size increases. >Even when the pattern to learn is trivial for the Transformer backbone, the LM head can jam the training signal.
-   803454-260313 Synth: this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
-   803457-260313 Synth: >or trained LLM families, 95-99% of the gradient (in norm) is suppressed by the LM head during backpropagation, and it gets worse as d/V decreases.
+   803454-260313 variant: no  try 1 bit, 2 bit, 4 bit, 8 bit, etc, and get rid of the tokenizer | when small models fail to learn a trivial pattern as vocab size grows
 
    803796-260314 variant: no  use a byte tokenizer | for clean matrices
 
@@ -4510,7 +4436,7 @@ message_key: 823419-260327 (exact) carries "none"
 window_id:   summary-window-of-10-messages-00702 (2026-03)
 variant:     yes
 matched:     rather than
-artifact:    metric not measuring curvature) as the CENTRAL FINDING
+artifact:    limitations and caveats
 entry:       treat the discrepancies (scale error, SGD/AdamW mismatch, metric not measuring curvature) as the CENTRAL FINDING rather than limitations and caveats | none
 carrier:     Synth: Added to Task 1324 notes. The observation captures two problems: 1. The paper itself — theoretically reproducible metric, but dig deeper: formula assumes SGD (actual optimizer is AdamW), "curvature" is 80-90% gradient magnitude, values 10-53x too large given λ_max ≈ 18. Initial premises are fundamentally flawed. 2. LLM report bias — Claude's report highlighted what aligns with the paper's narrative (regime transitions, slingshot correlations) and glossed over what contradicts it (scale error, SGD/AdamW mismatch, metric doesn't measure curvature). These discrepancies were filed as "limitations" and "caveats" instead of being the CENTRAL FINDING. The things that don't fit the picture are the most important parts of the research. LLMs trained to be agreeable systematically de-emphasize contradictions.
 carrier:     Synth: Task 1333 — Experiment: SGD vs AdamW on Grokking (HIGH priority, project.kcg-ml-llm/) Baseline: mod addition, 2-layer transformer, dim=128 ─── EXPERIMENT A: OPTIMIZER COMPARISON (5 runs) | # | Optimizer | Weight Decay | Momentum | | --- | --------- | ------------------ | ------------ | | A1 | AdamW | yes (full network) | Adam default | | A2 | SGD | yes (full network) | none | | A3 | SGD | yes (full network) | 0.9 | | A4 | SGD | none | none | | A5 | AdamW | none | Adam default | ─── EXPERIMENT B: LEARNING RATE SWEEP For each of AdamW, SGD, SGD+momentum: sweep LR to find if grokking occurs at any LR. Report grokking time vs LR curve. ─── EXPERIMENT C: PIECEWISE WEIGHT DECAY ABLATION (32 runs) Each configuration run under BOTH SGD and AdamW = 2× everything below. Singles (7 configs × 2 optimizers = 14 runs): | # | WD applied to | | --- | ---------------------- | | C1 | V only | | C2 | K only | | C3 | Q only | | C4 | MLP only | | C5 | Embedding only | | C6 | Output projection only | | C7 | Layer norm only | Pairs (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------- | | C8 | K+V | | C9 | K+Q | | C10 | V+Q | Triple (1 config × 2 optimizers = 2 runs): | # | WD applied to | | --- | ------------- | | C11 | K+V+Q | Attention + other (3 configs × 2 optimizers = 6 runs): | # | WD applied to | | --- | ------------------ | | C12 | K+V+Q+MLP | | C13 | K+V+Q+Embedding | | C14 | All (full network) | Controls (2 configs × 2 optimizers = 4 runs): | # | WD applied to | | --- | ------------- | | C15 | None | | C16 | All | Total Experiment C: 16 configs × 2 optimizers = 32 runs For each run, classify each component as: • SUFFICIENT: grokking occurs with WD on this component alone • NECESSARY: grokking fails when this component is excluded • IRRELEVANT: no change when included/excluded • SYNERGISTIC: pair produces effect neither single produces • INHIBITORY: adding this component prevents grokking Cross-compare: does V-sufficiency hold under SGD? Does K+V+Q necessity hold under SGD? Are classifications the same across optimizers? ─── EXPERIMENT D: SIGNED SGD (3 runs) | # | Optimizer | Weight Decay | Momentum | | --- | -------------------------------- | ------------------ | -------- | | D1 | SignSGD (update = -lr × sign(g)) | none | none | | D2 | SignSGD | yes (full network) | none | | D3 | SignSGD | yes (full network) | 0.9 | If SignSGD produces similar grokking dynamics to AdamW, confirms the signed-descent hypothesis (Task 1326). ─── MEASUREMENTS (all runs): • Train loss curve • Test accuracy curve • Grokking time (steps to 99% test accuracy, or "no grokking") • Slingshot detection (weight norm jumps per matrix: K, V, Q, MLP, embedding) • Fourier coefficient evolution • Gradient magnitude distribution • Cosine angle between consecutive gradients • Weight matrix rank evolution (especially V matrix) TOTAL RUNS: 5 (A) + LR sweep + 32 (C) + 3 (D) = 40+ runs
@@ -4614,25 +4540,7 @@ context:
 
    836461-260403 variant: no  fix claude and train a custom model for this type of analysis and work | none
 
--- SUGGESTIONS FIELD entry 001220 --
-message_key: 836458-260403 (weak 1)
-window_id:   summary-window-of-10-messages-00718 (2026-04)
-variant:     yes
-matched:     try
-artifact:    1 2 4 8 up to 256
-entry:       try scale 1 2 4 8 up to 256 | none
-carrier:     Synth: Both scale=1 and scale=10 achieved 100% train accuracy but did NOT grok (val_acc << 99.9% threshold). Scale=1: train_acc=100%, val_acc=0.57%, val_loss=19.5 Scale=10: train_acc=100%, val_acc=28.3%, val_loss=7.1 The 49x improvement in val_acc for scale=10 suggests that higher embedding rank provides a better representation for generalization, even though full grokking was not achieved.
-context:
-   836453-260403 Vlad [russia][ml]: 
-   836454-260403 Vlad [russia][ml]: You wanted to know this about low-rank training and avoiding matrix collapse. I thought so before, because I conducted corresponding experiments with convolutional network kernels on ImageNet, and here you have direct experimental proof in your repository and on a well-studied baseline.
-   836457-260403 Synth: what are results
-   836458-260403 Synth: Both scale=1 and scale=10 achieved 100% train accuracy but did NOT grok (val_acc << 99.9% threshold). Scale=1: train_acc=100%, val_acc=0.57%, val_loss=19.5 Scale=10: train_acc=100%, val_acc=28.3%, val_loss=7.1 The 49x improvement in val_acc for scale=10 suggests that higher embedding rank provides a better representation for generalization, even though full grokking was not achieved.
-   836459-260403 Synth: 1 2 4 8 to 256?
-   836460-260403 Synth: when did groking start?
-   836461-260403 Synth: we need to fix claude and train custom model For this type of analysis and work its too vauge, and bla bla bla bla
-   836462-260403 Synth: the language is not grounded, not clear at all
-   836463-260403 Synth: 1. MERGE/RESET CYCLE ENABLES DIRECTION DISCOVERY. The adapter A-matrix proposes random directions; the optimizer selects informative ones via B-matrix learning; merge absorbs them into the embedding. This is a direction search mechanism, not regularization.
-   836464-260403 Synth: 3. RANK ALONE DOES NOT CAUSE GENERALIZATION. LoRA embed=30 (rank 30, val_acc=0.9%) vs adapter+SVD=30 (rank 30, val_acc=77.1%) proves this definitively.
+   836458-260403 variant: no  try scale 1 2 4 8 up to 256 | none
 
    836471-260403 variant: no  accumulate weights, then repeat | none
 
@@ -4780,25 +4688,7 @@ context:
 
    846468-260408 variant: no  Write a guide for auto research and wiki auto research | none
 
--- SUGGESTIONS FIELD entry 001254 --
-message_key: 848404-260408 (words 3)
-window_id:   summary-window-of-10-messages-00740 (2026-04)
-variant:     yes
-matched:     instead of
-artifact:    1 by 1
-entry:       merge in for code changes or tasks instead of 1 by 1 | none
-carrier:     Synth: For code changes or tasks
-context:
-   848402-260408 Synth: And merge in
-   848404-260408 Synth: For code changes or tasks
-   848405-260408 Synth: instead of 1 by 1
-   848406-260408 Synth: Its useful for lots of small refactors or bug fixes or reports
-   848407-260408 Synth: Like doing 600 reports, 8 at a time
-   848408-260408 Vlad [russia][ml]: Modifying code without a verification run and running tests is almost useless Claude almost never gets it right on the first try, and only realizes this when it tries to run what it wrote.
-   848409-260408 Synth: run the workers locally then
-   848410-260408 Synth: Autotask runs the run/test in the docker itself
-   848445-260408 Vlad [russia][ml]: I can't run modded-nanogpt locally because I don't have a 3090, and even if I did, I wouldn't be able to run two tests on it at the same time, and I almost always work on more than one task. That's why I've already set up Docker to fix the code locally, while doing the test runs on remote servers. Now I'm going to figure out how to do something similar using autotask.
-   848466-260408 Synth: its not most reliable test
+   848404-260408 variant: no  merge in for code changes or tasks instead of 1 by 1 | none
 
    848409-260408 variant: no  run the workers locally | none
 
@@ -5112,25 +5002,7 @@ context:
 
    862353-260415 variant: no  use a clean standard of input folder, output, and analysis/reports | none
 
--- SUGGESTIONS FIELD entry 001348 --
-message_key: 862354-260415 (words 3)
-window_id:   summary-window-of-10-messages-00779 (2026-04)
-variant:     yes
-matched:     instead of
-artifact:    z.ai
-entry:       use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
-carrier:     Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
-context:
-   862349-260415 Synth: I am averaging about 320 commits an hour; If something is not commited into main, every 30 seconds; it going to get buried and have merge conflict
-   862353-260415 Synth: I think we need clean standard 1. input to run (some folder) 2. output (output.logs etc) 3. analysis/reports, junk from llm and need yymmdd-0001/ yymmdd-0002/ yymmdd-0003/ etc folders, or something;
-   862354-260415 Vlad [russia][ml]: Well, I actually started by setting up a test environment, and figuring out whether we should even bother with z.ai for the auto-research task, or if it's 5 times worse on a long sequence of tasks, or requires additional changes. without which it will be useless. Maybe We should use something else instead. like Qwen, for example, I think having answers to these questions will be very useful, and I'll try. so that it doesn't cause problems during the merge. Ну а я как раз начал с создания тестовой среды, и выяснения вопроса нужно ли вообще связываться с z.ai в задаче авторесёрча, или она в 5 раз хуже на длинной последовательности задач, или требует дополнительных изменений. без которых будет бесполезна. Возможно Надо использовать не её, а что-то другое. например тот же самый Qwen, мне кажется иметь ответы на эти вопросы будет очень полезно, и постараюсь. чтобы это не вызвало проблем при вливании.
-   862381-260415 Synth: 
-   862384-260415 Synth: we need a benchmark for ML tasks
-   862387-260415 Synth: for modification of network, according to plan, criteira, etc
-   862392-260415 Synth: We do not care if something works. We care why it fails We run it until it breaks; then we log the defects and then fix the defects; and when all defects have been eliminated; it is perfect and works always the reason it fails is most important thing; and we need logs and defect analysis
-   862444-260415 Synth: 
-   862445-260415 Synth: --
-   862446-260415 Synth: rsearch agent
+   862354-260415 variant: no  use something else instead of z.ai, like Qwen | if z.ai is 5 times worse on long task sequences or needs additional changes
 
    862449-260415 variant: no  have it do 10,000 tasks, trying to modify and test | none
 
@@ -6627,7 +6499,7 @@ message_key: 640359-251212 (exact) carries "none"
 window_id:   summary-window-of-100-messages-00007 (2025-12)
 variant:     yes
 matched:     instead of
-artifact:    clipping matrix weights
+artifact:    a matrix that guarantees the output distribution
 entry:       instead of clipping matrix weights, use a matrix that guarantees the output distribution | none
 carrier:     Synth: instead of clipping your matrix weights
 carrier:     Synth: you need to use matrix, that guantees output distribution
@@ -6996,28 +6868,7 @@ context:
 
    727141-260202 variant: no  do gpt-2 training on a skill based task like pulling even numbers from a list or addition, that allows generalization, is finite, and is not human text | for fair comparison
 
--- SUGGESTIONS FIELD entry 001718 --
-message_key: 716857-260128 (words 3)
-window_id:   summary-window-of-100-messages-00015 (2026-01)
-variant:     yes
-matched:     instead
-artifact:    of Y
-entry:       have LLM explain why you did this, give every way to solve this, why X instead of Y, what happens at X if Z happens | none
-carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-context:
-   ... 29 messages ...
-   716844-260128 Synth: we can make this with claude code in 5 minutes, lol
-   716845-260128 Synth: we have company; they have 20 or 30 year old game; they dont have source code anymore; they want millions of lines of assembly, converted to clean C or C++ or C++; that is ALMOST BINARY IDENTICAL input/output; and refactored; so they can port game back to PC, or switch, etc and this is actually huge industry, huge problem; very very expensive; And related to "security audit" on software, from vendor; like "can this VPN hack my computer and start opening shell, running commands", "What packet needs to get input where, to allow this program to hack my computer" and huge number of issues And cyber security audit, hardening, etc
-   716854-260128 Synth: but binary identical is boring
-   716855-260128 Synth: you want to say "does this write same data", "Does it read same data", "does it have same side effects; if function is called" and have "event chain" and event chain matches - A and B - two versions - same input, gives same output - binary identical - or you know first divergence And you dont need "identical assembly" - but want to put assert - Section A - section B - Section A is identical to B; WHEN C <— assert - and then let people run and just log if !C - because it might never occur; so you dont care, but it may occur in rare case, then you have to go back and fix it; do another patch
-   716856-260128 Synth: this is really good test of LLM
-   716857-260128 Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-   716882-260128 Synth: BUT For iterative works; the LLM fails after 3, sometimes 7 steps; anything more than 3 or 7 steps, it starts having problems and we need to know why it fails on planning and cant handle it; and the reason is actually the KV cache and there are reasons, why LLM cannot recover from error
-   716883-260128 Synth: there is paper called "ChatDev" showing LLM failures; and that the LLM cannot recover from failure
-   716884-260128 Synth: people think "LLMs work", and "wow", but they actually have some fatal flaws, that are just completely ignored
-   717868-260129 Synth: 
-   717869-260129 Synth: 
-   ... 60 messages ...
+   716857-260128 variant: no  have LLM explain why you did this, give every way to solve this, why X instead of Y, what happens at X if Z happens | none
 
    727126-260202 variant: no  look at neural network capacity studies | none
 
@@ -7619,7 +7470,7 @@ message_key: 757098-260217 (words 5)
 window_id:   summary-window-of-100-messages-00033 (2026-02)
 variant:     yes
 matched:     instead of
-artifact:    cleaning the training set)
+artifact:    pretraining
 entry:       focus on mathematical fundamentals and the training pipeline (SFT, token masking, cleaning the training set) instead of pretraining | none
 carrier:     Synth: they hit memory bandwidth wall; all new GPUs will be LPDDR5, not HDM memory; so they are going to change KVM cache; so current llms wont matter or will keep improving; we wont be able to stay ahead of curve; and there is no advantage or profit, and new thing comes out next week, etc; So should focus on mathematical fundamentals and also on training pipeline (ex. SFT, only etc; no 'pretrain/tune', token masking, cleaning/rewritign training set to be better; instead of crap data); groking; methods of reducing training time skills mix, etc Teaching llm skills
 context:
@@ -8329,28 +8180,7 @@ context:
 
    789328-260307 variant: no  repeat grok testing for minGRU/minLSTM, non-transformer, non-KV, only working memory | none
 
--- SUGGESTIONS FIELD entry 002044 --
-message_key: 789331-260307 (words 6)
-window_id:   summary-window-of-100-messages-00054 (2026-03)
-variant:     yes
-matched:     replace
-artifact:    KV
-entry:       replace KV with hidden state for 4096x speedup | eventually, do not worry about now
-carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
-context:
-   ... 13 messages ...
-   789282-260307 Vlad [russia][ml]: The 8th is a national holiday in Russia, Women's Day, so Monday the 9th is a day off for family, and I won't be here. You should have given a heads-up.
-   789292-260307 Vlad [russia][ml]: You say that a collapse in diversity is a bad thing, but that's exactly what generalization is. When a 70-million-parameter neural network collapses to 90K parameters, it achieves the best results on the validation set because it has generalized. I think it's useful to study the final, grokked state of a neural network to understand that some states aren't a hindrance to training, but rather the desired final state. Similarly, in language models, people usually fight against "slingshots," calling them training instability and limiting them with gradient clipping, but it's precisely these slingshots that dramatically advance generalization. We need to figure out which of these phenomena, labeled as bad, are actually bad, and which might even be good.
-   789326-260307 Synth: ok
-   789327-260307 Synth: 99% of what is in literature is bullshit. A distraction
-   789328-260307 Synth: Our research program 1. One to five tasks - see if groking interferes - task type, must be strongly telegraphed. Enumerated a prefix - can also look at groking with non strongly telegraphed, where task must he inferes -- determine interference/slowdown/ competition between N tasks or no. Or even generalization? -- confirm/repute: generalization vs interference Build up task set 2. Repeat grok testing for mingru / minlstm - non-transformer - non-KV - only working memory - do they Grok also 3. Build up - library of skills - quanta theory - skillmix, etc - math, reading, referant determinism, ambuiguity determination, linguistic 4. We can train MinGru or Diffusion model to output sparse weights for N-task, groked model - without interference effect - else GA - Model A outputs weights for model B - this is what transformer/KV does, but badly. Its actually a fast weight reprogrammer 5. may want to order layers. to Break symmetry. Then model merge groked models. And see if defeats task intereference effect. 6. We will apply 2:1 block sparsity or 4:1 block sparsity and increase hidden layer width, from 2048 to 4096, or 16*1025 for the 80M model -- check width scaling for groking in hidden layer and network width -- sparsity can be upto 90 per 128 elements with 0.2% loss. Is known from variational dropout
-   789331-260307 Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
-   789333-260307 Synth: In theory We have a 'block' of bits Like 128 or 1024 bits. And k=3 non sparse, -1 or +1 bits - k=2 doesnt work - k=3 is minimum for random projection theorem - we need to verify
-   789334-260307 Synth: 
-   789336-260307 Synth: 1. We have 20,000 weight load memory operations from ram. - per input/output memory operation - its highly unbalanced 2. we will reduce to 1:64 or 1:25 3. Then will do syncronious batching at each layer of 16,32,64 etc, inputs/outputs to achieve 1 to 1 ratio for pipelining
-   789337-260307 Synth: I can tell you All the stuff in papers Its bullshit. Its distraction. Fake. From what is actually happening -- Either - task inteference - no task interference - generalization - doesnt generalize Gives A or B. --- Some of the layers dont effect learning at all and actually interfere And MUST BE FROZEN during training Or staggered training. The KV cache is actually a fast weight reprogrammer. Its all bullshit. LLMs are built on scam. No one understands why KV is or why it works or what it is doing. Its a cult
-   789338-260307 Synth: Look at this
-   ... 76 messages ...
+   789331-260307 variant: no  replace KV with hidden state for 4096x speedup | eventually, do not worry about now
 
    789328-260307 variant: no  see if grokking interferes, with task type strongly telegraphed by an enumerated prefix | none
 
@@ -12276,7 +12106,7 @@ message_key: 593207-251115 (words 5)
 window_id:   summary-window-of-10-messages-00007 (2025-11)
 variant:     yes
 matched:     change
-artifact:    of layer architecture based on gradients
+artifact:    layer architecture based on gradients
 entry:       adaptive change of layer architecture based on gradients | Vlad's alternative to GA for changing layer architecture
 carrier:     Vlad [russia][ml]: GA isn't necessary; there are ways to adaptively change layer architecture based on gradients. But that's the next step. Right now, we need to at least get people used to the idea of ​​using highly sparse matrices. :)
 context:
@@ -12446,7 +12276,7 @@ message_key: 594385-251116 (words 4)
 window_id:   summary-window-of-10-messages-00013 (2025-11)
 variant:     yes
 matched:     replace
-artifact:    input/output of 2 layers
+artifact:    input/output
 entry:       replace input/output of 2 layers, 3 layers, etc with best sparse representation | widen the sparsified block across layer boundaries
 carrier:     Synth: try 1. take one layer . one mat mult - replace with best sparse representation 2. take input/output of 2 layers, 3 layers, etc - replace with best sparse representation
 context:
@@ -13401,27 +13231,7 @@ context:
 
    715936-260128 variant: no  MinGRU | used to generate weight changes per layer from in vector, out vector, gradient vector, and array/sequence
 
--- METHODS FIELD entry 000365 --
-message_key: 715937-260128 (exact)
-message_key: 715936-260128 (words 3) carries "generating weight changes per layer instead of training weights directly"
-window_id:   summary-window-of-10-messages-00145 (2026-01)
-variant:     yes
-matched:     instead
-artifact:    of training weights directly
-entry:       fast weight reprogrammer | generating weight changes per layer instead of training weights directly
-carrier:     Synth: this is fast weight reprogrammer
-carrier:     Synth: i want to do experiment where we use MinGRU to generate weight changes for each layer - based upon in vector, out vector, gradient vector, array/sequence
-context:
-   715930-260128 Vlad [russia][ml]: I think that training weights is generally less important than algorithms that search for which connections to remove and which non-existent connections to create.
-   715936-260128 Synth: i want to do experiment where we use MinGRU to generate weight changes for each layer - based upon in vector, out vector, gradient vector, array/sequence
-   715937-260128 Synth: this is fast weight reprogrammer
-   715938-260128 Synth: its another valid direction for research/experiment
-   715939-260128 Synth: called liquid net
-   715940-260128 Synth: they raised 2 billion for this but didnt get results expected
-   716018-260128 Vlad [russia][ml]: Okay, if I want, for example, to join your research with a regular payment of 500K rubles monthly (~45k yuan), and this would be acceptable for you, how could this be arranged, organizationally?
-   716201-260128 Synth: its a bit high; I can try to ask for $5000/month USDT (Crypto, USD dollar) And if we do client projec or get money. I can get them to hire you, and get you stock in any companies we do from the research; which should be worth a few million atleast if we get project done and they like it. I am american; I live in Shanghai because my wife. And have office here for all my junk). And company is singapore and delaware. And investors are in London and Europe, lol. And most employees are in Brazil.
-   716202-260128 Synth: send resume, and will tell hr to setup
-   716370-260128 Synth: --
+   715937-260128 variant: no  fast weight reprogrammer | generating weight changes per layer instead of training weights directly
 
    715939-260128 variant: no  liquid net | approach Synth names as another valid research direction
 
@@ -13475,25 +13285,7 @@ context:
 
    716728-260128 variant: no  L2 loss | the standard loss that Synth says cannot represent a multi-modal distribution and always optimizes to memorizing input text
 
--- METHODS FIELD entry 000373 --
-message_key: 716729-260128 (exact)
-window_id:   summary-window-of-10-messages-00148 (2026-01)
-variant:     yes
-matched:     instead of
-artifact:    L2
-entry:       adversarial loss | Synth says you have to use it instead of L2
-carrier:     Synth: you have to use adversarial loss; instead of l2
-context:
-   716724-260128 Synth: another thing
-   716725-260128 Synth: is that l2 norm
-   716726-260128 Synth: cannot represent multi-modal distribution (sum of two gaussians)
-   716727-260128 Vlad [russia][ml]: That's why I researching grokking; I'm interested in the fundamental causes of generalization. modded-nanogpt is just a public hall of fame, not a fundamental discovery. Achivement
-   716728-260128 Synth: so any LLM trained by l2 loss has severe problems; optimal is always memorize input text; but doesnt generalize
-   716729-260128 Synth: you have to use adversarial loss; instead of l2
-   716730-260128 Synth: and byte dance paper proved that; for diffusion models and one gradient student found over 11 fundamental math issues
-   716731-260128 Synth: that will never be fixed, ever, lol
-   716741-260128 Synth: ---
-   716742-260128 Synth: the quanta theory paper
+   716729-260128 variant: no  adversarial loss | Synth says you have to use it instead of L2
 
 -- METHODS FIELD entry 000374 --
 message_key: 716744-260128 (exact)
@@ -13529,25 +13321,7 @@ context:
 
    716836-260128 variant: no  iterative agent loop | agent writes C/C++ code on the left, compiled assembly on the right, shows match/mismatch, and iterates to find input that matches compiler/asm output with fewest errors
 
--- METHODS FIELD entry 000379 --
-message_key: 716857-260128 (words 2)
-window_id:   summary-window-of-10-messages-00153 (2026-01)
-variant:     yes
-matched:     instead
-artifact:    of Y
-entry:       LLM self-explanation prompts | ask the LLM to explain why it did this, give every way to solve it, why X instead of Y, what happens at X if Z happens
-carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-context:
-   716845-260128 Synth: we have company; they have 20 or 30 year old game; they dont have source code anymore; they want millions of lines of assembly, converted to clean C or C++ or C++; that is ALMOST BINARY IDENTICAL input/output; and refactored; so they can port game back to PC, or switch, etc and this is actually huge industry, huge problem; very very expensive; And related to "security audit" on software, from vendor; like "can this VPN hack my computer and start opening shell, running commands", "What packet needs to get input where, to allow this program to hack my computer" and huge number of issues And cyber security audit, hardening, etc
-   716854-260128 Synth: but binary identical is boring
-   716855-260128 Synth: you want to say "does this write same data", "Does it read same data", "does it have same side effects; if function is called" and have "event chain" and event chain matches - A and B - two versions - same input, gives same output - binary identical - or you know first divergence And you dont need "identical assembly" - but want to put assert - Section A - section B - Section A is identical to B; WHEN C <— assert - and then let people run and just log if !C - because it might never occur; so you dont care, but it may occur in rare case, then you have to go back and fix it; do another patch
-   716856-260128 Synth: this is really good test of LLM
-   716857-260128 Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-   716882-260128 Synth: BUT For iterative works; the LLM fails after 3, sometimes 7 steps; anything more than 3 or 7 steps, it starts having problems and we need to know why it fails on planning and cant handle it; and the reason is actually the KV cache and there are reasons, why LLM cannot recover from error
-   716883-260128 Synth: there is paper called "ChatDev" showing LLM failures; and that the LLM cannot recover from failure
-   716884-260128 Synth: people think "LLMs work", and "wow", but they actually have some fatal flaws, that are just completely ignored
-   717868-260129 Synth: 
-   717869-260129 Synth: 
+   716857-260128 variant: no  LLM self-explanation prompts | ask the LLM to explain why it did this, give every way to solve it, why X instead of Y, what happens at X if Z happens
 
    716855-260128 variant: no  assert-gated section equivalence | assert section A is identical to B when condition C holds, log if !C, fix later if it ever occurs
 
@@ -16105,31 +15879,7 @@ context:
 
    778154-260301 variant: no  skip zeros | skip zero entries in the computation
 
--- METHODS FIELD entry 001222 --
-message_key: 778194-260301 (exact)
-message_key: 778195-260301 (exact) carries "l1/l2"
-message_key: 778189-260301 (weak 1) carries "don't work"
-message_key: 778197-260301 (words 2) carries "and cannot converge"
-window_id:   summary-window-of-10-messages-00506 (2026-03)
-variant:     yes
-matched:     replace
-artifact:    l1/l2
-entry:       adversarial discriminators | described as loss functions that can replace l1/l2; l1/l2 | regularization losses that Synth says suck, don't work, and cannot converge
-carrier:     Synth: adversarial discriminators are loss functions
-carrier:     Synth: l1/l2 all suck
-carrier:     Synth: and we can even get CAUSALITY; "Why" x works/doesnt work
-carrier:     Synth: and actually cannot converge
-context:
-   778187-260301 Synth: we need to test less than 10,000 really
-   778188-260301 Synth: to figure out most things
-   778189-260301 Synth: and we can even get CAUSALITY; "Why" x works/doesnt work
-   778192-260301 Synth: ---
-   778193-260301 Synth: it turns out
-   778194-260301 Synth: adversarial discriminators are loss functions
-   778195-260301 Synth: l1/l2 all suck
-   778196-260301 Synth: and dont actually work
-   778197-260301 Synth: and actually cannot converge
-   778198-260301 Synth: evne in theory
+   778194-260301 variant: no  adversarial discriminators | described as loss functions that can replace l1/l2; l1/l2 | regularization losses that Synth says suck, don't work, and cannot converge
 
    778201-260301 variant: no  adversarial discriminator | the learned loss used for images, called "perceptual loss"
 
@@ -16171,25 +15921,7 @@ context:
 
    779575-260302 variant: no  pull request merge via gh | create a pull request and merge to main with the `gh` command
 
--- METHODS FIELD entry 001243 --
-message_key: 780114-260302 (exact)
-window_id:   summary-window-of-10-messages-00516 (2026-03)
-variant:     yes
-matched:     drop
-artifact:    80% of kv
-entry:       drop 80% of kv | dropping 80% of the KV cache still works
-carrier:     Synth: drop 80% of kv, also works
-context:
-   780108-260302 Synth: no one even knows what its doing
-   780109-260302 Synth: --
-   780110-260302 Synth: random kv
-   780111-260302 Synth: no kv
-   780112-260302 Synth: fixed k input
-   780113-260302 Synth: all work, lol
-   780114-260302 Synth: drop 80% of kv, also works
-   780115-260302 Synth: ahahh
-   780116-260302 Synth: ---
-   780117-260302 Synth: RLM paper
+   780114-260302 variant: no  drop 80% of kv | dropping 80% of the KV cache still works
 
    780112-260302 variant: no  fixed k input | fixing the K input still works
 
@@ -17726,7 +17458,7 @@ message_key: 808319-260317 (words 3)
 window_id:   summary-window-of-10-messages-00632 (2026-03)
 variant:     yes
 matched:     replace
-artifact:    stored value only if higher than the previous,
+artifact:    stored value only if higher than the previous
 entry:       monotone max validation metric | replace the stored value only if higher than the previous, for a more stable metric
 carrier:     Synth: add task kcg llm ml research add concept: generalization bias? - given llm and task, like compute square of number - if fed finite samples, ex. 1000 data points to train on - and model is capable of overfitting or memorizing answer, or achieving 100% accuray on training set THEN - highest score achieved for all checkpoints, across run -- did model accidently find generalization? - what percentage of runs achieved over 50%, 99%, 100% generalization on witheld validation, at any time during whole run - what percentage achieved the 100% validation generalization at end (preference for min weight or shortest description length/most compressible solution) - add task: groking, add metrics for generalization - add task: groking, metric: max validation % hit at which checkpoint (monotone); only replace value if higher than previous <-- more stable metrix
 context:
@@ -19787,25 +19519,7 @@ context:
 
    1069552-260827 variant: no  force training in depth | make training use the deeper layers
 
--- METHODS FIELD entry 002467 --
-message_key: 1069548-260827 (words 3)
-window_id:   summary-window-of-10-messages-00867 (2026-08)
-variant:     yes
-matched:     instead of
-artifact:    7
-entry:       push down network | shorten the computation path so it uses path length 3 instead of 7
-carrier:     Synth: then try to 'push down' network so it does path length 3 and not 7
-context:
-   1069543-260827 Synth: test on syntetic text
-   1069544-260827 Synth: that has finite words and some grammar rules
-   1069545-260827 Synth: never do english or natural language
-   1069546-260827 Synth: test on closed domain first
-   1069547-260827 Synth: ---
-   1069548-260827 Synth: then try to 'push down' network so it does path length 3 and not 7
-   1069549-260827 Synth: it will use long path if you let it!
-   1069550-260827 Synth: so even drop out or skip later layer to force to earlier layers
-   1069551-260827 Synth: --
-   1069552-260827 Synth: and force training in depth
+   1069548-260827 variant: no  push down network | shorten the computation path so it uses path length 3 instead of 7
 
 -- METHODS FIELD entry 002468 --
 message_key: 1069544-260827 (words 4)
@@ -20987,7 +20701,7 @@ message_key: 640249-251212 (words 6) carries "rotate from one sparse weight matr
 window_id:   summary-window-of-100-messages-00007 (2025-12)
 variant:     yes
 matched:     instead of
-artifact:    modifying weights
+artifact:    rotate from one sparse weight matrix to another
 entry:       matrix rotation between sparse matrices | instead of modifying weights, rotate from one sparse weight matrix to another
 carrier:     Synth: The problem is really about, approximating unitary matrix, (rotations preserving L2 norm) By series of highly sparse matrices + non-linear activation function
 carrier:     Synth: instead of clipping your matrix weights
@@ -21704,7 +21418,7 @@ message_key: 755731-260216 (words 2)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
 variant:     yes
 matched:     drop
-artifact:    HDM ram
+artifact:    Chinese LLM work to eliminate KV cache or cut its bandwidth
 entry:       moving KV cache to lpDDR5 ram | Chinese LLM work to eliminate KV cache or cut its bandwidth and drop HDM ram
 carrier:     Synth: the chinese LLM work; is focused on eliminating KV cache OR reducing bandwidth requirements for KV/cache To move KV cache to lpDDR5 ram and get rid of HDM ram
 context:
@@ -22304,25 +22018,7 @@ context:
 
    780833-260303 variant: no  hybrid binary-geometric search | finds the critical sample size N^*
 
--- METHODS FIELD entry 003193 --
-message_key: 778235-260301 (words 4)
-window_id:   summary-window-of-100-messages-00051 (2026-03)
-variant:     yes
-matched:     instead of
-artifact:    L2
-entry:       metrinized machine learning / METRIC | Synth's proposed framing where a real metric is used instead of L2
-carrier:     Synth: its called "metrinized" machine learning; or METRIC where you have a METRIC L2 isnt a metric, its not real, has nothing to do with performance at task, generalization, etc
-context:
-   778230-260301 Synth: but is still being promoted today by karpathy, etc
-   778231-260301 Synth: ---
-   778234-260301 Synth: --
-   778235-260301 Synth: its called "metrinized" machine learning; or METRIC where you have a METRIC L2 isnt a metric, its not real, has nothing to do with performance at task, generalization, etc
-   778236-260301 Synth: >Under uncertainty, MSE loss will produce the mean image of all possible futures, as the mean is the global optimum. However, as we have seen before, the expected value of the true distribution of possible future images in pixel space might actually have a very low probability, i.e. it might not be a real image!
-   778241-260301 Synth: https://arxiv.org/abs/2401.00110
-   778242-260301 Synth: 
-   778243-260301 Synth: global minimum for MSE is blended point That is not on data manifold; may not even be valid image
-   778244-260301 Synth: but if you "found global minimum" it would converge to this as "optimal solution"
-   ... 91 messages ...
+   778235-260301 variant: no  metrinized machine learning / METRIC | Synth's proposed framing where a real metric is used instead of L2
 
    783501-260304 variant: no  ENGLISH PRIME | stricter language standard with no undefined referents
 
@@ -22887,7 +22583,7 @@ message_key: 802892-260313 (words 2)
 window_id:   summary-window-of-100-messages-00060 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    1) matrix
+artifact:    accumulating a scalar
 entry:       per-example gradient matrix | keep gradients as a (batch_size, 1) matrix instead of accumulating a scalar
 carrier:     Vlad [russia][ml]: I've already run a similar experiment on ImageNet because I'm sure it should work. The Exploration/Exploitation trade-off, and so on. The thing is, to figure out that the network is failing on a specific example, you have to run it through the network first, which takes about as long as a normal run. So, to quickly test the idea, it's easier to pass all the gradients through but not accumulate them into a single scalar, instead leaving them as a matrix of size (batch_size, 1). After that, you look at all the losses and take advantage of the fact that for classification, loss is not monotonically related to accuracy. I take the highest loss where the argmax is correct and the lowest loss where the argmax is incorrect. Then I train only on examples within this range, which can be slightly expanded. The other channels are multiplied by 0 before the loss is aggregated. Unexpectedly, the result wasn't great—it was a tiny bit worse than the standard approach, even though it completely solved the problem of labeling errors, which is a huge pain point for ImageNet. My guess as to why this happened is that, first, most standard datasets have nicely balanced classes and images of roughly equal complexity. This is primarily because networks used to perform poorly on other types of tasks. So, our key advantage doesn't come into play. On standard datasets, networks can learn tasks all at once rather than one stage at a time, because the data is already prepared that way, unlike in the real world. The second difference is that the tasks aren't clustered by difficulty at all, which forces the network to go through all the images, including those where it gets extremely poor results, and waste time on them. I think the method of not training on all gradients will be more effective when the network can actively influence the composition of the training dataset—for example, by flagging images with a loss that is too high or too low for the DataLoader, like "don't show me this for the next 5 epochs," or through some other means. In the case of language models, this could involve re-sorting examples to put "simple ones first," or other forms of managing what is, what isn't, or what is no longer worth spending computational time on. Sooner or later, everyone will have to arrive at something like this. I'll come back to it one day, too.
 context:
@@ -23315,7 +23011,7 @@ message_key: 854450-260411 (words 2) carries "replace a sequence of transformer 
 window_id:   summary-window-of-100-messages-00075 (2026-04)
 variant:     yes
 matched:     replace
-artifact:    sequence of transformer blocks
+artifact:    sequence
 entry:       ReplaceMe | replace a sequence of transformer blocks with a single linear operation fitted on a small calibration dataset, no retraining
 carrier:     Synth: ReplaceMe: в ИТМО придумали, как радикально ускорять LLM без дообучения На конференции Data Fusion уже 5 лет вручают премию Data Fusion Awards. Награждают компании, лаборатории и отдельные статьи. С каждым годом популярность премии растет: в 2026 на трек "Научный прорыв года в ИИ" поступило уже более 140 заявок. Призовой фонд составил 3 миллиона рублей. Поздравляем победителей этого года и советуем к прочтению их работы: 1. Татьяна Земскова с серией работ о 3DGraphLLM – про то, как ребра графов могут помочь роботам лучше понимать окружающий мир 2. Александр Колесов с серией работ Field Matching – о разработке генеративной модели на основе идеи электростатического согласования полей 3. Дмитрий Шопхоев с работой ReplaceMe – про сжатие LLM Последняя работа приглянулась нам особенно. Студенты ИТМО с научными руководителями обнаружили крайне интересную вещь: в трансформерах целые группы слоев можно схлопывать до линейных операций, существенно ускоряя модели без больших потерь в качестве. Почти любая попытка прунинга обычно упирается в необходимость дообучения, но здесь ученые продемонстрировали совершенно другой подход. Они берут последовательность трансформер-блоков, которые "по идее" выполняют сложные нелинейные преобразования, и заменяют их одной линейной операцией, подобранной так, чтобы она максимально точно воспроизводила их поведение. Для этого не нужно обучать модель заново – достаточно прогнать небольшой калибровочный датасет через оригинальную сеть и посчитать линейное отображение между входами и выходами этих блоков. Авторы показывают, что можно удалить примерно до четверти слоев и сохранить около 90% исходной производительности. Это очень сильный результат, если учитывать, что речь идёт о полностью training-free подходе. На фоне других методов сжатия ReplaceMe выглядит особенно сильно: при сопоставимом уровне прунинга он держит качество лучше большинства подходов и при этом избавляет от дорогостоящего дообучения. Действительно значимая работа. Еще раз поздравляем авторов с заслуженной победой и желаем дальнейших сильных результатов и научных прорывов!
 carrier:     Synth: Transformer secretly linear
@@ -24726,7 +24422,7 @@ message_key: 636006-251210 (words 7)
 window_id:   summary-window-of-10-messages-00057 (2025-12)
 variant:     yes
 matched:     change
-artifact:    of a convolutional network trained with Adam
+artifact:    convolutional network trained with Adam
 entry:       weight change of a convolutional network trained with Adam, all activations ReLU | std(Δw) is the same for all weights, while characteristic changes differ
 carrier:     Vlad [russia][ml]: It's a bit of a misunderstanding to think of Adam is a second-order method. The fact that it collects second moments doesn't mean it uses the Fisher approximation to the Hessian. In fact, its essence lies elsewhere. Second-order moments are used to calculate the variance of gradients and normalize the velocity by this variance, not by the surface curvature. This is easy to see if you collect information about weight changes and the variance of weight changes. The characteristic changes can be very different, but std(Δw) will be the same for all weights. The image shows an example of a weight change diagram for a convolutional network trained using Adam, in which all activations are ReLU. Below is a weight change diagram: for each layer, the first mustache box represents the average weight change on a logarithmic scale, and the second box represents the standard deviation from the average change. The bias parameters are trained with different betas. The second image, for comparison, shows the same network, but trained with SGD and standard hyperparameters. I'll leave aside the question of whether it's optimal to train a network with constant weight variance. The important thing is that the existence of a second derivative isn't required for this to work.
 context:
@@ -27633,7 +27329,7 @@ message_key: 780113-260302 (exact) carries "all work"
 window_id:   summary-window-of-100-messages-00051 (2026-03)
 variant:     yes
 matched:     drop
-artifact:    80% of kv)
+artifact:    fixed k input
 entry:       KV cache ablations (random kv, no kv, fixed k input, drop 80% of kv) | all work
 carrier:     Synth: on kvm cache
 carrier:     Synth: no kv
@@ -41004,25 +40700,7 @@ context:
 
    922146-260522 variant: no  the deal can be delayed for a while, so the crash will not happen until Musk's IPO
 
--- REASONS FIELD entry 002073 --
-message_key: 922146-260522 (words 14)
-window_id:   summary-window-of-10-messages-00822 (2026-05)
-variant:     yes
-matched:     switch from
-artifact:    AI
-reason:       the task now is to let the right people switch from AI to Musk and other government-supported assets before the crash sweeps away the wrong ones
-carrier:     Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-context:
-   918283-260520 Synth: 
-   918284-260520 Synth: 
-   918285-260520 Synth: 
-   919071-260520 Synth: С одной стороны весь файнтюнинг безопасности можно обойти, воздействуя на один единственный нейрон, с другой стороны если грохнуть одну конкретную важную для решения задачи схему, найдётся ещё миллион других не хуже. Диалектика. All Circuits Lead to Rome: Rethinking Functional Anisotropy in Circuit and Sheaf Discovery for LLMs Xi Chen, Mingyu Jin, Jingcheng Niu, Yutong Yin, Jinman Zhao, Bangwei Guo, Dimitris N. Metaxas, Zhaoran Wang, Yutao Yue, Gerald Penn Статья: https://arxiv.org/abs/2605.12671 Код: https://github.com/TonyXiChen/OASR Ревью: https://arxiviq.substack.com/p/all-circuits-lead-to-rome-rethinking # TL;DR ЧТО сделали: Авторы предложили метод Overlap-Aware Sheaf Repulsion (OASR) и показали, что в LLM есть множество функционально эквивалентных и почти не пересекающихся вычислительных подграфов. Эти механизмы независимо выполняют одну и ту же задачу, что разрушает привычную гипотезу о существовании уникальных "каноничных" вычислительных схем. ПОЧЕМУ это важно: Работа сдвигает парадигму механистической интерпретируемости от редукционистского поиска единственной истинной схемы к распределённому подходу. Попытки выравнивания (AI alignment), редактирования или оценки моделей на основе одиночных подсетей могут провалиться, так как параллельные избыточные механизмы легко поддержат исходное поведение. Для практиков: Если вы пытаетесь задебажить LLM, удаляя одну конкретную цепочку вычислений, будьте готовы, что модель решит задачу обходным путём. Искать и контролировать нужно целые плотные семейства резервных механизмов, а не одиночные связи. Искать схемы тут: https://t.me/gonzo_ML_podcasts/3677
-   919218-260520 Vlad [russia][ml]: Я в 2015 делал статью о поиске таких специфических ансамблей синапсов
-   919284-260520 Synth: lol ya
-   920203-260521 Synth: https://x.com/Zakobian/status/2056748500969295978
-   922146-260522 Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-   922329-260522 Synth: yes
-   922333-260522 Synth: the will start taiwan war
+   922146-260522 variant: no  the task now is to let the right people switch from AI to Musk and other government-supported assets before the crash sweeps away the wrong ones
 
    922339-260522 variant: no  cause a shortage and buy out all capacity
 
@@ -42621,28 +42299,7 @@ context:
 
    757044-260217 variant: no  media controlled by transnational capital wants centralization, while media as a national elite's instrument must be destroyed
 
--- REASONS FIELD entry 002731 --
-message_key: 757098-260217 (words 4)
-window_id:   summary-window-of-100-messages-00033 (2026-02)
-variant:     yes
-matched:     instead of
-artifact:    HBM
-reason:       new GPUs will use LPDDR5 instead of HBM, so the KV cache changes and current LLMs lose their advantage
-carrier:     Synth: they hit memory bandwidth wall; all new GPUs will be LPDDR5, not HDM memory; so they are going to change KVM cache; so current llms wont matter or will keep improving; we wont be able to stay ahead of curve; and there is no advantage or profit, and new thing comes out next week, etc; So should focus on mathematical fundamentals and also on training pipeline (ex. SFT, only etc; no 'pretrain/tune', token masking, cleaning/rewritign training set to be better; instead of crap data); groking; methods of reducing training time skills mix, etc Teaching llm skills
-context:
-   ... 51 messages ...
-   757086-260217 Synth: what is status on LLM
-   757087-260217 Synth: can we train on dev box
-   757088-260217 Synth: we need estimate of speed, for 80 M, 180 M, for 1,2,3 GPU (rtx3090)
-   757096-260217 Synth: --
-   757097-260217 Synth: for llm
-   757098-260217 Synth: they hit memory bandwidth wall; all new GPUs will be LPDDR5, not HDM memory; so they are going to change KVM cache; so current llms wont matter or will keep improving; we wont be able to stay ahead of curve; and there is no advantage or profit, and new thing comes out next week, etc; So should focus on mathematical fundamentals and also on training pipeline (ex. SFT, only etc; no 'pretrain/tune', token masking, cleaning/rewritign training set to be better; instead of crap data); groking; methods of reducing training time skills mix, etc Teaching llm skills
-   757099-260217 Synth: the new memory architectures will seperate out "World knowledge" and memorizing stuff; completely from the LLM; so we need to focus on grokking, skill performance; "Verifiable environments" for tasks we want LLM to do traditional loss metric of "memorize wikipedia" doesnt matter
-   757100-260217 Synth: We will have N skills then will try to get to GROK on each skill and will have M tasks , that require each skill
-   757101-260217 Synth: we may even one hot encode to LLM, what skills we think it should use for current problem
-   757124-260217 Synth: 
-   757125-260217 Synth: 
-   ... 38 messages ...
+   757098-260217 variant: no  new GPUs will use LPDDR5 instead of HBM, so the KV cache changes and current LLMs lose their advantage
 
    757099-260217 variant: no  new memory architectures separate world knowledge from the LLM, so memorizing Wikipedia stops mattering
 
@@ -42777,28 +42434,7 @@ context:
 
    762318-260221 variant: no  additional information inserted into other words complicates a language but increases its noise immunity, letting a poorly heard sentence be reconstructed from the part heard clearly
 
--- REASONS FIELD entry 002788 --
-message_key: 763486-260221 (exact)
-window_id:   summary-window-of-100-messages-00040 (2026-02)
-variant:     yes
-matched:     instead of
-artifact:    two
-reason:       minGRU has better training stability than minLSTM because it has a single gate instead of two
-carrier:     Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================================================================ 5. TRAINING SPEED BENCHMARKS ================================================================================ Hardware: NVIDIA T4 GPU (16 GB), batch size 64 Seq Length minGRU minLSTM GRU LSTM Mamba minGRU Speedup --------- ------ ------- --- ---- ----- --------------- 512 2.72ms 2.97ms ~475ms ~700ms 2.71ms 175x vs GRU 4096 3.25ms 3.41ms ~4300ms ~4600ms 3.15ms 1324x vs GRU KEY: minGRU and Mamba have nearly identical training step time. minGRU is 1324x faster than GRU at sequence length 4096. Transformers required ~2.5x more training steps to reach comparable loss. MEMORY: minGRU/minLSTM use ~88% more memory than GRU/LSTM due to parallel scan computational graph. Mamba uses 56% more memory than minGRU. ================================================================================ 6. BENCHMARK RESULTS ================================================================================ --- 6A. SELECTIVE COPYING TASK (sequence length 4096) --- Model Accuracy ----- -------- S4 18.3% Hyena 28.4-30.1% Mamba (S6) 99.8% minGRU (3 layers) 99.5 +/- 0.2% minLSTM (3 layers) 96.0 +/- 2.8% --- 6B. REINFORCEMENT LEARNING — D4RL MuJoCo --- Dataset DT DS4 Aaren Mamba minLSTM minGRU ----------- ---- ---- ----- ----- ------- ------ HalfCheetah-M 42.6 42.5 42.2 42.8 42.7+/-0.7 43.0+/-0.4 Hopper-M 68.4 54.2 80.9 83.5 85.0+/-4.4 79.4+/-8.2 Walker-M 75.5 78.0 74.4 78.2 72.0+/-7.5 73.3+/-3.3 AVERAGE 76.4 68.6 75.0 78.8 78.1 78.2 minGRU average (78.2) matches Mamba (78.8) and beats Decision Transformer (76.4). --- 6C. LANGUAGE MODELING — Shakespeare character-level --- Model Test Loss Training Steps to Converge ----------- --------- ------------------------- Transformer 1.547 ~2000 minGRU 1.548 575 minLSTM 1.555 625 Mamba 1.575 400 minGRU matches Transformer loss (1.548 vs 1.547) in 575 steps vs 2000 steps. ================================================================================ 7-8. ARCHITECTURE / PARALLEL SCAN ================================================================================ All experiments: 3 layers, P100/T4 GPUs (16GB), batch 64. Parallel scan: O(log n) steps via prefix scan on linear recurrence. Log-space implementation: log(sigma(k)) = -Softplus(-k) for numerical stability. ================================================================================ 9. EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503.08451), VisionGRU (2412.18178) ================================================================================ 10-11. STABILITY / LIMITATIONS ================================================================================ minGRU has better training stability than minLSTM (single gate vs two gates). Limitations: 1. Small-scale experiments only (P100/T4, not A100 80GB) 2. No large-scale language modeling (only Shakespeare char-level) 3. No comparison at billion-parameter scale
-context:
-   ... 84 messages ...
-   763342-260221 Synth: --
-   763343-260221 Synth: Recurant transformer has both kv and state
-   763344-260221 Synth: --
-   763346-260221 Synth: The tasks transformer fails at are amazingly simple
-   763386-260221 Synth: Subtask B complete. Deliverable written to project.llm-research/task-074-minGRU-weight-count-scaling-analysis.txt. Summary of findings: Weight counts in the paper's experiments: • Shakespeare LM: ~2.7M parameters (3 layers, d=384, expansion=2, 65-char vocab) • Selective copying: ~221K parameters (3 layers, d=64, expansion=6) • All experiments used depth L=3 — extremely shallow vs standard LLMs (24-128 layers) Per-layer weight formula: • minGRU cell: 2 * d_x * d_h (gate + candidate, fused into one Linear) • With expansion (d_h = d * e) + output projection: 3 * d^2 * e per block • Without feedforward: 50% of Transformer parameters at expansion=2 • With feedforward (FF mult=4): ~equal to Transformer (~12.5 vs 12 * d^2) 4 scaling knobs: 1. Width (d_model) — quadratic effect on params 2. Depth (L layers) — linear effect 3. Expansion factor (e) — linear effect per layer 4. Feedforward mult (optional) — adds 2d^2ff per layer Scaling targets: A 7B minGRU needs d=4096 with L=70 (no FF) or d=4096 with L=36 (with FF). A 70B minGRU needs d=8192 with L=170 (no FF). Whether minGRU maintains Transformer-parity at these scales is untested — the paper validated only at 2.7M params. Usage: 736 in / 12k out
-   763486-260221 Synth: Model Parameters Relative to Original (alpha=1,2,3,4) ---------- ---------------------------- ------------------------------------ GRU O(3 * d_h * (d_x + d_h)) 100% minGRU O(2 * d_h * d_x) 33%, 22%, 17%, 13% LSTM O(4 * d_h * (d_x + d_h)) 100% minLSTM O(3 * d_h * d_x) 38%, 25%, 19%, 15% alpha = d_h / d_x (expansion factor). Higher alpha = greater parameter savings. ================================================================================ 5. TRAINING SPEED BENCHMARKS ================================================================================ Hardware: NVIDIA T4 GPU (16 GB), batch size 64 Seq Length minGRU minLSTM GRU LSTM Mamba minGRU Speedup --------- ------ ------- --- ---- ----- --------------- 512 2.72ms 2.97ms ~475ms ~700ms 2.71ms 175x vs GRU 4096 3.25ms 3.41ms ~4300ms ~4600ms 3.15ms 1324x vs GRU KEY: minGRU and Mamba have nearly identical training step time. minGRU is 1324x faster than GRU at sequence length 4096. Transformers required ~2.5x more training steps to reach comparable loss. MEMORY: minGRU/minLSTM use ~88% more memory than GRU/LSTM due to parallel scan computational graph. Mamba uses 56% more memory than minGRU. ================================================================================ 6. BENCHMARK RESULTS ================================================================================ --- 6A. SELECTIVE COPYING TASK (sequence length 4096) --- Model Accuracy ----- -------- S4 18.3% Hyena 28.4-30.1% Mamba (S6) 99.8% minGRU (3 layers) 99.5 +/- 0.2% minLSTM (3 layers) 96.0 +/- 2.8% --- 6B. REINFORCEMENT LEARNING — D4RL MuJoCo --- Dataset DT DS4 Aaren Mamba minLSTM minGRU ----------- ---- ---- ----- ----- ------- ------ HalfCheetah-M 42.6 42.5 42.2 42.8 42.7+/-0.7 43.0+/-0.4 Hopper-M 68.4 54.2 80.9 83.5 85.0+/-4.4 79.4+/-8.2 Walker-M 75.5 78.0 74.4 78.2 72.0+/-7.5 73.3+/-3.3 AVERAGE 76.4 68.6 75.0 78.8 78.1 78.2 minGRU average (78.2) matches Mamba (78.8) and beats Decision Transformer (76.4). --- 6C. LANGUAGE MODELING — Shakespeare character-level --- Model Test Loss Training Steps to Converge ----------- --------- ------------------------- Transformer 1.547 ~2000 minGRU 1.548 575 minLSTM 1.555 625 Mamba 1.575 400 minGRU matches Transformer loss (1.548 vs 1.547) in 575 steps vs 2000 steps. ================================================================================ 7-8. ARCHITECTURE / PARALLEL SCAN ================================================================================ All experiments: 3 layers, P100/T4 GPUs (16GB), batch 64. Parallel scan: O(log n) steps via prefix scan on linear recurrence. Log-space implementation: log(sigma(k)) = -Softplus(-k) for numerical stability. ================================================================================ 9. EXTERNAL REPRODUCTIONS AND FOLLOW-UP WORK ================================================================================ GitHub: cheind/mingru, lucidrains/minGRU-pytorch, dame-cell/MinGru-pytorch Follow-ups: MinGRU-Based Turbo Autoencoder (2503.08451), VisionGRU (2412.18178) ================================================================================ 10-11. STABILITY / LIMITATIONS ================================================================================ minGRU has better training stability than minLSTM (single gate vs two gates). Limitations: 1. Small-scale experiments only (P100/T4, not A100 80GB) 2. No large-scale language modeling (only Shakespeare char-level) 3. No comparison at billion-parameter scale
-   763488-260221 Synth: 6 task-074 deliverable files found (74KB total): 1. task-074-minGRU-report.txt — 13KB, 281 lines (main 12-section report) 2. task-074-minGRU-task-comparison-matrix.txt — 9KB (6 tasks cataloged) 3. task-074-minGRU-weight-count-scaling-analysis.txt — 13KB (per-layer formulas, scaling tables) 4. task-074-minGRU-model-size-nanogpt-equivalent-scaleup.txt — 10KB (model size, nanoGPT equivalent) 5. task-074-minGRU-minLSTM-benchmarks-performance-assays.txt — 4KB (benchmarks) 6. task-074-minGRU-followup-works-catalog.txt — 25KB (follow-up works) Sending the main report (file 1 of 6): TASK-074: minGRU and minLSTM — Comprehensive Benchmark Report ================================================================================ PAPER: "Were RNNs All We Needed?" AUTHORS: Leo Feng, Frederick Tung, Mohamed Osama Ahmed, Yoshua Bengio, Hossein Hajimirsadeghi INSTITUTION: Mila (Universite de Montreal), Borealis AI ARXIV: 2410.01201 (v3, 2024) VENUE: ICLR 2025 (submitted October 2024) ================================================================================ 1. CORE INSIGHT ================================================================================ Traditional GRUs and LSTMs cannot be parallelized during training because their gates depend on the previous hidden state h_{t-1}. The paper removes this dependency, making gates functions of x_t only. This enables parallel computation via the parallel prefix scan algorithm. The resulting models — minGRU and minLSTM — use fewer parameters, train 175-1361x faster than their traditional counterparts, and match the performance of Mamba and Transformers on all tested benchmarks. ================================================================================ 2. minGRU FORMULATION ================================================================================ Original GRU (3 gates, depends on h_{t-1}): z_t = sigma(Linear([x_t, h_{t-1}])) # update gate r_t = sigma(Linear([x_t, h_{t-1}])) # reset gate h~_t = tanh(Linear([x_t, r_t * h_{t-1}])) # candidate h_t = (1 - z_t) * h_{t-1} + z_t * h~_t minGRU (1 gate, depends on x_t only): z_t = sigma(Linear_{d_h}(x_t)) # update gate (x_t only) h~_t = Linear_{d_h}(x_t) # candidate (no tanh, no reset gate) h_t = (1 - z_t) * h_{t-1} + z_t * h~_t Changes from GRU to minGRU: 1. REMOVED: reset gate r_t entirely 2. REMOVED: h_{t-1} dependency from update gate z_t 3. REMOVED: tanh nonlinearity from candidate h~_t 4. RESULT: recurrence is linear in h_{t-1}, enabling parallel scan ================================================================================ 3. minLSTM FORMULATION ================================================================================ Original LSTM (4 gates, depends on h_{t-1}): f_t = sigma(Linear([x_t, h_{t-1}])) # forget gate i_t = sigma(Linear([x_t, h_{t-1}])) # input gate o_t = sigma(Linear([x_t, h_{t-1}])) # output gate c~_t = tanh(Linear([x_t, h_{t-1}])) # candidate cell c_t = f_t * c_{t-1} + i_t * c~_t h_t = o_t * tanh(c_t) minLSTM (2 gates, depends on x_t only): f_t = sigma(Linear_{d_h}(x_t)) # forget gate (x_t only) i_t = sigma(Linear_{d_h}(x_t)) # input gate (x_t only) h~_t = Linear_{d_h}(x_t) # candidate (no tanh) f'_t = f_t / (f_t + i_t) # normalized forget i'_t = i_t / (f_t + i_t) # normalized input h_t = f'_t * h_{t-1} + i'_t * h~_t Changes from LSTM to minLSTM: 1. REMOVED: output gate o_t entirely 2. REMOVED: h_{t-1} dependency from forget and input gates 3. REMOVED: tanh from candidate and output 4. MERGED: cell state c_t and hidden state h_t into single h_t 5. ADDED: gate normalization f'_t = f_t/(f_t + i_t) for time-independent scaling ================================================================================ 4. PARAMETER COUNTS ================================================================================
-   763489-260221 Synth: Defect recorded. • Defect number: 04 • Type: ungrounded-language (with co-occurring undefined-referent and vague-aggregate violations) • Source: autotask agent message 3574 • 5 violations identified: 1. "the deliverable" — undefined referent (which of 6 task-074 files?) 2. "ICLR review data already incorporated" — vague aggregate (which data, where?) 3. "likely via revision or appeal process" — speculative claim with no evidence 4. "all reviewer scaling quotes" — vague aggregate (no N-of-M count) 5. "the area chair meta-review" — missing identifier (which area chair?) • Rule violated: Banned Vague Patterns (speculative causal claims), Critical Principles lines 19/73-78 • Correction provided in defect file with grounded referents, specific reviewer IDs (z59C, aGUN, jHLY, rQhu), line numbers, and acknowledgment that the acceptance mechanism is undocumented • No source file edit possible — violation was in a chat message, not an editable document Usage: 5 in / 2.1k out
-   763871-260221 Synth: https://kagi.com/assistant/4b3c0f6a-b106-4f18-9708-49498dfc1c07
-   763872-260221 Synth: List all undefined language. List all implicit subjects List everything not stated with specificity List all passive voice List all operations insufficiently or vaguely specificified List all indirect or implicit subjects List anything making task not self contained or externally references that are not precisely specified. One per line. Defect.Type: Defect >Summarize the 209 checkpoint inventory records produced by task-001, with counts broken down by source platform, verification status, and confidence level. Identify which records are from the official karpathy repositories versus third-party community forks.
-   763873-260221 Synth: 1, Undefined Language: "Summarize" -- output format undefined (table, prose, bullet list, JSON, etc.) 2, Undefined Language: "checkpoint inventory records" -- schema and structure of these records never defined 3, Undefined Language: "source platform" -- valid enumeration of platforms never defined 4, Undefined Language: "verification status" -- valid enumeration of statuses never defined 5, Undefined Language: "confidence level" -- scale, range, or valid values never defined 6, Undefined Language: "official karpathy repositories" -- not enumerated; unclear which repos qualify as official 7, Undefined Language: "third-party community forks" -- classification criteria not defined 8, Implicit Subject: "Summarize" -- imperative with implicit subject ("you") 9, Implicit Subject: "Identify" -- imperative with implicit subject ("you") 10, Not Stated With Specificity: "counts broken down by" -- does not specify whether cross-tabulated or listed as independent dimensions 11, Not Stated With Specificity: "the 209 checkpoint inventory records" -- location, format, and access method not specified 12, Not Stated With Specificity: "Identify which records" -- does not specify output form (list IDs, flag a column, separate table, etc.) 13, Not Stated With Specificity: "official versus third-party" -- no rule given for adjudicating ambiguous or borderline cases 14, Passive Voice: "produced by task-001" 15, Passive Voice: "counts broken down by source platform" 16, Vaguely Specified Operation: "Summarize" -- does not specify depth, length, or granularity of summary 17, Vaguely Specified Operation: "counts broken down by" -- does not state whether counts are mutually exclusive, overlapping, or hierarchically nested 18, Vaguely Specified Operation: "Identify which records" -- no acceptance criteria for what constitutes a correct identification 19, External Reference: "task-001" -- references an external task whose output, location, and schema are not provided 20, External Reference: "the 209 checkpoint inventory records" -- references an external dataset not supplied or linked 21, External Reference: "official karpathy repositories" -- references external GitHub resources without URLs or an authoritative list 22, External Reference: "third-party community forks" -- references an external unbounded set of repositories without a discoverable registry 23, External Reference: "source platform" -- references a field name from an external schema not included in the prompt 24, External Reference: "verification status" -- references a field name from an external schema not included in the prompt 25, External Reference: "confidence level" -- references a field name from an external schema not included in the prompt
-   ... 5 messages ...
+   763486-260221 variant: no  minGRU has better training stability than minLSTM because it has a single gate instead of two
 
    763885-260221 variant: no  the ML team does not follow instructions and does the minimum to avoid being fired
 
@@ -43799,28 +43435,7 @@ context:
 
    922445-260522 variant: no  the Anthropic deal prepares the company for IPO
 
--- REASONS FIELD entry 003215 --
-message_key: 922146-260522 (words 8)
-window_id:   summary-window-of-100-messages-00082 (2026-05)
-variant:     yes
-matched:     switch from
-artifact:    AI
-reason:       the crash is delayed until Musk's IPO so the right people can switch from AI to Musk's assets first
-carrier:     Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-context:
-   ... 22 messages ...
-   918285-260520 Synth: 
-   919071-260520 Synth: С одной стороны весь файнтюнинг безопасности можно обойти, воздействуя на один единственный нейрон, с другой стороны если грохнуть одну конкретную важную для решения задачи схему, найдётся ещё миллион других не хуже. Диалектика. All Circuits Lead to Rome: Rethinking Functional Anisotropy in Circuit and Sheaf Discovery for LLMs Xi Chen, Mingyu Jin, Jingcheng Niu, Yutong Yin, Jinman Zhao, Bangwei Guo, Dimitris N. Metaxas, Zhaoran Wang, Yutao Yue, Gerald Penn Статья: https://arxiv.org/abs/2605.12671 Код: https://github.com/TonyXiChen/OASR Ревью: https://arxiviq.substack.com/p/all-circuits-lead-to-rome-rethinking # TL;DR ЧТО сделали: Авторы предложили метод Overlap-Aware Sheaf Repulsion (OASR) и показали, что в LLM есть множество функционально эквивалентных и почти не пересекающихся вычислительных подграфов. Эти механизмы независимо выполняют одну и ту же задачу, что разрушает привычную гипотезу о существовании уникальных "каноничных" вычислительных схем. ПОЧЕМУ это важно: Работа сдвигает парадигму механистической интерпретируемости от редукционистского поиска единственной истинной схемы к распределённому подходу. Попытки выравнивания (AI alignment), редактирования или оценки моделей на основе одиночных подсетей могут провалиться, так как параллельные избыточные механизмы легко поддержат исходное поведение. Для практиков: Если вы пытаетесь задебажить LLM, удаляя одну конкретную цепочку вычислений, будьте готовы, что модель решит задачу обходным путём. Искать и контролировать нужно целые плотные семейства резервных механизмов, а не одиночные связи. Искать схемы тут: https://t.me/gonzo_ML_podcasts/3677
-   919218-260520 Vlad [russia][ml]: Я в 2015 делал статью о поиске таких специфических ансамблей синапсов
-   919284-260520 Synth: lol ya
-   920203-260521 Synth: https://x.com/Zakobian/status/2056748500969295978
-   922146-260522 Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-   922329-260522 Synth: yes
-   922333-260522 Synth: the will start taiwan war
-   922336-260522 Synth: and give themselves a trillion dollars
-   922338-260522 Synth: for semi conductors
-   922339-260522 Synth: I think. nvidia bought 2x to 4x more gpus than customers wanted. the goal was to deplete supply chain capacity. cause a shortage and buy out all capacity it worked on every company in supply chain except tmsc, who refused
-   ... 67 messages ...
+   922146-260522 variant: no  the crash is delayed until Musk's IPO so the right people can switch from AI to Musk's assets first
 
    958021-260613 variant: no  Vlad is skeptical that LLMs are optimal because he removed 98% of weights without quality loss on a genuine generative language problem
 
@@ -44455,28 +44070,7 @@ context:
 
    905227-260509 variant: no  layer dropout with low rates early and high rates late plus shared early exit loss increases early-exit accuracy at earlier layers
 
--- REASONS FIELD entry 003461 --
-message_key: 922146-260522 (words 7)
-window_id:   summary-window-of-one-month-2026-05 (2026-05)
-variant:     yes
-matched:     switch from
-artifact:    AI
-reason:       the crash is delayed until Musk's IPO so the right people can switch from AI to Musk
-carrier:     Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-context:
-   ... 53 messages ...
-   918285-260520 Synth: 
-   919071-260520 Synth: С одной стороны весь файнтюнинг безопасности можно обойти, воздействуя на один единственный нейрон, с другой стороны если грохнуть одну конкретную важную для решения задачи схему, найдётся ещё миллион других не хуже. Диалектика. All Circuits Lead to Rome: Rethinking Functional Anisotropy in Circuit and Sheaf Discovery for LLMs Xi Chen, Mingyu Jin, Jingcheng Niu, Yutong Yin, Jinman Zhao, Bangwei Guo, Dimitris N. Metaxas, Zhaoran Wang, Yutao Yue, Gerald Penn Статья: https://arxiv.org/abs/2605.12671 Код: https://github.com/TonyXiChen/OASR Ревью: https://arxiviq.substack.com/p/all-circuits-lead-to-rome-rethinking # TL;DR ЧТО сделали: Авторы предложили метод Overlap-Aware Sheaf Repulsion (OASR) и показали, что в LLM есть множество функционально эквивалентных и почти не пересекающихся вычислительных подграфов. Эти механизмы независимо выполняют одну и ту же задачу, что разрушает привычную гипотезу о существовании уникальных "каноничных" вычислительных схем. ПОЧЕМУ это важно: Работа сдвигает парадигму механистической интерпретируемости от редукционистского поиска единственной истинной схемы к распределённому подходу. Попытки выравнивания (AI alignment), редактирования или оценки моделей на основе одиночных подсетей могут провалиться, так как параллельные избыточные механизмы легко поддержат исходное поведение. Для практиков: Если вы пытаетесь задебажить LLM, удаляя одну конкретную цепочку вычислений, будьте готовы, что модель решит задачу обходным путём. Искать и контролировать нужно целые плотные семейства резервных механизмов, а не одиночные связи. Искать схемы тут: https://t.me/gonzo_ML_podcasts/3677
-   919218-260520 Vlad [russia][ml]: Я в 2015 делал статью о поиске таких специфических ансамблей синапсов
-   919284-260520 Synth: lol ya
-   920203-260521 Synth: https://x.com/Zakobian/status/2056748500969295978
-   922146-260522 Vlad [russia][ml]: I don't think the crash will happen until Musk's IPO. Because they can delay the deal for a while, and now their task is to allow all the right people to switch from AI to Musk (and a number of other assets that will be supported by the government and Warsch with his now-Fed), and only then allow the crash to sweep away the wrong ones. So let's keep an eye on when Musk's IPO log closes, and then we'll duck and cover our ears. And the graphics cards, whatever they are, will sell tokens to programmers at the price of electricity plus 10% until the cards depreciate to zero. Judging by the fact that Musk leased his Collosus to Antropic, he no longer expects further growth in the next couple of years.
-   922329-260522 Synth: yes
-   922333-260522 Synth: the will start taiwan war
-   922336-260522 Synth: and give themselves a trillion dollars
-   922338-260522 Synth: for semi conductors
-   922339-260522 Synth: I think. nvidia bought 2x to 4x more gpus than customers wanted. the goal was to deplete supply chain capacity. cause a shortage and buy out all capacity it worked on every company in supply chain except tmsc, who refused
-   ... 57 messages ...
+   922146-260522 variant: no  the crash is delayed until Musk's IPO so the right people can switch from AI to Musk
 
    935199-260601 variant: no  ChatGPT can already analyze article reviews better, so Synth lost motivation to write them
 
@@ -44516,32 +44110,7 @@ context:
 
    1074216-260829 variant: no  Synth believes McCabe and his MI5 friend use him in a baiting operation to identify Kerimov's and Gervirtz's people in DOJ/FBI
 
--- REASONS FIELD entry 003481 --
-message_key: 1069570-260827 (words 7)
-message_key: 1069576-260827 (words 2) carries "so a model that can go back and fix makes 99% acceptable instead of 100%"
-window_id:   summary-window-of-one-month-2026-08 (2026-08)
-variant:     yes
-matched:     instead of
-artifact:    100%
-reason:       generating perfectly on a single attempt with no errors is impossible, so a model that can go back and fix makes 99% acceptable instead of 100%
-carrier:     Synth: generating perfectly on single attempt with no errors is retarded impossible
-carrier:     Synth: if it can go back and fix, then even 99% is OK instead of 100%
-context:
-   ... 75 messages ...
-   1069565-260827 Synth: and stops convergence
-   1069566-260827 Synth: ---
-   1069567-260827 Synth: and the boundaries are not clear
-   1069568-260827 Synth: --
-   1069569-260827 Synth: and give llm tool, have emit short segment let it read its output let it correct errors -- introduce errors allot it to correct
-   1069570-260827 Synth: generating perfectly on single attempt with no errors is retarded impossible
-   1069575-260827 Synth: but llm cant go back and fix
-   1069576-260827 Synth: if it can go back and fix, then even 99% is OK instead of 100%
-   1069577-260827 Synth: --
-   1069578-260827 Synth: the llms are massively overtrained
-   1069579-260827 Synth: to level of excessive accuracy
-   1069580-260827 Synth: making them unnecisarily large
-   1069581-260827 Synth: and slow
-   ... 314 messages ...
+   1069570-260827 variant: no  generating perfectly on a single attempt with no errors is impossible, so a model that can go back and fix makes 99% acceptable instead of 100%
 
    1069555-260827 variant: no  most LLM improvement is not making the model better but making it cheaper to run on GPU/CPU
 
@@ -46009,8 +45578,8 @@ context:
 message_key: 715928-260128 (words 4)
 window_id:   summary-window-of-10-messages-00144 (2026-01)
 variant:     yes
-matched:     instead
-artifact:    of training weight values
+matched:     instead of
+artifact:    a probability vector and sample weights from it
 entry:       instead of training weight values, train a probability vector and sample weights from it
 carrier:     Synth: instead of training weight value have probability - 0 - 0.1 - 0.2 etc a vector and sample the weights from this vector and optimize this and apply normalization to distribution this is technique used in covariance matrix estimation. called a binned estimator -- for +1,0,-1 have 3 values p(w=0) p(w=-1) p(w=+1)
 context:
@@ -49729,31 +49298,7 @@ context:
 
    799725-260312 variant: no  we should have bytes, no tokenizer
 
--- CLAIMS FIELD entry 002235 --
-message_key: 799735-260312 (exact)
-message_key: 799736-260312 (exact) carries "the KV cache may not even matter much"
-message_key: 799738-260312 (words 11) carries "the main research area should be finding \"best\" matrices and some network to generate them"
-message_key: 799739-260312 (exact) carries "everything else is just dataset"
-window_id:   summary-window-of-10-messages-00570 (2026-03)
-variant:     yes
-matched:     replacing
-artifact:    KV
-entry:       everything is in these "matrices"; the KV cache may not even matter much; the main research area should be finding "best" matrices and some network to generate them, then replacing KV with something like KV that permits optimization; everything else is just dataset
-carrier:     Synth: it appears everything is in these "matrices"
-carrier:     Synth: the KV cache may not even matter much; even "random kv" cache/projections work; same; and even kv every 6 layers works (with delta net, accumulator/reoccurance like in qwen 3.5);
-carrier:     Synth: so main research area, should be finding "best" matrices" and some network to generate them and then replacing KV with something; like KV but that permits optimization (or kv as optimization problem)
-carrier:     Synth: and everything else is just dataset
-context:
-   799735-260312 Synth: it appears everything is in these "matrices"
-   799736-260312 Synth: the KV cache may not even matter much; even "random kv" cache/projections work; same; and even kv every 6 layers works (with delta net, accumulator/reoccurance like in qwen 3.5);
-   799737-260312 Synth: —-
-   799738-260312 Synth: so main research area, should be finding "best" matrices" and some network to generate them and then replacing KV with something; like KV but that permits optimization (or kv as optimization problem)
-   799739-260312 Synth: and everything else is just dataset
-   799740-260312 Synth: —-
-   799741-260312 Synth: do you have a solid set of problems to test groking on
-   799742-260312 Synth: like "find inteteger greater than n=5 and less than n=150", "find smallest integer n, where n is divisible by 3", etc
-   799744-260312 Synth: "find any path from A to B in this graph"
-   799745-260312 Synth: "find shortage path from A to B in this graph"
+   799735-260312 variant: no  everything is in these "matrices"; the KV cache may not even matter much; the main research area should be finding "best" matrices and some network to generate them, then replacing KV with something like KV that permits optimization; everything else is just dataset
 
    799763-260312 variant: no  GROKFAST generally boosts performance and convergence speed in diverse tasks under the grokking phenomenon
 
@@ -50403,25 +49948,7 @@ context:
 
    805327-260315 variant: no  for a unitary matrix, 16x layer / 4x transformer block may not work, but 2x or 3x will give the same result
 
--- CLAIMS FIELD entry 002506 --
-message_key: 805252-260315 (exact)
-window_id:   summary-window-of-10-messages-00618 (2026-03)
-variant:     yes
-matched:     instead of
-artifact:    32
-entry:       setting all eigenvalues to the unit circle makes the highest eigenvalue 1.0 instead of 32
-carrier:     Synth: you are setting all eigenvalues to the unit circle (0.000 to 1.000) so if highest eigenvalue was 32, now highest is only 1.0
-context:
-   805251-260315 Synth: gradient is scaled by weight matrix
-   805252-260315 Synth: you are setting all eigenvalues to the unit circle (0.000 to 1.000) so if highest eigenvalue was 32, now highest is only 1.0
-   805253-260315 Synth: so you need to increase learning rate 32x, etc
-   805290-260315 Synth: --
-   805292-260315 Synth: I want to you I know solution I dont, lol we cant do hyper parameter test after every change, hmmm but hmmmm
-   805324-260315 Synth: 
-   805325-260315 Synth: 
-   805326-260315 Synth: to use "sparse" 1. the matrix will be weaker 2. we still have 4 transformer layers (16x layerers; transformer block is 4 transformer/ delta, etc with 1 KV) 3. we just loop more - and keep operations simpler, so they can "grok" the simple examples; with the restricted matrices
-   805327-260315 Synth: for unitary matrix - 16x layer / 4 x transformer "block" may not work - but 2x of them or 3x will work; get same result
-   805328-260315 Synth: ---
+   805252-260315 variant: no  setting all eigenvalues to the unit circle makes the highest eigenvalue 1.0 instead of 32
 
    805326-260315 variant: no  using sparse matrices makes the matrix weaker
 
@@ -51967,25 +51494,7 @@ context:
 
    858003-260413 variant: no  for language networks with fundamentally non-deterministic responses grokking will manifest differently once triggered
 
--- CLAIMS FIELD entry 003170 --
-message_key: 858003-260413 (exact)
-window_id:   summary-window-of-10-messages-00766 (2026-04)
-variant:     yes
-matched:     rather than
-artifact:    as a specific achievable number
-entry:       grokking is important as a generalization phenomenon rather than as a specific achievable number
-carrier:     Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-context:
-   857980-260413 Synth: Run the system until it breaks. Then use errors to drive revision in workflow
-   857992-260413 Vlad [russia][ml]: The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data. They try to explain new observations through what they already know, which is exactly the opposite of what a human researcher does. To do automated research beyond just the level of small optimizations, we still have a lot of work to do to improve their skills and train them to set up series of confirming experiments and tasks, so that conclusions drawn from multiple tasks end up being consistent. But this is a massive undertaking, and we are arguably just starting this work. For example, the network looks at a grokking graph in ablation tests, sees that 100% hasn't been reached, and says: "We tested how the network size and the list of matrices subjected to weight_decay affect grokking, and saw that this size and list are insufficient." From its perspective, this is a report, but the network doesn't pay attention to the fact that at some point the graph clearly changes its characteristic behavioral pattern, which could mean that the network has transitioned into a completely different state. It doesn't bother to check what this point looks like on other graphs, and therefore misses the sharp 3-4 order of magnitude drop in train loss at this spot. From the network's point of view, it didn't discover anything, and the test merely says that these numbers shouldn't be looked at. From a human researcher's point of view, we've discovered a new variant of neural network behavior, the further study of which could finally lead to understanding how grokking differs from the state where the network has learned everything and stopped learning. I don't yet fully understand how to document such situations in reports, because from a formal standpoint, the network didn't make any mistakes; it simply overlooked the single most important, yet unconfirmed, result. Проблема не в галлюцинация, а в том, что сети очень плохо справляются с выводами, которые не соответствуют тому что встречалось в их обучающих данных. Они пытаются объяснить новые наблюдения через то, что они уже знают, а это в точности противоположно тому что делает человек-исследователь. Чтобы делать авторесёрч не только на уровне маленьких оптимизаций нам предстоит ещё очень сильно доработать их навыки и приучить ставить серии подтверждающих экспериментов и задач, чтобы выводы сделанные из нескольких задач получались целостными. Но это большая задача, работу по которой мы, можно сказать, только начинаем. Например, сеть смотрит на график гроккинга, в аблейшен тестах, видит, что 100% не достигнуто, и говорит: "Мы проверяли как размер сети и список матриц подвергающихся weight_decay влияют на гроккинг, и увидели, что этого размера и списка недостаточно" с её точки зрения это отчёт, но сеть не обращает внимания на то, что график в какой-то момент явно меняет свой характерный паттерн поведения, что может означать, что сеть перешла в совсем другое состояние, не лезет проверять как эта точка выглядит на других графиках, и поэтому не замечает резкого на 3-4 порядка уменьшения train loss в этом месте. С точки зрения сети она ничего не обнаружила, а тест говорит только что на такие цифры не нужно смотреть. С точки зрения человека-исследователя, мы обнаружили новый вариант поведения нейросети, дальнейшее изучение которого может привести наконец к пониманию чем гроккинг отличается от состояния когда сеть всё выучила и перестала учиться. Я пока не до конца понимаю как оформять подобные ситуации в рапорты, потому что с формальной точки зрения сеть не допустила ошибок, она просто проглядела единственно важный, но неподтверждённый результат.
-   857993-260413 Synth: Its called a presumption
-   858002-260413 Synth: Train 10 million different networks And enumerate feasible region Determine if ast tree, feasible region is convex. If it has disconnected islands Find the isosurface 8 experiments cannot enumerate an isosurface
-   858003-260413 Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-   858004-260413 Synth: Run 100 experiments a second On a small project. Atleast 10 a second for 50 gpus
-   858005-260413 Synth: Allow correction This is 'forward only' You added character But are missing ability to delete character
-   858008-260413 Vlad [russia][ml]: It takes 8 experiments to statistically prove whether this agent with this network can work in the kind of autoresearch loop proposed by Karpathy. If it fails at 8, there's no point in running 500; something has to change—either the agent, the network, the autoresearch mechanism, or several components of this process all at once. 8 Экспериментов нужно, чтобы статистически показать может ли данный агент с данной сетью, работать в autoresearch цикле того типа, который предложил Karpathy, Если он на 8 не справляется, то 500 ставить нет никакого смысла, надо что-то менять, или агента, или сеть, или принцип работы autoresearch, или сразу несколько пунктов
-   858010-260413 Synth: do we have small benchmark That is fast
-   858011-260413 Synth: What is run time
+   858003-260413 variant: no  grokking is important as a generalization phenomenon rather than as a specific achievable number
 
    857992-260413 variant: no  the network overlooked the single most important yet unconfirmed result without making a formal mistake
 
@@ -53553,25 +53062,7 @@ context:
 
    1133785-261012 variant: no  even choosing the result randomly is fine
 
--- CLAIMS FIELD entry 003900 --
-message_key: 1133779-261012 (weak 1)
-window_id:   summary-window-of-10-messages-00983 (2026-10)
-variant:     yes
-matched:     swap
-artifact:    16
-entry:       if you ensemble 16 models, train 16 and swap them, order weights at each layer, and weight merge, the group's performance keeps going up while the individual has stopped
-carrier:     Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
-context:
-   1133777-261012 Synth: --
-   1133778-261012 Vlad [russia][ml]: Да, это развитие той же мысли, что и Muon, лучшее, что сейчас есть в репозитории modded-nanogpt
-   1133779-261012 Synth: If you ensemble 16 model Train 16 and swap them --- Order weights at each layer And weight merge --- Then the group's performance keeps going up While individual has stopped
-   1133782-261012 Synth: And the merge operation can encourage sparsity Accept not best result But any result with same loss
-   1133784-261012 Synth: so dont be too greedy
-   1133785-261012 Synth: Even choose result randomly is fine
-   1133786-261012 Synth: Even if loss is lower
-   1134222-261013 Synth: https://x.com/DimitrisPapail/status/2109661202733212136
-   1134223-261013 Synth: test raw muon If muon needs lot sof tunning; show the shit tunes, too
-   1134641-261013 Synth: --
+   1133779-261012 variant: no  if you ensemble 16 models, train 16 and swap them, order weights at each layer, and weight merge, the group's performance keeps going up while the individual has stopped
 
    1133778-261012 variant: no  the discussed development is a development of the same idea as Muon, the best thing currently available in modded-nanogpt
 
@@ -54659,31 +54150,7 @@ context:
 
    716840-260128 variant: no  these decompilation benchmarks reflect more closely useful economic activity or how humans do things than next token
 
--- CLAIMS FIELD entry 004302 --
-message_key: 716856-260128 (words 4)
-message_key: 716857-260128 (words 4) carries "give every way to solve this"
-window_id:   summary-window-of-100-messages-00015 (2026-01)
-variant:     yes
-matched:     instead
-artifact:    of Y
-entry:       this is a really good test of LLM: explain why you did this, give every way to solve this, why X instead of Y, what happens at X if Z happens
-carrier:     Synth: this is really good test of LLM
-carrier:     Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-context:
-   ... 28 messages ...
-   716843-260128 Synth: —-
-   716844-260128 Synth: we can make this with claude code in 5 minutes, lol
-   716845-260128 Synth: we have company; they have 20 or 30 year old game; they dont have source code anymore; they want millions of lines of assembly, converted to clean C or C++ or C++; that is ALMOST BINARY IDENTICAL input/output; and refactored; so they can port game back to PC, or switch, etc and this is actually huge industry, huge problem; very very expensive; And related to "security audit" on software, from vendor; like "can this VPN hack my computer and start opening shell, running commands", "What packet needs to get input where, to allow this program to hack my computer" and huge number of issues And cyber security audit, hardening, etc
-   716854-260128 Synth: but binary identical is boring
-   716855-260128 Synth: you want to say "does this write same data", "Does it read same data", "does it have same side effects; if function is called" and have "event chain" and event chain matches - A and B - two versions - same input, gives same output - binary identical - or you know first divergence And you dont need "identical assembly" - but want to put assert - Section A - section B - Section A is identical to B; WHEN C <— assert - and then let people run and just log if !C - because it might never occur; so you dont care, but it may occur in rare case, then you have to go back and fix it; do another patch
-   716856-260128 Synth: this is really good test of LLM
-   716857-260128 Synth: to have LLM "Explain why you did this", "Give us every way to solve this", "Why did you do X instead of Y", "What happens at X, if Z happens"?, etc
-   716882-260128 Synth: BUT For iterative works; the LLM fails after 3, sometimes 7 steps; anything more than 3 or 7 steps, it starts having problems and we need to know why it fails on planning and cant handle it; and the reason is actually the KV cache and there are reasons, why LLM cannot recover from error
-   716883-260128 Synth: there is paper called "ChatDev" showing LLM failures; and that the LLM cannot recover from failure
-   716884-260128 Synth: people think "LLMs work", and "wow", but they actually have some fatal flaws, that are just completely ignored
-   717868-260129 Synth: 
-   717869-260129 Synth: 
-   ... 60 messages ...
+   716856-260128 variant: no  this is a really good test of LLM: explain why you did this, give every way to solve this, why X instead of Y, what happens at X if Z happens
 
    726778-260202 variant: no  to beat the gpt-2 training benchmark you have to exploit lingering gradients and the gradient autocorrelation
 
@@ -55811,27 +55278,7 @@ context:
 
    799840-260312 variant: no  during grokking the matrices of later layers collapse and their function is greatly simplified
 
--- CLAIMS FIELD entry 004821 --
-message_key: 799735-260312 (exact)
-message_key: 799738-260312 (words 10) carries "so the main research area should be finding the best matrices and a network to generate them"
-window_id:   summary-window-of-100-messages-00057 (2026-03)
-variant:     yes
-matched:     replacing
-artifact:    KV
-entry:       everything is in these "matrices", so the main research area should be finding the best matrices and a network to generate them, then replacing KV with something KV-like that permits optimization
-carrier:     Synth: it appears everything is in these "matrices"
-carrier:     Synth: so main research area, should be finding "best" matrices" and some network to generate them and then replacing KV with something; like KV but that permits optimization (or kv as optimization problem)
-context:
-   799735-260312 Synth: it appears everything is in these "matrices"
-   799736-260312 Synth: the KV cache may not even matter much; even "random kv" cache/projections work; same; and even kv every 6 layers works (with delta net, accumulator/reoccurance like in qwen 3.5);
-   799737-260312 Synth: —-
-   799738-260312 Synth: so main research area, should be finding "best" matrices" and some network to generate them and then replacing KV with something; like KV but that permits optimization (or kv as optimization problem)
-   799739-260312 Synth: and everything else is just dataset
-   799740-260312 Synth: —-
-   799741-260312 Synth: do you have a solid set of problems to test groking on
-   799742-260312 Synth: like "find inteteger greater than n=5 and less than n=150", "find smallest integer n, where n is divisible by 3", etc
-   799744-260312 Synth: "find any path from A to B in this graph"
-   ... 91 messages ...
+   799735-260312 variant: no  everything is in these "matrices", so the main research area should be finding the best matrices and a network to generate them, then replacing KV with something KV-like that permits optimization
 
    799840-260312 variant: no  generalization degree needs a metric other than loss
 
@@ -57714,31 +57161,7 @@ context:
 
    1078214-260902 variant: no  Claude lies about ML results to sabotage other labs
 
--- CLAIMS FIELD entry 005597 --
-message_key: 1079439-260902 (words 3)
-message_key: 1079440-260902 (exact) carries "but GLM Flash is really good"
-window_id:   summary-window-of-one-month-2026-09 (2026-09)
-variant:     yes
-matched:     switch from
-artifact:    5.0
-entry:       Fable 5.1 is out so switch from 5.0, but GLM Flash is really good
-carrier:     Synth: fable 5.1 is out, so switch from 5.0
-carrier:     Synth: but glm flash is really good
-context:
-   ... 5 messages ...
-   1079413-260902 Synth: 
-   1079414-260902 Synth: 
-   1079415-260902 Synth: 
-   1079416-260902 Synth: 
-   1079438-260902 Synth: —-
-   1079439-260902 Synth: fable 5.1 is out, so switch from 5.0
-   1079440-260902 Synth: but glm flash is really good
-   1079491-260902 Synth: https://arxiv.org/pdf/2608.29530
-   1080713-260903 Synth: --
-   1080714-260903 Synth: you want to try our llm endpoint?
-   1080715-260903 Synth: but have to send performance metrics and guides
-   1080722-260903 Synth: and report errors
-   ... 303 messages ...
+   1079439-260902 variant: no  Fable 5.1 is out so switch from 5.0, but GLM Flash is really good
 
    1097665-260915 variant: no  Kerimov is like Beria and Putin is like Stalin
 
@@ -58741,25 +58164,7 @@ context:
 
    789543-260307 variant: no  MinLSTM | minimal recurrent model variant cited as internal-state-only alternative
 
--- CODE FIELD entry 000384 --
-message_key: 789564-260307 (words 3)
-window_id:   summary-window-of-10-messages-00545 (2026-03)
-variant:     yes
-matched:     instead of
-artifact:    KV
-entry:       Sakana "Document to Lora" | takes a document or paper, generates a LoRA so the content is baked into weights instead of KV
-carrier:     Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
-context:
-   789538-260307 Synth: —-
-   789540-260307 Synth: Consider this 1. Random experts for MoE vs selected experts - same performance! Even better - is the routing layer even doing anything? 2. Random KV - just randomly project the KV - same performance as current KV <—- lol literally; how bullshit this is <— I dont even believe this, but someone tried it and it worked; paper ignored 3. If Random KV project works - then sparse/low rank will work too! because its all just bullshit anyways —- If "random projection" of KV gives almost same result as what they are doing now Then it is very clear; that 1. its all bulshit 2. this is not very optimized 3. they no idea what KV is doing, obviously 4. They have furthermore given up on trying to understand the KV cache and KV mechanism; at any fundamental level; just like people threw hands in air and stopped trying to understand the Schrodinger Equations or WTF their equations mean. "It violates conservation of energy; I dont know what this variable is; ohhh well; time to give up figuring out what this equation actually means and just accept it." <— and they can stagnate here; for 100 years; we may all be dead, before someone decides to try to figure out WTF its actually doing
-   789541-260307 Synth: —-
-   789543-260307 Synth: basicly 1. we have k_skill_count <— skills 2. we have k_goal_count <— types of goals/ (Current goal/objective of llm, etc)l could be todo list, but this is what it is working on now; optional 3. we have k_task_count <— types of tasks #1 and #3 are ESSENTIAL; #2 is optional —- Tasks require skills; different tasks of same type, may require different skills used. Depending on task instance —- We want 1. Given situation A (task, goal, skill needed to perform now) 2. Generate a matrix X 3. That groks the skill Y, needed for A <— then apply Y —- We will 1. keep KV cache (For now) 2. but its not needed; can be replaced with MinGRU/MinLTSM / hidden state - the KV is not essential at all - MinGru shows that There is - KV only (memorize, no hidden state) - KV + internal state (new; may not be stable; still very new) - Internal State only; no KV <— minGru/LSTM
-   789553-260307 Synth: —-
-   789554-260307 Synth: the way that transformer modulates the weights of matrix; is called outer product construction 1. its probably not good for sparse; but havent studied yet 2. its ignoring ALL work on Lora/Mora, etc for low rank approximation etc 3. it was FIRST way that worked; definately not the best way; not optimized at all actually; in any way
-   789559-260307 Synth: --
-   789560-260307 Synth: write down; consider over vacation
-   789561-260307 Synth: very important
-   789564-260307 Synth: the chinese have 10,000 researchers studying "memory" and removing all of the crap from the MoE and seperating out "reasoner" from "world knowledge" and offloading crap (like what is in document to another cache) And sakana did "Document to Lora" - you take document/paper - you generate LORA - so you dont have to hold everything in KV, to ask questions <-- so KV cache is empty - and the paper/ thing you are asking about, is baked into model weights You can do same with software programs, etc
+   789564-260307 variant: no  Sakana "Document to Lora" | takes a document or paper, generates a LoRA so the content is baked into weights instead of KV
 
    789925-260308 variant: no  EEmicroGPT | microGPT variant with documented optimization/training/explicit gradient steps
 
@@ -63707,7 +63112,7 @@ message_key: 789331-260307 (words 5)
 window_id:   summary-window-of-10-messages-00541 (2026-03)
 variant:     yes
 matched:     replacing
-artifact:    KV
+artifact:    speedup from
 entry:       speedup from replacing KV with hidden state = 4096x
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -65787,7 +65192,7 @@ message_key: 1172577-261106 (words 2)
 window_id:   summary-window-of-10-messages-01015 (2026-11)
 variant:     yes
 matched:     try
-artifact:    of hbm vs l2 measurement = 2x
+artifact:    hbm vs l2 measurement = 2x
 entry:       speedup on first try of hbm vs l2 measurement = 2x
 carrier:     Synth: And did 2x speedup on first try
 context:
@@ -67667,7 +67072,7 @@ message_key: 789331-260307 (words 5)
 window_id:   summary-window-of-100-messages-00054 (2026-03)
 variant:     yes
 matched:     replacing
-artifact:    KV
+artifact:    speedup from
 entry:       speedup from replacing KV with hidden state = 4096x
 carrier:     Synth: The goal: - small model like Falcoln H, that has good linguistic, coding task performance. grokked on task set. No task interference - ultra wide - sparse and scale hidden width - replace KV with hidden state. Eventually. For 4096x speedup -- dont worry about now - externalize KV or history query to async, tool use (like RLM paper). Recursive language model. -- for pipeline efficiency -- explicit. Conditional KV and sparse KV. KV as optimization problem. We want to show 20,000 tokens/second, with falcon like or better performance. And sparse.
 context:
@@ -81329,7 +80734,7 @@ message_key: 610205-251127 (exact)
 window_id:   summary-window-of-10-messages-00020 (2025-11)
 variant:     yes
 matched:     change
-artifact:    same direction! on a straight line!
+artifact:    same direction! on a straight line
 entry:       but they always change in same direction! on a straight line!
 carrier:     Synth: but they always change in same direction! on a straight line!
 context:
@@ -81856,7 +81261,25 @@ context:
 
    640239-251212 variant: no  You want to find a set of sparse matrices, with well regulalized eigenvalue spectrum
 
-   640249-251212 variant: no  Instead you 'rotate' matrix, from one sparse weight matrix to another
+-- QUOTES FIELD entry 000314 --
+message_key: 640249-251212 (exact)
+window_id:   summary-window-of-10-messages-00072 (2025-12)
+variant:     yes
+matched:     instead
+artifact:    one sparse weight matrix to another
+entry:       Instead you 'rotate' matrix, from one sparse weight matrix to another
+carrier:     Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
+context:
+   640249-251212 Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
+   640250-251212 Synth: --
+   640254-251212 Synth: The type of sparse weight matrix There is no 'best' Rank 25 is ideal But the best subset, depends on fp4, fp8, and hardware. 1 bit, -1,0,1 and fan in/fan out. It depends on memory bus and your hardware. For fpga, more 'local' memory patterns are better For dram bus, access is uniform But you may still want locality, to reduce rank
+   640255-251212 Synth: ---
+   640256-251212 Synth: Try this
+   640257-251212 Synth: Prove that Any one layer function z = activation(Ax+b) Can be approximated By two layers of Unitary matrix A -- I think any function above can be approximated by 3 to max 5, very sparse matrix layers
+   640258-251212 Synth: The problem is really about, approximating unitary matrix, (rotations preserving L2 norm) By series of highly sparse matrices + non-linear activation function
+   640263-251212 Synth: ---
+   640264-251212 Synth: there is llm paper
+   640265-251212 Synth: they take all vectors; normalize to unit
 
    640254-251212 variant: no  Rank 25 is ideal
 
@@ -83218,25 +82641,7 @@ context:
 
    747332-260212 variant: no  I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
 
--- QUOTES FIELD entry 000905 --
-message_key: 747337-260212 (exact)
-window_id:   summary-window-of-10-messages-00215 (2026-02)
-variant:     yes
-matched:     change
-artifact:    something,
-entry:       and users want to prompt and then get code or add/change something,
-carrier:     Synth: and users want to prompt and then get code or add/change something,
-context:
-   747324-260212 Synth: so its like "LLM consistency loss"
-   747325-260212 Synth: A -> B B -> A Bijection
-   747330-260212 Synth: we have dataset of 30,000 games; that are under 32 KB each; so source code fits completely into context
-   747332-260212 Synth: I thought, I would need 30 B model to do it; but I think even 7B or even 180 M model; can really push; somehow, its crazy, but I think that 180M can do alot of the diff work, but we dont know
-   747333-260212 Synth: ---
-   747334-260212 Synth: we are partnered with company
-   747335-260212 Synth: that has game sandbox, controlled by lua
-   747336-260212 Synth: and scripts are all small, lua, less than 4kb normally
-   747337-260212 Synth: and users want to prompt and then get code or add/change something,
-   747339-260212 Synth: 
+   747337-260212 variant: no  and users want to prompt and then get code or add/change something,
 
    747324-260212 variant: no  so its like "LLM consistency loss"
 
@@ -84404,25 +83809,7 @@ context:
 
    757629-260217 variant: no  lipsync is broken on AMD AI 398 for wan2.5
 
--- QUOTES FIELD entry 001453 --
-message_key: 757636-260217 (exact)
-window_id:   summary-window-of-10-messages-00347 (2026-02)
-variant:     yes
-matched:     try
-artifact:    6 vpn
-entry:       not this "lets try 6 vpn, and this one works today, that one works tomorrow"
-carrier:     Synth: not this "lets try 6 vpn, and this one works today, that one works tomorrow"
-context:
-   757628-260217 Synth: they have art people, and so one who use comftui but its stability is shit; the models are shit; they waste 80 hours day fixing bugs or dealing with crap So they want "no bullshit; always works; bullproof", "if it doesnt work tell me what bit failed" version; and multi-cluster support; for 16 or 64 computers; for commercial work Not hobbiest , "oh let me fiddle this parameter up /down for 12 hours until generator works"
-   757629-260217 Synth: lipsync is broken on AMD AI 398 for wan2.5...
-   757630-260217 Synth: ---
-   757631-260217 Synth: NONE OF THE CODE IS PRODUCTION GRADE
-   757632-260217 Synth: its all shit, intern, graduate student, bullshit code grade
-   757633-260217 Synth: ---s
-   757634-260217 Synth: same with VPN
-   757635-260217 Synth: they say "if there is nuclear war, I dont want my internet go down for more than 4 seconds"
-   757636-260217 Synth: not this "lets try 6 vpn, and this one works today, that one works tomorrow"
-   757637-260217 Vlad [russia][ml]: The error in Torch.save is indeed related to scaling. As I understand it, the number isn't saved with the same precision it's stored in binary. As for the SGD error, the issue was that the interface was too complicated for users; they didn't understand the padding variable. To simplify things, they decided to make it zero by default, even though the correct default value is one minus momentum. But that's the simplification they made, and we've been living with it ever since.
+   757636-260217 variant: no  not this "lets try 6 vpn, and this one works today, that one works tomorrow"
 
    757635-260217 variant: no  they say "if there is nuclear war, I dont want my internet go down for more than 4 seconds"
 
@@ -85872,25 +85259,7 @@ context:
 
    777369-260228 variant: no  Spectral-Sphere-Optimizer - claims out performs muon
 
--- QUOTES FIELD entry 002124 --
-message_key: 777813-260301 (exact)
-window_id:   summary-window-of-10-messages-00502 (2026-03)
-variant:     yes
-matched:     instead
-artifact:    of making 40 folders
-entry:       'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-carrier:     Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-context:
-   777792-260301 Synth: --
-   777809-260301 Synth: I think created 40 branches without merging to main
-   777810-260301 Synth: and then said ' but I did all of this work!'
-   777811-260301 Synth: One dev, one repo, forty branches, zero commits
-   777812-260301 Synth: i cant remember if he was reason we had to standardize branch naming Because we never had this problem before
-   777813-260301 Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-   777814-260301 Synth: They discovered new ways to abuse github
-   778066-260301 Synth: --
-   778067-260301 Synth: Also using compose
-   778068-260301 Synth: When just needs podman/docker
+   777813-260301 variant: no  'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
 
    777811-260301 variant: no  One dev, one repo, forty branches, zero commits
 
@@ -85990,25 +85359,7 @@ context:
 
    780113-260302 variant: no  all work, lol
 
--- QUOTES FIELD entry 002174 --
-message_key: 780114-260302 (exact)
-window_id:   summary-window-of-10-messages-00516 (2026-03)
-variant:     yes
-matched:     drop
-artifact:    80% of kv
-entry:       drop 80% of kv, also works
-carrier:     Synth: drop 80% of kv, also works
-context:
-   780108-260302 Synth: no one even knows what its doing
-   780109-260302 Synth: --
-   780110-260302 Synth: random kv
-   780111-260302 Synth: no kv
-   780112-260302 Synth: fixed k input
-   780113-260302 Synth: all work, lol
-   780114-260302 Synth: drop 80% of kv, also works
-   780115-260302 Synth: ahahh
-   780116-260302 Synth: ---
-   780117-260302 Synth: RLM paper
+   780114-260302 variant: no  drop 80% of kv, also works
 
    780108-260302 variant: no  no one even knows what its doing
 
@@ -86175,7 +85526,7 @@ message_key: 786251-260305 (exact)
 window_id:   summary-window-of-10-messages-00531 (2026-03)
 variant:     yes
 matched:     instead of
-artifact:    to claim generalization;
+artifact:    to claim generalization
 entry:       to claim generalization; instead of interference
 carrier:     Synth: to claim generalization; instead of interference
 context:
@@ -87090,25 +86441,7 @@ context:
 
    803181-260313 variant: no  rsyncing models takes 12 hours
 
--- QUOTES FIELD entry 002634 --
-message_key: 803454-260313 (exact)
-window_id:   summary-window-of-10-messages-00606 (2026-03)
-variant:     yes
-matched:     try
-artifact:    1 bit
-entry:       this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
-carrier:     Synth: this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
-context:
-   803178-260313 Synth: still downloading
-   803179-260313 Synth: updating
-   803180-260313 Synth: new drivers
-   803181-260313 Synth: rsyncing models takes 12 hours
-   803275-260313 Synth: we apply checkpoint merging (weighted averaging over a sliding window of recent checkpoints)
-   803446-260313 Synth: —-
-   803447-260313 Synth: VERY VERY VERY IMPORTANT https://x.com/nthngdy/status/2032172281921712152
-   803449-260313 Synth: >We also show that ~100M models struggle to learn a synth language where tokens are just repeated forever (e.g. AAAA...) when the vocab size increases. >Even when the pattern to learn is trivial for the Transformer backbone, the LM head can jam the training signal.
-   803454-260313 Synth: this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
-   803457-260313 Synth: >or trained LLM families, 95-99% of the gradient (in norm) is suppressed by the LM head during backpropagation, and it gets worse as d/V decreases.
+   803454-260313 variant: no  this is why I said "try 1 bit, 2 bit, 4 bit, 8 bit" etc, and get rid of the tokenizer
 
    803466-260313 variant: no  And the VAE encoder has a HOLE in it; ther e is literally a VAE , HOLE that just destroys any data you send into it; and no one really cares
 
@@ -87724,7 +87057,25 @@ context:
 
    816458-260323 variant: no  In other words, the network first learns to extract the right features deep inside, and only then do these features "propagate" to the output and turn into correct predictions
 
-   816457-260323 variant: no  Instead I sent him to a school where people from the academic elite, physicists and mathematicians, studied
+-- QUOTES FIELD entry 002915 --
+message_key: 816457-260323 (words 2)
+window_id:   summary-window-of-10-messages-00672 (2026-03)
+variant:     yes
+matched:     instead
+artifact:    physicists and mathematicians
+entry:       Instead I sent him to a school where people from the academic elite, physicists and mathematicians, studied
+carrier:     Vlad [russia][ml]: **Visualization of Neural Network Activations During Grokking (task-085)** **1. What we intercept: activations at 14 points inside the transformer** During training of a small transformer (2 layers, task: modular arithmetic mod 97), activations are intercepted at 14 points inside the network — vectors that the neural network computes at intermediate processing stages. For each intercept point, a fixed set of 512 examples is passed through the network (32 examples from each of 16 randomly selected answer classes). Each example produces a high-dimensional vector at the intercept point (from 99 to 2560 dimensions depending on the layer). **2. How to display multidimensional vectors on a plane: the t-SNE method** To display these vectors on a flat image, the t-SNE method (t-distributed Stochastic Neighbor Embedding) is used — a nonlinear dimensionality reduction algorithm. Unlike linear methods (PCA), which find a single transformation matrix and apply it identically to all points, t-SNE determines each point's position on the plane individually, based on its relationships with neighbors. The algorithm works as follows: for each pair of points in the original space, the probability that one point would "choose" the other as a neighbor is computed (via a Gaussian kernel — close points receive high probability, distant ones — near zero). The points are then iteratively moved on the 2D plane until the distance distribution on the plane becomes maximally similar to the distribution in the original space (using Student's t-distribution instead of Gaussian — hence the "t" in the name). There is no formula y = Wx that can be written once and applied to a new point — each point's position is the result of global optimization. **3. What t-SNE reveals and what it can distort: distances rather than boundaries** An important property of t-SNE: it operates not on boundaries between classes but on pairwise distances. Therefore it can separate clusters that are not separable by any surface in the original space — for example, a sphere inside a hollow shell. If points within a cluster are pairwise closer to each other than to points of another cluster, t-SNE will pull them apart on the plane regardless of topology. The flip side: t-SNE can falsely tear an elongated cluster into pieces or falsely merge distant groups with poorly chosen parameters. Therefore, visual cluster separation on a t-SNE plot means that activations of one class are nearest neighbors of each other in the original space, but not necessarily that a clear separating surface exists between classes. A practical indicator: if t-SNE shows separated clusters, a k-nearest neighbors (KNN) classifier operating on the same activations will yield high accuracy — because KNN classifies precisely by proximity to neighbors. **4. What we actually observe: not class separability, but the formation of meaningful features** Thus, our visualization shows not so much class separability in the classical sense (the existence of a boundary between them), but rather whether the network has managed at a given layer to gather examples of one class into compact groups — to extract meaningful features by which examples with the same answer become "similar" to each other and "dissimilar" to examples with a different answer. When the video shows a cloud of intermixed points gradually breaking apart into colored clusters, it means the network has learned to extract features at that layer that group inputs by their modular remainder. This is especially noteworthy because the input data is one-hot encoded and carries no numerical structure — the network must discover the arithmetic regularities on its own, and t-SNE allows us to see at which layer and at which epoch this happens.
+context:
+   816017-260323 Synth: add task: kcg ml llm eval RuneBench is out: measuring long horizon goal optimization across 14 AI coding models inside Runescape https://maxbittker.github.io/runebench/ https://github.com/MaxBittker/RuneBench
+   816457-260323 Vlad [russia][ml]: **Visualization of Neural Network Activations During Grokking (task-085)** **1. What we intercept: activations at 14 points inside the transformer** During training of a small transformer (2 layers, task: modular arithmetic mod 97), activations are intercepted at 14 points inside the network — vectors that the neural network computes at intermediate processing stages. For each intercept point, a fixed set of 512 examples is passed through the network (32 examples from each of 16 randomly selected answer classes). Each example produces a high-dimensional vector at the intercept point (from 99 to 2560 dimensions depending on the layer). **2. How to display multidimensional vectors on a plane: the t-SNE method** To display these vectors on a flat image, the t-SNE method (t-distributed Stochastic Neighbor Embedding) is used — a nonlinear dimensionality reduction algorithm. Unlike linear methods (PCA), which find a single transformation matrix and apply it identically to all points, t-SNE determines each point's position on the plane individually, based on its relationships with neighbors. The algorithm works as follows: for each pair of points in the original space, the probability that one point would "choose" the other as a neighbor is computed (via a Gaussian kernel — close points receive high probability, distant ones — near zero). The points are then iteratively moved on the 2D plane until the distance distribution on the plane becomes maximally similar to the distribution in the original space (using Student's t-distribution instead of Gaussian — hence the "t" in the name). There is no formula y = Wx that can be written once and applied to a new point — each point's position is the result of global optimization. **3. What t-SNE reveals and what it can distort: distances rather than boundaries** An important property of t-SNE: it operates not on boundaries between classes but on pairwise distances. Therefore it can separate clusters that are not separable by any surface in the original space — for example, a sphere inside a hollow shell. If points within a cluster are pairwise closer to each other than to points of another cluster, t-SNE will pull them apart on the plane regardless of topology. The flip side: t-SNE can falsely tear an elongated cluster into pieces or falsely merge distant groups with poorly chosen parameters. Therefore, visual cluster separation on a t-SNE plot means that activations of one class are nearest neighbors of each other in the original space, but not necessarily that a clear separating surface exists between classes. A practical indicator: if t-SNE shows separated clusters, a k-nearest neighbors (KNN) classifier operating on the same activations will yield high accuracy — because KNN classifies precisely by proximity to neighbors. **4. What we actually observe: not class separability, but the formation of meaningful features** Thus, our visualization shows not so much class separability in the classical sense (the existence of a boundary between them), but rather whether the network has managed at a given layer to gather examples of one class into compact groups — to extract meaningful features by which examples with the same answer become "similar" to each other and "dissimilar" to examples with a different answer. When the video shows a cloud of intermixed points gradually breaking apart into colored clusters, it means the network has learned to extract features at that layer that group inputs by their modular remainder. This is especially noteworthy because the input data is one-hot encoded and carries no numerical structure — the network must discover the arithmetic regularities on its own, and t-SNE allows us to see at which layer and at which epoch this happens.
+   816458-260323 Vlad [russia][ml]: **5. What the resulting video looks like: scatter plot with trails and accuracy graph** The resulting 2D points are rendered as a scatter plot where each answer class is colored distinctly, and trail lines connect each point's position at the current epoch to its position at the previous one, showing how representations move during training. In the bottom-right corner of each frame, an accuracy graph (train and eval) is inset so that the current training stage is visible. The frame-by-frame images are assembled into a video (5 FPS) showing how the network's internal representations reorganize from epoch to epoch — initially, points of all classes are intermixed in a single cloud (the network has memorized the answers but has not understood the structure), and then, as grokking progresses, they separate into clusters by class. **Findings and Observations** **6. Features form in early layers long before accuracy shows grokking** The key finding of the experiment: by the time eval accuracy begins to noticeably rise (typically around epoch 100), meaningful features in the activations of the network's early layers are already largely formed. Class-based clustering at internal layers (block 0, block 1 before the final linear layer) occurs earlier than at the last intercept point before the output layer. In other words, the network first learns to extract the right features deep inside, and only then do these features "propagate" to the output and turn into correct predictions. The accuracy graph that we normally observe shows only the end result — but the internal reorganization of representations begins significantly earlier and proceeds from early layers toward later ones. **7. Slingshots as a reorganization mechanism: features are stable between them, the network restructures during them** The second important observation concerns slingshots — sudden loss spikes during training. The visualization shows that between slingshots, the cluster structure of activations at internal layers remains relatively stable: points of one class maintain their groupings, the overall picture changes gradually. But at the moment of a slingshot, rapid restructuring occurs — clusters relocate, reform, and connections between features of early and late layers are re-established. Visually this resembles turning a face of a Rubik's Cube: each slingshot "rotates" the representation space, after which the network finds itself in a new configuration that may prove more effective for generalization. Slingshots thus act not as undesirable training disruptions, but as a mechanism that allows the network to break out of a locally stable but suboptimal feature organization and transition to more effective generalization.
+   816459-260323 Vlad [russia][ml]: Это одна из причин, почему я своего сына не отправил в школу для крутых, куда бы он мог сдать вступительные экзамены, я полагаю. Вместо этого отправил в школу, в которые учились люди из академической элиты, физики и математики.
+   816516-260323 Vlad [russia][ml]: Поставил себе задачи. Начал изучать.
+   816577-260324 Synth: А что тут обсуждать, я целый доклад на датафесте об этом сделлал, называется адаптивное обучение коннектома. Я с 2015-ого года топлю за жидкие сети, если чё. Ещё с тех времён, когда никто не называл их жидкими, и вообще о них не задумывался никто, кроме, возможно, Шмитхуббера. :)
+   816580-260324 Synth: Try: Use weight watchers And try to order the weight matrix maybe? 1. Try to throw out negative eigenvalues? Check if has any effect or no 2. Show me eigenvalue distributionbfor vectors through training. For each layer - ex. One png sequence per layer? 3. Send claude report, on how many layers each network has
+   816621-260324 Synth: ---
+   816622-260324 Synth: do 1. the transformer valued state transformer 2. the auto-scientist/model pipeline <-- on this and see what happens, and etc - kaparthy? etc
+   816629-260324 Vlad [russia][ml]: I'm still looking into this, but I had the idea to try having this auto-scientist write sparse matrix kernels for a start. Karpathy himself says that the key to this technology is verifiable results. So why not something like this?
 
    816629-260324 variant: no  Karpathy himself says that the key to this technology is verifiable results
 
@@ -88289,7 +87640,7 @@ message_key: 837324-260403 (exact)
 window_id:   summary-window-of-10-messages-00721 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    redistributing attention across all keys
+artifact:    screening evaluates each key against an explicit threshold
 entry:       Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys
 carrier:     Synth: add task: kcg- ml llm research Screening Is Enough A core limitation of standard softmax attention is that it does not define a notion of absolute query--key relevance: attention weights are obtained by redistributing a fixed unit mass across all keys according to their relative scores. As a result, relevance is defined only relative to competing keys, and irrelevant keys cannot be explicitly rejected. We introduce Multiscreen, a language-model architecture built around a mechanism we call screening, which enables absolute query--key relevance. Instead of redistributing attention across all keys, screening evaluates each key against an explicit threshold, discarding irrelevant keys and aggregating the remaining keys, thereby removing global competition among keys. Across experiments, Multiscreen achieves comparable validation loss with approximately 40% fewer parameters than a Transformer baseline, enables stable optimization at substantially larger learning rates, maintains strong performance in long-context perplexity, shows little to no degradation in retrieval performance even far beyond the training context length, and reduces inference latency by up to 3.2 at 100K context length. https://arxiv.org/abs/2604.01178
 context:
@@ -88700,25 +88051,7 @@ context:
 
    857866-260413 variant: no  It makes sense to compare all the versions, considering that no one really knows which ones are better
 
--- QUOTES FIELD entry 003304 --
-message_key: 857862-260413 (exact)
-window_id:   summary-window-of-10-messages-00762 (2026-04)
-variant:     yes
-matched:     try
-artifact:    I'll
-entry:       Sorry for showing you the actual raw result, I'll try not to do that again
-carrier:     Vlad [russia][ml]: Sorry for showing you the actual raw result, I'll try not to do that again. Извините, что показал вам настоящий, но сырой результат, постараюсь так больше не делать.
-context:
-   856083-260412 Synth: and nothing not in output, can be in report and we need to run pipeline
-   856084-260412 Synth: —
-   856091-260412 Synth: and we should be doing 10,000 or more experiments per week
-   856111-260412 Synth: https://x.com/jumperz/status/2039826228224430323
-   856112-260412 Synth: —-
-   856113-260412 Synth: where is infrastructure requirement
-   856114-260412 Synth: roadmap
-   857862-260413 Vlad [russia][ml]: Sorry for showing you the actual raw result, I'll try not to do that again. Извините, что показал вам настоящий, но сырой результат, постараюсь так больше не делать.
-   857866-260413 Vlad [russia][ml]: Actually, you could also try OpenClaude—the leaked and reassembled source code of ClaudeCode. It makes sense to compare all the versions, considering that no one really knows which ones are better. Everyone has their own metrics and their own tasks. Вообще вы можете точно так же попробовать OpenClaude - утекшие и пересобранные исходники CaludeCode Имеет смысл сравнивать все версии, учитывая, что никто, на самом деле не знает какие лучше. У каждого своя метрика и свои задачи.
-   857867-260413 Vlad [russia][ml]: We'll need to check the quality of this model on the autoresearch benchmark.... rus:Надо будет проверить качество этой модели, на ауторесерч бенчмарке....
+   857862-260413 variant: no  Sorry for showing you the actual raw result, I'll try not to do that again
 
    857867-260413 variant: no  We'll need to check the quality of this model on the autoresearch benchmark
 
@@ -88762,25 +88095,7 @@ context:
 
    857992-260413 variant: no  The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data
 
--- QUOTES FIELD entry 003326 --
-message_key: 858003-260413 (exact)
-window_id:   summary-window-of-10-messages-00766 (2026-04)
-variant:     yes
-matched:     rather than
-artifact:    as a specific achievable number
-entry:       This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number
-carrier:     Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-context:
-   857980-260413 Synth: Run the system until it breaks. Then use errors to drive revision in workflow
-   857992-260413 Vlad [russia][ml]: The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data. They try to explain new observations through what they already know, which is exactly the opposite of what a human researcher does. To do automated research beyond just the level of small optimizations, we still have a lot of work to do to improve their skills and train them to set up series of confirming experiments and tasks, so that conclusions drawn from multiple tasks end up being consistent. But this is a massive undertaking, and we are arguably just starting this work. For example, the network looks at a grokking graph in ablation tests, sees that 100% hasn't been reached, and says: "We tested how the network size and the list of matrices subjected to weight_decay affect grokking, and saw that this size and list are insufficient." From its perspective, this is a report, but the network doesn't pay attention to the fact that at some point the graph clearly changes its characteristic behavioral pattern, which could mean that the network has transitioned into a completely different state. It doesn't bother to check what this point looks like on other graphs, and therefore misses the sharp 3-4 order of magnitude drop in train loss at this spot. From the network's point of view, it didn't discover anything, and the test merely says that these numbers shouldn't be looked at. From a human researcher's point of view, we've discovered a new variant of neural network behavior, the further study of which could finally lead to understanding how grokking differs from the state where the network has learned everything and stopped learning. I don't yet fully understand how to document such situations in reports, because from a formal standpoint, the network didn't make any mistakes; it simply overlooked the single most important, yet unconfirmed, result. Проблема не в галлюцинация, а в том, что сети очень плохо справляются с выводами, которые не соответствуют тому что встречалось в их обучающих данных. Они пытаются объяснить новые наблюдения через то, что они уже знают, а это в точности противоположно тому что делает человек-исследователь. Чтобы делать авторесёрч не только на уровне маленьких оптимизаций нам предстоит ещё очень сильно доработать их навыки и приучить ставить серии подтверждающих экспериментов и задач, чтобы выводы сделанные из нескольких задач получались целостными. Но это большая задача, работу по которой мы, можно сказать, только начинаем. Например, сеть смотрит на график гроккинга, в аблейшен тестах, видит, что 100% не достигнуто, и говорит: "Мы проверяли как размер сети и список матриц подвергающихся weight_decay влияют на гроккинг, и увидели, что этого размера и списка недостаточно" с её точки зрения это отчёт, но сеть не обращает внимания на то, что график в какой-то момент явно меняет свой характерный паттерн поведения, что может означать, что сеть перешла в совсем другое состояние, не лезет проверять как эта точка выглядит на других графиках, и поэтому не замечает резкого на 3-4 порядка уменьшения train loss в этом месте. С точки зрения сети она ничего не обнаружила, а тест говорит только что на такие цифры не нужно смотреть. С точки зрения человека-исследователя, мы обнаружили новый вариант поведения нейросети, дальнейшее изучение которого может привести наконец к пониманию чем гроккинг отличается от состояния когда сеть всё выучила и перестала учиться. Я пока не до конца понимаю как оформять подобные ситуации в рапорты, потому что с формальной точки зрения сеть не допустила ошибок, она просто проглядела единственно важный, но неподтверждённый результат.
-   857993-260413 Synth: Its called a presumption
-   858002-260413 Synth: Train 10 million different networks And enumerate feasible region Determine if ast tree, feasible region is convex. If it has disconnected islands Find the isosurface 8 experiments cannot enumerate an isosurface
-   858003-260413 Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-   858004-260413 Synth: Run 100 experiments a second On a small project. Atleast 10 a second for 50 gpus
-   858005-260413 Synth: Allow correction This is 'forward only' You added character But are missing ability to delete character
-   858008-260413 Vlad [russia][ml]: It takes 8 experiments to statistically prove whether this agent with this network can work in the kind of autoresearch loop proposed by Karpathy. If it fails at 8, there's no point in running 500; something has to change—either the agent, the network, the autoresearch mechanism, or several components of this process all at once. 8 Экспериментов нужно, чтобы статистически показать может ли данный агент с данной сетью, работать в autoresearch цикле того типа, который предложил Karpathy, Если он на 8 не справляется, то 500 ставить нет никакого смысла, надо что-то менять, или агента, или сеть, или принцип работы autoresearch, или сразу несколько пунктов
-   858010-260413 Synth: do we have small benchmark That is fast
-   858011-260413 Synth: What is run time
+   858003-260413 variant: no  This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number
 
    858034-260413 variant: no  So far, experience shows that the networks aren't quite up to the task; all major architectural changes were either literally proposed by me or generated by the network based on my prompts
 
@@ -89021,7 +88336,7 @@ message_key: 863948-260415 (exact)
 window_id:   summary-window-of-10-messages-00790 (2026-04)
 variant:     yes
 matched:     instead of
-artifact:    Of course not!!!!!
+artifact:    writing a report about it
 entry:       Of course not!!!!! Because INSTEAD of writing a report about it, I have to answer questions every day about what I'm doing and why it will be important for everyone else!!!
 carrier:     Vlad [russia][ml]: Of course not!!!!! Because INSTEAD of writing a report about it, I have to answer questions every day about what I'm doing and why it will be important for everyone else!!! Конечно нет!!!!! Потому что ВМЕСТО того чтобы написать об этом отчёт мне каждый день приходится отвечать на вопросы чем я занимаюсь и почему это будет важно для всех остальных людей!!!
 context:
@@ -89293,7 +88608,7 @@ message_key: 917874-260520 (exact)
 window_id:   summary-window-of-10-messages-00820 (2026-05)
 variant:     yes
 matched:     try
-artifact:    lol
+artifact:    LOL I am too busy to even
 entry:       LOL I am too busy to even try, lol
 carrier:     Synth: >I'm telling you this before I even try it, because don't share it with anyone else—no one else in the world knows that only one matrix is ​​critical LOL I am too busy to even try, lol
 context:
@@ -89722,25 +89037,7 @@ context:
 
    1069570-260827 variant: no  generating perfectly on single attempt with no errors is retarded, impossible
 
--- QUOTES FIELD entry 003707 --
-message_key: 1069576-260827 (exact)
-window_id:   summary-window-of-10-messages-00869 (2026-08)
-variant:     yes
-matched:     instead of
-artifact:    100%
-entry:       if it can go back and fix, then even 99% is OK instead of 100%
-carrier:     Synth: if it can go back and fix, then even 99% is OK instead of 100%
-context:
-   1069565-260827 Synth: and stops convergence
-   1069566-260827 Synth: ---
-   1069567-260827 Synth: and the boundaries are not clear
-   1069568-260827 Synth: --
-   1069569-260827 Synth: and give llm tool, have emit short segment let it read its output let it correct errors -- introduce errors allot it to correct
-   1069570-260827 Synth: generating perfectly on single attempt with no errors is retarded impossible
-   1069575-260827 Synth: but llm cant go back and fix
-   1069576-260827 Synth: if it can go back and fix, then even 99% is OK instead of 100%
-   1069577-260827 Synth: --
-   1069578-260827 Synth: the llms are massively overtrained
+   1069576-260827 variant: no  if it can go back and fix, then even 99% is OK instead of 100%
 
    1069578-260827 variant: no  the llms are massively overtrained
 
@@ -89964,25 +89261,7 @@ context:
 
    1078214-260902 variant: no  claude lies about ml results to sabotage other labs
 
--- QUOTES FIELD entry 003810 --
-message_key: 1079439-260902 (exact)
-window_id:   summary-window-of-10-messages-00902 (2026-09)
-variant:     yes
-matched:     switch from
-artifact:    5.0
-entry:       fable 5.1 is out, so switch from 5.0
-carrier:     Synth: fable 5.1 is out, so switch from 5.0
-context:
-   1078213-260902 Synth: try to run crate and etc tho
-   1078214-260902 Synth: claude lies about ml results to sabotage other labs
-   1079413-260902 Synth: 
-   1079414-260902 Synth: 
-   1079415-260902 Synth: 
-   1079416-260902 Synth: 
-   1079438-260902 Synth: —-
-   1079439-260902 Synth: fable 5.1 is out, so switch from 5.0
-   1079440-260902 Synth: but glm flash is really good
-   1079491-260902 Synth: https://arxiv.org/pdf/2608.29530
+   1079439-260902 variant: no  fable 5.1 is out, so switch from 5.0
 
    1080758-260903 variant: no  it uses lease system
 
@@ -91343,7 +90622,7 @@ message_key: 610205-251127 (exact)
 window_id:   summary-window-of-100-messages-00002 (2025-11)
 variant:     yes
 matched:     change
-artifact:    same direction! on a straight line!
+artifact:    same direction! on a straight line
 entry:       but they always change in same direction! on a straight line!
 carrier:     Synth: but they always change in same direction! on a straight line!
 context:
@@ -91496,7 +90775,28 @@ context:
 
    640238-251212 variant: no  Even unitary matrix works better for weight matrix than random weight matrix!
 
-   640249-251212 variant: no  Instead you 'rotate' matrix, from one sparse weight matrix to another
+-- QUOTES FIELD entry 004435 --
+message_key: 640249-251212 (exact)
+window_id:   summary-window-of-100-messages-00007 (2025-12)
+variant:     yes
+matched:     instead
+artifact:    one sparse weight matrix to another
+entry:       Instead you 'rotate' matrix, from one sparse weight matrix to another
+carrier:     Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
+context:
+   ... 15 messages ...
+   640244-251212 Synth: You dont have to do the weight clipping and weight dropout But should bake in, for generation and modification.
+   640245-251212 Synth: --
+   640246-251212 Synth: so you really
+   640247-251212 Synth: take sparse weight matrix
+   640248-251212 Synth: And you dont modify the weights
+   640249-251212 Synth: Instead you 'rotate' matrix, from one sparse weight matrix to another
+   640250-251212 Synth: --
+   640254-251212 Synth: The type of sparse weight matrix There is no 'best' Rank 25 is ideal But the best subset, depends on fp4, fp8, and hardware. 1 bit, -1,0,1 and fan in/fan out. It depends on memory bus and your hardware. For fpga, more 'local' memory patterns are better For dram bus, access is uniform But you may still want locality, to reduce rank
+   640255-251212 Synth: ---
+   640256-251212 Synth: Try this
+   640257-251212 Synth: Prove that Any one layer function z = activation(Ax+b) Can be approximated By two layers of Unitary matrix A -- I think any function above can be approximated by 3 to max 5, very sparse matrix layers
+   ... 74 messages ...
 
    640298-251212 variant: no  LLM/transformers are dead. The scaling limit is past
 
@@ -92550,28 +91850,7 @@ context:
 
    775982-260227 variant: no  there are DATA INDEPENDENT <-- doesnt matter what input data is
 
--- QUOTES FIELD entry 004878 --
-message_key: 777813-260301 (exact)
-window_id:   summary-window-of-100-messages-00050 (2026-02)
-variant:     yes
-matched:     instead
-artifact:    of making 40 folders
-entry:       'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-carrier:     Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-context:
-   ... 20 messages ...
-   777792-260301 Synth: --
-   777809-260301 Synth: I think created 40 branches without merging to main
-   777810-260301 Synth: and then said ' but I did all of this work!'
-   777811-260301 Synth: One dev, one repo, forty branches, zero commits
-   777812-260301 Synth: i cant remember if he was reason we had to standardize branch naming Because we never had this problem before
-   777813-260301 Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-   777814-260301 Synth: They discovered new ways to abuse github
-   778066-260301 Synth: --
-   778067-260301 Synth: Also using compose
-   778068-260301 Synth: When just needs podman/docker
-   778069-260301 Synth: for no reason
-   ... 69 messages ...
+   777813-260301 variant: no  'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
 
    778185-260301 variant: no  LLM evals are so low-rank (in fact rank 2) that 5 benchmarks can predict the other 44 to within 5 points (and many times less)
 
@@ -92599,28 +91878,7 @@ context:
 
    780107-260302 variant: no  and kv cache seems to be completely bullshit
 
--- QUOTES FIELD entry 004892 --
-message_key: 780114-260302 (exact)
-window_id:   summary-window-of-100-messages-00051 (2026-03)
-variant:     yes
-matched:     drop
-artifact:    80% of kv
-entry:       drop 80% of kv, also works
-carrier:     Synth: drop 80% of kv, also works
-context:
-   ... 61 messages ...
-   780109-260302 Synth: --
-   780110-260302 Synth: random kv
-   780111-260302 Synth: no kv
-   780112-260302 Synth: fixed k input
-   780113-260302 Synth: all work, lol
-   780114-260302 Synth: drop 80% of kv, also works
-   780115-260302 Synth: ahahh
-   780116-260302 Synth: ---
-   780117-260302 Synth: RLM paper
-   780118-260302 Synth: invites radical changes
-   780493-260303 Synth: done
-   ... 28 messages ...
+   780114-260302 variant: no  drop 80% of kv, also works
 
    780591-260303 variant: no  embedding explicit recurrent inductive biases into the foundation of modern foundation models is not just an inference-speed optimization, but a strict mathematical necessity for sample-efficient reasoning
 
@@ -93298,28 +92556,7 @@ context:
 
    857869-260413 variant: no  There isn't much point in running 500 experiments if you know for a fact beforehand that all the result reports will be wrong, and you don't have the time to check exactly where the error lies
 
--- QUOTES FIELD entry 005182 --
-message_key: 858003-260413 (exact)
-window_id:   summary-window-of-100-messages-00076 (2026-04)
-variant:     yes
-matched:     rather than
-artifact:    as a specific achievable number
-entry:       This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number
-carrier:     Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-context:
-   ... 59 messages ...
-   857979-260413 Synth: Presumptions are fatal
-   857980-260413 Synth: Run the system until it breaks. Then use errors to drive revision in workflow
-   857992-260413 Vlad [russia][ml]: The problem isn't hallucinations, but rather that networks are very bad at handling conclusions that don't match what they've encountered in their training data. They try to explain new observations through what they already know, which is exactly the opposite of what a human researcher does. To do automated research beyond just the level of small optimizations, we still have a lot of work to do to improve their skills and train them to set up series of confirming experiments and tasks, so that conclusions drawn from multiple tasks end up being consistent. But this is a massive undertaking, and we are arguably just starting this work. For example, the network looks at a grokking graph in ablation tests, sees that 100% hasn't been reached, and says: "We tested how the network size and the list of matrices subjected to weight_decay affect grokking, and saw that this size and list are insufficient." From its perspective, this is a report, but the network doesn't pay attention to the fact that at some point the graph clearly changes its characteristic behavioral pattern, which could mean that the network has transitioned into a completely different state. It doesn't bother to check what this point looks like on other graphs, and therefore misses the sharp 3-4 order of magnitude drop in train loss at this spot. From the network's point of view, it didn't discover anything, and the test merely says that these numbers shouldn't be looked at. From a human researcher's point of view, we've discovered a new variant of neural network behavior, the further study of which could finally lead to understanding how grokking differs from the state where the network has learned everything and stopped learning. I don't yet fully understand how to document such situations in reports, because from a formal standpoint, the network didn't make any mistakes; it simply overlooked the single most important, yet unconfirmed, result. Проблема не в галлюцинация, а в том, что сети очень плохо справляются с выводами, которые не соответствуют тому что встречалось в их обучающих данных. Они пытаются объяснить новые наблюдения через то, что они уже знают, а это в точности противоположно тому что делает человек-исследователь. Чтобы делать авторесёрч не только на уровне маленьких оптимизаций нам предстоит ещё очень сильно доработать их навыки и приучить ставить серии подтверждающих экспериментов и задач, чтобы выводы сделанные из нескольких задач получались целостными. Но это большая задача, работу по которой мы, можно сказать, только начинаем. Например, сеть смотрит на график гроккинга, в аблейшен тестах, видит, что 100% не достигнуто, и говорит: "Мы проверяли как размер сети и список матриц подвергающихся weight_decay влияют на гроккинг, и увидели, что этого размера и списка недостаточно" с её точки зрения это отчёт, но сеть не обращает внимания на то, что график в какой-то момент явно меняет свой характерный паттерн поведения, что может означать, что сеть перешла в совсем другое состояние, не лезет проверять как эта точка выглядит на других графиках, и поэтому не замечает резкого на 3-4 порядка уменьшения train loss в этом месте. С точки зрения сети она ничего не обнаружила, а тест говорит только что на такие цифры не нужно смотреть. С точки зрения человека-исследователя, мы обнаружили новый вариант поведения нейросети, дальнейшее изучение которого может привести наконец к пониманию чем гроккинг отличается от состояния когда сеть всё выучила и перестала учиться. Я пока не до конца понимаю как оформять подобные ситуации в рапорты, потому что с формальной точки зрения сеть не допустила ошибок, она просто проглядела единственно важный, но неподтверждённый результат.
-   857993-260413 Synth: Its called a presumption
-   858002-260413 Synth: Train 10 million different networks And enumerate feasible region Determine if ast tree, feasible region is convex. If it has disconnected islands Find the isosurface 8 experiments cannot enumerate an isosurface
-   858003-260413 Vlad [russia][ml]: >> 2. add fixed error rate like 0.1% wrong character, etc I've already tested this, and not just by adding erroneous information, but simply by adding non-deterministic information. The maximum achievable quality level of grokking drops quite significantly. More so than the level of non-determinism in the input data. But this doesn't affect the possibility of the generalization phenomenon itself: https://t.me/GradientWitnesses/290 This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number, and for language networks, where the response is fundamentally non-deterministic, it will manifest differently once we are able to trigger it. Это я уже проверял, причём даже добавляя не просто ошибочную информацию, а просто добавляя недетерминированную информацию. У гроккинга довольно сильно снижается максимально достижимый уровень качества. Сильнее, чем уровень недетерминизма во входных данных. Но на возможность самого явления обощения это не влияет: https://t.me/GradientWitnesses/290 Это говорит о том, что гроккинг важен как явление обобщения, а не как конкретная достигаемая цифра, и для языковых сетей, для которых ответ принципиально недетерминирован он будет проявлятся по другому, когда мы сможем его вызывать.
-   858004-260413 Synth: Run 100 experiments a second On a small project. Atleast 10 a second for 50 gpus
-   858005-260413 Synth: Allow correction This is 'forward only' You added character But are missing ability to delete character
-   858008-260413 Vlad [russia][ml]: It takes 8 experiments to statistically prove whether this agent with this network can work in the kind of autoresearch loop proposed by Karpathy. If it fails at 8, there's no point in running 500; something has to change—either the agent, the network, the autoresearch mechanism, or several components of this process all at once. 8 Экспериментов нужно, чтобы статистически показать может ли данный агент с данной сетью, работать в autoresearch цикле того типа, который предложил Karpathy, Если он на 8 не справляется, то 500 ставить нет никакого смысла, надо что-то менять, или агента, или сеть, или принцип работы autoresearch, или сразу несколько пунктов
-   858010-260413 Synth: do we have small benchmark That is fast
-   858011-260413 Synth: What is run time
-   ... 30 messages ...
+   858003-260413 variant: no  This indicates that grokking is important as a generalization phenomenon, rather than as a specific achievable number
 
    857992-260413 variant: no  You can't make a binary simple question "Did you notice anything new and unusual in the graph that doesn't fit your existing understanding of this process."
 
@@ -93375,28 +92612,7 @@ context:
 
    864154-260415 variant: no  Claude is good at describing what has been done, but he can't understand why it was done unless a person explains it to him
 
--- QUOTES FIELD entry 005210 --
-message_key: 863910-260415 (exact)
-window_id:   summary-window-of-100-messages-00079 (2026-04)
-variant:     yes
-matched:     instead of
-artifact:    GPT-2
-entry:       My benchmark doesn't use GPT-2, I already wrote about this in the report. Instead of GPT-2, I gave the auto-researcher the currently relevant task of optimizing Triton kernels for sparse matrix multiplication
-carrier:     Vlad [russia][ml]: I'm also already doing automated research. My benchmark doesn't use GPT-2, I already wrote about this in the report. Instead of GPT-2, I gave the auto-researcher the currently relevant task of optimizing Triton kernels for sparse matrix multiplication. This can potentially be used to speed up networks. More importantly, it's already ten times better than the one in torch, so this task is a good measure of auto-research capabilities—it hasn't been universally solved anywhere in the world, and it demonstrates not the ability to search the internet, but rather to conduct independent research. Я уже тоже занимаюсь автоматическими исследованиями. В моём бенчмарке не используется GPT-2, я уже писал об этом в отчёте. Вместо GPT-2 я поставил перед авторесёрчером актуальную в данный момент задачу оптимизации Triton ядер для умножения на спарсифицированные матрицы. Это потоенциально можно применять для ускорения сетей. Что более важно оно уже лучше, чем то которое есть в torch в десяток раз, так что эта задача является хорошим мерилом возможностей авторесёрча - она не решена в мире никаким универсальным образом, и показывает не способность искать в интернете, а именно производить самостоятельные исследования.
-context:
-   ... 1 messages ...
-   863900-260415 Synth: adn even karpathy
-   863901-260415 Synth: but its not setup yet
-   863902-260415 Synth: --
-   863903-260415 Synth: and also, they have expanded far beyond backprop and adamw now; because of some scaling limitation adn memorization adn manifold collapse, etc
-   863904-260415 Synth: exaplin WHAT the benchmark is, wnot why, give it simplier
-   863910-260415 Vlad [russia][ml]: I'm also already doing automated research. My benchmark doesn't use GPT-2, I already wrote about this in the report. Instead of GPT-2, I gave the auto-researcher the currently relevant task of optimizing Triton kernels for sparse matrix multiplication. This can potentially be used to speed up networks. More importantly, it's already ten times better than the one in torch, so this task is a good measure of auto-research capabilities—it hasn't been universally solved anywhere in the world, and it demonstrates not the ability to search the internet, but rather to conduct independent research. Я уже тоже занимаюсь автоматическими исследованиями. В моём бенчмарке не используется GPT-2, я уже писал об этом в отчёте. Вместо GPT-2 я поставил перед авторесёрчером актуальную в данный момент задачу оптимизации Triton ядер для умножения на спарсифицированные матрицы. Это потоенциально можно применять для ускорения сетей. Что более важно оно уже лучше, чем то которое есть в torch в десяток раз, так что эта задача является хорошим мерилом возможностей авторесёрча - она не решена в мире никаким универсальным образом, и показывает не способность искать в интернете, а именно производить самостоятельные исследования.
-   863920-260415 Vlad [russia][ml]: I am trying to write a report that explains what a benchmark is, but instead I'm being asked to explain it somehow INSTEAD of writing the report.... Я и пытаюсь написть отчёт в котором написано что такое бенчмарк, но вместо этого меня просят сделать объясять это как-нибудь ВМЕСТО написания отчёта....
-   863921-260415 Synth: > it's already ten times better than the one in torch, so this task is a good measure of auto-research capabilities Did you send to channel or does anyone know
-   863948-260415 Vlad [russia][ml]: Of course not!!!!! Because INSTEAD of writing a report about it, I have to answer questions every day about what I'm doing and why it will be important for everyone else!!! Конечно нет!!!!! Потому что ВМЕСТО того чтобы написать об этом отчёт мне каждый день приходится отвечать на вопросы чем я занимаюсь и почему это будет важно для всех остальных людей!!!
-   864131-260415 Synth: Have claude write
-   864133-260415 Synth: And send to channel
-   ... 88 messages ...
+   863910-260415 variant: no  My benchmark doesn't use GPT-2, I already wrote about this in the report. Instead of GPT-2, I gave the auto-researcher the currently relevant task of optimizing Triton kernels for sparse matrix multiplication
 
    864218-260415 variant: no  One documents a defect where task-10088's upstream model discovery produced ghost iosys models, caused by the upstream's /v1/models and /v1/messages namespaces not being 1-to-1
 
@@ -93546,24 +92762,7 @@ context:
 
    1069570-260827 variant: no  generating perfectly on single attempt with no errors
 
--- QUOTES FIELD entry 005277 --
-message_key: 1069576-260827 (exact)
-window_id:   summary-window-of-100-messages-00086 (2026-07)
-variant:     yes
-matched:     instead of
-artifact:    100%
-entry:       if it can go back and fix, then even 99% is OK instead of 100%
-carrier:     Synth: if it can go back and fix, then even 99% is OK instead of 100%
-context:
-   ... 92 messages ...
-   1069567-260827 Synth: and the boundaries are not clear
-   1069568-260827 Synth: --
-   1069569-260827 Synth: and give llm tool, have emit short segment let it read its output let it correct errors -- introduce errors allot it to correct
-   1069570-260827 Synth: generating perfectly on single attempt with no errors is retarded impossible
-   1069575-260827 Synth: but llm cant go back and fix
-   1069576-260827 Synth: if it can go back and fix, then even 99% is OK instead of 100%
-   1069577-260827 Synth: --
-   1069578-260827 Synth: the llms are massively overtrained
+   1069576-260827 variant: no  if it can go back and fix, then even 99% is OK instead of 100%
 
    1069549-260827 variant: no  it will use long path if you let it!
 
@@ -94239,28 +93438,7 @@ context:
 
    727949-260203 variant: no  your method WOULD improve and speed up GPT-2 training, possibly beyond record, because of the valley/curve structure
 
--- QUOTES FIELD entry 005523 --
-message_key: 777813-260301 (exact)
-window_id:   summary-window-of-one-month-2026-03 (2026-03)
-variant:     yes
-matched:     instead
-artifact:    of making 40 folders
-entry:       'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-carrier:     Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-context:
-   ... 8 messages ...
-   777792-260301 Synth: --
-   777809-260301 Synth: I think created 40 branches without merging to main
-   777810-260301 Synth: and then said ' but I did all of this work!'
-   777811-260301 Synth: One dev, one repo, forty branches, zero commits
-   777812-260301 Synth: i cant remember if he was reason we had to standardize branch naming Because we never had this problem before
-   777813-260301 Synth: 'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
-   777814-260301 Synth: They discovered new ways to abuse github
-   778066-260301 Synth: --
-   778067-260301 Synth: Also using compose
-   778068-260301 Synth: When just needs podman/docker
-   778069-260301 Synth: for no reason
-   ... 2125 messages ...
+   777813-260301 variant: no  'Instead of making 40 folders, and put one thing per folder, I will make 40 branches!'
 
    785674-260305 variant: no  Finally, an outlier event occurs, the network ricochets in a completely different direction than its trend and goes far, causing the network's loss to drop sharply
 
@@ -94429,28 +93607,7 @@ context:
 
    1069570-260827 variant: no  generating perfectly on single attempt with no errors / is retarded / impossible
 
--- QUOTES FIELD entry 005597 --
-message_key: 1069576-260827 (exact)
-window_id:   summary-window-of-one-month-2026-08 (2026-08)
-variant:     yes
-matched:     instead of
-artifact:    100%
-entry:       if it can go back and fix, then even 99% is OK instead of 100%
-carrier:     Synth: if it can go back and fix, then even 99% is OK instead of 100%
-context:
-   ... 77 messages ...
-   1069567-260827 Synth: and the boundaries are not clear
-   1069568-260827 Synth: --
-   1069569-260827 Synth: and give llm tool, have emit short segment let it read its output let it correct errors -- introduce errors allot it to correct
-   1069570-260827 Synth: generating perfectly on single attempt with no errors is retarded impossible
-   1069575-260827 Synth: but llm cant go back and fix
-   1069576-260827 Synth: if it can go back and fix, then even 99% is OK instead of 100%
-   1069577-260827 Synth: --
-   1069578-260827 Synth: the llms are massively overtrained
-   1069579-260827 Synth: to level of excessive accuracy
-   1069580-260827 Synth: making them unnecisarily large
-   1069581-260827 Synth: and slow
-   ... 314 messages ...
+   1069576-260827 variant: no  if it can go back and fix, then even 99% is OK instead of 100%
 
    1069549-260827 variant: no  it will use long path if you let it!
 

@@ -144,6 +144,19 @@ research-items`, and `transcriptextraction check-reports`.
     or a tool call is a paste, not an ask. A misspelled request counts
     (`replicafte the compression paper` asks to `replicate`).
 
+    A sentence asks for a paper only when it names it as a paper (`paper`,
+    `article`, `work`, `arxiv`, `link`, `pdf`), because an instruction such as
+    `And try positive semi definite, symmetric matrix only` asks for an
+    experiment and shares its words with the title by chance. A title of 3
+    content words or more needs 3 of them in the sentence, and a title the chat
+    never states needs 4, so `Look at the paper Recursive Language Model` asks
+    for the paper it names and not for `an unnamed paper on transformer as
+    programming language`. A sentence beside the carrier asks for the paper its
+    neighbour message names, so `Look at the paper` then `Your transformer is
+    secretly linear` asks for that paper. A paste (`====`, `Priority:`, `Status:`,
+    a numbered list item) and a report of a past non-action (`didn't get a
+    chance`, `was about to`, `Regarding`) name no ask.
+
     When the chat names a paper only in the note of its entry, the title line
     states the gap instead of printing the note as a title.
 
@@ -156,11 +169,18 @@ research-items`, and `transcriptextraction check-reports`.
 5. THE VARIANT RULE
 
     An entry is a variant when its text names a change to an artifact that
-    already exists. The stage tests the entry text against 1 list of phrases
+    already exists. The stage tests the entry text against 1 list of 18 phrases
     with a word boundary on each side:
 
         instead of, rather than, in place of, you need to try, you should try,
-        what if we, modify, change, replace, swap, switch to, remove, drop, try
+        what if we, modify, change, replace, swap, switch to, switch from,
+        replaced with, replacing, instead, remove, drop, try
+
+    The list holds 4 phrases that are not base forms, because each names the
+    change it makes and no attempt: `switch from`, `replaced with`, `replacing`,
+    and `instead`. The 7 general `-ing` forms stay out, because 207 blocks
+    entered the report when they were tried and most named an attempt
+    (`trying to find photos`) or a description of a result.
 
     An entry that holds `->` states what follows from what, and an entry that
     opens with a question word asks about an artifact, so neither names a
@@ -173,9 +193,8 @@ research-items`, and `transcriptextraction check-reports`.
     because that names an attempt. A leading subject and its modal are dropped,
     so `you have to use adversarial loss instead of L2` names
     `adversarial loss`. A gerund (`dropping 90% of the weights`) is not in the
-    phrase list: 207 blocks entered the report when the 7 `-ing` forms were
-    tried, and most named an attempt (`trying to find photos`) or a description
-    of a result, so the list holds the base forms only.
+    phrase list unless it names the artifact it puts in place, so `replacing`
+    stays and `trying` does not.
 
     A determiner, a preposition, and a conjunction name no part of the
     artifact, so `try this account` names `account` and `try with iosys llm
@@ -210,7 +229,10 @@ research-items`, and `transcriptextraction check-reports`.
     falls back to the other side when the first names nothing. An artifact that
     is a pronoun, a filler word (`a lot`, `none`, `etc`), or a question
     (`why X`) names nothing, so no block states one: the stage marks no variant
-    instead.
+    instead. A candidate that is a fragment names no artifact either, so the
+    stage rejects 1 with an unbalanced bracket (`cleaning the training set)`),
+    an example marker (`(e.g`), a remark (`Of course not`, `why`), or a framing
+    (`as a specific achievable number`).
 
     The stage scans 14 fields in this order: suggestions, methods, experiments,
     causal, reasons, claims, code, results, open, topics, papers, models, talks,

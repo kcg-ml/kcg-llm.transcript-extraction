@@ -12,7 +12,7 @@ window when no message shares a word. A multi-part entry prints 1 carrier
 per part, so a list of 6 topics prints the 6 messages that carry them.
 
 A row whose kind states "try (matched: <phrase>)" is a paper the chat asks a
-reader to read, try, or reproduce: 119 of the 799 rows below. The rest are papers
+reader to read, try, or reproduce: 120 of the 799 rows below. The rest are papers
 the chat mentions and asks no action on. Every try row states the sentence that
 asks for it and the message key of that sentence. A question, a musing ("it
 would be interesting to try"), a critique, a past report, a past non-action, a
@@ -88,7 +88,7 @@ message_key: 593216-251115 (identifier)
 message_key: 593217-251115 (weak 1) carries "TopoNets paper"
 message_key: 593218-251115 (words 3) carries "validates the method on vision (ResNet-18"
 window_id:   summary-window-of-10-messages-00007 (2025-11)
-kind:        mention only (the chat states 593206-251115 ">They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), b", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2501.16396
 title:       (the chat names this paper by its note, not by a title: TopoNets paper)
 also named:  2 other window(s) name this paper
@@ -223,7 +223,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-10-messages-00017 (2025-11)
 kind:        mention only (the chat asks for no action)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2501.00663
 title:       Titans: Learning to Memorize at Test Time (arxiv:2501.00663)
 also named:  7 other window(s) name this paper
 note:        Vlad calls it last year's development that the Nested Learning paradigm is based on
@@ -501,7 +501,7 @@ context:
 message_key: 639575-251211 (exact)
 message_key: 639577-251211 (words 3) carries "Google paper called \"junk paper\" with 60 bullshit equations"
 window_id:   summary-window-of-10-messages-00068 (2025-12)
-kind:        mention only (the chat states 639473-251211 "but no one cares; no one read paper; no one did anything; no one cares about mathematics", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Neural Turing Machine")
 title:       Neural Turing Machine
 also named:  4 other window(s) name this paper
@@ -1835,7 +1835,7 @@ message_key: 755206-260216 (identifier)
 message_key: 755207-260216 (words 7) carries "replaces the embedding matrix with two lower-rank trainable matrices"
 window_id:   summary-window-of-10-messages-00295 (2026-02)
 kind:        mention only (the chat states 755206-260216 "2) Read the articles referenced by this work in the related works section, and verify that the information described in this article's review is actually presen", but that sentence repeats no word of the title)
-identifier:  (the chat gives arXiv id 2504.13292 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2504.13292
 title:       Let Me Grok for You: Accelerating Grokking via Embedding Transfer from a Weaker Model (arxiv 2504.13292)
 also named:  3 other window(s) name this paper
 note:        Vlad's test article; replaces the embedding matrix with two lower-rank trainable matrices; none of the models highlighted this replacement
@@ -4936,7 +4936,7 @@ context:
 -- PAPERS entry 000216 --
 message_key: 808442-260317 (identifier)
 window_id:   summary-window-of-10-messages-00636 (2026-03)
-kind:        mention only (the chat states 808413-260317 "Task: - try groking for batch size 1 -- batch size 1 seems most stable with regard to hyper parameter, hmm", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:1609.04836
 title:       (the chat names this paper by its note, not by a title: On Large-Batch Training for Deep Learning)
 also named:  1 other window(s) name this paper
@@ -6594,7 +6594,7 @@ context:
 -- PAPERS entry 000288 --
 message_key: 818231-260325 (identifier)
 window_id:   summary-window-of-10-messages-00678 (2026-03)
-kind:        mention only (the chat states 817781-260324 "task replicate gradient formula and graphs for layer width scaling", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2603.19312
 title:       (the chat names this paper by its note, not by a title: forwarded from Data Secrets via alphaxiv)
 also named:  1 other window(s) name this paper
@@ -6919,7 +6919,7 @@ context:
 -- PAPERS entry 000302 --
 message_key: 838502-260404 (identifier)
 window_id:   summary-window-of-10-messages-00723 (2026-04)
-kind:        mention only (the chat states 838503-260404 "try this too", but that sentence names no paper)
+kind:        mention only (the summary states an ask, the chat states no sentence that names this paper)
 identifier:  arXiv:2603.15953
 title:       (the chat names this paper by its note, not by a title: hierarchical autoregressive transformer (HAT) architecture)
 also named:  4 other window(s) name this paper
@@ -6941,7 +6941,7 @@ context:
 -- PAPERS entry 000303 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-10-messages-00730 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2103.03404
 title:       (the chat names this paper by its note, not by a title: "Attention is not all you need)
 also named:  2 other window(s) name this paper
@@ -7207,7 +7207,7 @@ context:
 message_key: 855440-260411 (exact)
 message_key: 855439-260411 (words 3) carries "Synth names it as the paper to consult for evolutionary strategies for grok"
 window_id:   summary-window-of-10-messages-00760 (2026-04)
-kind:        mention only (the chat states 855439-260411 "try evolutionary strategies for grok; and find other metrics like the grok metrics", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "evolutionary strategies at scale paper")
 title:       evolutionary strategies at scale paper
 note:        Synth names it as the paper to consult for evolutionary strategies for grok
@@ -7229,7 +7229,7 @@ context:
 -- PAPERS entry 000316 --
 message_key: 855443-260411 (identifier)
 window_id:   summary-window-of-10-messages-00761 (2026-04)
-kind:        mention only (the chat states 855442-260411 "try evolutionary strategies at scale", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2509.24372
 title:       (the chat names this paper by its note, not by a title: linked with no comment on its content)
 also named:  1 other window(s) name this paper
@@ -7251,10 +7251,12 @@ context:
 -- PAPERS entry 000317 --
 message_key: 857871-260413 (exact)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
-kind:        mention only (the chat states 857871-260413 "And this work on replaceMe is definitely worth trying to reproduce", but that sentence repeats no word of the title)
+kind:        try (matched: reproduce)
 identifier:  (the chat names no arXiv id and no DOI for this paper: the speaker writes "replaceMe" where the title belongs)
 title:       (the chat names this paper by a placeholder: replaceMe)
 also named:  2 other window(s) name this paper
+asked by:    And this work on replaceMe is definitely worth trying to reproduce
+ask_key:     857871-260413
 note:        worth trying to reproduce; her advisor is Zagoruyko
 entry:       replaceMe | worth trying to reproduce; her advisor is Zagoruyko
 carrier:     Vlad [russia][ml]: And this work on replaceMe is definitely worth trying to reproduce. It's funny that her advisor is Zagoruyko—my first talk at ODS was dedicated to studying a bug introduced in torch.opt.SGD after his fix, which still exists today and obviously will never be fixed for backward compatibility reasons. :) А эта работа по replaceMe, конечно, заслуживает попытки воспроизводства. Забавно, что её научный руководитель - Загоруйко, мой первые доклад на ODS был посвящен изучению ошибки, допущенной в torch.opt.SGD после его решения, которая существует до сих пор и очевидно не будет исправлена никогда по причинам обратной совместимости. :)
@@ -7273,7 +7275,7 @@ context:
 -- PAPERS entry 000318 --
 message_key: 857870-260413 (words 3)
 window_id:   summary-window-of-10-messages-00763 (2026-04)
-kind:        mention only (the chat states 857871-260413 "And this work on replaceMe is definitely worth trying to reproduce", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "secret linearity paper")
 title:       secret linearity paper
 note:        discussed with Oseledets, its advisor; the linearity is a computational artifact where only the non-linear spot matters
@@ -7652,7 +7654,7 @@ context:
 -- PAPERS entry 000334 --
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-10-messages-00857 (2026-07)
-kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Du et al., 2018 "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations"
 also named:  9 other window(s) name this paper
@@ -7697,7 +7699,7 @@ context:
 message_key: 1006799-260718 (identifier)
 message_key: 1000318-260714 (weak 1) carries "linked with no comment"
 window_id:   summary-window-of-10-messages-00859 (2026-07)
-kind:        mention only (the chat states 1000318-260714 "Try tanh and sin activation and tanh2 and sin2 But with identity matrix intialization", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2607.11875
 title:       (the chat names this paper by its note, not by a title: linked with no comment)
 also named:  2 other window(s) name this paper
@@ -8036,7 +8038,7 @@ context:
 -- PAPERS entry 000351 --
 message_key: 1123995-261005 (identifier)
 window_id:   summary-window-of-10-messages-00948 (2026-10)
-kind:        mention only (the chat states 1123997-261005 "This may be good to try on grok benchmark", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
@@ -8780,7 +8782,7 @@ message_key: 593107-251115 (identifier)
 message_key: 593106-251115 (exact) carries "\"your transformer is secretly linear\""
 message_key: 593128-251115 (exact) carries "AIRI - Oseledets's institute"
 window_id:   summary-window-of-100-messages-00000 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2405.12250
 title:       (the chat names this paper by its note, not by a title: "your transformer is secretly linear")
 also named:  8 other window(s) name this paper
@@ -8821,7 +8823,7 @@ message_key: 593216-251115 (identifier)
 message_key: 592493-251114 (weak 1) carries "TopoNets paper"
 message_key: 593218-251115 (words 2) carries "validated on vision (ResNet-18"
 window_id:   summary-window-of-100-messages-00000 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2501.16396
 title:       (the chat names this paper by its note, not by a title: TopoNets paper)
 also named:  2 other window(s) name this paper
@@ -9007,7 +9009,7 @@ context:
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-100-messages-00001 (2025-11)
 kind:        mention only (the chat states 593343-251115 "samsung did asic simulator to try alot of different designs", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2501.00663 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2501.00663
 title:       Titans: Learning to Memorize at Test Time (2501.00663)
 also named:  7 other window(s) name this paper
 note:        cited by Vlad as the basis of Google's Nested Learning, a non-quadratic attention model
@@ -9510,7 +9512,7 @@ message_key: 641102-251212 (weak 1) carries "forwarded from gonzo-обзоры M
 message_key: 644471-251214 (words 7) carries "Synth later calls it 100% bulshit because they took 5000 LoRAs of the same base model off the internet"
 window_id:   summary-window-of-100-messages-00008 (2025-12)
 kind:        mention only (the chat states 662922-251224 "So try 1", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2512.05117 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2512.05117
 title:       The Universal Weight Subspace Hypothesis (Kaushik, Chaudhari, Vaidya, Chellappa, Yuille, 2512.05117)
 also named:  4 other window(s) name this paper
 note:        forwarded from gonzo-обзоры ML статей; Synth later calls it 100% bulshit because they took 5000 LoRAs of the same base model off the internet
@@ -10469,7 +10471,7 @@ context:
 -- PAPERS entry 000443 --
 message_key: 747548-260212 (exact)
 window_id:   summary-window-of-100-messages-00022 (2026-02)
-kind:        mention only (the chat states 747479-260212 "I want to replicate the from zero; paper", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "quanta theory")
 title:       quanta theory
 also named:  1 other window(s) name this paper
@@ -10565,7 +10567,7 @@ context:
 message_key: 753638-260215 (identifier)
 message_key: 751941-260214 (words 2) carries "link only"
 window_id:   summary-window-of-100-messages-00027 (2026-02)
-kind:        mention only (the chat states 751385-260213 "try this; but its not as good as astill for using claude, hmmm", but that sentence names no paper)
+kind:        mention only (the chat states 752095-260214 "It is very funny to read article from 2005, or 2015 before AI or even deep nets or LLM; but they talk about same thing; but sometimes the results were better an", but that sentence repeats no word of the title)
 identifier:  arXiv:1611.03530
 title:       (the chat names this paper by its note, not by a title: link only)
 also named:  1 other window(s) name this paper
@@ -10864,7 +10866,7 @@ context:
 -- PAPERS entry 000457 --
 message_key: 755678-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Adaptive Reasoning for Real-world Problems")
 title:       Adaptive Reasoning for Real-world Problems
 also named:  1 other window(s) name this paper
@@ -10890,7 +10892,7 @@ context:
 message_key: 755683-260216 (exact)
 message_key: 755676-260216 (weak 1) carries "book on cognition"
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Cognition in the Wild, Edwin Hutchins")
 title:       Cognition in the Wild, Edwin Hutchins
 also named:  1 other window(s) name this paper
@@ -10923,7 +10925,7 @@ context:
 -- PAPERS entry 000459 --
 message_key: 755682-260216 (words 4)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Cortex and Mind: Unifying Cognition, Joaquin M. Fuster")
 title:       Cortex and Mind: Unifying Cognition, Joaquin M. Fuster
 also named:  1 other window(s) name this paper
@@ -10948,7 +10950,7 @@ context:
 -- PAPERS entry 000460 --
 message_key: 755675-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Drive Yourself Sane: Using the Uncommon Sense of General Semantics")
 title:       Drive Yourself Sane: Using the Uncommon Sense of General Semantics
 also named:  1 other window(s) name this paper
@@ -10973,7 +10975,7 @@ context:
 -- PAPERS entry 000461 --
 message_key: 755893-260217 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Extracting Skills from Corpus")
 title:       Extracting Skills from Corpus
 note:        Microsoft research paper on extracting skills from corpus, skill mix, Quanta theory, Synth wants it fetched and a report written with a time estimate
@@ -11027,7 +11029,7 @@ context:
 -- PAPERS entry 000463 --
 message_key: 755681-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Patterns, Thinking, and Cognition A Theory of Judgment, Howard Margolis")
 title:       Patterns, Thinking, and Cognition A Theory of Judgment, Howard Margolis
 also named:  1 other window(s) name this paper
@@ -11052,7 +11054,7 @@ context:
 -- PAPERS entry 000464 --
 message_key: 755680-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Semantics Primes and Universals, Anna Wierzbicka")
 title:       Semantics Primes and Universals, Anna Wierzbicka
 also named:  1 other window(s) name this paper
@@ -11077,7 +11079,7 @@ context:
 -- PAPERS entry 000465 --
 message_key: 755698-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "The Diamond Age: Or, A Young Lady's Illustrated Primer")
 title:       The Diamond Age: Or, A Young Lady's Illustrated Primer
 note:        cyberpunk sci-fi novel Vlad recommends, describes a primer for a child that falls into the hands of an ordinary girl
@@ -11101,7 +11103,7 @@ context:
 -- PAPERS entry 000466 --
 message_key: 755677-260216 (exact)
 window_id:   summary-window-of-100-messages-00032 (2026-02)
-kind:        mention only (the chat states 755694-260216 "we need to replicate the "From zero" paper, etc", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Universal Subgoaling and Chunking: The Automatic Generation and Learning of Goal Hierarchies")
 title:       Universal Subgoaling and Chunking: The Automatic Generation and Learning of Goal Hierarchies
 also named:  1 other window(s) name this paper
@@ -11946,7 +11948,7 @@ context:
 message_key: 772190-260226 (words 9)
 message_key: 771820-260225 (words 6) carries "Synth reports what \"they claim\": per-layer LoRA cuts weights 2.5x with no loss drop"
 window_id:   summary-window-of-100-messages-00044 (2026-02)
-kind:        mention only (the chat states 770800-260225 "updated review-pr skill to check for incorrect renames regarding fields with database-mapping attributes updated CLAUDE", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "transformer reduced 2.5x in weights with no loss decrease by LoRA at each layer")
 title:       transformer reduced 2.5x in weights with no loss decrease by LoRA at each layer
 note:        Synth reports what "they claim": per-layer LoRA cuts weights 2.5x with no loss drop, but the network stays dense, and expert LoRAs that are all sparse can reduce further
@@ -12123,7 +12125,7 @@ context:
 message_key: 775770-260227 (exact)
 message_key: 775768-260227 (words 2) carries "said to be similar to the Chinese lab's dual KV weights transformer"
 window_id:   summary-window-of-100-messages-00048 (2026-02)
-kind:        mention only (the chat states 775773-260227 "- two Kv - small/working memory KV - read/write/delete/reorder 3", but that sentence names no paper)
+kind:        mention only (the chat states 775774-260227 "Look at recursive language model", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Microsoft markovian transformer")
 title:       Microsoft markovian transformer
 note:        said to be similar to the Chinese lab's dual KV weights transformer
@@ -12327,7 +12329,7 @@ context:
 -- PAPERS entry 000507 --
 message_key: 777154-260228 (words 4)
 window_id:   summary-window-of-100-messages-00049 (2026-02)
-kind:        mention only (the chat states 777148-260228 "Look at the paper Recursive Language Model", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "an unnamed Google paper on explicit memory")
 title:       an unnamed Google paper on explicit memory
 note:        another earlier occurrence of the explicit-memory idea
@@ -12351,7 +12353,7 @@ context:
 -- PAPERS entry 000508 --
 message_key: 777154-260228 (words 3)
 window_id:   summary-window-of-100-messages-00049 (2026-02)
-kind:        mention only (the chat states 777148-260228 "Look at the paper Recursive Language Model", but that sentence repeats no word of the title)
+kind:        mention only (the chat asks for no action)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "an unnamed paper on transformer as programming language")
 title:       an unnamed paper on transformer as programming language
 note:        another earlier occurrence of the explicit-memory idea
@@ -13359,7 +13361,7 @@ context:
 message_key: 798115-260311 (identifier)
 message_key: 798048-260311 (exact) carries "Hinton"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  (the chat gives arXiv id 1610.06258 to more than 1 title, so the report cannot tell which paper this row names)
 title:       Using Fast Weights to Attend to the Recent Past
 also named:  9 other window(s) name this paper
@@ -13474,7 +13476,7 @@ context:
 message_key: 798115-260311 (identifier)
 message_key: 798048-260311 (exact) carries "Schlag"
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2106.06295
 title:       Going Beyond Linear Transformers with Recurrent Fast Weight Programmers
 note:        Irie, Schlag, Csordás, Schmidhuber (2021) "Going Beyond Linear Transformers with Recurrent Fast Weight Programmers", NeurIPS 2021 — extends fast weight programmers beyond simple linear attention with recurrent update rules
@@ -13588,7 +13590,7 @@ context:
 -- PAPERS entry 000549 --
 message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2406.06484
 title:       Parallelizing Linear Transformers with the Delta Rule over Sequence Length
 note:        Yang, Katsch, Kautz, Dao (2024) "Parallelizing Linear Transformers with the Delta Rule over Sequence Length" (DeltaNet) — delta rule for linear attention state updates, parallelizable, direct descendant of fast weight programming
@@ -13612,7 +13614,7 @@ context:
 -- PAPERS entry 000550 --
 message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2412.06464
 title:       Gated Delta Networks: Improving Mamba2 with Delta Rule
 note:        Yang, Kautz, Hatamizadeh (2024) "Gated Delta Networks: Improving Mamba2 with Delta Rule", ICLR 2025 — adds gating to DeltaNet, the architecture used in Qwen3-Coder-Next and Qwen3.5 linear_attention layers
@@ -13663,7 +13665,7 @@ context:
 -- PAPERS entry 000552 --
 message_key: 798115-260311 (identifier)
 window_id:   summary-window-of-100-messages-00056 (2026-03)
-kind:        mention only (the chat states 798047-260311 "5% ↑ "cat" at 85% ↑ "sat" at 100% To read: output₃ = query₃ × S₃ The query retrieves a weighted mix of all three associations, with recent tokens weighted more ", but that sentence names no paper)
+kind:        mention only (the chat states 798225-260311 "And then you have to look at the execution trace and you have to extract skills from those problems", but that sentence names no paper)
 identifier:  arXiv:2508.08435
 title:       (the chat names this paper by its note, not by a title: Fast Weight Programming Primer (2025) — recent primer/tutorial on the fast weight programming framework)
 note:        Fast Weight Programming Primer (2025) — recent primer/tutorial on the fast weight programming framework
@@ -13712,7 +13714,7 @@ context:
 -- PAPERS entry 000554 --
 message_key: 799753-260312 (identifier)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        mention only (the chat states 799834-260312 "make task confirm/replicate the slow gradients paper", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 799840-260312 "If so, try it on language tasks", but that sentence names no paper)
 identifier:  arXiv:2405.20233
 title:       (the chat names this paper by its note, not by a title: paper whose abstract claims grokking accelerated more than ×50 with a few lines of code amplifying slow-varying gradient components)
 also named:  1 other window(s) name this paper
@@ -13737,7 +13739,7 @@ context:
 -- PAPERS entry 000555 --
 message_key: 799763-260312 (exact)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        mention only (the chat states 799834-260312 "make task confirm/replicate the slow gradients paper", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 799840-260312 "If so, try it on language tasks", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "GROKFAST")
 title:       GROKFAST
 note:        optimizer modification (Algorithm 2, α = 0.98, λ = 2.0, wd = 10.0) that the paper says boosts performance and convergence speed on diverse grokking tasks, including a 2-layer LSTM on IMDb sentiment
@@ -13761,7 +13763,7 @@ context:
 -- PAPERS entry 000556 --
 message_key: 799840-260312 (exact)
 window_id:   summary-window-of-100-messages-00057 (2026-03)
-kind:        mention only (the chat states 799834-260312 "make task confirm/replicate the slow gradients paper", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 799840-260312 "If so, try it on language tasks", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Weight Watcher")
 title:       Weight Watcher
 note:        metrics to be computed during training to see if grokking structure becomes visible
@@ -14095,7 +14097,7 @@ context:
 message_key: 807824-260317 (identifier)
 window_id:   summary-window-of-100-messages-00062 (2026-03)
 kind:        try (matched: add task)
-identifier:  (the chat gives arXiv id 2410.01131 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2410.01131
 title:       nGPT: Normalized Transformer with Representation Learning on the Hypersphere (2410.01131)
 also named:  6 other window(s) name this paper
 asked by:    add task for this too: https://arxiv.org/abs/2410.01131
@@ -14396,7 +14398,7 @@ context:
 -- PAPERS entry 000579 --
 message_key: 808442-260317 (identifier)
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        mention only (the chat states 808321-260317 "Created the additional task: Task #1111: Implement Generalization Bias Metrics • Location: project", but that sentence names no paper)
+kind:        mention only (the chat states 808364-260317 "That's a reasonable experiment, and it's easy to check", but that sentence names no paper)
 identifier:  arXiv:2010.01412
 title:       (the chat names this paper by its note, not by a title: Sharpness-Aware Minimization for Efficiently Improving Generalization)
 also named:  1 other window(s) name this paper
@@ -14996,7 +14998,7 @@ context:
 -- PAPERS entry 000602 --
 message_key: 808442-260317 (identifier)
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        mention only (the chat states 808321-260317 "Created the additional task: Task #1111: Implement Generalization Bias Metrics • Location: project", but that sentence names no paper)
+kind:        mention only (the chat states 808364-260317 "That's a reasonable experiment, and it's easy to check", but that sentence names no paper)
 identifier:  (the chat gives arXiv id 2003.02218 to more than 1 title, so the report cannot tell which paper this row names)
 title:       Catapults in SGD: Spikes in the Training Loss and Their Impact on Generalization
 also named:  19 other window(s) name this paper
@@ -15096,7 +15098,7 @@ context:
 -- PAPERS entry 000606 --
 message_key: 808442-260317 (identifier)
 window_id:   summary-window-of-100-messages-00063 (2026-03)
-kind:        mention only (the chat states 808321-260317 "Created the additional task: Task #1111: Implement Generalization Bias Metrics • Location: project", but that sentence names no paper)
+kind:        mention only (the chat states 808364-260317 "That's a reasonable experiment, and it's easy to check", but that sentence names no paper)
 identifier:  (the chat gives arXiv id 2003.02218 to more than 1 title, so the report cannot tell which paper this row names)
 title:       Shape Matters: Understanding the Implicit Bias of the Noise Covariance
 also named:  19 other window(s) name this paper
@@ -15511,7 +15513,7 @@ context:
 message_key: 810720-260318 (identifier)
 message_key: 810723-260318 (words 6) carries "source of the sign descent convergence bound under heavy-tailed imbalance"
 window_id:   summary-window-of-100-messages-00065 (2026-03)
-kind:        mention only (the chat states 810760-260318 "And look at the sign flips and average them out and then go in that direction", but that sentence names no paper)
+kind:        mention only (the chat states 813664-260320 "But it's worth a try", but that sentence names no paper)
 identifier:  arXiv:1802.04434
 title:       (the chat names this paper by its note, not by a title: source of the sign descent convergence bound under heavy-tailed imbalance)
 also named:  1 other window(s) name this paper
@@ -16137,7 +16139,7 @@ message_key: 823359-260327 (identifier)
 message_key: 821241-260326 (weak 1) carries "forwarded from gonzo-обзоры ML статей"
 window_id:   summary-window-of-100-messages-00069 (2026-03)
 kind:        mention only (the chat states 821282-260327 "I'll think about how to try porting this to modded-nanogpt; the organization of the attention matrices is a bit different there", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2603.14360 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2603.14360
 title:       M2RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling (arxiv:2603.14360)
 also named:  3 other window(s) name this paper
 note:        forwarded from gonzo-обзоры ML статей, authors Mayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao; "Long live RNN!"
@@ -16462,7 +16464,7 @@ context:
 -- PAPERS entry 000652 --
 message_key: 840857-260406 (identifier)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 840960-260406 "Try 16 networks", but that sentence names no paper)
 identifier:  arXiv:1706.03762
 title:       (the chat names this paper by its note, not by a title: "Attention Is All You Need")
 also named:  7 other window(s) name this paper
@@ -16487,7 +16489,7 @@ context:
 -- PAPERS entry 000653 --
 message_key: 840720-260406 (identifier)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 840960-260406 "Try 16 networks", but that sentence names no paper)
 identifier:  arXiv:2103.03404
 title:       (the chat names this paper by its note, not by a title: "Attention is not all you need)
 also named:  2 other window(s) name this paper
@@ -16535,7 +16537,7 @@ context:
 -- PAPERS entry 000655 --
 message_key: 848247-260408 (identifier)
 window_id:   summary-window-of-100-messages-00073 (2026-04)
-kind:        mention only (the chat states 840720-260406 "Although, as our own experiments show (task-084 — implement-grokking-weightwatcher-monitoring in the repository), a network that has successfully generalized a ", but that sentence repeats no word of the title)
+kind:        mention only (the chat states 840960-260406 "Try 16 networks", but that sentence names no paper)
 identifier:  arXiv:2107.03374
 title:       (the chat names this paper by its note, not by a title: cited as the traditional SFT-on-external-data approach that needs expensive human annotation)
 also named:  2 other window(s) name this paper
@@ -17319,7 +17321,7 @@ context:
 -- PAPERS entry 000677 --
 message_key: 1000110-260714 (exact)
 window_id:   summary-window-of-100-messages-00085 (2026-07)
-kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
+kind:        mention only (the chat states 1000311-260714 "Try grok on unit matrix intialization", but that sentence names no paper)
 identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations (Du et al., 2018)
 also named:  9 other window(s) name this paper
@@ -17575,7 +17577,7 @@ context:
 message_key: 1082508-260904 (identifier)
 message_key: 1075957-260831 (weak 1) carries "a link only"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
-kind:        mention only (the chat states 1075957-260831 "and try only training on generation tokens no training on embedding tokens on/off", but that sentence names no paper)
+kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
 identifier:  arXiv:2512.20687
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
@@ -17614,7 +17616,7 @@ context:
 message_key: 1079491-260902 (identifier)
 message_key: 1075957-260831 (weak 1) carries "a link only"
 window_id:   summary-window-of-100-messages-00090 (2026-08)
-kind:        mention only (the chat states 1075957-260831 "and try only training on generation tokens no training on embedding tokens on/off", but that sentence names no paper)
+kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
 identifier:  arXiv:2608.29530
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
@@ -17741,7 +17743,7 @@ context:
 message_key: 1116532-260927 (exact)
 message_key: 1105025-260921 (weak 1) carries "claimed as the first main-track acceptance by an independent solo author from Russia"
 window_id:   summary-window-of-100-messages-00092 (2026-09)
-kind:        mention only (the chat states 1104990-260921 "Remember I said to try lol byte model", but that sentence names no paper)
+kind:        mention only (the chat states 1105027-260921 "I have these llm endpoints so you should try some GA or test or generate", but that sentence names no paper)
 identifier:  (the chat names no arXiv id and no DOI for this paper: it calls it "Truth as a Compression Artifact in Language Model Training")
 title:       Truth as a Compression Artifact in Language Model Training
 also named:  1 other window(s) name this paper
@@ -17803,7 +17805,7 @@ context:
 -- PAPERS entry 000692 --
 message_key: 1116495-260927 (identifier)
 window_id:   summary-window-of-100-messages-00092 (2026-09)
-kind:        mention only (the chat states 1104990-260921 "Remember I said to try lol byte model", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.12531
 title:       (the chat names this paper by its note, not by a title: Temporal Recurrence Favors Fewer Layers by Ivan Anokhin)
 also named:  2 other window(s) name this paper
@@ -17879,7 +17881,7 @@ context:
 message_key: 1123995-261005 (identifier)
 message_key: 1123279-261004 (weak 1) carries "calls them ill defined"
 window_id:   summary-window-of-100-messages-00094 (2026-10)
-kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its note, not by a title: asks what "full state" and "layers" mean in it)
 also named:  3 other window(s) name this paper
@@ -18476,7 +18478,7 @@ message_key: 1190497-261117 (exact) carries "The Surprising Effectiveness of Del
 message_key: 1178463-261111 (weak 1) carries "forwarded with review"
 message_key: 1183319-261112 (weak 1) carries "and model links"
 window_id:   summary-window-of-100-messages-00103 (2026-11)
-kind:        mention only (the chat states 1183325-261112 "adding noise to attention weights/on off <— important —- Try this on groking and send benchmark", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2611.10866
 title:       (the chat names this paper by its identifier only)
 also named:  3 other window(s) name this paper
@@ -18520,7 +18522,7 @@ context:
 -- PAPERS entry 000716 --
 message_key: 1194551-261119 (identifier)
 window_id:   summary-window-of-100-messages-00103 (2026-11)
-kind:        mention only (the chat states 1183325-261112 "adding noise to attention weights/on off <— important —- Try this on groking and send benchmark", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2610.28587
 title:       (the chat names this paper by its note, not by a title: Two ReLU Layers is All You Need)
 also named:  2 other window(s) name this paper
@@ -18545,7 +18547,7 @@ context:
 -- PAPERS entry 000717 --
 message_key: 1186955-261115 (identifier)
 window_id:   summary-window-of-100-messages-00103 (2026-11)
-kind:        mention only (the chat states 1183325-261112 "adding noise to attention weights/on off <— important —- Try this on groking and send benchmark", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  doi:10.30727/0235-1188-2024-67-1-29-53
 title:       (the chat names this paper by its identifier only)
 also named:  2 other window(s) name this paper
@@ -18660,7 +18662,7 @@ context:
 message_key: 610264-251127 (identifier)
 message_key: 610271-251127 (words 5) carries "Goodfellow 2013 paper on a straight path from initialization to solution"
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:1412.6544
 title:       (the chat names this paper by its note, not by a title: Goodfellow 2013 paper on a straight path from initialization to solution)
 also named:  2 other window(s) name this paper
@@ -18690,7 +18692,7 @@ context:
 message_key: 594993-251116 (identifier)
 message_key: 608878-251127 (words 3) carries "paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions"
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2305.08891
 title:       (the chat names this paper by its note, not by a title: paper Synth linked while looking for the ByteDance paper on l2 loss and multimodal distributions)
 also named:  2 other window(s) name this paper
@@ -18724,7 +18726,7 @@ message_key: 593107-251115 (identifier)
 message_key: 593106-251115 (exact) carries "\"your transformer is secretly linear\""
 message_key: 593128-251115 (exact) carries "Oseledets's institute"
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2405.12250
 title:       (the chat names this paper by its note, not by a title: "your transformer is secretly linear")
 also named:  8 other window(s) name this paper
@@ -18763,7 +18765,7 @@ context:
 -- PAPERS entry 000724 --
 message_key: 595031-251116 (identifier)
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2501.00663
 title:       (the chat names this paper by its identifier only)
 also named:  7 other window(s) name this paper
@@ -18790,7 +18792,7 @@ message_key: 593216-251115 (identifier)
 message_key: 592493-251114 (weak 1) carries "TopoNets paper"
 message_key: 593218-251115 (words 2) carries "validated on vision (ResNet-18"
 window_id:   summary-window-of-one-month-2025-11 (2025-11)
-kind:        mention only (the chat states 593196-251115 "They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), bu", but that sentence names no paper)
+kind:        mention only (the chat states 593265-251115 "Now let's look at another situation", but that sentence names no paper)
 identifier:  arXiv:2501.16396
 title:       (the chat names this paper by its note, not by a title: TopoNets paper)
 also named:  2 other window(s) name this paper
@@ -19003,7 +19005,7 @@ message_key: 639343-251211 (identifier)
 message_key: 640166-251212 (words 3) carries "Synth calls it \"great paper\" and says it describes a semi-convex subset"
 window_id:   summary-window-of-one-month-2025-12 (2025-12)
 kind:        mention only (the chat states 625219-251205 "now I can try google translate", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2512.05117 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2512.05117
 title:       The Universal Weight Subspace Hypothesis (2512.05117)
 also named:  4 other window(s) name this paper
 note:        Prakhar Kaushik, Shravan Chaudhari, Ankit Vaidya, Rama Chellappa, Alan Yuille; Synth calls it "great paper" and says it describes a semi-convex subset, not convex but flat/stable
@@ -19722,7 +19724,7 @@ context:
 -- PAPERS entry 000755 --
 message_key: 848247-260408 (identifier)
 window_id:   summary-window-of-one-month-2026-04 (2026-04)
-kind:        mention only (the chat states 836898-260403 "add task: - kcg-autotask must have tool look at tasks look at tickets look at edits/commits and determine the reason - determine the set of principles, that tog", but that sentence names no paper)
+kind:        mention only (the chat states 840960-260406 "Try 16 networks", but that sentence names no paper)
 identifier:  arXiv:2107.03374
 title:       (the chat names this paper by its note, not by a title: cited as the traditional SFT-on-external-data approach that needs expensive human annotation)
 also named:  2 other window(s) name this paper
@@ -19944,7 +19946,7 @@ message_key: 919071-260520 (identifier)
 message_key: 905228-260509 (weak 1) carries "forwarded paper by Xi Chen"
 window_id:   summary-window-of-one-month-2026-05 (2026-05)
 kind:        mention only (the chat states 917860-260520 "I'll try it in a week and a half after the conference", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2605.12671 to more than 1 title, so the report cannot tell which paper this row names)
+identifier:  arXiv:2605.12671
 title:       All Circuits Lead to Rome: Rethinking Functional Anisotropy in Circuit and Sheaf Discovery for LLMs (2605.12671)
 also named:  2 other window(s) name this paper
 note:        forwarded paper by Xi Chen, Mingyu Jin, Jingcheng Niu, Yutong Yin, Jinman Zhao, Bangwei Guo, Dimitris N. Metaxas, Zhaoran Wang, Yutao Yue, Gerald Penn; Vlad says he made a paper in 2015 about finding such specific ensembles of synapses
@@ -20155,7 +20157,7 @@ context:
 -- PAPERS entry 000769 --
 message_key: 1000110-260714 (words 9)
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
-kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
+kind:        mention only (the chat states 1000311-260714 "Try grok on unit matrix intialization", but that sentence names no paper)
 identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
 title:       "Gradient Descent with Identity Initialization Learns Positive-Definite Linear Transformations" Du et al., 2018
 also named:  9 other window(s) name this paper
@@ -20212,7 +20214,7 @@ context:
 message_key: 979358-260701 (identifier)
 message_key: 979349-260701 (words 2) carries "linked with the claim that any matrix can be sparsified"
 window_id:   summary-window-of-one-month-2026-07 (2026-07)
-kind:        mention only (the chat states 1000016-260714 "Try identity matrix init", but that sentence names no paper)
+kind:        mention only (the chat asks for no action)
 identifier:  arXiv:2606.28147
 title:       (the chat names this paper by its note, not by a title: linked with the claim that any matrix can be sparsified)
 also named:  2 other window(s) name this paper
@@ -20415,7 +20417,7 @@ message_key: 1120118-260930 (identifier)
 message_key: 1079439-260902 (weak 1) carries "forwarded from gonzo-обзоры ML статей"
 window_id:   summary-window-of-one-month-2026-09 (2026-09)
 kind:        mention only (the chat states 1080714-260903 "you want to try our llm endpoint", but that sentence names no paper)
-identifier:  (the chat gives arXiv id 2609.07755 to this title; data/papers.csv gives it to "A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay")
+identifier:  arXiv:2609.07755
 title:       A Theoretical Analysis of Generalization Dynamics in Neural Networks under Gradient Descent with Weight Decay (2609.07755)
 also named:  9 other window(s) name this paper
 note:        forwarded from gonzo-обзоры ML статей, no summary given
@@ -20713,7 +20715,7 @@ context:
 message_key: 1127114-261007 (identifier)
 message_key: 1130702-261010 (words 2) carries "linked as image-model paper"
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
-kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
+kind:        mention only (the chat states 1127251-261007 "Try experimental hardened, long running, durable agent plugin", but that sentence names no paper)
 identifier:  arXiv:2608.00410
 title:       (the chat names this paper by its note, not by a title: linked as image-model paper)
 also named:  2 other window(s) name this paper
@@ -20791,7 +20793,7 @@ context:
 message_key: 1123995-261005 (identifier)
 message_key: 1123996-261005 (words 13) carries "application is transformers that don't saturate with depth by using delta instead of repeating X input each time"
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
-kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
+kind:        mention only (the chat states 1127251-261007 "Try experimental hardened, long running, durable agent plugin", but that sentence names no paper)
 identifier:  arXiv:2609.32457
 title:       (the chat names this paper by its note, not by a title: asks what "full state" and "layers" mean)
 also named:  3 other window(s) name this paper
@@ -20818,7 +20820,7 @@ context:
 -- PAPERS entry 000789 --
 message_key: 1127342-261007 (identifier)
 window_id:   summary-window-of-one-month-2026-10 (2026-10)
-kind:        mention only (the chat states 1123791-261004 "My friend dan made this Try it", but that sentence names no paper)
+kind:        mention only (the chat states 1127251-261007 "Try experimental hardened, long running, durable agent plugin", but that sentence names no paper)
 identifier:  arXiv:2610.01583
 title:       (the chat names this paper by its note, not by a title: Continual Reinforcement Learning with Neuroevolution by Eleni Nisioti)
 also named:  2 other window(s) name this paper

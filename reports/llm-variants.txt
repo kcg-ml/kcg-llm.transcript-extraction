@@ -6582,25 +6582,7 @@ context:
 
    775707-260227 variant: no  wait until you use autotask | none
 
--- SUGGESTIONS FIELD entry 000678 --
-message_key: 775717-260227 (exact)
-window_id:   summary-window-of-10-messages-00476 (2026-02)
-variant:     yes
-matched:     train
-artifact:    merge
-entry:       do a pool of 16*1024 experts, then do GA, train, merge, mix, eval | none
-carrier:     Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-context:
-   775709-260227 Synth: Autotask can do 8 tasks at one time
-   775711-260227 Synth: Yes. The higher the volume. The more infrastructure The more specialized. The more you must force task into same mold, same operations. 'Unit operations'
-   775712-260227 Synth: We will run 10,000 runs for llm We wont even be able to look at the data produced!
-   775713-260227 Synth: We have 5000 TB of storage in basement. So can store full snapshots. For retroactive analysis.
-   775714-260227 Synth: For 80 M lLm Each server can transfer 2x snapshots a second And storage server wont even care.
-   775716-260227 Synth: 2B for unet was too big But now, LLm is 120 M model, 128 exports But now Its 512 experts! And 70 M parameters/expert 120 M each max? We can transmit 100 M in 1 second over network
-   775717-260227 Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-   775718-260227 Synth: ---
-   775719-260227 Synth: One rack is 8 servers
-   775720-260227 Vlad [russia][ml]: By the way, regarding low-rank training. I don't know if I explained it clearly last time, but for a standard overfitted network, the effective rank in most layers cannot be much lower than the number of examples, because the gradients from the examples tend to orthogonalize, which is the sign of overfitting. For a grokked network, however, it's much lower than the number of classes. For modern tokenizers, that's in the tens of thousands. This is true for networks that see each example more than once. In modern language models, it's more complex and requires further study.
+   775717-260227 variant: no  do a pool of 16*1024 experts, then do GA, train, merge, mix, eval | none
 
 -- SUGGESTIONS FIELD entry 000679 --
 message_key: 775759-260227 (words 4)
@@ -11054,25 +11036,7 @@ context:
 
    808451-260317 variant: no  maybe if it's fast to test, could do run or sequence | if it's fast to test
 
--- SUGGESTIONS FIELD entry 001029 --
-message_key: 808447-260317 (exact)
-window_id:   summary-window-of-10-messages-00637 (2026-03)
-variant:     yes
-matched:     keep
-artifact:    evaluate
-entry:       save checkpoint, induce spike, evaluate, keep if improved, rollback if not | hypothesis B: sample-and-discard
-carrier:     Synth: Done. Task #1122: Research — Loss Spikes, Curvature, and LLAS Structure • Location: project.kcg-ml-llm/260317.task-1122.research-loss-spikes-curvature-llas-structure/ • Paper: "Loss Spike in Training Neural Networks" (Li, Xu, Zhang — arXiv 2305.12133v2) • Status: QUEUED Key concept — LLAS (Lower-Loss-As-Sharper): • In some loss landscape regions, lower loss = sharper curvature • Training enters LLAS → loss decreases → sharpness increases → exceeds stability threshold → loss exponentially increases (the spike) • Spike catapults to flat region → rapid descent driven by low-frequency components • lambda_max is good for sharpness but NOT for generalization (challenges flat=generalizes narrative) • Condensation: loss spikes cause input weights to align into same direction 4 subtasks: 1. Document LLAS paper — formal definitions, frequency analysis, condensation 2. Apply LLAS to grokking — does lambda_max increase before Kraidiky's slingshots? Does condensation correlate with grokking? 3. Implement LLAS detection — 8 new grok.* metrics: • grok.ckpt.hessian_lambda_max, grok.ckpt.llas_detected, grok.ckpt.stability_ratio, grok.ckpt.condensation_metric • grok.run.llas_region_count, grok.run.llas_total_steps, grok.run.stability_ratio_max, grok.run.condensation_terminal 4. Intentional spike induction — 3 hypotheses: • A: Universally better — always helps → test: induce spikes at regular intervals • B: Sample-and-discard — sometimes helps → save checkpoint, induce spike, evaluate, keep if improved, rollback if not • C: Not reliably better — spikes are symptom not cause → compare natural vs induced condensation 5 induction methods: lr spike (10x), gradient noise, curvature ascent (step toward v_max), anti-gradient, weight perturbation
-context:
-   808447-260317 Synth: Done. Task #1122: Research — Loss Spikes, Curvature, and LLAS Structure • Location: project.kcg-ml-llm/260317.task-1122.research-loss-spikes-curvature-llas-structure/ • Paper: "Loss Spike in Training Neural Networks" (Li, Xu, Zhang — arXiv 2305.12133v2) • Status: QUEUED Key concept — LLAS (Lower-Loss-As-Sharper): • In some loss landscape regions, lower loss = sharper curvature • Training enters LLAS → loss decreases → sharpness increases → exceeds stability threshold → loss exponentially increases (the spike) • Spike catapults to flat region → rapid descent driven by low-frequency components • lambda_max is good for sharpness but NOT for generalization (challenges flat=generalizes narrative) • Condensation: loss spikes cause input weights to align into same direction 4 subtasks: 1. Document LLAS paper — formal definitions, frequency analysis, condensation 2. Apply LLAS to grokking — does lambda_max increase before Kraidiky's slingshots? Does condensation correlate with grokking? 3. Implement LLAS detection — 8 new grok.* metrics: • grok.ckpt.hessian_lambda_max, grok.ckpt.llas_detected, grok.ckpt.stability_ratio, grok.ckpt.condensation_metric • grok.run.llas_region_count, grok.run.llas_total_steps, grok.run.stability_ratio_max, grok.run.condensation_terminal 4. Intentional spike induction — 3 hypotheses: • A: Universally better — always helps → test: induce spikes at regular intervals • B: Sample-and-discard — sometimes helps → save checkpoint, induce spike, evaluate, keep if improved, rollback if not • C: Not reliably better — spikes are symptom not cause → compare natural vs induced condensation 5 induction methods: lr spike (10x), gradient noise, curvature ascent (step toward v_max), anti-gradient, weight perturbation
-   808448-260317 Synth: some ideas, IDK , I dont know really
-   808449-260317 Vlad [russia][ml]: It's a common misconception to think that the gradient vanishes after reaching 100% accuracy. In fact, back in my 2024 report, I showed that the gradient doesn't significantly decrease at this threshold, and that grokking is a phenomenon that begins even before 100% accuracy is reached. The network purposefully moves towards it in a more or less straight line the entire time that no changes in training accuracy are noticeable. This is clearly visible on the network trajectory graph, which I've even shown before, even in this chat.
-   808450-260317 Synth: Done. Task #1121: Experiment — Grokking Batch Size Sweep (1 to 2^20) • Location: project.kcg-ml-llm/260317.task-1121.experiment-grokking-batch-size-sweep/ • Status: QUEUED Hypothesis: Batch size 1 is the most stable configuration for grokking — highest grok rate, lowest variance in onset/terminal across seeds, least sensitive to hyperparameters. Sweep: 21 batch sizes (powers of 2): 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576 Theoretical prediction: Monotonic — grok_rate(BS=1) > grok_rate(BS=2) > ... > grok_rate(BS=N) because effective noise = lr/batch_size. BS=1 has maximum noise, maximum exploration, most likely to escape memorization basin. 5 subtasks: 1. Add batch_size option — configurable param, default=1, validate powers of 2 2. Quick sweep — {1, 2, 4, 8, 16, 32, 64, 128} x 15 seeds 3. Full sweep — all 21 sizes x 50 seeds 4. Stability analysis — grok_rate vs log2(batch_size), monotonicity test 5. Hyperparameter sensitivity — for BS={1, 8, 64}, sweep lr and weight_decay to find which BS is least sensitive
-   808451-260317 Synth: I think that batch size =1 will be most stable for almost all hyper parameters For groking Maybe if its fast to test, could do run or sequence; IDK
-   808452-260317 Synth: Ahhhh So maybe curvature or eigenvalues of jacobian/hessian or something can become important if its flat?
-   808458-260317 Synth: > The network purposefully moves towards it in a more or less straight line the entire time that no changes in training accuracy are noticeable. hmmmm
-   808466-260317 Synth: ---
-   808467-260317 Synth: I think
-   808468-260317 Synth: some peopel
+   808447-260317 variant: no  save checkpoint, induce spike, evaluate, keep if improved, rollback if not | hypothesis B: sample-and-discard
 
 -- SUGGESTIONS FIELD entry 001030 --
 message_key: 808477-260317 (exact)
@@ -12142,25 +12106,7 @@ context:
    818231-260325 Vlad [russia][ml]: Ян Лекун резко шагнул вперед в изобретении универсальной архитектуры для world models Очень многие точно слышали про JEPA. Расшифровывается JEPA как Joint Embedding Predictive Architecture – Self-Supervised архитектура, предназначенная для понимания внешнего физического мира. Идея там красивая: вместо предсказания следующего токена или генерации пикселей JEPA пытается предсказывать смысл наблюдаемого фрагмента на основе контекста (по факту это предсказание эмбеддингов). Лекун считает, что это идеалогическая альтернатива привычному ИИ, потому что предсказание пикселей или токенов – это лишь имитация понимания структуры мира, а тут модель действительно учится понимать физику и логические связи. Все это здорово, но основная проблема в том, что JEPA очень плохо обучается: лосс почти всегда схлопывается в тривиальное решение и реальной world model не получается. Но кажется, теперь это препятствие разрушено. Лекун с соавторами выпустили статью, в которой представлена первая end-to-end JEPA, которая обучается из сырых изображений без эвристик, сложных лоссов и прочих танцев с бубном. Модель красиво называется LeWorldModel (LeWM), и в ней всего 15М параметров. От коллапсов при обучении она защищается очень простым способом: кроме лосса на предсказание следующего latent-state, добавляется регуляризатор, который заставляет латенты быть похожими на изотропное гауссово распределение. Это и есть главный технический ход статьи. На практике это значит, что рецепт, который раньше был капризным и дорогим в настройке, упростился настолько, что world models наконец-то можно скейлить во что-то рабочее. Эксперименты, кстати, показывают, что LeWM действительно учит не ерунду, а нечто похожее на физическую структуру мира. Так что идея, кажется, работает. www.alphaxiv.org/abs/2603.19312v1
    818232-260325 Vlad [russia][ml]: Можно пытаться воспроизводить, но сразу очень слабый бейзлайн. Гроккинг на 100000 шагов - это кошкины слёзки, у нашего бейзлайна на это уходит максимум 400. То есть на сколько это имеет смысл на бейзлайне нормально м - покажет только воспроизвдеение.
 
--- SUGGESTIONS FIELD entry 001121 --
-message_key: 817717-260324 (exact)
-window_id:   summary-window-of-10-messages-00678 (2026-03)
-variant:     yes
-matched:     test
-artifact:    verify
-entry:       test and verify | none
-carrier:     Synth: but certainly test and verify
-context:
-   817717-260324 Synth: but certainly test and verify
-   817718-260324 Synth: 
-   817740-260324 Synth: add task !!! groking train N times - same problem - same seed - use layer width multiplier k=1 to k=5 - see if peaks and drops
-   817741-260324 Synth: 
-   817742-260324 Synth: important: k is layer width multiplier test and send graph
-   817780-260324 Synth: On the Convex Behavior of Deep Neural Networks in Relation to the Layers' Width • Authors: Etai Littwin, Lior Wolf • arXiv: https://arxiv.org/abs/2001.04878 • PDF: https://arxiv.org/pdf/2001.04878 • DOI: https://doi.org/10.48550/arXiv.2001.04878 • OpenReview: https://openreview.net/forum?id=rJgzwVH2nE
-   817781-260324 Synth: task replicate gradient formula and graphs for layer width scaling
-   818156-260324 Vlad [russia][ml]: The task to test artificial matrix collapse is already planned.
-   818231-260325 Vlad [russia][ml]: Ян Лекун резко шагнул вперед в изобретении универсальной архитектуры для world models Очень многие точно слышали про JEPA. Расшифровывается JEPA как Joint Embedding Predictive Architecture – Self-Supervised архитектура, предназначенная для понимания внешнего физического мира. Идея там красивая: вместо предсказания следующего токена или генерации пикселей JEPA пытается предсказывать смысл наблюдаемого фрагмента на основе контекста (по факту это предсказание эмбеддингов). Лекун считает, что это идеалогическая альтернатива привычному ИИ, потому что предсказание пикселей или токенов – это лишь имитация понимания структуры мира, а тут модель действительно учится понимать физику и логические связи. Все это здорово, но основная проблема в том, что JEPA очень плохо обучается: лосс почти всегда схлопывается в тривиальное решение и реальной world model не получается. Но кажется, теперь это препятствие разрушено. Лекун с соавторами выпустили статью, в которой представлена первая end-to-end JEPA, которая обучается из сырых изображений без эвристик, сложных лоссов и прочих танцев с бубном. Модель красиво называется LeWorldModel (LeWM), и в ней всего 15М параметров. От коллапсов при обучении она защищается очень простым способом: кроме лосса на предсказание следующего latent-state, добавляется регуляризатор, который заставляет латенты быть похожими на изотропное гауссово распределение. Это и есть главный технический ход статьи. На практике это значит, что рецепт, который раньше был капризным и дорогим в настройке, упростился настолько, что world models наконец-то можно скейлить во что-то рабочее. Эксперименты, кстати, показывают, что LeWM действительно учит не ерунду, а нечто похожее на физическую структуру мира. Так что идея, кажется, работает. www.alphaxiv.org/abs/2603.19312v1
-   818232-260325 Vlad [russia][ml]: Можно пытаться воспроизводить, но сразу очень слабый бейзлайн. Гроккинг на 100000 шагов - это кошкины слёзки, у нашего бейзлайна на это уходит максимум 400. То есть на сколько это имеет смысл на бейзлайне нормально м - покажет только воспроизвдеение.
+   817717-260324 variant: no  test and verify | none
 
    817717-260324 variant: no  you can try to reproduce it | but it's a very weak baseline right away
 
@@ -14040,25 +13986,7 @@ context:
    857978-260413 Synth: Result is already known
    857979-260413 Synth: Presumptions are fatal
 
--- SUGGESTIONS FIELD entry 001316 --
-message_key: 857973-260413 (weak 1)
-window_id:   summary-window-of-10-messages-00765 (2026-04)
-variant:     yes
-matched:     rather than
-artifact:    verify
-entry:       verify rather than assume | none
-carrier:     Synth: Attention sink always exists task: - test padding 0, 4, 8 no-op tokens before output And if it effects benchmark performance Same model. Same weights Useless no opt tokens Verify
-context:
-   857956-260413 Vlad [russia][ml]: No. Claude performed very well. I ran into a problem when I tried to measure z.ai's capabilities, and it turned out they are way lower. I sent you the first preliminary report because I haven't completely finished the procedure yet. When I run the measurement, I'll find out exactly how much worse z.ai is, and whether it can be used for auto-research in any way at all. Нет. Claude отработал очень хорошо. С проблемой я столкнулся, когда попытался измерить способности z.ai, и оказалось, что Они очень сильно на много ниже. Я вам отправил первый предварительный отчёт, потому что полностью законченной процедуры ещё не доделал, когда я проведу замер, то узнаю на сколько конкретно z.ai хуже, и можно ли его использовать для авторесёрча хотя бы как-то.
-   857957-260413 Synth: Its an automatic process
-   857958-260413 Synth: Which model
-   857959-260413 Synth: 5.1 glm?
-   857962-260413 Vlad [russia][ml]: Yes, but let's get back to this discussion when I have the complete results with a numerical comparison across 8 tests. Maybe it only performed this poorly on this test, and will turn out to be more useful in other variations of the task. Да, но давайте вернёмся к этому обсуждению, когда у меня будет полностью готовый результат с численным сравнением по результатам 8 тестов. Вдруг он только в этом тесте так плохо себя показал, а в дургих вариантах задачи окажется более полезным.
-   857973-260413 Synth: Attention sink always exists task: - test padding 0, 4, 8 no-op tokens before output And if it effects benchmark performance Same model. Same weights Useless no opt tokens Verify
-   857976-260413 Synth: dont assume anything
-   857977-260413 Synth: This is a blackbox
-   857978-260413 Synth: Result is already known
-   857979-260413 Synth: Presumptions are fatal
+   857973-260413 variant: no  verify rather than assume | none
 
    857962-260413 variant: no  wait for the complete results with a numerical comparison across 8 tests before discussing further | none
 
@@ -33818,27 +33746,7 @@ context:
    593218-251115 Synth: > We validate our method on both vision (ResNet-18, ResNet-50, ViT) and language models (GPT-Neo-125M, NanoGPT), collectively TopoNets.
    593265-251115 Vlad [russia][ml]: Look, two matrices are currently loaded into the kernel's memory, and the kernel is specifically optimized to multiply matrices in the form of tiles of comparable or even equal size. The number of such matrix kernels is constantly growing. Now let's look at another situation. Let's say we have one matrix—the Embedding—which is dense and very large, while the second is smaller—a typical situation for a Transformer—and very sparse, say 100 times. If you load two 64x64 tiles into the kernel, the second one will only have 40 non-zero values. But you're also shuffling the matrices back and forth across memory. Memory bounded. If we load an embedding tile into the core's memory and don't unload it anywhere until it's multiplied by the entire second matrix, which we load into the tile not as a dense matrix, but as [float],[index], we'll already win many times over. However, only a small portion of the loaded matrix will still be multiplied each time, leaving the remaining cores idle. Then we take our reasoning a step further: we load not (64x64), but (4096,) into the core—one column of the embedding. After that, we load the second matrix as [values:float,],[indices:int] and don't multiply it in the core. First, the core fetches the dense vector in core memory using indices and multiplies two much shorter one-dimensional float vectors, sending back only the aggregated value. Currently, cores don't have suitable instructions for this, and they are optimized for multiplying matrices, not vectors. But if the kernels are such, the task of multiplying the embedding by a sparse matrix will speed up by several tens of times.
 
--- METHODS FIELD entry 000020 --
-message_key: 593206-251115 (exact)
-message_key: 593265-251115 (words 5) carries "fetching values by index instead of dense matrix multiply"
-window_id:   summary-window-of-10-messages-00007 (2025-11)
-variant:     yes
-matched:     retrieve
-artifact:    index
-entry:       retrieve by index | fetching values by index instead of dense matrix multiply
-carrier:     Synth: >They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), but I'm confident this will be the next step. 1. retrieve by index 2. what is vector multiplication? --- you think, retrieve by index, add? then non-linear, or what operation is best
-carrier:     Vlad [russia][ml]: Look, two matrices are currently loaded into the kernel's memory, and the kernel is specifically optimized to multiply matrices in the form of tiles of comparable or even equal size. The number of such matrix kernels is constantly growing. Now let's look at another situation. Let's say we have one matrix—the Embedding—which is dense and very large, while the second is smaller—a typical situation for a Transformer—and very sparse, say 100 times. If you load two 64x64 tiles into the kernel, the second one will only have 40 non-zero values. But you're also shuffling the matrices back and forth across memory. Memory bounded. If we load an embedding tile into the core's memory and don't unload it anywhere until it's multiplied by the entire second matrix, which we load into the tile not as a dense matrix, but as [float],[index], we'll already win many times over. However, only a small portion of the loaded matrix will still be multiplied each time, leaving the remaining cores idle. Then we take our reasoning a step further: we load not (64x64), but (4096,) into the core—one column of the embedding. After that, we load the second matrix as [values:float,],[indices:int] and don't multiply it in the core. First, the core fetches the dense vector in core memory using indices and multiplies two much shorter one-dimensional float vectors, sending back only the aggregated value. Currently, cores don't have suitable instructions for this, and they are optimized for multiplying matrices, not vectors. But if the kernels are such, the task of multiplying the embedding by a sparse matrix will speed up by several tens of times.
-context:
-   593198-251115 Synth: Can we setup a GA /genetic algorithm and try different layer strategies?
-   593205-251115 Synth: --
-   593206-251115 Synth: >They need to implement fast vector retrieval by index, and vector multiplication, not matrix multiplication (which everyone has been so stubbornly avoiding), but I'm confident this will be the next step. 1. retrieve by index 2. what is vector multiplication? --- you think, retrieve by index, add? then non-linear, or what operation is best
-   593207-251115 Vlad [russia][ml]: GA isn't necessary; there are ways to adaptively change layer architecture based on gradients. But that's the next step. Right now, we need to at least get people used to the idea of ​​using highly sparse matrices. :)
-   593208-251115 Vlad [russia][ml]: wait a seconds, i will write
-   593209-251115 Synth: pretend we take N layers, with matrices and we want to replace with "Shallow structures" of 6th depth - pull out index, do somethting, apply function etc Can we do that and test?
-   593216-251115 Synth: https://arxiv.org/abs/2501.16396
-   593217-251115 Synth: https://toponets.github.io/
-   593218-251115 Synth: > We validate our method on both vision (ResNet-18, ResNet-50, ViT) and language models (GPT-Neo-125M, NanoGPT), collectively TopoNets.
-   593265-251115 Vlad [russia][ml]: Look, two matrices are currently loaded into the kernel's memory, and the kernel is specifically optimized to multiply matrices in the form of tiles of comparable or even equal size. The number of such matrix kernels is constantly growing. Now let's look at another situation. Let's say we have one matrix—the Embedding—which is dense and very large, while the second is smaller—a typical situation for a Transformer—and very sparse, say 100 times. If you load two 64x64 tiles into the kernel, the second one will only have 40 non-zero values. But you're also shuffling the matrices back and forth across memory. Memory bounded. If we load an embedding tile into the core's memory and don't unload it anywhere until it's multiplied by the entire second matrix, which we load into the tile not as a dense matrix, but as [float],[index], we'll already win many times over. However, only a small portion of the loaded matrix will still be multiplied each time, leaving the remaining cores idle. Then we take our reasoning a step further: we load not (64x64), but (4096,) into the core—one column of the embedding. After that, we load the second matrix as [values:float,],[indices:int] and don't multiply it in the core. First, the core fetches the dense vector in core memory using indices and multiplies two much shorter one-dimensional float vectors, sending back only the aggregated value. Currently, cores don't have suitable instructions for this, and they are optimized for multiplying matrices, not vectors. But if the kernels are such, the task of multiplying the embedding by a sparse matrix will speed up by several tens of times.
+   593206-251115 variant: no  retrieve by index | fetching values by index instead of dense matrix multiply
 
    593209-251115 variant: no  shallow structures of 6th depth | replacing N dense layers by pulling out index, applying a function
 
@@ -38352,25 +38260,7 @@ context:
 
    775709-260227 variant: no  Autotask | runs 8 tasks at one time
 
--- METHODS FIELD entry 001134 --
-message_key: 775717-260227 (exact)
-window_id:   summary-window-of-10-messages-00476 (2026-02)
-variant:     yes
-matched:     train
-artifact:    merge
-entry:       GA, train, merge, mix, eval | pipeline for a pool of experts
-carrier:     Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-context:
-   775709-260227 Synth: Autotask can do 8 tasks at one time
-   775711-260227 Synth: Yes. The higher the volume. The more infrastructure The more specialized. The more you must force task into same mold, same operations. 'Unit operations'
-   775712-260227 Synth: We will run 10,000 runs for llm We wont even be able to look at the data produced!
-   775713-260227 Synth: We have 5000 TB of storage in basement. So can store full snapshots. For retroactive analysis.
-   775714-260227 Synth: For 80 M lLm Each server can transfer 2x snapshots a second And storage server wont even care.
-   775716-260227 Synth: 2B for unet was too big But now, LLm is 120 M model, 128 exports But now Its 512 experts! And 70 M parameters/expert 120 M each max? We can transmit 100 M in 1 second over network
-   775717-260227 Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-   775718-260227 Synth: ---
-   775719-260227 Synth: One rack is 8 servers
-   775720-260227 Vlad [russia][ml]: By the way, regarding low-rank training. I don't know if I explained it clearly last time, but for a standard overfitted network, the effective rank in most layers cannot be much lower than the number of examples, because the gradients from the examples tend to orthogonalize, which is the sign of overfitting. For a grokked network, however, it's much lower than the number of classes. For modern tokenizers, that's in the tens of thousands. This is true for networks that see each example more than once. In modern language models, it's more complex and requires further study.
+   775717-260227 variant: no  GA, train, merge, mix, eval | pipeline for a pool of experts
 
    775720-260227 variant: no  low-rank training | training with a rank far below the example count
 
@@ -38856,27 +38746,7 @@ context:
 
    778268-260301 variant: no  full pipelining | pipelining used with the FPGA to reach the stated token rate
 
--- METHODS FIELD entry 001238 --
-message_key: 779481-260302 (words 2)
-message_key: 779480-260302 (words 2) carries "merge all branches in"
-window_id:   summary-window-of-10-messages-00513 (2026-03)
-variant:     yes
-matched:     merge
-artifact:    delete
-entry:       branch merge and delete | merge all branches in, then delete them
-carrier:     Synth: make one folder per each, merge in, delete the brannches
-carrier:     Synth: merge in all of your branches,
-context:
-   779478-260302 Synth: - kraidiky created 4 of 5 violating branches with 119 unmerged commits - YingqiDuan authored all defect files with 56 language violations (pre-standard) - 16 confabulated entities in skills/standards (mostly planned-but-never-created skills)
-   779479-260302 Synth: --
-   779480-260302 Synth: merge in all of your branches,
-   779481-260302 Synth: make one folder per each, merge in, delete the brannches
-   779484-260302 Synth: ---
-   779485-260302 Synth: just do dev-xxx and do one folder per project -v1 -v2 -v3 Etc is fine even
-   779486-260302 Synth: and get prefixes, like llm-grokking.xxx llm-grokking.yyy for better organization
-   779489-260302 Synth: ---
-   779490-260302 Synth: I am very unhappy these shit companies Eventually will realize "if product is too good; people wont buy as many tokens" and will make it shittier to waste your time so they can get more money we need out own LLM now; we cannot wait
-   779502-260302 Synth: asap
+   779481-260302 variant: no  branch merge and delete | merge all branches in, then delete them
 
    779485-260302 variant: no  one folder per project | organize each project variant in its own folder (v1, v2, v3)
 
@@ -41126,25 +40996,7 @@ context:
 
    809263-260317 variant: no  scratchpad prompting | asks the model to output solution steps before producing an answer
 
--- METHODS FIELD entry 001883 --
-message_key: 809184-260317 (exact)
-window_id:   summary-window-of-10-messages-00649 (2026-03)
-variant:     yes
-matched:     sort
-artifact:    merge
-entry:       sort and merge | sorts layers before merging
-carrier:     Synth: add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing add concepts - from paper, extract Add task - test concept on groked models; ex. 50%, 50% performance" -- merge -- sort and merge -- compare -- do for N models, compare best performing, etc; try blanking weights; merge; select keep best, etc (where sucessive merges in population are net sparse), etc https://arxiv.org/abs/2209.04836 Git Re-Basin: Merging Models modulo Permutation Symmetries The success of deep learning is due in large part to our ability to solve certain massive non-convex optimization problems with relative ease. Though non-convex optimization is NP-hard, simple algorithms -- often variants of stochastic gradient descent -- exhibit surprising effectiveness in fitting large neural networks in practice. We argue that neural network loss landscapes often contain (nearly) a single basin after accounting for all possible permutation symmetries of hidden units a la Entezari et al. 2021. We introduce three algorithms to permute the units of one model to bring them into alignment with a reference model in order to merge the two models in weight space. This transformation produces a functionally equivalent set of weights that lie in an approximately convex basin near the reference model. Experimentally, we demonstrate the single basin phenomenon across a variety of model architectures and datasets, including the first (to our knowledge) demonstration of zero-barrier linear mode connectivity between independently trained ResNet models on CIFAR-10. Additionally, we identify intriguing phenomena relating model width and training time to mode connectivity. Finally, we discuss shortcomings of the linear mode connectivity hypothesis, including a counterexample to the single basin theory.
-context:
-   809148-260317 Synth: you know the human neurons; have discrete level and only increment; (inhibition, excitatory are seperate weights/neurons)
-   809182-260317 Synth: https://arxiv.org/abs/2209.04836
-   809184-260317 Synth: add task kcg-ml-llm-research - find code - extract/concept - add sub-task: add concept for sorting/model merging, etc sorting layers, before merging - add sub-task: add concept linear model connectivity, and testing add concepts - from paper, extract Add task - test concept on groked models; ex. 50%, 50% performance" -- merge -- sort and merge -- compare -- do for N models, compare best performing, etc; try blanking weights; merge; select keep best, etc (where sucessive merges in population are net sparse), etc https://arxiv.org/abs/2209.04836 Git Re-Basin: Merging Models modulo Permutation Symmetries The success of deep learning is due in large part to our ability to solve certain massive non-convex optimization problems with relative ease. Though non-convex optimization is NP-hard, simple algorithms -- often variants of stochastic gradient descent -- exhibit surprising effectiveness in fitting large neural networks in practice. We argue that neural network loss landscapes often contain (nearly) a single basin after accounting for all possible permutation symmetries of hidden units a la Entezari et al. 2021. We introduce three algorithms to permute the units of one model to bring them into alignment with a reference model in order to merge the two models in weight space. This transformation produces a functionally equivalent set of weights that lie in an approximately convex basin near the reference model. Experimentally, we demonstrate the single basin phenomenon across a variety of model architectures and datasets, including the first (to our knowledge) demonstration of zero-barrier linear mode connectivity between independently trained ResNet models on CIFAR-10. Additionally, we identify intriguing phenomena relating model width and training time to mode connectivity. Finally, we discuss shortcomings of the linear mode connectivity hypothesis, including a counterexample to the single basin theory.
-   809185-260317 Synth: add task: https://arxiv.org/abs/2110.06296
-   809191-260317 Synth: add task: https://arxiv.org/abs/2209.04836
-   809197-260317 Synth: add task - all papers by all coauthorrs for papers https://arxiv.org/abs/2110.06296 https://arxiv.org/pdf/2110.06296 Concept extraction from papers; and then literature search tasks; targets/embeddings for all topics of paper, etc
-   809198-260317 Synth: 
-   809263-260317 Synth: >e then show that combining pretrained large language models' in-context learning abilities with scratchpad prompting (asking the model to output solution steps before producing an answer) results in a dramatic improvement in length generalization.
-   809388-260317 Synth: 
-   809389-260317 Synth: Jürgen Schmidhuber
+   809184-260317 variant: no  sort and merge | sorts layers before merging
 
    809184-260317 variant: no  successive merges in a population | repeated merges that stay net sparse
 
@@ -42468,27 +42320,7 @@ context:
    840874-260406 Synth: And evolutionary strategies are scale are apparently working
    840876-260406 Synth: --
 
--- METHODS FIELD entry 002181 --
-message_key: 840884-260406 (exact)
-message_key: 840895-260406 (words 2) carries "operations applied to a population of networks"
-window_id:   summary-window-of-10-messages-00736 (2026-04)
-variant:     yes
-matched:     swap
-artifact:    combine
-entry:       combination and swap, combine, merge, select | operations applied to a population of networks
-carrier:     Synth: rank collapse wont happen if you have ensemble or population And do combination and swap, combine, merge, select
-carrier:     Synth: Rank collapse cannot be recovered from and is irreleversible In individual network But for population of networks or merged networks, it is fine. Ensemble does not suffer from the same problem
-context:
-   840878-260406 Synth: The frontier labs are moving past SGD now already
-   840880-260406 Synth: And in every direction
-   840881-260406 Synth: SGD has become the limit, on llm performance
-   840882-260406 Synth: --
-   840884-260406 Synth: rank collapse wont happen if you have ensemble or population And do combination and swap, combine, merge, select
-   840895-260406 Synth: Rank collapse cannot be recovered from and is irreleversible In individual network But for population of networks or merged networks, it is fine. Ensemble does not suffer from the same problem
-   840948-260406 Vlad [russia][ml]: The report actually says that it might be possible to try doing this on a real network, and at a very low computational cost, if that would be useful to you for anything. Do you think it's more useful to recover rank collapse, or to look for workarounds by creating a whole population of networks?
-   840960-260406 Synth: Try 16 networks
-   840961-260406 Synth: Then combine, get children
-   840962-260406 Synth: Reorder weights for better merging
+   840884-260406 variant: no  combination and swap, combine, merge, select | operations applied to a population of networks
 
    840948-260406 variant: no  creating a whole population of networks | workaround for rank collapse instead of recovering it
 
@@ -46759,43 +46591,7 @@ context:
 
    773717-260226 variant: no  sparse network + hardware | Synth's idea that sparsity plus matching hardware would be good
 
--- METHODS FIELD entry 003132 --
-message_key: 773771-260226 (exact)
-message_key: 775717-260227 (exact) carries "merge"
-message_key: 775716-260227 (words 2) carries "proposed loop over a pool of experts"
-window_id:   summary-window-of-100-messages-00047 (2026-02)
-variant:     yes
-matched:     train
-artifact:    merge
-entry:       GA, train, merge, mix, eval | proposed loop over a pool of experts
-carrier:     Synth: your network takes TWO YEARS TO TRAIN
-carrier:     Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-carrier:     Synth: 2B for unet was too big But now, LLm is 120 M model, 128 exports But now Its 512 experts! And 70 M parameters/expert 120 M each max? We can transmit 100 M in 1 second over network
-context:
-   773767-260226 Synth: of trial and error and science and bla bla bla bla
-   773768-260226 Synth: once the pipeline is in place; will cheat and get result very fast
-   773769-260226 Synth: ---
-   773770-260226 Synth: pretend you have N <-- big N
-   773771-260226 Synth: your network takes TWO YEARS TO TRAIN
-   773772-260226 Synth: and you train network n, N/2, N/4, N/8, etc How long does it take ??? It takes time 2*N
-   773773-260226 Synth: twice as long to train the same network; at every scale down to 1 weight
-   773774-260226 Synth: and the inverse is true
-   773775-260226 Synth: and the search of infinite spaces, in optimal time, for solutions below size k, also has semi-optimal approximation
-   773835-260226 Synth: 
-   ... 50 messages ...
-   775709-260227 Synth: Autotask can do 8 tasks at one time
-   775711-260227 Synth: Yes. The higher the volume. The more infrastructure The more specialized. The more you must force task into same mold, same operations. 'Unit operations'
-   775712-260227 Synth: We will run 10,000 runs for llm We wont even be able to look at the data produced!
-   775713-260227 Synth: We have 5000 TB of storage in basement. So can store full snapshots. For retroactive analysis.
-   775714-260227 Synth: For 80 M lLm Each server can transfer 2x snapshots a second And storage server wont even care.
-   775716-260227 Synth: 2B for unet was too big But now, LLm is 120 M model, 128 exports But now Its 512 experts! And 70 M parameters/expert 120 M each max? We can transmit 100 M in 1 second over network
-   775717-260227 Synth: We should do a pool of 16*1024 experts And then do GA, train, merge, mix, eval
-   775718-260227 Synth: ---
-   775719-260227 Synth: One rack is 8 servers
-   775720-260227 Vlad [russia][ml]: By the way, regarding low-rank training. I don't know if I explained it clearly last time, but for a standard overfitted network, the effective rank in most layers cannot be much lower than the number of examples, because the gradients from the examples tend to orthogonalize, which is the sign of overfitting. For a grokked network, however, it's much lower than the number of classes. For modern tokenizers, that's in the tens of thousands. This is true for networks that see each example more than once. In modern language models, it's more complex and requires further study.
-   775721-260227 Synth: racks 1 and 2 Have two subnets 10 gb per subnet. 2x And each server can transmit and receive 20 gb/second full duplex And there are 4x 4 Tb drives per server for minio (netshare). Then 4x locally mounted droves part of IN CLUSTER S3 storage With 800 MB/s sata per SSD Then 5000 TB spinning disc storage on second MINIO With 25 or 100 gb/second between cluster and secondary storage
-   775722-260227 Synth: 256 GB ram/server. 64 core/server.
-   ... 28 messages ...
+   773771-260226 variant: no  GA, train, merge, mix, eval | proposed loop over a pool of experts
 
    775699-260227 variant: no  KV offload to CPU and RAM | moving KV cache off the GPU entirely
 
@@ -69652,28 +69448,7 @@ context:
 
    716746-260128 variant: no  because there is more than one valid next token, L2 loss hurts performance badly
 
--- REASONS FIELD entry 002572 --
-message_key: 715930-260128 (words 9)
-window_id:   summary-window-of-100-messages-00014 (2026-01)
-variant:     yes
-matched:     remove
-artifact:    create
-reason:       because training weights is less important than searching which connections to remove and create, connection search matters more
-carrier:     Vlad [russia][ml]: I think that training weights is generally less important than algorithms that search for which connections to remove and which non-existent connections to create.
-context:
-   ... 45 messages ...
-   715923-260128 Synth: i know 30 hardware companies doing great work but all will fail because its just one trick and mediatek, qualcom, samsung control production, distribution so just math trick is not worth money if we want to make money on this, we need to be obtuse and need to do strategically. and its about customer (which friend can give you $$$ from his other friend at 100 billion dollar company and the state). its a politics game.
-   715925-260128 Vlad [russia][ml]: You can train sparse networks with backpropagation. Existing weights are no problem, but non-existent ones are. You can calculate gradients for non-existent weights even if you don't have the weights themselves. You just need to calculate gradients only for the best possible candidates.
-   715926-260128 Vlad [russia][ml]: It's mathematicaly possible
-   715928-260128 Synth: instead of training weight value have probability - 0 - 0.1 - 0.2 etc a vector and sample the weights from this vector and optimize this and apply normalization to distribution this is technique used in covariance matrix estimation. called a binned estimator -- for +1,0,-1 have 3 values p(w=0) p(w=-1) p(w=+1)
-   715929-260128 Synth: this is also called a 'liquid net', ebm . one neural network, dynamically generates weights for second network its called a 'fast weight programmer'
-   715930-260128 Vlad [russia][ml]: I think that training weights is generally less important than algorithms that search for which connections to remove and which non-existent connections to create.
-   715936-260128 Synth: i want to do experiment where we use MinGRU to generate weight changes for each layer - based upon in vector, out vector, gradient vector, array/sequence
-   715937-260128 Synth: this is fast weight reprogrammer
-   715938-260128 Synth: its another valid direction for research/experiment
-   715939-260128 Synth: called liquid net
-   715940-260128 Synth: they raised 2 billion for this but didnt get results expected
-   ... 44 messages ...
+   715930-260128 variant: no  because training weights is less important than searching which connections to remove and create, connection search matters more
 
    716854-260128 variant: no  binary identical is boring, so you want to compare same data written, same data read, same side effects
 
@@ -82307,28 +82082,7 @@ context:
 
    715921-260128 variant: no  there is no money in LLM models and no money in a secret sparse algorithm
 
--- CLAIMS FIELD entry 004282 --
-message_key: 715930-260128 (words 12)
-window_id:   summary-window-of-100-messages-00014 (2026-01)
-variant:     yes
-matched:     remove
-artifact:    create
-entry:       training weights is less important than algorithms that search which connections to remove and create
-carrier:     Vlad [russia][ml]: I think that training weights is generally less important than algorithms that search for which connections to remove and which non-existent connections to create.
-context:
-   ... 45 messages ...
-   715923-260128 Synth: i know 30 hardware companies doing great work but all will fail because its just one trick and mediatek, qualcom, samsung control production, distribution so just math trick is not worth money if we want to make money on this, we need to be obtuse and need to do strategically. and its about customer (which friend can give you $$$ from his other friend at 100 billion dollar company and the state). its a politics game.
-   715925-260128 Vlad [russia][ml]: You can train sparse networks with backpropagation. Existing weights are no problem, but non-existent ones are. You can calculate gradients for non-existent weights even if you don't have the weights themselves. You just need to calculate gradients only for the best possible candidates.
-   715926-260128 Vlad [russia][ml]: It's mathematicaly possible
-   715928-260128 Synth: instead of training weight value have probability - 0 - 0.1 - 0.2 etc a vector and sample the weights from this vector and optimize this and apply normalization to distribution this is technique used in covariance matrix estimation. called a binned estimator -- for +1,0,-1 have 3 values p(w=0) p(w=-1) p(w=+1)
-   715929-260128 Synth: this is also called a 'liquid net', ebm . one neural network, dynamically generates weights for second network its called a 'fast weight programmer'
-   715930-260128 Vlad [russia][ml]: I think that training weights is generally less important than algorithms that search for which connections to remove and which non-existent connections to create.
-   715936-260128 Synth: i want to do experiment where we use MinGRU to generate weight changes for each layer - based upon in vector, out vector, gradient vector, array/sequence
-   715937-260128 Synth: this is fast weight reprogrammer
-   715938-260128 Synth: its another valid direction for research/experiment
-   715939-260128 Synth: called liquid net
-   715940-260128 Synth: they raised 2 billion for this but didnt get results expected
-   ... 44 messages ...
+   715930-260128 variant: no  training weights is less important than algorithms that search which connections to remove and create
 
 -- CLAIMS FIELD entry 004283 --
 message_key: 715925-260128 (exact)
@@ -105496,31 +105250,7 @@ context:
    775729-260227 Synth: ram shortage
    775730-260227 Synth: Power shortage
 
--- TOPICS FIELD entry 000464 --
-message_key: 775733-260227 (weak 1)
-message_key: 775734-260227 (words 2) carries "Nvidia cluster power"
-message_key: 775736-260227 (exact) carries "DIY cluster"
-message_key: 775739-260227 (exact) carries "pipelining"
-window_id:   summary-window-of-10-messages-00478 (2026-02)
-variant:     yes
-matched:     cluster
-artifact:    scale
-entry:       cluster scale, Nvidia cluster power, DIY cluster, MoE, pipelining, KV cache offload, hardware cost
-carrier:     Synth: Small scale
-carrier:     Synth: Nvidia cluster is 5 MW
-carrier:     Synth: This is hobbiest, DIY cluster lmao for less than $100k in used and junk and free hardware ahahah
-carrier:     Synth: But because of MoE and changes to model, and pipelining, the cluster is sufficient
-context:
-   775731-260227 Synth: --
-   775732-260227 Vlad [russia][ml]: Да уж масштабы превосходят воображение. Но ещё нужно научитсья извлекать из этого пользу.
-   775733-260227 Synth: Small scale
-   775734-260227 Synth: Nvidia cluster is 5 MW
-   775735-260227 Synth: And terabit
-   775736-260227 Synth: This is hobbiest, DIY cluster lmao for less than $100k in used and junk and free hardware ahahah
-   775737-260227 Synth: --
-   775738-260227 Synth: Before it was not enough
-   775739-260227 Synth: But because of MoE and changes to model, and pipelining, the cluster is sufficient
-   775740-260227 Synth: Soon KV will be offloaded to CPU and RAM and off gpu entirely And then the cluster setup will be very powerful
+   775733-260227 variant: no  cluster scale, Nvidia cluster power, DIY cluster, MoE, pipelining, KV cache offload, hardware cost
 
    775742-260227 variant: no  Qwen 3.5 inference speed, KV cache pruning, MoE reasoning limits, expert specialization
 

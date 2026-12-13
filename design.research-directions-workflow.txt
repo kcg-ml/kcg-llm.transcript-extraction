@@ -936,3 +936,23 @@ row takes when its sentence repeats no content word of the title.
   checklist line asks only when it names a paper action
   (`paperAskChecklistAskPattern`).
 - Measured at this round: `try` rows 119, gap rows 272, DOI rows 16.
+
+## Round 35: the recommendation, the near miss, and the bare verb
+
+INTENT: A row that rejects a paper must not print a reason the stage did not
+test, and a block marked `variant: yes` must name an object.
+
+- `worth trying` left `paperAskMusingPattern`, because `And this work on
+  replaceMe is definitely worth trying to reproduce` recommends the paper. The
+  `replaceMe` paper now carries 3 `try` rows, and `try` rows went 119 to 120.
+- `nearMissAskSentenceOf` takes the title, so a near-miss sentence repeats no
+  word of the title and names no other paper. Row 000318 (`secret linearity
+  paper`) no longer quotes the `replaceMe` sentence.
+- A near miss is never another row's ask: a post-pass in
+  `buildPaperFieldRecordList` blanks a near-miss kind line whose quoted sentence
+  equals the `asked by` text of any `try` row. Near-miss rows 41 to 21.
+- `artifactTextIsBareVerbOf` rejects an artifact of 1 change verb
+  (`matched: train` / `artifact: merge`, `matched: retrieve` / `artifact:
+  index`), so `variant: yes` went 2487 to 2474 and no block names a bare verb.
+- A row whose own title spells the arXiv id takes that id instead of the
+  conflict note: row 000567 prints `arXiv:2410.01131`. Conflict notes 53 to 36.

@@ -1199,3 +1199,29 @@ rows; ids that name more than 1 paper 38 -> 0; `try` 143 -> 142 and `mention
 only` 656 -> 657, because row `000191` had borrowed `2202.05780` and with it that
 paper's `1. Read paper` sentence; `variant: yes` 2581 -> 2633, with 1 entry added
 and 0 lost.
+
+## Round 44
+
+15 rows printed the identical `arXiv:2305.08891` under 15 titles, and 10 of those
+rows state a different identifier in their own entry text.
+
+- **`identifierStatedByEntryTextOf` reads the identifier the summary entry states
+  at its start**, and the row prints that identifier: `doi:10.1209/0295-5075/9/4/003
+  | link posted with no comment` prints the DOI, and the arXiv id of the message
+  that posted the link belongs to another paper.
+- **`stateSharedIdentifierOf` lends no id through a placeholder title**: every
+  placeholder `(the chat names this paper by its identifier only)` yields the
+  same word set, so a word-set test over it names no paper.
+- **`arxivIdTextOfCarrier` and `identifierFollowingCarrierIdTextOf` lend no id to
+  a placeholder title**, and a link states the paper of the short notice above
+  it, so a paragraph longer than 60 words lends no id.
+- **`statePaperIdentifierConflictOf` prints the gap and the nickname** instead of
+  a note that 2 titles share an id, because a row that names another paper than
+  the keeper states no id at all.
+- **`checkPaperIdentifier` reads the `entry:` line** and fails on 2 new defects:
+  an identifier the row's own entry contradicts, and an identifier a placeholder
+  row borrows.
+
+Measured: identifiers `arXiv:` 494 -> 480, `doi:` 2 -> 14, gap 304 -> 305 of 799
+rows; 0 ids that name more than 1 paper over 43 ids; 0 conflict notes; `try` 142,
+`mention only` 657; `variant: yes` 2633.
